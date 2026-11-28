@@ -92,10 +92,10 @@ Action on every push, so it never drifts. (See
 
 | # | Lesson |
 |---|--------|
-| 01 | [Revisão com IA — O mapa: revisor, portão, juiz](./src/pages/topics/ai-code-review/lessons/0001-the-map.html) |
-| 02 | [Revisão com IA — Calibre um juiz](./src/pages/topics/ai-code-review/lessons/0002-calibrate-a-judge.html) |
-| 03 | [Revisão com IA — Bugs plantados](./src/pages/topics/ai-code-review/lessons/0003-seeded-bugs.html) |
-| 04 | [Revisão com IA — O portão de risco](./src/pages/topics/ai-code-review/lessons/0004-risk-gate.html) |
+| 01 | [Revisão de código com IA · Lição 1 — O mapa](./src/pages/topics/ai-code-review/lessons/0001-the-map.html) |
+| 02 | [Revisão com IA · Lição 2 — Calibre um juiz](./src/pages/topics/ai-code-review/lessons/0002-calibrate-a-judge.html) |
+| 03 | [Revisão com IA · Lição 3 — Bugs plantados](./src/pages/topics/ai-code-review/lessons/0003-seeded-bugs.html) |
+| 04 | [Revisão com IA · Lição 4 — O portão de risco](./src/pages/topics/ai-code-review/lessons/0004-risk-gate.html) |
 
 ### Behavioral Interview
 
@@ -105,7 +105,7 @@ Action on every push, so it never drifts. (See
 |---|--------|
 | 01 | [Entrevista Comportamental · Lição 1 — BLUF + STAR](./src/pages/topics/behavioral-interview/lessons/0001-bluf-star.html) |
 | 02 | [Entrevista Comportamental · Lição 2 — O Dojo](./src/pages/topics/behavioral-interview/lessons/0002-the-dojo.html) |
-| 03 | [Behavioral Interview · Lição 3 — O Pitch](./src/pages/topics/behavioral-interview/lessons/0003-the-pitch.html) |
+| 03 | [Entrevista Comportamental · Lição 3 — O Pitch](./src/pages/topics/behavioral-interview/lessons/0003-the-pitch.html) |
 | 04 | [Entrevista Comportamental · Lição 4 — Perguntas de Acompanhamento](./src/pages/topics/behavioral-interview/lessons/0004-follow-ups.html) |
 | 05 | [Entrevista comportamental · Lição 5 — Architecture Grill](./src/pages/topics/behavioral-interview/lessons/0005-architecture-grill.html) |
 | 06 | [Entrevista comportamental · Lição 6 — Fan-out, decodificado](./src/pages/topics/behavioral-interview/lessons/0006-fanout-decoded.html) |
@@ -127,7 +127,7 @@ Action on every push, so it never drifts. (See
 
 | # | Lesson |
 |---|--------|
-| 01 | [Lob — tela inicial de 30 minutos · 13 de agosto de 2026](./src/pages/topics/frontdoor-interview/lessons/0001-lob-intro-screen.html) |
+| 01 | [Lob (entrevista) · Lição 1 — Conversa inicial de 30 minutos](./src/pages/topics/frontdoor-interview/lessons/0001-lob-intro-screen.html) |
 
 ### Localstack Aws
 
@@ -238,7 +238,7 @@ Action on every push, so it never drifts. (See
 | 01 | [Vim — o loop essencial](./src/pages/topics/tooling/lessons/0001-vim-core-loop.html) |
 | 02 | [Orca — o cockpit dos agentes](./src/pages/topics/tooling/lessons/0002-orca-agent-cockpit.html) |
 
-**Total: 60 lesson(s) across 13 topic(s).**
+**Total: 61 lesson(s) across 13 topic(s).**
 <!-- topics:end -->
 
 ## 🗂 Repo map
