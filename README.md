@@ -86,6 +86,17 @@ Action on every push, so it never drifts. (See
 [`.github/workflows/sync-lessons.yml`](./.github/workflows/sync-lessons.yml).)
 
 <!-- topics:start -->
+### Ai Code Review
+
+`./src/pages/topics/ai-code-review/` · 4 lesson(s)
+
+| # | Lesson |
+|---|--------|
+| 01 | [Revisão com IA — O mapa: revisor, portão, juiz](./src/pages/topics/ai-code-review/lessons/0001-the-map.html) |
+| 02 | [Revisão com IA — Calibre um juiz](./src/pages/topics/ai-code-review/lessons/0002-calibrate-a-judge.html) |
+| 03 | [Revisão com IA — Bugs plantados](./src/pages/topics/ai-code-review/lessons/0003-seeded-bugs.html) |
+| 04 | [Revisão com IA — O portão de risco](./src/pages/topics/ai-code-review/lessons/0004-risk-gate.html) |
+
 ### Behavioral Interview
 
 `./src/pages/topics/behavioral-interview/` · 7 lesson(s)
@@ -96,18 +107,19 @@ Action on every push, so it never drifts. (See
 | 02 | [Entrevista Comportamental · Lição 2 — O Dojo](./src/pages/topics/behavioral-interview/lessons/0002-the-dojo.html) |
 | 03 | [Behavioral Interview · Lição 3 — O Pitch](./src/pages/topics/behavioral-interview/lessons/0003-the-pitch.html) |
 | 04 | [Entrevista Comportamental · Lição 4 — Perguntas de Acompanhamento](./src/pages/topics/behavioral-interview/lessons/0004-follow-ups.html) |
-| 05 | [Untitled](./src/pages/topics/behavioral-interview/lessons/0005-architecture-grill.html) |
-| 06 | [Untitled](./src/pages/topics/behavioral-interview/lessons/0006-fanout-decoded.html) |
-| 07 | [Untitled](./src/pages/topics/behavioral-interview/lessons/0007-monitoring-lag-decoded.html) |
+| 05 | [Entrevista comportamental · Lição 5 — Architecture Grill](./src/pages/topics/behavioral-interview/lessons/0005-architecture-grill.html) |
+| 06 | [Entrevista comportamental · Lição 6 — Fan-out, decodificado](./src/pages/topics/behavioral-interview/lessons/0006-fanout-decoded.html) |
+| 07 | [Entrevista comportamental · Lição 7 — Monitoramento e lag, decodificado](./src/pages/topics/behavioral-interview/lessons/0007-monitoring-lag-decoded.html) |
 
 ### Clearone Interview
 
-`./src/pages/topics/clearone-interview/` · 2 lesson(s)
+`./src/pages/topics/clearone-interview/` · 3 lesson(s)
 
 | # | Lesson |
 |---|--------|
 | 01 | [ClearOne Advantage — playbook · 8 de agosto de 2026](./src/pages/topics/clearone-interview/lessons/0001-clearone-playbook.html) |
 | 02 | [ClearOne — lembretes rápidos do stack](./src/pages/topics/clearone-interview/lessons/0002-stack-cheatsheet.html) |
+| 03 | [ClearOne — banco de perguntas com respostas](./src/pages/topics/clearone-interview/lessons/0003-question-bank.html) |
 
 ### Frontdoor Interview
 
@@ -145,7 +157,7 @@ Action on every push, so it never drifts. (See
 | 06 | [Pi · Lição 6 — Extensões](./src/pages/topics/pi/lessons/0006-extensions.html) |
 | 07 | [Pi · Lição 7 — Pacotes do Pi](./src/pages/topics/pi/lessons/0007-packages.html) |
 | 08 | [O mapa: LLM, agente, harness, ferramentas, skills e MCP](./src/pages/topics/pi/lessons/0008-o-mapa-dos-agentes.html) |
-| 09 | [Untitled](./src/pages/topics/pi/lessons/0009-orquestra-de-agentes.html) |
+| 09 | [Pi · Lição 9 — Orquestra de agentes](./src/pages/topics/pi/lessons/0009-orquestra-de-agentes.html) |
 
 ### Portuguese
 
@@ -226,7 +238,7 @@ Action on every push, so it never drifts. (See
 | 01 | [Vim — o loop essencial](./src/pages/topics/tooling/lessons/0001-vim-core-loop.html) |
 | 02 | [Orca — o cockpit dos agentes](./src/pages/topics/tooling/lessons/0002-orca-agent-cockpit.html) |
 
-**Total: 56 lesson(s) across 12 topic(s).**
+**Total: 60 lesson(s) across 13 topic(s).**
 <!-- topics:end -->
 
 ## 🗂 Repo map

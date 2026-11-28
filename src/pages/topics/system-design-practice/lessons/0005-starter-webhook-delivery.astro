@@ -8,13 +8,21 @@ const titleFallback = "Webhook delivery brief";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width,initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -54,14 +62,12 @@ const assets = [
             ></span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <a href="0002-the-difficulty-ladder.html"
-            ><span data-lang="pt">Escada</span
-            ><span data-lang="en">Ladder</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: dá para prometer ao cliente que cada webhook chega exatamente uma vez? O que você promete no lugar?</span><span data-lang="en">Before reading: can you promise the customer each webhook arrives exactly once? What do you promise instead?</span></summary>
+        <p><span data-lang="pt">Não de graça. Prometa <strong>at-least-once</strong>: pode duplicar, então o cliente deduplica pelo <code>event_id</code>.</span><span data-lang="en">Not for free. Promise <strong>at-least-once</strong>: it may duplicate, so the customer dedupes by <code>event_id</code>.</span></p>
+      </details>
 
       <div class="callout key">
         <p>
@@ -140,7 +146,7 @@ const assets = [
           to an “outbox” table; a worker pulls and delivers.</span
         >
       </p>
-      <div class="scroll-x" style="margin: 18px 0">
+      <div class="scroll-x" style="margin: 18px auto; max-width: 860px">
         <svg
           viewBox="0 0 720 240"
           width="100%"
@@ -164,7 +170,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L0,6 L7,3 z" fill="#8b6ff7" />
+              <path d="M0,0 L0,6 L7,3 z" fill="var(--violet)" />
             </marker>
           </defs>
           <g font-family="Space Grotesk" font-size="12" font-weight="700">
@@ -174,10 +180,10 @@ const assets = [
               width="90"
               height="46"
               rx="10"
-              fill="#2a1207"
-              stroke="#f59e0b"
+              fill="var(--amber-50)"
+              stroke="var(--amber)"
             />
-            <text x="60" y="122" fill="#fbbf24" text-anchor="middle">
+            <text x="60" y="122" fill="var(--amber)" text-anchor="middle" font-size="10" data-pt="status do correio" data-en="mail status">
               status do correio
             </text>
             <rect
@@ -186,13 +192,13 @@ const assets = [
               width="90"
               height="46"
               rx="10"
-              fill="#2a1207"
-              stroke="#f59e0b"
+              fill="var(--amber-50)"
+              stroke="var(--amber)"
             />
-            <text x="195" y="115" fill="#fbbf24" text-anchor="middle">
+            <text x="195" y="115" fill="var(--amber)" text-anchor="middle" data-pt="tabela" data-en="table">
               tabela
             </text>
-            <text x="195" y="132" fill="#fbbf24" text-anchor="middle">
+            <text x="195" y="132" fill="var(--amber)" text-anchor="middle">
               outbox
             </text>
             <rect
@@ -201,10 +207,10 @@ const assets = [
               width="80"
               height="46"
               rx="10"
-              fill="#211d33"
-              stroke="#8b6ff7"
+              fill="var(--violet-50)"
+              stroke="var(--violet)"
             />
-            <text x="330" y="122" fill="#8b6ff7" text-anchor="middle">
+            <text x="330" y="122" fill="var(--violet)" text-anchor="middle">
               worker
             </text>
             <rect
@@ -213,10 +219,10 @@ const assets = [
               width="100"
               height="46"
               rx="10"
-              fill="#211d33"
-              stroke="#2dd4bf"
+              fill="var(--violet-50)"
+              stroke="var(--teal)"
             />
-            <text x="470" y="122" fill="#2dd4bf" text-anchor="middle">
+            <text x="470" y="122" fill="var(--teal)" text-anchor="middle" data-pt="URL do cliente" data-en="customer URL">
               URL do cliente
             </text>
             <rect
@@ -225,18 +231,18 @@ const assets = [
               width="120"
               height="46"
               rx="10"
-              fill="#2c1622"
-              stroke="#fb7185"
+              fill="var(--rose-50)"
+              stroke="var(--rose)"
             />
-            <text x="630" y="115" fill="#fb7185" text-anchor="middle">
+            <text x="630" y="115" fill="var(--rose)" text-anchor="middle">
               dead-letter
             </text>
-            <text x="630" y="132" fill="#fb7185" text-anchor="middle">
+            <text x="630" y="132" fill="var(--rose)" text-anchor="middle" data-pt="(após N falhas)" data-en="(after N failures)">
               (após N falhas)
             </text>
           </g>
           <g
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2"
             fill="none"
             marker-end="url(#wha)"
@@ -246,7 +252,7 @@ const assets = [
             <path d="M370 118 H420" />
           </g>
           <g
-            stroke="#fb7185"
+            stroke="var(--rose)"
             stroke-width="2"
             fill="none"
             stroke-dasharray="4 4"
@@ -273,6 +279,13 @@ const assets = [
           attempts with backoff; after N, send to dead-letter and alert.”</span
         >
       </p>
+
+      <div id="story"></div>
+
+      <blockquote class="keyphrase" data-id="sdp-l5-outbox">
+        <span data-lang="pt">Não chame o webhook síncrono: grave o evento no <mark>outbox</mark>; um <mark>worker</mark> puxa e entrega.</span>
+        <span data-lang="en">Don't call the webhook synchronously: write the event to the <mark>outbox</mark>; a <mark>worker</mark> pulls and delivers.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">3</span
@@ -305,7 +318,24 @@ const assets = [
               ><span data-lang="en">At least once (customer dedupes)</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Uma URL que sempre quebra é veneno: após N tentativas com backoff, vai para a dead-letter com alerta humano, em vez de tentar para sempre."
+          data-explain-en="A URL that always breaks is poison: after N attempts with backoff, it goes to the dead-letter with a human alert instead of retrying forever.">
+          <div class="ex-stem"><span data-lang="pt">A URL do cliente falha em toda tentativa. E agora?</span><span data-lang="en">The customer URL fails on every attempt. Now what?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Tenta de novo para sempre, a cada segundo</span><span data-lang="en">Retry forever, every second</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Após N tentativas: dead-letter + alerta</span><span data-lang="en">After N attempts: dead-letter + alert</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="O outbox grava o evento na mesma transação que muda o status; se o worker cair, a linha continua pending e é reprocessada (at-least-once)."
+          data-explain-en="The outbox writes the event in the same transaction that changes status; if the worker crashes, the row stays pending and is reprocessed (at-least-once).">
+          <div class="ex-stem"><span data-lang="pt">O worker cai no meio da entrega. O evento se perde?</span><span data-lang="en">The worker crashes mid-delivery. Is the event lost?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Não: a linha volta a pending e reprocessa</span><span data-lang="en">No: the row goes back to pending, reprocessed</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Sim: o evento só existia na memória do worker</span><span data-lang="en">Yes: the event only lived in worker memory</span></button>
+          </div>
         </div>
       </div>
       <div class="callout tip">
@@ -329,6 +359,11 @@ const assets = [
           >
         </p>
       </div>
+
+      <blockquote class="keyphrase" data-id="sdp-l5-atleast">
+        <span data-lang="pt">Prometa <mark>at-least-once</mark>: assine com HMAC, inclua o <mark>event_id</mark>, e o cliente deduplica.</span>
+        <span data-lang="en">Promise <mark>at-least-once</mark>: sign with HMAC, include the <mark>event_id</mark>, and the customer dedupes.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">4</span
@@ -474,11 +509,11 @@ const assets = [
       <div class="callout info">
         <p>
           <span data-lang="pt"
-            >🗣️ <strong>Pergunte ao agente:</strong> “me dê a versão disso em
+            ><i class="ph ph-chat-circle-dots"></i> <strong>Pergunte ao agente:</strong> “me dê a versão disso em
             Node + SQS + Lambda” para alavar ao stack, ou “como fica se eu tiver
             milhões de webhooks?” para o próximo nível.</span
           ><span data-lang="en"
-            >🗣️ <strong>Ask the agent:</strong> “give me the Node + SQS + Lambda
+            ><i class="ph ph-chat-circle-dots"></i> <strong>Ask the agent:</strong> “give me the Node + SQS + Lambda
             version” to pin the stack, or “how does it change at millions of
             webhooks?” for the next level.</span
           >
@@ -494,6 +529,59 @@ const assets = [
         <span data-lang="pt">— vai parecer muito mais fácil.</span
         ><span data-lang="en">— it'll feel much easier.</span>
       </p>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a>.</span>
+        </div>
+        <a class="next-card" href="0006-warmup-copy-recall.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">Warmup copiar-redesenhar →</span><span data-lang="en">Copy-recall warmup →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "status", label: "status" }, { id: "attempts", label: { pt: "tentativas", en: "attempts" } }],
+          nodes: {
+            mail: { kind: "doc", at: [-6, 0], color: "amber", label: { pt: "status do correio", en: "mail status" } },
+            outbox: { kind: "vault", at: [-2.5, 0], color: "amber", label: { pt: "tabela outbox", en: "outbox table" } },
+            worker: { kind: "server", at: [1, 0], color: "violet", label: "worker" },
+            cust: { kind: "laptop", at: [5, -2], color: "teal", label: { pt: "URL do cliente", en: "customer URL" } },
+            dlq: { kind: "bug", at: [5, 3], color: "rose", label: "dead-letter" },
+          },
+          steps: [
+            { name: { pt: "Evento", en: "Event" }, lit: ["mail"],
+              title: { pt: "A carta foi entregue", en: "The letter was delivered" },
+              body: { pt: "O status muda: enviada → em trânsito → **entregue**. O cliente quer saber.", en: "Status changes: sent → in transit → **delivered**. The customer wants to know." } },
+            { name: "Outbox", lit: ["mail", "outbox"], flows: [{ path: ["mail", "outbox"], color: "amber" }], chips: { status: "pending", attempts: "0" },
+              title: { pt: "Grava no outbox, na mesma transação", en: "Write to the outbox, same transaction" },
+              body: { pt: "`(event_id, customer, payload, status=pending, attempts=0)`. Não chame o webhook síncrono.", en: "`(event_id, customer, payload, status=pending, attempts=0)`. Don't call the webhook synchronously." } },
+            { name: "POST", lit: ["outbox", "worker", "cust"], flows: [{ path: ["outbox", "worker", "cust"], color: "violet" }], chips: { attempts: "1" },
+              title: { pt: "Worker faz POST assinado", en: "Worker sends a signed POST" },
+              body: { pt: "Puxa os pending, assina o corpo com **HMAC** + timestamp e inclui o `event_id`.", en: "Pulls pending rows, signs the body with **HMAC** + timestamp, and includes the `event_id`." } },
+            { name: "Retry", lit: ["worker", "cust"], flows: [{ path: ["worker", "cust"], color: "rose" }], chips: { attempts: "2 · 3 · 4" },
+              title: { pt: "Falhou? Backoff exponencial", en: "Failed? Exponential backoff" },
+              body: { pt: "URL fora: tenta de novo em 1s, 2s, 4s… com **jitter**.", en: "URL down: retry at 1s, 2s, 4s… with **jitter**." } },
+            { name: { pt: "Sucesso", en: "Success" }, lit: ["worker", "cust"], flows: [{ path: ["outbox", "worker", "cust"], color: "teal" }], chips: { status: "delivered" },
+              title: { pt: "Marca delivered", en: "Mark delivered" },
+              body: { pt: "Se chegar duas vezes, o cliente ignora o mesmo `event_id`: **at-least-once** + idempotência.", en: "If it arrives twice, the customer ignores the repeated `event_id`: **at-least-once** + idempotency." } },
+            { name: "Dead-letter", lit: ["worker", "dlq"], flows: [{ path: ["worker", "dlq"], color: "rose" }], chips: { status: "dead", attempts: "N" },
+              title: { pt: "Veneno: após N, dead-letter", en: "Poison: after N, dead-letter" },
+              body: { pt: "A URL sempre quebra → dead-letter + **alerta humano**, em vez de tentar para sempre.", en: "The URL always breaks → dead-letter + **human alert**, instead of retrying forever." } },
+            { name: { pt: "Quadro", en: "Board" }, lit: [], flows: [{ path: ["mail", "outbox", "worker", "cust"], color: "violet" }, { path: ["worker", "dlq"], color: "rose" }],
+              title: { pt: "Outbox + worker + retry + idempotência", en: "Outbox + worker + retry + idempotency" },
+              body: { pt: "É o coração do produto da Lob: eventos de correspondência para 12.000+ empresas.", en: "It's the heart of Lob's product: mail events to 12,000+ companies." },
+              key: { pt: "Diga “at-least-once” e “assinatura HMAC”.", en: "Say “at-least-once” and “HMAC signature”." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

@@ -8,13 +8,23 @@ const titleFallback = "ClearOne — stack quick reminders";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".stack-h {\n        display: flex;\n        align-items: center;\n        gap: 12px;\n        margin: 34px 0 4px;\n      }\n      .stack-h .badge {\n        display: grid;\n        place-items: center;\n        width: 46px;\n        height: 46px;\n        border-radius: 12px;\n        font: 800 1.1rem \"Space Grotesk\";\n        color: #fff;\n      }\n      .stack-h h3 {\n        margin: 0;\n        font-family: \"Space Grotesk\";\n        font-size: 1.35rem;\n      }\n      .concepts {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-left: 4px solid var(--accent);\n        border-radius: 12px;\n        padding: 14px 18px;\n        margin: 12px 0;\n        box-shadow: var(--shadow);\n      }\n      .concepts ul {\n        margin: 0;\n        padding-left: 18px;\n        color: var(--ink-soft);\n        font-size: 0.9rem;\n        line-height: 1.7;\n      }\n      .concepts li {\n        margin-bottom: 3px;\n      }\n      .concepts li b {\n        color: var(--ink);\n      }\n      .concepts code,\n      .qa code,\n      .key code {\n        font-family: \"JetBrains Mono\";\n        color: var(--violet);\n        font-size: 0.85em;\n        background: var(--violet-50);\n        padding: 0 4px;\n        border-radius: 4px;\n      }\n      .qsec {\n        font: 700 0.62rem \"Space Grotesk\";\n        letter-spacing: 0.12em;\n        text-transform: uppercase;\n        color: var(--teal);\n        margin: 16px 0 6px;\n      }\n      details.qa {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: 11px;\n        padding: 11px 16px;\n        margin: 8px 0;\n        box-shadow: var(--shadow);\n      }\n      details.qa summary {\n        cursor: pointer;\n        font-weight: 600;\n        color: var(--ink);\n        font-size: 0.92rem;\n        min-height: 44px;\n        display: flex;\n        align-items: center;\n        gap: 6px;\n      }\n      details.qa summary::-webkit-details-marker {\n        display: none;\n      }\n      details.qa summary::before {\n        content: \"Q \";\n        color: var(--violet);\n        font-weight: 800;\n      }\n      details.qa .ans {\n        margin-top: 8px;\n        padding-top: 8px;\n        border-top: 1px solid var(--line);\n        color: var(--ink-soft);\n        font-size: 0.9rem;\n        line-height: 1.6;\n      }\n      .compare {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 12px;\n        margin: 12px 0;\n      }\n      .compare .col {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: 11px;\n        padding: 12px 14px;\n      }\n      .compare .col h4 {\n        margin: 0 0 6px;\n        font-family: \"Space Grotesk\";\n      }\n      .compare .col.server {\n        border-top: 3px solid var(--violet);\n      }\n      .compare .col.client {\n        border-top: 3px solid var(--teal);\n      }\n      .compare .col ul {\n        margin: 0;\n        padding-left: 16px;\n        color: var(--ink-soft);\n        font-size: 0.85rem;\n        line-height: 1.6;\n      }\n      .compare .col li {\n        margin-bottom: 3px;\n      }\n      .key {\n        background: linear-gradient(120deg, var(--violet-50), var(--teal-50));\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        padding: 10px 14px;\n        margin: 10px 0;\n        color: var(--ink);\n        font-size: 0.9rem;\n      }\n      @media (max-width: 640px) {\n        .compare {\n          grid-template-columns: 1fr;\n        }\n      }\n      @media print {\n        details.qa {\n          break-inside: avoid;\n        }\n      }";
+const pageStyle = ".concepts {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-left: 4px solid var(--accent);\n        border-radius: 12px;\n        padding: 14px 18px;\n        margin: 12px 0;\n        box-shadow: var(--shadow);\n      }\n      .concepts ul {\n        margin: 0;\n        padding-left: 18px;\n        color: var(--ink-soft);\n        font-size: 0.9rem;\n        line-height: 1.7;\n      }\n      .concepts li {\n        margin-bottom: 3px;\n      }\n      .concepts li b {\n        color: var(--ink);\n      }\n      .concepts code,\n      .qa code,\n      .key code {\n        font-family: \"JetBrains Mono\";\n        color: var(--violet);\n        font-size: 0.85em;\n        background: var(--violet-50);\n        padding: 0 4px;\n        border-radius: 4px;\n      }\n      .qsec {\n        font: 700 0.62rem \"Space Grotesk\";\n        letter-spacing: 0.12em;\n        text-transform: uppercase;\n        color: var(--teal);\n        margin: 16px 0 6px;\n      }\n      .ans {\n        margin-top: 8px;\n        padding-top: 8px;\n        border-top: 1px solid var(--line);\n        color: var(--ink-soft);\n        font-size: 0.9rem;\n        line-height: 1.6;\n      }\n      .compare {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 12px;\n        margin: 12px 0;\n      }\n      .compare .col {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: 11px;\n        padding: 12px 14px;\n      }\n      .compare .col h4 {\n        margin: 0 0 6px;\n        font-family: \"Space Grotesk\";\n      }\n      .compare .col.server {\n        border-top: 3px solid var(--violet);\n      }\n      .compare .col.client {\n        border-top: 3px solid var(--teal);\n      }\n      .compare .col ul {\n        margin: 0;\n        padding-left: 16px;\n        color: var(--ink-soft);\n        font-size: 0.85rem;\n        line-height: 1.6;\n      }\n      .compare .col li {\n        margin-bottom: 3px;\n      }\n      .key {\n        background: linear-gradient(120deg, var(--violet-50), var(--teal-50));\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        padding: 10px 14px;\n        margin: 10px 0;\n        color: var(--ink);\n        font-size: 0.9rem;\n      }\n      @media (max-width: 640px) {\n        .compare {\n          grid-template-columns: 1fr;\n        }\n      }\n      /* long answers: flip swaps faces instead of stacking both heights */\n      .flip:not(.predict) .flip-inner { display: block; transform: none !important; }\n      .flip:not(.predict) .flip-face.back { transform: none; }\n      .flip:not(.predict):not(.on) .flip-face.back, .flip:not(.predict).on .flip-face.front { display: none; }";
 
 ---
 <Lesson
@@ -48,27 +58,20 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
             question to reveal the answer.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">veja também:</span
-          ><span data-lang="en">see also:</span>
-          <a href="./0001-clearone-playbook.html"
-            ><span data-lang="pt">o playbook (comportamental)</span
-            ><span data-lang="en">the playbook (behavioral)</span></a
-          >
-        </p>
       </header>
 
+      <details class="predict">
+        <summary><span data-lang="pt">No App Router, um Client Component pode fazer <code>import</code> de um Server Component?</span><span data-lang="en">In the App Router, can a Client Component <code>import</code> a Server Component?</span></summary>
+        <p><span data-lang="pt">Não diretamente. Um Server Component pode passar outro Server Component como <code>children</code> para o Client Component: “sim” por composição, e a fronteira server/client continua respeitada.</span><span data-lang="en">Not directly. A Server Component can pass another Server Component as <code>children</code> to the Client Component: “yes” through composition, and the server/client boundary is still respected.</span></p>
+      </details>
+
       <!-- ============ REACT ============ -->
-      <div class="stack-h">
-        <span class="badge" style="background: #2dd4bf">R</span>
-        <h3>React</h3>
-      </div>
-      <div class="concepts" style="--accent: #2dd4bf">
+      <h2 class="section">
+        <span class="num">1</span
+        ><span data-lang="pt">React</span
+        ><span data-lang="en">React</span>
+      </h2>
+      <div class="concepts" style="--accent: var(--teal)">
         <ul>
           <li>
             <span data-lang="pt"
@@ -233,11 +236,12 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
       </details>
 
       <!-- ============ NODE ============ -->
-      <div class="stack-h">
-        <span class="badge" style="background: #0fb9a4">N</span>
-        <h3>Node.js</h3>
-      </div>
-      <div class="concepts" style="--accent: #0fb9a4">
+      <h2 class="section">
+        <span class="num">2</span
+        ><span data-lang="pt">Node.js</span
+        ><span data-lang="en">Node.js</span>
+      </h2>
+      <div class="concepts" style="--accent: var(--violet)">
         <ul>
           <li>
             <span data-lang="pt"
@@ -395,11 +399,12 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
       </details>
 
       <!-- ============ TYPESCRIPT ============ -->
-      <div class="stack-h">
-        <span class="badge" style="background: #3b82f6">TS</span>
-        <h3>TypeScript</h3>
-      </div>
-      <div class="concepts" style="--accent: #3b82f6">
+      <h2 class="section">
+        <span class="num">3</span
+        ><span data-lang="pt">TypeScript</span
+        ><span data-lang="en">TypeScript</span>
+      </h2>
+      <div class="concepts" style="--accent: var(--amber)">
         <ul>
           <li>
             <span data-lang="pt"
@@ -535,13 +540,17 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
       </details>
 
       <!-- ============ NEXT.JS (emphasis) ============ -->
-      <div class="stack-h">
-        <span class="badge" style="background: #eceef6; color: #14132b">N</span>
-        <h3>
-          Next.js <span data-lang="pt">(foco: RSC + os dois routers)</span
-          ><span data-lang="en">(focus: RSC + the two routers)</span>
-        </h3>
-      </div>
+      <h2 class="section">
+        <span class="num">4</span
+        ><span data-lang="pt">Next.js (foco: RSC + os dois routers)</span
+        ><span data-lang="en">Next.js (focus: RSC + the two routers)</span>
+      </h2>
+
+      <p>
+        <span data-lang="pt">Antes dos detalhes, o caminho de um request no App Router, <strong>um passo por vez</strong>.</span>
+        <span data-lang="en">Before the details, the path of one request through the App Router, <strong>one step at a time</strong>.</span>
+      </p>
+      <div id="story"></div>
 
       <div class="qsec">
         <span data-lang="pt">Os dois routers</span
@@ -726,7 +735,7 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
         </div>
       </div>
       <div class="key">
-        ⚠️
+        <i class="ph ph-warning"></i>
         <span data-lang="pt"
           ><b>Regra de ouro:</b> Server → Client passa só
           <b>props serializáveis</b> (sem funções/instâncias de classe). Client
@@ -741,6 +750,59 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
           via direct import.</span
         >
       </div>
+
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Server ou Client Component?</span><span data-lang="en">Server or Client Component?</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Interatividade (hooks, eventos, APIs do browser) exige 'use client'." data-explain-en="Interactivity (hooks, events, browser APIs) requires 'use client'.">
+          <div class="ex-stem"><span data-lang="pt">Usa <code>useState</code> e um <code>onClick</code>.</span><span data-lang="en">Uses <code>useState</code> and an <code>onClick</code>.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">Server Component</button>
+            <button class="ex-opt" data-pick="b">Client Component</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Server Components podem ser async, acessam backend e segredos e rodam só no servidor." data-explain-en="Server Components can be async, reach the backend and secrets, and run only on the server.">
+          <div class="ex-stem"><span data-lang="pt">Faz <code>await fetch()</code> direto, com um token secreto.</span><span data-lang="en">Does <code>await fetch()</code> directly, with a secret token.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">Server Component</button>
+            <button class="ex-opt" data-pick="b">Client Component</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Server Components não podem usar window, hooks, onClick nem estado." data-explain-en="Server Components can't use window, hooks, onClick or state.">
+          <div class="ex-stem"><span data-lang="pt">Lê <code>window</code> para medir a tela.</span><span data-lang="en">Reads <code>window</code> to measure the screen.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">Server Component</button>
+            <button class="ex-opt" data-pick="b">Client Component</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="No App Router tudo é Server Component por padrão: menos bundle no cliente." data-explain-en="In the App Router everything is a Server Component by default: less client bundle.">
+          <div class="ex-stem"><span data-lang="pt">É o padrão no App Router e envia HTML serializado, não JS.</span><span data-lang="en">Is the App Router default and sends serialized HTML, not JS.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">Server Component</button>
+            <button class="ex-opt" data-pick="b">Client Component</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Um Client Component não importa um Server Component diretamente; recebe-o por composição, via children/props." data-explain-en="A Client Component can't import a Server Component directly; it receives it through composition, via children/props.">
+          <div class="ex-stem"><span data-lang="pt">Só pode receber um Server Component como <code>children</code>.</span><span data-lang="en">Can only receive a Server Component as <code>children</code>.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">Server Component</button>
+            <button class="ex-opt" data-pick="b">Client Component</button>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="keyphrase" data-id="co-l2-serializable-props">
+        <span data-lang="pt">Server → Client passa só props <mark>serializáveis</mark>.</span>
+        <span data-lang="en">Server → Client passes only <mark>serializable</mark> props.</span>
+      </blockquote>
+      <blockquote class="keyphrase" data-id="co-l2-use-client-only-when">
+        <span data-lang="pt"><code>'use client'</code> só quando precisa de <mark>interatividade</mark>.</span>
+        <span data-lang="en"><code>'use client'</code> only when you need <mark>interactivity</mark>.</span>
+      </blockquote>
 
       <div class="qsec">
         <span data-lang="pt">Perguntas típicas (Next.js)</span
@@ -864,7 +926,7 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
       <!-- close -->
       <div class="callout key" style="margin-top: 26px">
         <p>
-          🧠
+          <i class="ph ph-brain"></i>
           <span data-lang="pt"
             ><b>Cram de 30 min:</b> leia os conceitos, depois abra cada pergunta
             e responda <em>antes</em> de revelar. Para Next.js, grave a
@@ -876,37 +938,66 @@ const pageStyle = ".stack-h {\n        display: flex;\n        align-items: cent
           >
         </p>
       </div>
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Depois →</span
-            ><span data-lang="en">Then →</span>
-          </div>
-          <div class="t">
-            <a href="./0001-clearone-playbook.html"
-              ><span data-lang="pt">Volte ao playbook comportamental</span
-              ><span data-lang="en">Back to the behavioral playbook</span></a
-            >
-          </div>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <a href="../MISSION.md"><span data-lang="pt">Missão</span><span data-lang="en">Mission</span></a>
+          · <a href="../NOTES.md"><span data-lang="pt">Notas</span><span data-lang="en">Notes</span></a>
         </div>
-        <div style="flex: 0 1 240px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../NOTES.md"
-              ><span data-lang="pt">Notas</span
-              ><span data-lang="en">Notes</span></a
-            >
-            ·
-            <a href="../MISSION.md"
-              ><span data-lang="pt">Missão</span
-              ><span data-lang="en">Mission</span></a
-            >
-          </p>
-        </div>
+        <a class="next-card" href="0003-question-bank.html"
+          ><span class="lbl"><span data-lang="pt">Depois</span><span data-lang="en">Then</span></span>
+          <div class="t"><span data-lang="pt">Banco de perguntas com respostas →</span><span data-lang="en">Question bank with answers →</span></div></a
+        >
+        <a class="next-card" href="0001-clearone-playbook.html"
+          ><span class="lbl"><span data-lang="pt">Ou</span><span data-lang="en">Or</span></span>
+          <div class="t"><span data-lang="pt">Volte ao playbook comportamental →</span><span data-lang="en">Back to the behavioral playbook →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
       </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "bundle", label: { pt: "JS no cliente", en: "Client JS" } },
+            { id: "runs", label: { pt: "Roda em", en: "Runs on" } },
+          ],
+          nodes: {
+            br: { kind: "laptop", at: [-5, 0], color: "teal", label: { pt: "Navegador", en: "Browser" } },
+            rsc: { kind: "server", at: [0, 0], color: "violet", label: "Server Component" },
+            api: { kind: "vault", at: [4.5, -1.5], color: "amber", label: { pt: "Backend + segredos", en: "Backend + secrets" } },
+            gate: { kind: "gate", at: [0, 3], color: "amber", label: "'use client'" },
+            cc: { kind: "stack", at: [-5, 3], color: "teal", label: "Client Component" },
+          },
+          steps: [
+            { name: "Request", lit: ["br", "rsc"], flows: [{ path: ["br", "rsc"], color: "teal" }], chips: { runs: "server" },
+              title: { pt: "O navegador pede a rota", en: "The browser asks for the route" },
+              body: { pt: "O `page.tsx` da rota é um **Server Component** por padrão no App Router.", en: "The route's `page.tsx` is a **Server Component** by default in the App Router." } },
+            { name: "fetch", lit: ["rsc", "api"], flows: [{ path: ["rsc", "api", "rsc"], color: "amber" }],
+              title: { pt: "Busca dados perto da fonte", en: "Fetches data close to the source" },
+              body: { pt: "O componente é async: `await fetch()` direto, **segredos ficam no servidor** e não há waterfall no cliente.", en: "The component is async: `await fetch()` directly, **secrets stay on the server** and there's no client waterfall." } },
+            { name: "HTML", lit: ["rsc", "br"], flows: [{ path: ["rsc", "br"], color: "violet" }], chips: { bundle: "0 KB" },
+              title: { pt: "Envia HTML serializado, não JS", en: "Sends serialized HTML, not JS" },
+              body: { pt: "O resultado vai ao navegador **sem o código do componente**: menos bundle, melhor First Load e SEO.", en: "The output reaches the browser **without the component's code**: less bundle, better First Load and SEO." } },
+            { name: { pt: "Fronteira", en: "Boundary" }, lit: ["rsc", "gate"], flows: [{ path: ["rsc", "gate"], color: "amber" }],
+              title: { pt: "A fronteira 'use client'", en: "The 'use client' boundary" },
+              body: { pt: "`'use client'` marca onde começa o bundle do cliente. Server → Client passa **só props serializáveis**: nada de funções ou instâncias de classe.", en: "`'use client'` marks where the client bundle starts. Server → Client passes **only serializable props**: no functions or class instances." } },
+            { name: { pt: "Interação", en: "Interaction" }, lit: ["gate", "cc", "br"], flows: [{ path: ["gate", "cc"], color: "teal" }], chips: { bundle: "+ client", runs: "browser" },
+              title: { pt: "O Client Component ganha vida", en: "The Client Component comes alive" },
+              body: { pt: "No navegador ele usa **hooks, eventos e APIs do browser**: `useState`, `onClick`, `window`.", en: "In the browser it uses **hooks, events and browser APIs**: `useState`, `onClick`, `window`." } },
+            { name: "children", lit: ["rsc", "gate", "cc"], flows: [{ path: ["rsc", "gate", "cc"], color: "violet" }],
+              title: { pt: "Server dentro de Client, por composição", en: "Server inside Client, by composition" },
+              body: { pt: "O Client não importa um Server Component; o Server o **passa como `children`**, e a fronteira continua respeitada.", en: "The Client doesn't import a Server Component; the Server **passes it as `children`**, and the boundary still holds." } },
+            { name: { pt: "Mapa", en: "Map" }, lit: [], flows: [{ path: ["br", "rsc", "api"], color: "amber" }, { path: ["rsc", "gate", "cc"], color: "teal" }],
+              title: { pt: "O quadro completo", en: "The whole picture" },
+              body: { pt: "Dados e segredos no servidor, HTML para o navegador, e **só a parte interativa** atravessa a fronteira como JS.", en: "Data and secrets on the server, HTML to the browser, and **only the interactive part** crosses the boundary as JS." },
+              key: { pt: "Server por padrão; 'use client' só onde há interação.", en: "Server by default; 'use client' only where there's interaction." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

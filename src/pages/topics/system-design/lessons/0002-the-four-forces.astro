@@ -8,13 +8,22 @@ const titleFallback = "System Design · Lição 2 — As quatro forças";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/exercises.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -50,20 +59,12 @@ const assets = [
             negotiate SLOs with numbers.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <a href="../MISSION.md">System Design</a> ·
-          <span data-lang="pt">anterior</span><span data-lang="en">prev</span>:
-          <a href="./0001-the-design-loop.html"
-            ><span data-lang="pt">O loop de design</span
-            ><span data-lang="en">The design loop</span></a
-          >
-          · <span data-lang="pt">próxima</span><span data-lang="en">next</span>:
-          <em
-            ><span data-lang="pt">Escala e estimativa</span
-            ><span data-lang="en">Scale & estimation</span></em
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Sua API tem latência média de 50 ms, mas usuários reclamam de lentidão. O que a média está escondendo?</span><span data-lang="en">Your API averages 50 ms, but users complain it's slow. What is the average hiding?</span></summary>
+        <p><span data-lang="pt">A cauda. O p99 pode estar em segundos: 1 em cada 100 requisições é lenta, e um usuário ativo cruza com ela sempre. Meça percentis (p50/p95/p99).</span><span data-lang="en">The tail. p99 may be in seconds: 1 in 100 requests is slow, and an active user hits it all the time. Measure percentiles (p50/p95/p99).</span></p>
+      </details>
 
       <!-- ============ 1. THE FOUR FORCES ============ -->
       <h2 class="section">
@@ -81,7 +82,7 @@ const assets = [
         >
       </p>
 
-      <div class="scroll-x" style="margin: 22px 0 8px">
+      <div class="scroll-x" style="margin: 22px auto 8px; max-width: 620px">
         <svg
           viewBox="0 0 520 320"
           width="100%"
@@ -105,7 +106,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--violet)" />
             </marker>
           </defs>
           <!-- axis 1: Latency <-> Throughput (horizontal) -->
@@ -114,7 +115,7 @@ const assets = [
             y1="90"
             x2="460"
             y2="90"
-            stroke="#3a3f55"
+            stroke="var(--line-strong)"
             stroke-width="2"
           />
           <g font-family="Space Grotesk" font-size="13" font-weight="700">
@@ -124,14 +125,14 @@ const assets = [
               width="120"
               height="34"
               rx="17"
-              fill="#0c2a27"
-              stroke="#2dd4bf"
+              fill="var(--teal-50)"
+              stroke="var(--teal)"
             />
             <text
               x="100"
               y="90"
               text-anchor="middle"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               data-pt="Latência"
               data-en="Latency"
             >
@@ -143,14 +144,14 @@ const assets = [
               width="120"
               height="34"
               rx="17"
-              fill="#2b2110"
-              stroke="#fbbf24"
+              fill="var(--amber-50)"
+              stroke="var(--amber)"
             />
             <text
               x="420"
               y="90"
               text-anchor="middle"
-              fill="#fbbf24"
+              fill="var(--amber)"
               data-pt="Throughput"
               data-en="Throughput"
             >
@@ -163,7 +164,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="11"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="bufferiza ↔ responde já"
             data-en="batch ↔ answer now"
           >
@@ -175,7 +176,7 @@ const assets = [
             y1="230"
             x2="460"
             y2="230"
-            stroke="#3a3f55"
+            stroke="var(--line-strong)"
             stroke-width="2"
           />
           <g font-family="Space Grotesk" font-size="13" font-weight="700">
@@ -185,14 +186,14 @@ const assets = [
               width="120"
               height="34"
               rx="17"
-              fill="#2c1622"
-              stroke="#fb7185"
+              fill="var(--rose-50)"
+              stroke="var(--rose)"
             />
             <text
               x="100"
               y="230"
               text-anchor="middle"
-              fill="#fb7185"
+              fill="var(--rose)"
               data-pt="Consistência"
               data-en="Consistency"
             >
@@ -204,14 +205,14 @@ const assets = [
               width="120"
               height="34"
               rx="17"
-              fill="#221a3d"
-              stroke="#8b6ff7"
+              fill="var(--violet-50)"
+              stroke="var(--violet)"
             />
             <text
               x="420"
               y="230"
               text-anchor="middle"
-              fill="#8b6ff7"
+              fill="var(--violet)"
               data-pt="Disponibilidade"
               data-en="Availability"
             >
@@ -224,7 +225,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="11"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="sob partição (CAP), escolha um"
             data-en="under partition (CAP), pick one"
           >
@@ -234,7 +235,7 @@ const assets = [
           <path
             d="M 100 242 C 100 300, 420 300, 420 242"
             fill="none"
-            stroke="#fb7185"
+            stroke="var(--rose)"
             stroke-width="1.8"
             stroke-dasharray="5 5"
             marker-end="url(#m2)"
@@ -243,7 +244,7 @@ const assets = [
           <path
             d="M 420 242 C 420 300, 100 300, 100 242"
             fill="none"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="1.8"
             stroke-dasharray="5 5"
             marker-end="url(#m2)"
@@ -253,7 +254,7 @@ const assets = [
       </div>
 
       <div class="grid cols-2">
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
             <span data-lang="pt">Latência</span
             ><span data-lang="en">Latency</span>
@@ -270,7 +271,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fbbf24">
+        <div class="card" style="border-left: 4px solid var(--amber)">
           <h4>Throughput</h4>
           <p>
             <span data-lang="pt"
@@ -284,7 +285,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #8b6ff7">
+        <div class="card" style="border-left: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt">Disponibilidade</span
             ><span data-lang="en">Availability</span>
@@ -299,7 +300,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
             <span data-lang="pt">Consistência</span
             ><span data-lang="en">Consistency</span>
@@ -315,6 +316,14 @@ const assets = [
           </p>
         </div>
       </div>
+
+
+      <blockquote class="keyphrase" data-id="sd-l2-percentiles">
+        <span data-lang="pt">Meça latência com <mark>percentis</mark>; a média esconde a cauda.</span>
+        <span data-lang="en">Measure latency with <mark>percentiles</mark>; the average hides the tail.</span>
+      </blockquote>
+
+      <div id="story"></div>
 
       <!-- ============ 2. AVAILABILITY NINES ============ -->
       <h2 class="section">
@@ -429,6 +438,12 @@ const assets = [
         ><span data-lang="en">SLOs, error budgets, and the math of nines.</span>
       </p>
 
+
+      <blockquote class="keyphrase" data-id="sd-l2-nines">
+        <span data-lang="pt">Cada <mark>nove</mark> a mais custa ~10×: defina o SLO antes de projetar.</span>
+        <span data-lang="en">Each extra <mark>nine</mark> costs ~10×: set the SLO before you design.</span>
+      </blockquote>
+
       <!-- ============ 3. SLO / ERROR BUDGET ============ -->
       <h2 class="section">
         <span class="num">3</span
@@ -468,8 +483,8 @@ const assets = [
       <!-- ============ 4. QUIZ ============ -->
       <h2 class="section">
         <span class="num">★</span
-        ><span data-lang="pt">🧠 Calculadora: noves e orçamento de erro</span
-        ><span data-lang="en">🧠 Calculator: nines & error budget</span>
+        ><span data-lang="pt"><i class="ph ph-brain"></i> Calculadora: noves e orçamento de erro</span
+        ><span data-lang="en"><i class="ph ph-brain"></i> Calculator: nines & error budget</span>
       </h2>
       <div class="ex calc" id="ex-nines">
         <div class="calc-grid">
@@ -536,8 +551,8 @@ const assets = [
             note.textContent =
               avl < 99
                 ? en
-                  ? "⚠ Below 99% is rarely acceptable in production."
-                  : "⚠ Abaixo de 99% raramente é aceitável em produção."
+                  ? "Warning: below 99% is rarely acceptable in production."
+                  : "Atenção: abaixo de 99% raramente é aceitável em produção."
                 : "";
           }
           av.addEventListener("input", compute);
@@ -555,154 +570,76 @@ const assets = [
         ><span data-lang="en">Check the mental model</span>
       </h2>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Você mede latência com qual estatística?</span
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Teste rápido</span><span data-lang="en">Quick check</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: percentis (p50/p95/p99) revelam a cauda. Média esconde a cauda — perigosíssimo." data-explain-en="Exact: percentiles (p50/p95/p99) reveal the tail. The average hides the tail — dangerous.">
+          <div class="ex-stem"><span data-lang="pt"
+            >Você mede latência com qual estatística?</span
           ><span data-lang="en"
-            >Q1. You measure latency with which statistic?</span
-          >
+            >You measure latency with which statistic?</span
+          ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">A média simples</span
+            ><span data-lang="en">The simple average</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Percentis p95 p99</span
+            ><span data-lang="en">Percentiles p95 p99</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O valor mínimo</span
+            ><span data-lang="en">The minimum value</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">A mediana apenas</span
+            ><span data-lang="en">The median only</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: percentis (p50/p95/p99) revelam a cauda."
-            data-fb-en="Exact: percentiles (p50/p95/p99) reveal the tail."
-          >
-            <span data-lang="pt">Percentis p95 p99</span
-            ><span data-lang="en">Percentiles p95 p99</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Média esconde a cauda — perigosíssimo."
-            data-fb-en="The average hides the tail — dangerous."
-          >
-            <span data-lang="pt">A média simples</span
-            ><span data-lang="en">The simple average</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Mínimo não diz nada sobre experiência típica."
-            data-fb-en="Minimum says nothing about typical experience."
-          >
-            <span data-lang="pt">O valor mínimo</span
-            ><span data-lang="en">The minimum value</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Mediana sozinha ignora a cauda."
-            data-fb-en="Median alone ignores the tail."
-          >
-            <span data-lang="pt">A mediana apenas</span
-            ><span data-lang="en">The median only</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. 99,9% de disponibilidade permite, por ano, ~:</span
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: ~8,8 horas de downtime por ano. 3,65 dias é 99%, não 99,9%." data-explain-en="Exact: ~8.8 hours of downtime per year. 3.65 days is 99%, not 99.9%.">
+          <div class="ex-stem"><span data-lang="pt"
+            >99,9% de disponibilidade permite, por ano, ~:</span
           ><span data-lang="en"
-            >Q2. 99.9% availability allows, per year, ~:</span
-          >
+            >99.9% availability allows, per year, ~:</span
+          ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Cerca de quatro dias</span
+            ><span data-lang="en">Around four days</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Cerca de uma hora</span
+            ><span data-lang="en">Around one hour</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Cerca de cinco minutos</span
+            ><span data-lang="en">Around five minutes</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Cerca de nove horas</span
+            ><span data-lang="en">Around nine hours</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: ~8,8 horas de downtime por ano."
-            data-fb-en="Exact: ~8.8 hours of downtime per year."
-          >
-            <span data-lang="pt">Cerca de nove horas</span
-            ><span data-lang="en">Around nine hours</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="3,65 dias é 99%, não 99,9%."
-            data-fb-en="3.65 days is 99%, not 99.9%."
-          >
-            <span data-lang="pt">Cerca de quatro dias</span
-            ><span data-lang="en">Around four days</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="52 min é 99,99% (quatro noves)."
-            data-fb-en="52 min is 99.99% (four nines)."
-          >
-            <span data-lang="pt">Cerca de uma hora</span
-            ><span data-lang="en">Around one hour</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="5 min é 99,999% (cinco noves)."
-            data-fb-en="5 min is 99.999% (five nines)."
-          >
-            <span data-lang="pt">Cerca de cinco minutos</span
-            ><span data-lang="en">Around five minutes</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. Sob partição de rede, o teorema CAP obriga a abrir mão
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: ou consistência ou disponibilidade — não ambos. Partição (P) é a premissa, não a opção." data-explain-en="Exact: either consistency or availability — not both. Partition (P) is the premise, not the choice.">
+          <div class="ex-stem"><span data-lang="pt"
+            >Sob partição de rede, o teorema CAP obriga a abrir mão
             de:</span
           ><span data-lang="en"
-            >Q3. Under network partition, the CAP theorem forces you to give
+            >Under network partition, the CAP theorem forces you to give
             up:</span
-          >
+          ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Ou C ou A</span
+            ><span data-lang="en">Either C or A</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">A partição P</span
+            ><span data-lang="en">The partition P</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">A latência sempre</span
+            ><span data-lang="en">Latency always</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">O throughput total</span
+            ><span data-lang="en">Total throughput</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: ou consistência ou disponibilidade — não ambos."
-            data-fb-en="Exact: either consistency or availability — not both."
-          >
-            <span data-lang="pt">Ou C ou A</span
-            ><span data-lang="en">Either C or A</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Partição (P) é a premissa, não a opção."
-            data-fb-en="Partition (P) is the premise, not the choice."
-          >
-            <span data-lang="pt">A partição P</span
-            ><span data-lang="en">The partition P</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Latência não é o eixo do CAP."
-            data-fb-en="Latency isn't the CAP axis."
-          >
-            <span data-lang="pt">A latência sempre</span
-            ><span data-lang="en">Latency always</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Throughput não é o eixo do CAP."
-            data-fb-en="Throughput isn't the CAP axis."
-          >
-            <span data-lang="pt">O throughput total</span
-            ><span data-lang="en">Total throughput</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
       </div>
+
+
+      <blockquote class="keyphrase" data-id="sd-l2-cap">
+        <span data-lang="pt">Sob partição, escolha entre <mark>consistência</mark> e disponibilidade; a partição é premissa.</span>
+        <span data-lang="en">Under partition, pick <mark>consistency</mark> or availability; the partition is the premise.</span>
+      </blockquote>
+
+      <details>
+        <summary><span data-lang="pt">Recall: SLO de 99,9% e 100M requisições/mês. Qual é o orçamento de erro e o que você faz quando ele acaba?</span><span data-lang="en">Recall: a 99.9% SLO and 100M requests/month. What is the error budget, and what do you do when it runs out?</span></summary>
+        <p><span data-lang="pt">Orçamento = 1 − SLO = 0,1%, ou ~100 mil falhas por mês. Quando acaba, congele features e gaste o tempo em confiabilidade.</span><span data-lang="en">Budget = 1 − SLO = 0.1%, about 100k failures a month. When it runs out, freeze features and spend the time on reliability.</span></p>
+      </details>
 
       <!-- ============ 5. SOURCE ============ -->
       <h2 class="section">
@@ -737,7 +674,7 @@ const assets = [
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte ao seu professor.</span
             ><span data-lang="en">Ask your teacher.</span></strong
@@ -755,83 +692,57 @@ const assets = [
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <span data-lang="pt"
-              >Escala e estimativa: ordens de grandeza e back-of-envelope</span
-            ><span data-lang="en"
-              >Scale & estimation: orders of magnitude and
-              back-of-envelope</span
-            >
-          </div>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a> · revisar <a href="0001-the-design-loop.html">Lição 1 · O loop</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a> · review <a href="0001-the-design-loop.html">Lesson 1 · The loop</a>.</span>
         </div>
-        <div style="flex: 0 1 240px">
-          <div class="lbl">
-            <span data-lang="pt">Revisar</span
-            ><span data-lang="en">Review</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="./0001-the-design-loop.html"
-              ><span data-lang="pt">Lição 1 · O loop</span
-              ><span data-lang="en">Lesson 1 · The loop</span></a
-            >
-            ·
-            <a href="../RESOURCES.md"
-              ><span data-lang="pt">Recursos</span
-              ><span data-lang="en">Resources</span></a
-            >
-          </p>
+        <a class="next-card" href="0003-scale-and-estimation.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">Escala e estimativa →</span><span data-lang="en">Scale and estimation →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
         </div>
       </footer>
     </article>
 
+    
     <script>
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const fallback =
-          PiI18n.lang === "en" ? "Re-read this section." : "Releia esta seção.";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "c", label: { pt: "Consistência", en: "Consistency" } },
+            { id: "a", label: { pt: "Disponibilidade", en: "Availability" } },
+          ],
+          nodes: {
+            client: { kind: "laptop", at: [-6, 0], color: "violet", label: { pt: "cliente", en: "client" } },
+            n1: { kind: "server", at: [-1.5, -2.5], color: "teal", label: { pt: "réplica A", en: "replica A" } },
+            n2: { kind: "server", at: [-1.5, 2.5], color: "teal", label: { pt: "réplica B", en: "replica B" } },
+            net: { kind: "gate", at: [2.5, 0], color: "rose", label: { pt: "partição", en: "partition" } },
+            reader: { kind: "person", at: [6, 2.5], color: "amber", label: { pt: "leitor", en: "reader" } },
+          },
+          steps: [
+            { name: { pt: "Redundância", en: "Redundancy" }, lit: ["client", "n1", "n2"], flows: [{ path: ["client", "n1", "n2"], color: "teal" }], chips: { c: "OK", a: "OK" },
+              title: { pt: "Duas réplicas, tudo em ordem", en: "Two replicas, all is well" },
+              body: { pt: "A escrita chega na réplica A e é copiada para B. **Redundância** sobe a disponibilidade; sem falhas, você tem as duas forças.", en: "The write lands on replica A and is copied to B. **Redundancy** raises availability; with no failure you get both forces." } },
+            { name: { pt: "Partição", en: "Partition" }, lit: ["n1", "net", "n2"], chips: { c: "?", a: "?" },
+              title: { pt: "A rede parte", en: "The network splits" },
+              body: { pt: "A e B não se falam mais. Partição (P) não é opção: **é a premissa**. Agora o sistema precisa escolher.", en: "A and B can no longer talk. Partition (P) is not a choice: **it's the premise**. Now the system has to pick." } },
+            { name: { pt: "Escolha C", en: "Pick C" }, lit: ["n2", "reader"], flows: [{ path: ["reader", "n2"], color: "rose" }], chips: { c: "OK", a: "—" },
+              title: { pt: "Consistência: B recusa", en: "Consistency: B refuses" },
+              body: { pt: "B não sabe se está atual, então **recusa a leitura**. Correto, mas indisponível. É o lado típico de um banco.", en: "B can't tell whether it's current, so it **refuses the read**. Correct, but unavailable. The typical side for a database." } },
+            { name: { pt: "Escolha A", en: "Pick A" }, lit: ["n2", "reader"], flows: [{ path: ["n2", "reader"], color: "amber" }], chips: { c: "—", a: "OK" },
+              title: { pt: "Disponibilidade: B responde velho", en: "Availability: B answers stale" },
+              body: { pt: "B responde com o valor que tem. Disponível, mas **consistência eventual**. É o lado típico de um cache.", en: "B answers with what it has. Available, but **eventually consistent**. The typical side for a cache." } },
+            { name: { pt: "O mapa", en: "The map" }, lit: [], flows: [{ path: ["client", "n1", "net", "n2", "reader"], color: "violet" }],
+              title: { pt: "Escolha com números", en: "Pick with numbers" },
+              body: { pt: "Sob partição, **ou C ou A**. Qual lado depende do SLO: quanto downtime e quanta leitura velha o produto aguenta.", en: "Under partition, **either C or A**. Which side depends on the SLO: how much downtime and how many stale reads the product can take." },
+              key: { pt: "P é premissa; você escolhe C ou A.", en: "P is the premise; you pick C or A." } },
+          ],
         });
       });
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
     </script>
   </Fragment>
 </Lesson>

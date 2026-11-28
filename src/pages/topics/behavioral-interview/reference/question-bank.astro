@@ -1,27 +1,57 @@
 ---
-// Migrated verbatim from public/topics/behavioral-interview/reference/question-bank.html (URL unchanged: builds to question-bank.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Behavioral interview · Reference — question bank, filterable by category.
+// Design system: .claude/skills/course-design/SKILL.md. Category colors are tokens (--c per data-cat).
 import Lesson from "../../../../layouts/Lesson.astro";
-const titlePt = "";
-const titleEn = "";
-const titleFallback = "Behavioral Interview · Question Bank";
-const bodyClass = "";
-const htmlLang = "en";
+const titlePt = "Entrevista comportamental — banco de perguntas";
+const titleEn = "Behavioral interview — question bank";
+const titleFallback = titleEn;
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".filterbar {\n        position: sticky;\n        top: 0;\n        z-index: 5;\n        display: flex;\n        flex-wrap: wrap;\n        gap: 8px;\n        margin: 0 -22px 18px;\n        padding: 14px 22px;\n        background: color-mix(in srgb, var(--paper) 92%, transparent);\n        backdrop-filter: blur(8px);\n        border-bottom: 1px solid var(--line);\n      }\n      .chip {\n        cursor: pointer;\n        user-select: none;\n        font:\n          600 0.82rem \"Space Grotesk\",\n          sans-serif;\n        padding: 7px 13px;\n        min-height: 44px;\n        border-radius: 999px;\n        border: 1.5px solid var(--line);\n        background: var(--paper-2);\n        color: var(--ink-soft);\n        transition: all 0.14s ease;\n        display: inline-flex;\n        align-items: center;\n        gap: 7px;\n      }\n      .chip .dot {\n        width: 9px;\n        height: 9px;\n        border-radius: 50%;\n        background: currentColor;\n      }\n      .chip:hover {\n        transform: translateY(-1px);\n      }\n      .chip.active {\n        color: #fff;\n        border-color: transparent;\n        box-shadow: var(--shadow);\n      }\n      .chip[data-filter=\"all\"].active {\n        background: var(--ink);\n      }\n      .chip[data-filter=\"own\"].active {\n        background: #6c4bf0;\n      }\n      .chip[data-filter=\"conflict\"].active {\n        background: #ef476f;\n      }\n      .chip[data-filter=\"fail\"].active {\n        background: #f59e0b;\n      }\n      .chip[data-filter=\"ambig\"].active {\n        background: #0fb9a4;\n      }\n      .chip[data-filter=\"deliv\"].active {\n        background: #3b82f6;\n      }\n      .chip[data-filter=\"team\"].active {\n        background: #8b5cf6;\n      }\n      .chip[data-filter=\"stake\"].active {\n        background: #64748b;\n      }\n      .terms {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 12px;\n      }\n      @media (max-width: 720px) {\n        .terms {\n          grid-template-columns: 1fr;\n        }\n      }\n      .term {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-left-width: 4px;\n        border-radius: 12px;\n        padding: 14px 15px 12px;\n        box-shadow: var(--shadow);\n      }\n      .term .head {\n        display: flex;\n        align-items: baseline;\n        gap: 8px;\n        flex-wrap: wrap;\n      }\n      .term .pill {\n        font: 700 0.6rem \"Space Grotesk\";\n        letter-spacing: 0.1em;\n        text-transform: uppercase;\n        padding: 2px 7px;\n        border-radius: 999px;\n        color: #fff;\n        margin-left: auto;\n      }\n      .term p.q {\n        margin: 0 0 6px;\n        font-weight: 600;\n        font-size: 0.96rem;\n        color: var(--ink);\n      }\n      .term p.test {\n        margin: 2px 0;\n        font-size: 0.85rem;\n        color: var(--ink-soft);\n      }\n      .term p.hook {\n        margin: 6px 0 0;\n        font-size: 0.83rem;\n      }\n      .term p.hook b {\n        color: var(--violet);\n      }\n      .term.hide {\n        display: none;\n      }\n      .count {\n        font-size: 0.82rem;\n        color: var(--ink-soft);\n        margin: 0 0 4px;\n      }";
-
+const pageStyle = `
+[data-cat="own"], [data-filter="own"] { --c: var(--violet); }
+[data-cat="conflict"], [data-filter="conflict"] { --c: var(--rose); }
+[data-cat="fail"], [data-filter="fail"] { --c: var(--amber); }
+[data-cat="ambig"], [data-filter="ambig"] { --c: var(--teal); }
+[data-cat="deliv"], [data-filter="deliv"] { --c: var(--blue); }
+[data-cat="team"], [data-filter="team"] { --c: color-mix(in srgb, var(--teal) 50%, var(--rose)); }
+[data-cat="stake"], [data-filter="stake"] { --c: var(--ink-soft); }
+[data-filter="all"] { --c: var(--ink); }
+.filterbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 14px 0; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.chip { cursor: pointer; user-select: none; font: 600 0.82rem "Space Grotesk", sans-serif; padding: 7px 13px; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper-2); color: var(--c, var(--ink-soft)); transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 7px; }
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.chip:hover { transform: translateY(-1px); }
+.chip.active { background: var(--c); color: var(--paper); border-color: transparent; box-shadow: var(--shadow); }
+.terms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 720px) { .terms { grid-template-columns: 1fr; } }
+.term { background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; padding: 14px 15px 12px; box-shadow: var(--shadow); }
+.term .head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.term .pill { font: 700 0.6rem "Space Grotesk"; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--c); color: var(--paper); margin-left: auto; }
+.term p.q { margin: 0 0 6px; font-weight: 600; font-size: 0.96rem; color: var(--ink); }
+.term p.test { margin: 2px 0; font-size: 0.85rem; color: var(--ink-soft); }
+.term p.hook { margin: 6px 0 0; font-size: 0.83rem; }
+.term p.hook b { color: var(--violet); }
+.term.hide { display: none; }
+.count { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 4px; }
+`;
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
-	htmlLang={htmlLang}
 	viewport={viewport}
 	assets={assets}
 	pageStyle={pageStyle}
@@ -29,367 +59,181 @@ const pageStyle = ".filterbar {\n        position: sticky;\n        top: 0;\n   
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">📖 Reference · Question bank</span>
-        <h1>Behavioral questions,<br />decoded.</h1>
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Entrevista comportamental · Referência</span>
+          <span data-lang="en">⬡ Behavioral interview · Reference</span>
+        </span>
+        <h1>
+          <span data-lang="pt">Perguntas comportamentais, decodificadas.</span>
+          <span data-lang="en">Behavioral questions, decoded.</span>
+        </h1>
         <p class="lead">
-          The questions senior interviewers actually ask — each with
-          <em>what they're really testing</em> and a BLUF hook to start your
-          answer. Pick 5–8 you can map to real stories (see
-          <a href="../lessons/0001-bluf-star.html">Lesson 1</a>), then drill
-          them in the <a href="../lessons/0002-the-dojo.html">Dojo</a>.
-        </p>
-        <p class="lesson-nav-top">
-          ↑ <a href="../MISSION.md">Mission</a> ·
-          <a href="../lessons/0001-bluf-star.html">Lesson 1 · BLUF+STAR</a>
+          <span data-lang="pt">As perguntas que entrevistadores sênior realmente fazem — cada uma com <em>o que estão testando de verdade</em> e um gancho BLUF para começar sua resposta. Escolha 5–8 que você consegue mapear para histórias reais (veja a <a href="../lessons/0001-bluf-star.html">Lição 1</a>) e treine no <a href="../lessons/0002-the-dojo.html">Dojo</a>. As perguntas ficam em inglês: é a língua da entrevista.</span>
+          <span data-lang="en">The questions senior interviewers actually ask — each with <em>what they're really testing</em> and a BLUF hook to start your answer. Pick 5–8 you can map to real stories (see <a href="../lessons/0001-bluf-star.html">Lesson 1</a>), then drill them in the <a href="../lessons/0002-the-dojo.html">Dojo</a>.</span>
         </p>
       </header>
 
       <div class="filterbar">
-        <span class="chip active" data-filter="all"
-          ><span class="dot"></span>All</span
-        >
-        <span class="chip" data-filter="own" style="color: #6c4bf0"
-          ><span class="dot"></span>Ownership</span
-        >
-        <span class="chip" data-filter="conflict" style="color: #ef476f"
-          ><span class="dot"></span>Conflict</span
-        >
-        <span class="chip" data-filter="fail" style="color: #f59e0b"
-          ><span class="dot"></span>Failure</span
-        >
-        <span class="chip" data-filter="ambig" style="color: #0fb9a4"
-          ><span class="dot"></span>Ambiguity</span
-        >
-        <span class="chip" data-filter="deliv" style="color: #3b82f6"
-          ><span class="dot"></span>Delivery</span
-        >
-        <span class="chip" data-filter="team" style="color: #8b5cf6"
-          ><span class="dot"></span>Mentorship</span
-        >
-        <span class="chip" data-filter="stake" style="color: #64748b"
-          ><span class="dot"></span>Influence</span
-        >
+        <span class="chip active" data-filter="all"><span class="dot"></span><span data-lang="pt">Todas</span><span data-lang="en">All</span></span>
+        <span class="chip" data-filter="own"><span class="dot"></span>Ownership</span>
+        <span class="chip" data-filter="conflict"><span class="dot"></span><span data-lang="pt">Conflito</span><span data-lang="en">Conflict</span></span>
+        <span class="chip" data-filter="fail"><span class="dot"></span><span data-lang="pt">Fracasso</span><span data-lang="en">Failure</span></span>
+        <span class="chip" data-filter="ambig"><span class="dot"></span><span data-lang="pt">Ambiguidade</span><span data-lang="en">Ambiguity</span></span>
+        <span class="chip" data-filter="deliv"><span class="dot"></span><span data-lang="pt">Entrega</span><span data-lang="en">Delivery</span></span>
+        <span class="chip" data-filter="team"><span class="dot"></span><span data-lang="pt">Mentoria</span><span data-lang="en">Mentorship</span></span>
+        <span class="chip" data-filter="stake"><span class="dot"></span><span data-lang="pt">Influência</span><span data-lang="en">Influence</span></span>
       </div>
 
       <p class="count" id="count"></p>
       <div class="terms" id="terms">
-        <div class="term" data-cat="own" style="border-left-color: #6c4bf0">
-          <div class="head">
-            <span class="pill" style="background: #6c4bf0">Ownership</span>
-          </div>
+        <div class="term" data-cat="own">
+          <div class="head"><span class="pill">Ownership</span></div>
           <p class="q">"Tell me about the project you're most proud of."</p>
-          <p class="test">
-            Tests: ownership, impact, what you value. The #1 most-asked. Have a
-            killer ready.
-          </p>
-          <p class="hook">
-            <b>BLUF hook:</b> "I'm most proud of ___ because it ___ (impact in
-            numbers)."
-          </p>
+          <p class="test"><span data-lang="pt">Testa: ownership, impacto, o que você valoriza. A nº 1 mais perguntada. Tenha uma matadora pronta.</span><span data-lang="en">Tests: ownership, impact, what you value. The #1 most-asked. Have a killer ready.</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "I'm most proud of ___ because it ___ (impact in numbers)."</p>
         </div>
-        <div class="term" data-cat="own" style="border-left-color: #6c4bf0">
-          <div class="head">
-            <span class="pill" style="background: #6c4bf0">Ownership</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you took initiative beyond your role."
-          </p>
-          <p class="test">Tests: proactivity, ownership beyond your lane.</p>
-          <p class="hook">
-            <b>BLUF hook:</b> "I noticed ___ was broken/no one owned it, so I
-            ___."
-          </p>
+        <div class="term" data-cat="own">
+          <div class="head"><span class="pill">Ownership</span></div>
+          <p class="q">"Tell me about a time you took initiative beyond your role."</p>
+          <p class="test"><span data-lang="pt">Testa: proatividade, ownership além da sua raia.</span><span data-lang="en">Tests: proactivity, ownership beyond your lane.</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "I noticed ___ was broken/no one owned it, so I ___."</p>
         </div>
-        <div class="term" data-cat="own" style="border-left-color: #6c4bf0">
-          <div class="head">
-            <span class="pill" style="background: #6c4bf0">Ownership</span>
-          </div>
+        <div class="term" data-cat="own">
+          <div class="head"><span class="pill">Ownership</span></div>
           <p class="q">"Describe something you owned end-to-end."</p>
-          <p class="test">
-            Tests: can you take a thing from problem → shipped → maintained.
-          </p>
+          <p class="test"><span data-lang="pt">Testa: você consegue levar algo de problema → entregue → mantido?</span><span data-lang="en">Tests: can you take a thing from problem → shipped → maintained.</span></p>
         </div>
 
-        <div
-          class="term"
-          data-cat="conflict"
-          style="border-left-color: #ef476f"
-        >
-          <div class="head">
-            <span class="pill" style="background: #ef476f">Conflict</span>
-          </div>
+        <div class="term" data-cat="conflict">
+          <div class="head"><span class="pill"><span data-lang="pt">Conflito</span><span data-lang="en">Conflict</span></span></div>
           <p class="q">"Tell me about a time you disagreed with a teammate."</p>
-          <p class="test">
-            Tests: ego, listening, how you resolve technical conflict. Avoid "I
-            was right, they were wrong."
-          </p>
-          <p class="hook">
-            <b>BLUF hook:</b> "We disagreed on ___; I ___ (sought
-            data/listened); we landed on ___."
-          </p>
+          <p class="test"><span data-lang="pt">Testa: ego, escuta, como você resolve conflito técnico. Evite "eu estava certo, eles errados."</span><span data-lang="en">Tests: ego, listening, how you resolve technical conflict. Avoid "I was right, they were wrong."</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "We disagreed on ___; I ___ (sought data/listened); we landed on ___."</p>
         </div>
-        <div
-          class="term"
-          data-cat="conflict"
-          style="border-left-color: #ef476f"
-        >
-          <div class="head">
-            <span class="pill" style="background: #ef476f">Conflict</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you disagreed with your manager or PM."
-          </p>
-          <p class="test">
-            Tests: disagree-and-commit, upward communication, respect.
-          </p>
-          <p class="hook">
-            <b>BLUF hook:</b> "I pushed back on ___ with __ (evidence); once
-            decided, I committed fully."
-          </p>
+        <div class="term" data-cat="conflict">
+          <div class="head"><span class="pill"><span data-lang="pt">Conflito</span><span data-lang="en">Conflict</span></span></div>
+          <p class="q">"Tell me about a time you disagreed with your manager or PM."</p>
+          <p class="test"><span data-lang="pt">Testa: disagree-and-commit, comunicação para cima, respeito.</span><span data-lang="en">Tests: disagree-and-commit, upward communication, respect.</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "I pushed back on ___ with __ (evidence); once decided, I committed fully."</p>
         </div>
-        <div
-          class="term"
-          data-cat="conflict"
-          style="border-left-color: #ef476f"
-        >
-          <div class="head">
-            <span class="pill" style="background: #ef476f">Conflict</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you had to convince the team of a technical
-            direction."
-          </p>
-          <p class="test">Tests: influence through evidence, not authority.</p>
+        <div class="term" data-cat="conflict">
+          <div class="head"><span class="pill"><span data-lang="pt">Conflito</span><span data-lang="en">Conflict</span></span></div>
+          <p class="q">"Tell me about a time you had to convince the team of a technical direction."</p>
+          <p class="test"><span data-lang="pt">Testa: influência por evidência, não por autoridade.</span><span data-lang="en">Tests: influence through evidence, not authority.</span></p>
         </div>
 
-        <div class="term" data-cat="fail" style="border-left-color: #f59e0b">
-          <div class="head">
-            <span class="pill" style="background: #f59e0b">Failure</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you failed or made a serious mistake."
-          </p>
-          <p class="test">
-            Tests: self-awareness, blame posture, learning. Real failure + real
-            lesson. No "I work too hard."
-          </p>
-          <p class="hook">
-            <b>BLUF hook:</b> "I broke ___; the root cause was ___; here's what
-            I changed so it can't recur."
-          </p>
+        <div class="term" data-cat="fail">
+          <div class="head"><span class="pill"><span data-lang="pt">Fracasso</span><span data-lang="en">Failure</span></span></div>
+          <p class="q">"Tell me about a time you failed or made a serious mistake."</p>
+          <p class="test"><span data-lang="pt">Testa: autoconsciência, postura de culpa, aprendizado. Fracasso real + lição real. Nada de "eu trabalho demais."</span><span data-lang="en">Tests: self-awareness, blame posture, learning. Real failure + real lesson. No "I work too hard."</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "I broke ___; the root cause was ___; here's what I changed so it can't recur."</p>
         </div>
-        <div class="term" data-cat="fail" style="border-left-color: #f59e0b">
-          <div class="head">
-            <span class="pill" style="background: #f59e0b">Failure</span>
-          </div>
-          <p class="q">
-            "Tell me about a production incident you caused or handled."
-          </p>
-          <p class="test">
-            Tests: incident maturity, blameless post-mortem thinking,
-            observability.
-          </p>
+        <div class="term" data-cat="fail">
+          <div class="head"><span class="pill"><span data-lang="pt">Fracasso</span><span data-lang="en">Failure</span></span></div>
+          <p class="q">"Tell me about a production incident you caused or handled."</p>
+          <p class="test"><span data-lang="pt">Testa: maturidade com incidentes, pensamento de post-mortem sem culpados, observabilidade.</span><span data-lang="en">Tests: incident maturity, blameless post-mortem thinking, observability.</span></p>
         </div>
-        <div class="term" data-cat="fail" style="border-left-color: #f59e0b">
-          <div class="head">
-            <span class="pill" style="background: #f59e0b">Failure</span>
-          </div>
+        <div class="term" data-cat="fail">
+          <div class="head"><span class="pill"><span data-lang="pt">Fracasso</span><span data-lang="en">Failure</span></span></div>
           <p class="q">"Tell me about a project that didn't go as planned."</p>
-          <p class="test">
-            Tests: course-correction, honesty, what you'd do differently.
-          </p>
+          <p class="test"><span data-lang="pt">Testa: correção de rota, honestidade, o que você faria diferente.</span><span data-lang="en">Tests: course-correction, honesty, what you'd do differently.</span></p>
         </div>
 
-        <div class="term" data-cat="ambig" style="border-left-color: #0fb9a4">
-          <div class="head">
-            <span class="pill" style="background: #0fb9a4">Ambiguity</span>
-          </div>
-          <p class="q">
-            "Describe a project where the requirements were unclear."
-          </p>
-          <p class="test">
-            Tests: senior-defining skill — can you <em>define</em> the problem,
-            not just solve a defined one?
-          </p>
-          <p class="hook">
-            <b>BLUF hook:</b> "The goal was clear but the path wasn't; I drove
-            clarity by ___ (proto/data/talking to users)."
-          </p>
+        <div class="term" data-cat="ambig">
+          <div class="head"><span class="pill"><span data-lang="pt">Ambiguidade</span><span data-lang="en">Ambiguity</span></span></div>
+          <p class="q">"Describe a project where the requirements were unclear."</p>
+          <p class="test"><span data-lang="pt">Testa: a habilidade que define o sênior — você consegue <em>definir</em> o problema, não só resolver um já definido?</span><span data-lang="en">Tests: senior-defining skill — can you <em>define</em> the problem, not just solve a defined one?</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "The goal was clear but the path wasn't; I drove clarity by ___ (proto/data/talking to users)."</p>
         </div>
-        <div class="term" data-cat="ambig" style="border-left-color: #0fb9a4">
-          <div class="head">
-            <span class="pill" style="background: #0fb9a4">Ambiguity</span>
-          </div>
-          <p class="q">
-            "Tell me about a decision you made with incomplete information."
-          </p>
-          <p class="test">
-            Tests: judgment under uncertainty, reversible-vs-irreversible
-            thinking.
-          </p>
+        <div class="term" data-cat="ambig">
+          <div class="head"><span class="pill"><span data-lang="pt">Ambiguidade</span><span data-lang="en">Ambiguity</span></span></div>
+          <p class="q">"Tell me about a decision you made with incomplete information."</p>
+          <p class="test"><span data-lang="pt">Testa: julgamento sob incerteza, pensamento reversível vs. irreversível.</span><span data-lang="en">Tests: judgment under uncertainty, reversible-vs-irreversible thinking.</span></p>
         </div>
-        <div class="term" data-cat="ambig" style="border-left-color: #0fb9a4">
-          <div class="head">
-            <span class="pill" style="background: #0fb9a4">Ambiguity</span>
-          </div>
+        <div class="term" data-cat="ambig">
+          <div class="head"><span class="pill"><span data-lang="pt">Ambiguidade</span><span data-lang="en">Ambiguity</span></span></div>
           <p class="q">"How do you prioritize competing demands?"</p>
-          <p class="test">
-            Tests: prioritization framework, saying no, stakeholder management.
-          </p>
+          <p class="test"><span data-lang="pt">Testa: framework de priorização, saber dizer não, gestão de stakeholders.</span><span data-lang="en">Tests: prioritization framework, saying no, stakeholder management.</span></p>
         </div>
 
-        <div class="term" data-cat="deliv" style="border-left-color: #3b82f6">
-          <div class="head">
-            <span class="pill" style="background: #3b82f6">Delivery</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you delivered under a tight deadline."
-          </p>
-          <p class="test">
-            Tests: scope management, what you cut, calm under pressure.
-          </p>
-          <p class="hook">
-            <b>BLUF hook:</b> "We shipped ___ on time by ruthlessly cutting ___;
-            the tradeoff was worth it because ___."
-          </p>
+        <div class="term" data-cat="deliv">
+          <div class="head"><span class="pill"><span data-lang="pt">Entrega</span><span data-lang="en">Delivery</span></span></div>
+          <p class="q">"Tell me about a time you delivered under a tight deadline."</p>
+          <p class="test"><span data-lang="pt">Testa: gestão de escopo, o que você cortou, calma sob pressão.</span><span data-lang="en">Tests: scope management, what you cut, calm under pressure.</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "We shipped ___ on time by ruthlessly cutting ___; the tradeoff was worth it because ___."</p>
         </div>
-        <div class="term" data-cat="deliv" style="border-left-color: #3b82f6">
-          <div class="head">
-            <span class="pill" style="background: #3b82f6">Delivery</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you had to ship a tradeoff (speed vs
-            quality)."
-          </p>
-          <p class="test">
-            Tests: pragmatic engineering, not perfectionism. Name what you gave
-            up.
-          </p>
+        <div class="term" data-cat="deliv">
+          <div class="head"><span class="pill"><span data-lang="pt">Entrega</span><span data-lang="en">Delivery</span></span></div>
+          <p class="q">"Tell me about a time you had to ship a tradeoff (speed vs quality)."</p>
+          <p class="test"><span data-lang="pt">Testa: engenharia pragmática, não perfeccionismo. Diga do que você abriu mão.</span><span data-lang="en">Tests: pragmatic engineering, not perfectionism. Name what you gave up.</span></p>
         </div>
-        <div class="term" data-cat="deliv" style="border-left-color: #3b82f6">
-          <div class="head">
-            <span class="pill" style="background: #3b82f6">Delivery</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you improved performance/scalability."
-          </p>
-          <p class="test">Tests: depth, measurement, before/after numbers.</p>
+        <div class="term" data-cat="deliv">
+          <div class="head"><span class="pill"><span data-lang="pt">Entrega</span><span data-lang="en">Delivery</span></span></div>
+          <p class="q">"Tell me about a time you improved performance/scalability."</p>
+          <p class="test"><span data-lang="pt">Testa: profundidade, medição, números de antes/depois.</span><span data-lang="en">Tests: depth, measurement, before/after numbers.</span></p>
         </div>
 
-        <div class="term" data-cat="team" style="border-left-color: #8b5cf6">
-          <div class="head">
-            <span class="pill" style="background: #8b5cf6">Mentorship</span>
-          </div>
+        <div class="term" data-cat="team">
+          <div class="head"><span class="pill"><span data-lang="pt">Mentoria</span><span data-lang="en">Mentorship</span></span></div>
           <p class="q">"Tell me about a time you mentored someone."</p>
-          <p class="test">Tests: multiplier effect, seniority, patience.</p>
-          <p class="hook">
-            <b>BLUF hook:</b> "I helped ___ grow from ___ to ___; the team
-            benefit was ___."
-          </p>
+          <p class="test"><span data-lang="pt">Testa: efeito multiplicador, senioridade, paciência.</span><span data-lang="en">Tests: multiplier effect, seniority, patience.</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> "I helped ___ grow from ___ to ___; the team benefit was ___."</p>
         </div>
-        <div class="term" data-cat="team" style="border-left-color: #8b5cf6">
-          <div class="head">
-            <span class="pill" style="background: #8b5cf6">Mentorship</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you helped a struggling teammate."
-          </p>
-          <p class="test">Tests: empathy + directness, giving hard feedback.</p>
+        <div class="term" data-cat="team">
+          <div class="head"><span class="pill"><span data-lang="pt">Mentoria</span><span data-lang="en">Mentorship</span></span></div>
+          <p class="q">"Tell me about a time you helped a struggling teammate."</p>
+          <p class="test"><span data-lang="pt">Testa: empatia + franqueza, dar feedback difícil.</span><span data-lang="en">Tests: empathy + directness, giving hard feedback.</span></p>
         </div>
-        <div class="term" data-cat="team" style="border-left-color: #8b5cf6">
-          <div class="head">
-            <span class="pill" style="background: #8b5cf6">Mentorship</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you improved a team process or culture."
-          </p>
-          <p class="test">
-            Tests: systems thinking, lifting the whole team, not just yourself.
-          </p>
+        <div class="term" data-cat="team">
+          <div class="head"><span class="pill"><span data-lang="pt">Mentoria</span><span data-lang="en">Mentorship</span></span></div>
+          <p class="q">"Tell me about a time you improved a team process or culture."</p>
+          <p class="test"><span data-lang="pt">Testa: pensamento sistêmico, elevar o time inteiro, não só você.</span><span data-lang="en">Tests: systems thinking, lifting the whole team, not just yourself.</span></p>
         </div>
 
-        <div class="term" data-cat="stake" style="border-left-color: #64748b">
-          <div class="head">
-            <span class="pill" style="background: #64748b">Influence</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you aligned cross-functional stakeholders."
-          </p>
-          <p class="test">
-            Tests: communication across PM/design/other teams, negotiation.
-          </p>
+        <div class="term" data-cat="stake">
+          <div class="head"><span class="pill"><span data-lang="pt">Influência</span><span data-lang="en">Influence</span></span></div>
+          <p class="q">"Tell me about a time you aligned cross-functional stakeholders."</p>
+          <p class="test"><span data-lang="pt">Testa: comunicação entre PM/design/outros times, negociação.</span><span data-lang="en">Tests: communication across PM/design/other teams, negotiation.</span></p>
         </div>
-        <div class="term" data-cat="stake" style="border-left-color: #64748b">
-          <div class="head">
-            <span class="pill" style="background: #64748b">Influence</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you explained a complex technical issue to
-            non-technical people."
-          </p>
-          <p class="test">
-            Tests: BLUF in the wild — can you make the complex simple?
-          </p>
-          <p class="hook">
-            <b>BLUF hook:</b> Literally lead with the bottom line. This question
-            <em>is</em> the BLUF test.
-          </p>
+        <div class="term" data-cat="stake">
+          <div class="head"><span class="pill"><span data-lang="pt">Influência</span><span data-lang="en">Influence</span></span></div>
+          <p class="q">"Tell me about a time you explained a complex technical issue to non-technical people."</p>
+          <p class="test"><span data-lang="pt">Testa: BLUF na prática — você consegue tornar o complexo simples?</span><span data-lang="en">Tests: BLUF in the wild — can you make the complex simple?</span></p>
+          <p class="hook"><b><span data-lang="pt">Gancho BLUF:</span><span data-lang="en">BLUF hook:</span></b> <span data-lang="pt">Literalmente comece pela conclusão. Esta pergunta <em>é</em> o teste de BLUF.</span><span data-lang="en">Literally lead with the bottom line. This question <em>is</em> the BLUF test.</span></p>
         </div>
-        <div class="term" data-cat="stake" style="border-left-color: #64748b">
-          <div class="head">
-            <span class="pill" style="background: #64748b">Influence</span>
-          </div>
-          <p class="q">
-            "Tell me about a time you influenced without authority."
-          </p>
-          <p class="test">
-            Tests: persuasion via data/trust/relationships, not title.
-          </p>
+        <div class="term" data-cat="stake">
+          <div class="head"><span class="pill"><span data-lang="pt">Influência</span><span data-lang="en">Influence</span></span></div>
+          <p class="q">"Tell me about a time you influenced without authority."</p>
+          <p class="test"><span data-lang="pt">Testa: persuasão por dados/confiança/relacionamentos, não por cargo.</span><span data-lang="en">Tests: persuasion via data/trust/relationships, not title.</span></p>
         </div>
       </div>
 
       <div class="callout key" style="margin-top: 22px">
         <p>
-          <strong>The one-question-from-each-category rule:</strong> if you
-          prepare one strong story for <em>each</em> of these 7 categories, you
-          can answer ~90% of behavioral questions by reframing. Same story,
-          different angle. That's the whole game.
+          <span data-lang="pt"><strong>A regra de uma pergunta por categoria:</strong> se você preparar uma história forte para <em>cada</em> uma destas 7 categorias, responde ~90% das perguntas comportamentais reenquadrando. Mesma história, ângulo diferente. Esse é o jogo todo.</span>
+          <span data-lang="en"><strong>The one-question-from-each-category rule:</strong> if you prepare one strong story for <em>each</em> of these 7 categories, you can answer ~90% of behavioral questions by reframing. Same story, different angle. That's the whole game.</span>
         </p>
       </div>
       <p class="cite">
-        Sources:
-        <a
-          href="https://www.indeed.com/career-advice/interviewing/senior-software-engineer-interview-questions"
-          target="_blank"
-          rel="noopener"
-          >Indeed — Senior SWE questions</a
-        >
+        <span data-lang="pt">Fontes:</span><span data-lang="en">Sources:</span>
+        <a href="https://www.indeed.com/career-advice/interviewing/senior-software-engineer-interview-questions" target="_blank" rel="noopener">Indeed — Senior SWE questions</a>
         ·
-        <a
-          href="https://www.amazon.jobs/content/en/how-we-hire/sde-iii-interview-prep"
-          target="_blank"
-          rel="noopener"
-          >Amazon SDE-III prep</a
-        >.
+        <a href="https://www.amazon.jobs/content/en/how-we-hire/sde-iii-interview-prep" target="_blank" rel="noopener">Amazon SDE-III prep</a>.
       </p>
 
       <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">Practice →</div>
-          <div class="t">
-            <a href="../lessons/0002-the-dojo.html">The Dojo</a>
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            Random question, BLUF+STAR builder, timer, your saved story library.
-          </p>
-        </div>
         <div>
-          <div class="lbl">Course</div>
-          <p style="margin: 6px 0 0">
-            <a href="../lessons/0001-bluf-star.html">Lesson 1 · BLUF+STAR</a> ·
-            <a href="../MISSION.md">Mission</a>
-          </p>
+          <span data-lang="pt"><a href="../lessons/0001-bluf-star.html">Lição 1 · BLUF+STAR</a> · <a href="../MISSION.md">missão</a> · <a href="../RESOURCES.md">recursos</a></span>
+          <span data-lang="en"><a href="../lessons/0001-bluf-star.html">Lesson 1 · BLUF+STAR</a> · <a href="../MISSION.md">mission</a> · <a href="../RESOURCES.md">resources</a></span>
         </div>
+        <a class="next-card" href="../lessons/0002-the-dojo.html"
+          ><span class="lbl"><span data-lang="pt">Pratique</span><span data-lang="en">Practice</span></span>
+          <div class="t"><span data-lang="pt">O Dojo: pergunta aleatória, construtor BLUF+STAR, cronômetro, sua biblioteca de histórias →</span><span data-lang="en">The Dojo: random question, BLUF+STAR builder, timer, your saved story library →</span></div></a
+        >
+        <a class="next-card" href="glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
       </footer>
     </article>
 
@@ -397,10 +241,17 @@ const pageStyle = ".filterbar {\n        position: sticky;\n        top: 0;\n   
       const chips = document.querySelectorAll(".chip"),
         terms = document.querySelectorAll(".term"),
         count = document.getElementById("count");
+      let shownCount = terms.length;
       function update(n) {
-        count.textContent = n + (n === 1 ? " question" : " questions");
+        shownCount = n;
+        const en = window.PiI18n?.lang === "en";
+        count.textContent = n + (en ? (n === 1 ? " question" : " questions") : n === 1 ? " pergunta" : " perguntas");
       }
       update(terms.length);
+      document.addEventListener("DOMContentLoaded", () => {
+        update(shownCount);
+        window.PiI18n?.on(() => update(shownCount));
+      });
       chips.forEach((chip) =>
         chip.addEventListener("click", () => {
           chips.forEach((c) => c.classList.remove("active"));
@@ -416,5 +267,5 @@ const pageStyle = ".filterbar {\n        position: sticky;\n        top: 0;\n   
         }),
       );
     </script>
-  </Fragment>
+	</Fragment>
 </Lesson>

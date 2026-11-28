@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0008-o-mapa-dos-agentes.html (URL unchanged: builds to 0008-o-mapa-dos-agentes.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "O mapa: LLM, agente, harness, ferramentas, skills e MCP";
 const titleEn = "The map: LLM, agent, harness, tools, skills and MCP";
@@ -8,13 +7,23 @@ const titleFallback = "O mapa: LLM, agente, harness, ferramentas, skills e MCP";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".memory-line {\n        display: grid;\n        grid-template-columns: repeat(6, 1fr);\n        gap: 8px;\n        margin: 22px 0;\n      }\n      .memory-line span {\n        display: grid;\n        min-height: 76px;\n        place-items: center;\n        padding: 10px 8px;\n        border: 1px solid var(--line);\n        border-top: 4px solid var(--accent);\n        border-radius: 10px;\n        background: var(--paper-2);\n        text-align: center;\n        box-shadow: var(--shadow);\n        font-size: 0.82rem;\n        font-weight: 700;\n      }\n      .memory-line b {\n        display: block;\n        color: var(--ink);\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.72rem;\n        letter-spacing: 0.05em;\n        text-transform: uppercase;\n      }\n      .diagram-shell {\n        margin: 24px 0 8px;\n        padding: 10px;\n        overflow-x: auto;\n        border: 1px solid var(--line);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .diagram-shell svg {\n        display: block;\n        min-width: 720px;\n      }\n      .role-grid {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 16px;\n        margin-top: 18px;\n      }\n      .role-card {\n        --accent: var(--violet);\n        position: relative;\n        overflow: hidden;\n        padding: 18px;\n        border: 1px solid var(--line);\n        border-left: 5px solid var(--accent);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .role-head {\n        display: flex;\n        align-items: center;\n        gap: 10px;\n      }\n      .role-head .role-number {\n        display: grid;\n        width: 32px;\n        height: 32px;\n        flex: none;\n        place-items: center;\n        border-radius: 9px;\n        background: var(--violet);\n        color: #fff;\n        font-weight: 800;\n      }\n      .role-head h3 {\n        margin: 0;\n        font-family: \"Space Grotesk\", sans-serif;\n        font-size: 1.18rem;\n      }\n      .role-question {\n        margin: 10px 0 8px;\n        color: var(--ink);\n        font-weight: 700;\n      }\n      .role-card > p:not(.role-question) {\n        color: var(--ink-soft);\n        font-size: 0.92rem;\n      }\n      .role-facts {\n        display: grid;\n        gap: 7px;\n        margin: 13px 0 0;\n      }\n      .role-facts div {\n        display: grid;\n        grid-template-columns: 62px 1fr;\n        gap: 8px;\n        padding-top: 7px;\n        border-top: 1px solid var(--line);\n        font-size: 0.84rem;\n      }\n      .role-facts dt {\n        color: var(--ink);\n        font-weight: 800;\n      }\n      .role-facts dd {\n        margin: 0;\n        color: var(--ink-soft);\n      }\n      .equations {\n        display: grid;\n        gap: 9px;\n        margin: 18px 0;\n      }\n      .equation {\n        display: grid;\n        grid-template-columns: minmax(100px, 0.55fr) 30px minmax(0, 2fr);\n        align-items: center;\n        padding: 11px 14px;\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.83rem;\n      }\n      .equation strong {\n        color: var(--violet);\n      }\n      .equation .equals {\n        color: var(--ink-soft);\n        text-align: center;\n      }\n      .trace {\n        position: relative;\n        display: grid;\n        gap: 14px;\n        margin: 22px 0;\n        padding: 0;\n        list-style: none;\n      }\n      .trace::before {\n        position: absolute;\n        top: 26px;\n        bottom: 26px;\n        left: 24px;\n        width: 2px;\n        background: var(--line);\n        content: \"\";\n      }\n      .trace li {\n        --accent: var(--violet);\n        position: relative;\n        display: grid;\n        grid-template-columns: 50px 1fr;\n        gap: 14px;\n        align-items: start;\n      }\n      .trace .step {\n        z-index: 1;\n        display: grid;\n        width: 50px;\n        height: 50px;\n        place-items: center;\n        border: 5px solid var(--paper);\n        border-radius: 50%;\n        background: var(--violet);\n        color: #fff;\n        font-weight: 800;\n      }\n      .trace .trace-body {\n        padding: 14px 16px;\n        border: 1px solid var(--line);\n        border-left: 4px solid var(--accent);\n        border-radius: 11px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .trace .trace-body p {\n        margin: 5px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.92rem;\n      }\n      .layer-chip {\n        display: inline-block;\n        padding: 3px 8px;\n        border-radius: 999px;\n        background: var(--paper);\n        color: var(--ink);\n        font:\n          700 0.66rem \"Space Grotesk\",\n          sans-serif;\n        letter-spacing: 0.08em;\n        text-transform: uppercase;\n      }\n      .flow-strip {\n        display: grid;\n        grid-template-columns: 1fr 52px 1fr 52px 1fr;\n        align-items: stretch;\n        margin: 22px 0;\n      }\n      .flow-node {\n        display: grid;\n        align-content: center;\n        min-height: 126px;\n        padding: 16px;\n        border: 2px solid var(--accent);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        text-align: center;\n        box-shadow: var(--shadow);\n      }\n      .flow-node strong {\n        color: var(--ink);\n        font-family: \"Space Grotesk\", sans-serif;\n      }\n      .flow-node small {\n        display: block;\n        margin-top: 5px;\n        color: var(--ink-soft);\n      }\n      .flow-arrow {\n        display: grid;\n        place-items: center;\n        color: var(--violet);\n        font-size: 1.8rem;\n        font-weight: 800;\n      }\n      .source-branches {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 10px;\n        grid-column: 5;\n        margin-top: 10px;\n      }\n      .source-branches div {\n        padding: 9px;\n        border: 1px dashed var(--line);\n        border-radius: 9px;\n        color: var(--ink-soft);\n        background: var(--paper);\n        text-align: center;\n        font-size: 0.78rem;\n      }\n      .table-wrap {\n        margin: 18px 0;\n        overflow-x: auto;\n        border: 1px solid var(--line);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .compare-table {\n        width: 100%;\n        min-width: 720px;\n        border-collapse: collapse;\n        font-size: 0.87rem;\n      }\n      .compare-table th,\n      .compare-table td {\n        padding: 12px 14px;\n        border-bottom: 1px solid var(--line);\n        text-align: left;\n        vertical-align: top;\n      }\n      .compare-table th {\n        background: var(--violet-50);\n        font-family: \"Space Grotesk\", sans-serif;\n      }\n      .compare-table th[scope=\"row\"] {\n        color: var(--ink-soft);\n        font-weight: 700;\n      }\n      .compare-table tr:last-child > * {\n        border-bottom: 0;\n      }\n      .subtraction-grid {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 12px;\n        margin-top: 18px;\n      }\n      .minus-card {\n        padding: 15px 16px;\n        border: 1px solid var(--line);\n        border-radius: 11px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .minus-card strong {\n        color: #fb7185;\n      }\n      .minus-card p {\n        margin: 5px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.88rem;\n      }\n      .decision-list {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 10px;\n        margin: 18px 0;\n        padding: 0;\n        list-style: none;\n      }\n      .decision-list li {\n        display: grid;\n        grid-template-columns: 1fr auto;\n        gap: 10px;\n        align-items: center;\n        padding: 12px 14px;\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n        font-size: 0.88rem;\n      }\n      .decision-list b {\n        padding: 4px 8px;\n        border-radius: 7px;\n        background: var(--teal-50);\n        color: #2dd4bf;\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.78rem;\n      }\n      .source-list {\n        display: grid;\n        gap: 10px;\n        margin: 18px 0;\n        padding: 0;\n        list-style: none;\n      }\n      .source-list li {\n        padding: 12px 14px;\n        border-left: 4px solid var(--violet);\n        border-radius: 0 10px 10px 0;\n        background: var(--paper-2);\n      }\n      .source-list p {\n        margin: 3px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.86rem;\n      }\n      .quiz .verdict.ok {\n        color: #2dd4bf;\n      }\n      .quiz .verdict.no {\n        color: #fb7185;\n      }\n      .print-answer-key {\n        display: none;\n      }\n      @media (max-width: 760px) {\n        .memory-line {\n          grid-template-columns: repeat(2, 1fr);\n        }\n        .role-grid,\n        .subtraction-grid,\n        .decision-list {\n          grid-template-columns: 1fr;\n        }\n        .flow-strip {\n          grid-template-columns: 1fr;\n          gap: 8px;\n        }\n        .flow-arrow {\n          transform: rotate(90deg);\n        }\n        .source-branches {\n          grid-column: 1;\n        }\n      }\n      @media (max-width: 520px) {\n        .memory-line {\n          grid-template-columns: 1fr;\n        }\n        .equation {\n          grid-template-columns: 1fr;\n          gap: 3px;\n          text-align: center;\n        }\n        .equation .equals {\n          transform: rotate(90deg);\n        }\n      }\n      @media print {\n        .role-card,\n        .trace li,\n        .flow-strip,\n        .minus-card,\n        .quiz,\n        .source-list li {\n          break-inside: avoid;\n        }\n        .memory-line span,\n        .diagram-shell,\n        .role-card,\n        .equation,\n        .trace .trace-body,\n        .flow-node,\n        .table-wrap,\n        .minus-card,\n        .decision-list li,\n        .quiz {\n          box-shadow: none;\n        }\n        .diagram-shell,\n        .table-wrap {\n          overflow: visible;\n        }\n        .diagram-shell svg,\n        .compare-table {\n          min-width: 0;\n        }\n        .compare-table {\n          table-layout: fixed;\n          font-size: 0.72rem;\n        }\n        .compare-table th,\n        .compare-table td {\n          padding: 6px 7px;\n          overflow-wrap: anywhere;\n        }\n        .compare-table th:first-child {\n          width: 18%;\n        }\n        .print-answer-key {\n          display: block;\n          break-inside: avoid;\n          padding: 10px 12px;\n          border: 1px solid var(--line);\n          border-radius: 8px;\n          font-size: 0.82rem;\n        }\n      }";
+const pageStyle = ".memory-line {\n        display: grid;\n        grid-template-columns: repeat(6, 1fr);\n        gap: 8px;\n        margin: 22px 0;\n      }\n      .memory-line span {\n        display: grid;\n        min-height: 76px;\n        place-items: center;\n        padding: 10px 8px;\n        border: 1px solid var(--line);\n        border-top: 4px solid var(--accent);\n        border-radius: 10px;\n        background: var(--paper-2);\n        text-align: center;\n        box-shadow: var(--shadow);\n        font-size: 0.82rem;\n        font-weight: 700;\n      }\n      .memory-line b {\n        display: block;\n        color: var(--ink);\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.72rem;\n        letter-spacing: 0.05em;\n        text-transform: uppercase;\n      }\n      .diagram-shell {\n        margin: 24px 0 8px;\n        padding: 10px;\n        overflow-x: auto;\n        border: 1px solid var(--line);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .diagram-shell svg {\n        display: block;\n        min-width: 720px;\n      }\n      .role-grid {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 16px;\n        margin-top: 18px;\n      }\n      .role-card {\n        --accent: var(--violet);\n        position: relative;\n        overflow: hidden;\n        padding: 18px;\n        border: 1px solid var(--line);\n        border-left: 5px solid var(--accent);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .role-head {\n        display: flex;\n        align-items: center;\n        gap: 10px;\n      }\n      .role-head .role-number {\n        display: grid;\n        width: 32px;\n        height: 32px;\n        flex: none;\n        place-items: center;\n        border-radius: 9px;\n        background: var(--violet);\n        color: var(--paper);\n        font-weight: 800;\n      }\n      .role-head h3 {\n        margin: 0;\n        font-family: \"Space Grotesk\", sans-serif;\n        font-size: 1.18rem;\n      }\n      .role-question {\n        margin: 10px 0 8px;\n        color: var(--ink);\n        font-weight: 700;\n      }\n      .role-card > p:not(.role-question) {\n        color: var(--ink-soft);\n        font-size: 0.92rem;\n      }\n      .role-facts {\n        display: grid;\n        gap: 7px;\n        margin: 13px 0 0;\n      }\n      .role-facts div {\n        display: grid;\n        grid-template-columns: 62px 1fr;\n        gap: 8px;\n        padding-top: 7px;\n        border-top: 1px solid var(--line);\n        font-size: 0.84rem;\n      }\n      .role-facts dt {\n        color: var(--ink);\n        font-weight: 800;\n      }\n      .role-facts dd {\n        margin: 0;\n        color: var(--ink-soft);\n      }\n      .equations {\n        display: grid;\n        gap: 9px;\n        margin: 18px 0;\n      }\n      .equation {\n        display: grid;\n        grid-template-columns: minmax(100px, 0.55fr) 30px minmax(0, 2fr);\n        align-items: center;\n        padding: 11px 14px;\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.83rem;\n      }\n      .equation strong {\n        color: var(--violet);\n      }\n      .equation .equals {\n        color: var(--ink-soft);\n        text-align: center;\n      }\n      .trace {\n        position: relative;\n        display: grid;\n        gap: 14px;\n        margin: 22px 0;\n        padding: 0;\n        list-style: none;\n      }\n      .trace::before {\n        position: absolute;\n        top: 26px;\n        bottom: 26px;\n        left: 24px;\n        width: 2px;\n        background: var(--line);\n        content: \"\";\n      }\n      .trace li {\n        --accent: var(--violet);\n        position: relative;\n        display: grid;\n        grid-template-columns: 50px 1fr;\n        gap: 14px;\n        align-items: start;\n      }\n      .trace .step {\n        z-index: 1;\n        display: grid;\n        width: 50px;\n        height: 50px;\n        place-items: center;\n        border: 5px solid var(--paper);\n        border-radius: 50%;\n        background: var(--violet);\n        color: var(--paper);\n        font-weight: 800;\n      }\n      .trace .trace-body {\n        padding: 14px 16px;\n        border: 1px solid var(--line);\n        border-left: 4px solid var(--accent);\n        border-radius: 11px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .trace .trace-body p {\n        margin: 5px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.92rem;\n      }\n      .layer-chip {\n        display: inline-block;\n        padding: 3px 8px;\n        border-radius: 999px;\n        background: var(--paper);\n        color: var(--ink);\n        font:\n          700 0.66rem \"Space Grotesk\",\n          sans-serif;\n        letter-spacing: 0.08em;\n        text-transform: uppercase;\n      }\n      .flow-strip {\n        display: grid;\n        grid-template-columns: 1fr 52px 1fr 52px 1fr;\n        align-items: stretch;\n        margin: 22px 0;\n      }\n      .flow-node {\n        display: grid;\n        align-content: center;\n        min-height: 126px;\n        padding: 16px;\n        border: 2px solid var(--accent);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        text-align: center;\n        box-shadow: var(--shadow);\n      }\n      .flow-node strong {\n        color: var(--ink);\n        font-family: \"Space Grotesk\", sans-serif;\n      }\n      .flow-node small {\n        display: block;\n        margin-top: 5px;\n        color: var(--ink-soft);\n      }\n      .flow-arrow {\n        display: grid;\n        place-items: center;\n        color: var(--violet);\n        font-size: 1.8rem;\n        font-weight: 800;\n      }\n      .source-branches {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 10px;\n        grid-column: 5;\n        margin-top: 10px;\n      }\n      .source-branches div {\n        padding: 9px;\n        border: 1px dashed var(--line);\n        border-radius: 9px;\n        color: var(--ink-soft);\n        background: var(--paper);\n        text-align: center;\n        font-size: 0.78rem;\n      }\n      .table-wrap {\n        margin: 18px 0;\n        overflow-x: auto;\n        border: 1px solid var(--line);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .compare-table {\n        width: 100%;\n        min-width: 720px;\n        border-collapse: collapse;\n        font-size: 0.87rem;\n      }\n      .compare-table th,\n      .compare-table td {\n        padding: 12px 14px;\n        border-bottom: 1px solid var(--line);\n        text-align: left;\n        vertical-align: top;\n      }\n      .compare-table th {\n        background: var(--violet-50);\n        font-family: \"Space Grotesk\", sans-serif;\n      }\n      .compare-table th[scope=\"row\"] {\n        color: var(--ink-soft);\n        font-weight: 700;\n      }\n      .compare-table tr:last-child > * {\n        border-bottom: 0;\n      }\n      .subtraction-grid {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 12px;\n        margin-top: 18px;\n      }\n      .minus-card {\n        padding: 15px 16px;\n        border: 1px solid var(--line);\n        border-radius: 11px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .minus-card strong {\n        color: var(--rose);\n      }\n      .minus-card p {\n        margin: 5px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.88rem;\n      }\n      .decision-list {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 10px;\n        margin: 18px 0;\n        padding: 0;\n        list-style: none;\n      }\n      .decision-list li {\n        display: grid;\n        grid-template-columns: 1fr auto;\n        gap: 10px;\n        align-items: center;\n        padding: 12px 14px;\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n        font-size: 0.88rem;\n      }\n      .decision-list b {\n        padding: 4px 8px;\n        border-radius: 7px;\n        background: var(--teal-50);\n        color: var(--teal);\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.78rem;\n      }\n      .source-list {\n        display: grid;\n        gap: 10px;\n        margin: 18px 0;\n        padding: 0;\n        list-style: none;\n      }\n      .source-list li {\n        padding: 12px 14px;\n        border-left: 4px solid var(--violet);\n        border-radius: 0 10px 10px 0;\n        background: var(--paper-2);\n      }\n      .source-list p {\n        margin: 3px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.86rem;\n      }\n      .quiz .verdict.ok {\n        color: var(--teal);\n      }\n      .quiz .verdict.no {\n        color: var(--rose);\n      }\n      .print-answer-key {\n        display: none;\n      }\n      @media (max-width: 760px) {\n        .memory-line {\n          grid-template-columns: repeat(2, 1fr);\n        }\n        .role-grid,\n        .subtraction-grid,\n        .decision-list {\n          grid-template-columns: 1fr;\n        }\n        .flow-strip {\n          grid-template-columns: 1fr;\n          gap: 8px;\n        }\n        .flow-arrow {\n          transform: rotate(90deg);\n        }\n        .source-branches {\n          grid-column: 1;\n        }\n      }\n      @media (max-width: 520px) {\n        .memory-line {\n          grid-template-columns: 1fr;\n        }\n        .equation {\n          grid-template-columns: 1fr;\n          gap: 3px;\n          text-align: center;\n        }\n        .equation .equals {\n          transform: rotate(90deg);\n        }\n      }\n      @media print {\n        .role-card,\n        .trace li,\n        .flow-strip,\n        .minus-card,\n        .quiz,\n        .source-list li {\n          break-inside: avoid;\n        }\n        .memory-line span,\n        .diagram-shell,\n        .role-card,\n        .equation,\n        .trace .trace-body,\n        .flow-node,\n        .table-wrap,\n        .minus-card,\n        .decision-list li,\n        .quiz {\n          box-shadow: none;\n        }\n        .diagram-shell,\n        .table-wrap {\n          overflow: visible;\n        }\n        .diagram-shell svg,\n        .compare-table {\n          min-width: 0;\n        }\n        .compare-table {\n          table-layout: fixed;\n          font-size: 0.72rem;\n        }\n        .compare-table th,\n        .compare-table td {\n          padding: 6px 7px;\n          overflow-wrap: anywhere;\n        }\n        .compare-table th:first-child {\n          width: 18%;\n        }\n        .print-answer-key {\n          display: block;\n          break-inside: avoid;\n          padding: 10px 12px;\n          border: 1px solid var(--line);\n          border-radius: 8px;\n          font-size: 0.82rem;\n        }\n      }";
 
 ---
 <Lesson
@@ -50,27 +59,12 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             thread.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">Parte da</span
-          ><span data-lang="en">Part of the</span>
-          <a href="../MISSION.md"
-            ><span data-lang="pt">missão Pi Power-User</span
-            ><span data-lang="en">Pi Power-User mission</span></a
-          >
-          · <span data-lang="pt">anterior</span
-          ><span data-lang="en">previous</span>:
-          <a href="./0007-packages.html"
-            ><span data-lang="pt">Lição 7 · Packages</span
-            ><span data-lang="en">Lesson 7 · Packages</span></a
-          >
-          · <span data-lang="pt">referência</span
-          ><span data-lang="en">reference</span>:
-          <a href="../reference/pi-glossary.html"
-            ><span data-lang="pt">glossário do Pi</span
-            ><span data-lang="en">Pi glossary</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: quando dizemos "o LLM leu o arquivo", o modelo abriu o arquivo?</span><span data-lang="en">Before reading: when we say "the LLM read the file", did the model open the file?</span></summary>
+        <p><span data-lang="pt">Não. O LLM <strong>pediu</strong> a chamada <code>read</code>; o harness validou e executou, e o conteúdo voltou ao modelo. É um atalho de linguagem (seção 3).</span><span data-lang="en">No. The LLM <strong>asked</strong> for the <code>read</code> call; the harness validated and ran it, and the content came back to the model. It's a figure of speech (section 3).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span><span data-lang="pt">O mapa em uma frase</span
@@ -86,32 +80,32 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         class="memory-line"
         aria-label="Resumo das seis peças / Summary of the six pieces"
       >
-        <span style="--accent: #3b82f6"
+        <span style="--accent: var(--blue)"
           ><b>LLM</b><span data-lang="pt">propõe</span
           ><span data-lang="en">proposes</span></span
         >
-        <span style="--accent: #6c4bf0"
+        <span style="--accent: var(--violet)"
           ><b
             ><span data-lang="pt">Agente</span
             ><span data-lang="en">Agent</span></b
           ><span data-lang="pt">decide em loop</span
           ><span data-lang="en">decides in a loop</span></span
         >
-        <span style="--accent: #3a3f55"
+        <span style="--accent: var(--line)"
           ><b>Harness</b><span data-lang="pt">hospeda e executa</span
           ><span data-lang="en">hosts and runs</span></span
         >
-        <span style="--accent: #0fb9a4"
+        <span style="--accent: var(--teal)"
           ><b
             ><span data-lang="pt">Ferramenta</span
             ><span data-lang="en">Tool</span></b
           ><span data-lang="pt">age</span><span data-lang="en">acts</span></span
         >
-        <span style="--accent: #f59e0b"
+        <span style="--accent: var(--amber)"
           ><b>Skill</b><span data-lang="pt">ensina o processo</span
           ><span data-lang="en">teaches the process</span></span
         >
-        <span style="--accent: #ef476f"
+        <span style="--accent: var(--rose)"
           ><b>MCP</b><span data-lang="pt">padroniza a conexão</span
           ><span data-lang="en">standardizes the connection</span></span
         >
@@ -142,8 +136,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </desc>
           <defs>
             <linearGradient id="agent-gradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#5432cc" />
-              <stop offset="1" stop-color="#1d4ed8" />
+              <stop offset="0" stop-color="var(--violet)" />
+              <stop offset="1" stop-color="var(--blue)" />
             </linearGradient>
             <marker
               id="arrow-violet"
@@ -153,7 +147,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--violet)" />
             </marker>
             <marker
               id="arrow-teal"
@@ -163,7 +157,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#2dd4bf" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--teal)" />
             </marker>
             <marker
               id="arrow-rose"
@@ -173,7 +167,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#fb7185" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--rose)" />
             </marker>
           </defs>
 
@@ -184,8 +178,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="104"
             height="74"
             rx="16"
-            fill="#181a26"
-            stroke="#8b6ff7"
+            fill="var(--paper-2)"
+            stroke="var(--violet)"
             stroke-width="2"
           />
           <text
@@ -195,7 +189,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="12"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="VOCÊ"
             data-en="YOU"
           >
@@ -207,7 +201,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="11"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="“corrija o bug”"
             data-en="“fix the bug”"
           >
@@ -215,7 +209,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </text>
           <path
             d="M112 255 H143"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2.5"
             fill="none"
             marker-end="url(#arrow-violet)"
@@ -228,8 +222,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="560"
             height="448"
             rx="24"
-            fill="#211d33"
-            stroke="#8b6ff7"
+            fill="var(--violet-50)"
+            stroke="var(--violet)"
             stroke-width="2.5"
           />
           <text
@@ -238,7 +232,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="15"
             font-weight="700"
-            fill="#eceef6"
+            fill="var(--ink)"
             data-pt="3 · HARNESS"
             data-en="3 · HARNESS"
           >
@@ -249,7 +243,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             y="68"
             font-family="JetBrains Mono"
             font-size="12"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="PI"
             data-en="PI"
           >
@@ -263,14 +257,14 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               width="68"
               height="24"
               rx="12"
-              fill="#181a26"
-              stroke="#3a3f55"
+              fill="var(--paper-2)"
+              stroke="var(--line)"
             />
             <text
               x="427"
               y="64"
               text-anchor="middle"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               data-pt="contexto"
               data-en="context"
             >
@@ -282,14 +276,14 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               width="58"
               height="24"
               rx="12"
-              fill="#181a26"
-              stroke="#3a3f55"
+              fill="var(--paper-2)"
+              stroke="var(--line)"
             />
             <text
               x="496"
               y="64"
               text-anchor="middle"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               data-pt="sessão"
               data-en="session"
             >
@@ -301,14 +295,14 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               width="36"
               height="24"
               rx="12"
-              fill="#181a26"
-              stroke="#3a3f55"
+              fill="var(--paper-2)"
+              stroke="var(--line)"
             />
             <text
               x="549"
               y="64"
               text-anchor="middle"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               data-pt="UI"
               data-en="UI"
             >
@@ -320,14 +314,14 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               width="92"
               height="24"
               rx="12"
-              fill="#181a26"
-              stroke="#3a3f55"
+              fill="var(--paper-2)"
+              stroke="var(--line)"
             />
             <text
               x="619"
               y="64"
               text-anchor="middle"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               data-pt="execução"
               data-en="execution"
             >
@@ -342,8 +336,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="315"
             height="270"
             rx="18"
-            fill="#181a26"
-            stroke="#8b6ff7"
+            fill="var(--paper-2)"
+            stroke="var(--violet)"
             stroke-width="2"
             stroke-dasharray="7 5"
           />
@@ -353,7 +347,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="13"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="2 · AGENTE"
             data-en="2 · AGENT"
           >
@@ -364,7 +358,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             y="127"
             font-family="Inter"
             font-size="10.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="LLM + instruções + ferramentas + loop"
             data-en="LLM + instructions + tools + loop"
           >
@@ -380,7 +374,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="14"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="1 · LLM"
             data-en="1 · LLM"
           >
@@ -392,7 +386,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="gera texto ou"
             data-en="generates text or"
           >
@@ -404,7 +398,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="pedido de ferramenta"
             data-en="a tool request"
           >
@@ -418,8 +412,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="90"
             height="46"
             rx="10"
-            fill="#0c2a27"
-            stroke="#2dd4bf"
+            fill="var(--teal-50)"
+            stroke="var(--teal)"
           />
           <text
             x="425"
@@ -428,7 +422,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="JetBrains Mono"
             font-size="9.5"
             font-weight="700"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             data-pt="chamada"
             data-en="call"
           >
@@ -440,7 +434,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="9"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="próxima ação"
             data-en="next action"
           >
@@ -452,8 +446,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="90"
             height="46"
             rx="10"
-            fill="#2b2110"
-            stroke="#fbbf24"
+            fill="var(--amber-50)"
+            stroke="var(--amber)"
           />
           <text
             x="425"
@@ -462,7 +456,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="JetBrains Mono"
             font-size="9.5"
             font-weight="700"
-            fill="#fbbf24"
+            fill="var(--amber)"
             data-pt="resultado"
             data-en="result"
           >
@@ -474,7 +468,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="9"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="feedback real"
             data-en="real feedback"
           >
@@ -482,21 +476,21 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </text>
           <path
             d="M333 202 C350 184 359 184 376 184"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2.3"
             fill="none"
             marker-end="url(#arrow-teal)"
           />
           <path
             d="M425 212 V261"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2"
             fill="none"
             marker-end="url(#arrow-violet)"
           />
           <path
             d="M380 289 C349 289 344 271 329 262"
-            stroke="#fbbf24"
+            stroke="var(--amber)"
             stroke-width="2.3"
             fill="none"
             marker-end="url(#arrow-violet)"
@@ -508,7 +502,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Inter"
             font-size="9.5"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="repete até terminar"
             data-en="repeats until done"
           >
@@ -522,7 +516,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="150"
             height="72"
             rx="13"
-            fill="#0d9484"
+            fill="var(--teal)"
           />
           <text
             x="600"
@@ -531,7 +525,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="12"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="4 · FERRAMENTA"
             data-en="4 · TOOL"
           >
@@ -543,7 +537,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="read · edit · bash"
             data-en="read · edit · bash"
           >
@@ -555,7 +549,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="9.5"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="ação concreta"
             data-en="concrete action"
           >
@@ -563,14 +557,14 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </text>
           <path
             d="M470 184 H521"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2.5"
             fill="none"
             marker-end="url(#arrow-teal)"
           />
           <path
             d="M600 213 C600 259 512 288 474 288"
-            stroke="#fbbf24"
+            stroke="var(--amber)"
             stroke-width="2.2"
             fill="none"
             marker-end="url(#arrow-violet)"
@@ -581,7 +575,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="9"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="o harness executa"
             data-en="the harness runs it"
           >
@@ -595,8 +589,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="197"
             height="58"
             rx="12"
-            fill="#2b2110"
-            stroke="#fbbf24"
+            fill="var(--amber-50)"
+            stroke="var(--amber)"
             stroke-width="2"
           />
           <text
@@ -606,7 +600,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="12"
             font-weight="700"
-            fill="#fbbf24"
+            fill="var(--amber)"
             data-pt="5 · SKILL"
             data-en="5 · SKILL"
           >
@@ -618,7 +612,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="SKILL.md · procedimento"
             data-en="SKILL.md · procedure"
           >
@@ -626,7 +620,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </text>
           <path
             d="M282 397 C282 364 275 328 275 292"
-            stroke="#fbbf24"
+            stroke="var(--amber)"
             stroke-width="2.2"
             stroke-dasharray="5 5"
             fill="none"
@@ -637,7 +631,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             y="351"
             font-family="Inter"
             font-size="9"
-            fill="#fbbf24"
+            fill="var(--amber)"
             data-pt="entra no contexto"
             data-en="enters the context"
           >
@@ -651,8 +645,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="150"
             height="56"
             rx="12"
-            fill="#2c1622"
-            stroke="#fb7185"
+            fill="var(--rose-50)"
+            stroke="var(--rose)"
             stroke-width="2"
           />
           <text
@@ -662,7 +656,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="11.5"
             font-weight="700"
-            fill="#fb7185"
+            fill="var(--rose)"
             data-pt="CLIENTE MCP"
             data-en="MCP CLIENT"
           >
@@ -674,7 +668,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="9.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="integração opcional"
             data-en="optional integration"
           >
@@ -682,7 +676,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </text>
           <path
             d="M600 330 C600 294 600 259 600 215"
-            stroke="#fb7185"
+            stroke="var(--rose)"
             stroke-width="2"
             stroke-dasharray="5 5"
             fill="none"
@@ -693,7 +687,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             y="286"
             font-family="Inter"
             font-size="9"
-            fill="#fb7185"
+            fill="var(--rose)"
             data-pt="oferece capacidades"
             data-en="offers capabilities"
           >
@@ -703,7 +697,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           <!-- MCP externo -->
           <path
             d="M675 358 H735"
-            stroke="#fb7185"
+            stroke="var(--rose)"
             stroke-width="3"
             fill="none"
             marker-end="url(#arrow-rose)"
@@ -715,7 +709,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="10"
             font-weight="700"
-            fill="#fb7185"
+            fill="var(--rose)"
             data-pt="6 · MCP"
             data-en="6 · MCP"
           >
@@ -727,7 +721,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="8.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="protocolo"
             data-en="protocol"
           >
@@ -740,8 +734,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             width="146"
             height="188"
             rx="18"
-            fill="#181a26"
-            stroke="#fb7185"
+            fill="var(--paper-2)"
+            stroke="var(--rose)"
             stroke-width="2.5"
           />
           <text
@@ -751,7 +745,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Space Grotesk"
             font-size="11.5"
             font-weight="700"
-            fill="#fb7185"
+            fill="var(--rose)"
             data-pt="SERVIDOR MCP"
             data-en="MCP SERVER"
           >
@@ -763,13 +757,13 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             text-anchor="middle"
             font-family="Inter"
             font-size="9"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="local ou remoto"
             data-en="local or remote"
           >
             local ou remoto
           </text>
-          <rect x="765" y="326" width="108" height="29" rx="8" fill="#0c2a27" />
+          <rect x="765" y="326" width="108" height="29" rx="8" fill="var(--teal-50)" />
           <text
             x="819"
             y="345"
@@ -777,13 +771,13 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Inter"
             font-size="9.5"
             font-weight="700"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             data-pt="tools · ações"
             data-en="tools · actions"
           >
             tools · ações
           </text>
-          <rect x="765" y="363" width="108" height="29" rx="8" fill="#221a3d" />
+          <rect x="765" y="363" width="108" height="29" rx="8" fill="var(--violet-50)" />
           <text
             x="819"
             y="382"
@@ -791,13 +785,13 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Inter"
             font-size="9.5"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="resources · dados"
             data-en="resources · data"
           >
             resources · dados
           </text>
-          <rect x="765" y="400" width="108" height="29" rx="8" fill="#2b2110" />
+          <rect x="765" y="400" width="108" height="29" rx="8" fill="var(--amber-50)" />
           <text
             x="819"
             y="419"
@@ -805,7 +799,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             font-family="Inter"
             font-size="9.5"
             font-weight="700"
-            fill="#fbbf24"
+            fill="var(--amber)"
             data-pt="prompts · moldes"
             data-en="prompts · templates"
           >
@@ -874,6 +868,11 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="pi-l8-map">
+        <span data-lang="pt">LLM <mark>propõe</mark>; agente decide em loop; harness hospeda; ferramenta age; skill ensina; MCP conecta.</span>
+        <span data-lang="en">The LLM <mark>proposes</mark>; the agent decides in a loop; the harness hosts; a tool acts; a skill teaches; MCP connects.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">As seis peças, sem neblina</span
@@ -890,7 +889,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
       </p>
 
       <div class="role-grid">
-        <section class="role-card" style="--accent: #3b82f6">
+        <section class="role-card" style="--accent: var(--blue)">
           <div class="role-head">
             <span class="role-number">1</span>
             <h3>
@@ -952,7 +951,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </dl>
         </section>
 
-        <section class="role-card" style="--accent: #6c4bf0">
+        <section class="role-card" style="--accent: var(--violet)">
           <div class="role-head">
             <span class="role-number">2</span>
             <h3>
@@ -1020,7 +1019,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </dl>
         </section>
 
-        <section class="role-card" style="--accent: #3a3f55">
+        <section class="role-card" style="--accent: var(--line)">
           <div class="role-head">
             <span class="role-number">3</span>
             <h3>
@@ -1086,7 +1085,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </dl>
         </section>
 
-        <section class="role-card" style="--accent: #0fb9a4">
+        <section class="role-card" style="--accent: var(--teal)">
           <div class="role-head">
             <span class="role-number">4</span>
             <h3>
@@ -1156,7 +1155,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </dl>
         </section>
 
-        <section class="role-card" style="--accent: #f59e0b">
+        <section class="role-card" style="--accent: var(--amber)">
           <div class="role-head">
             <span class="role-number">5</span>
             <h3>
@@ -1213,7 +1212,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           </dl>
         </section>
 
-        <section class="role-card" style="--accent: #ef476f">
+        <section class="role-card" style="--accent: var(--rose)">
           <div class="role-head">
             <span class="role-number">6</span>
             <h3>
@@ -1401,6 +1400,8 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         <span class="num">3</span><span data-lang="pt">Um bug, seis papéis</span
         ><span data-lang="en">One bug, six roles</span>
       </h2>
+
+      <div id="story"></div>
       <p class="kicker">
         <span data-lang="pt"
           >Pedido:
@@ -1420,7 +1421,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
       </p>
 
       <ol class="trace">
-        <li style="--accent: #3a3f55">
+        <li style="--accent: var(--line)">
           <span class="step">1</span>
           <div class="trace-body">
             <span class="layer-chip">Harness</span>
@@ -1438,7 +1439,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             </p>
           </div>
         </li>
-        <li style="--accent: #3b82f6">
+        <li style="--accent: var(--blue)">
           <span class="step">2</span>
           <div class="trace-body">
             <span class="layer-chip">LLM</span>
@@ -1455,7 +1456,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             </p>
           </div>
         </li>
-        <li style="--accent: #f59e0b">
+        <li style="--accent: var(--amber)">
           <span class="step">3</span>
           <div class="trace-body">
             <span class="layer-chip">Skill</span>
@@ -1474,7 +1475,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             </p>
           </div>
         </li>
-        <li style="--accent: #6c4bf0">
+        <li style="--accent: var(--violet)">
           <span class="step">4</span>
           <div class="trace-body">
             <span class="layer-chip"
@@ -1494,7 +1495,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             </p>
           </div>
         </li>
-        <li style="--accent: #0fb9a4">
+        <li style="--accent: var(--teal)">
           <span class="step">5</span>
           <div class="trace-body">
             <span class="layer-chip"
@@ -1516,7 +1517,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             </p>
           </div>
         </li>
-        <li style="--accent: #6c4bf0">
+        <li style="--accent: var(--violet)">
           <span class="step">6</span>
           <div class="trace-body">
             <span class="layer-chip"
@@ -1538,7 +1539,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
             </p>
           </div>
         </li>
-        <li style="--accent: #ef476f">
+        <li style="--accent: var(--rose)">
           <span class="step">7</span>
           <div class="trace-body">
             <span class="layer-chip"
@@ -1582,6 +1583,11 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="pi-l8-asks">
+        <span data-lang="pt">O LLM <mark>pede</mark>; o harness executa e traz o feedback do ambiente.</span>
+        <span data-lang="en">The LLM <mark>asks</mark>; the harness executes and brings back feedback from the environment.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">O trio mais confundido</span
@@ -1603,7 +1609,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         class="flow-strip"
         aria-label="Skill orienta o agente, que chama uma ferramenta, que pode ser nativa ou chegar via MCP / A skill guides the agent, which calls a tool, which can be native or arrive via MCP"
       >
-        <div class="flow-node" style="--accent: #f59e0b">
+        <div class="flow-node" style="--accent: var(--amber)">
           <strong>SKILL</strong>
           <small
             ><span data-lang="pt"
@@ -1614,7 +1620,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
           >
         </div>
         <div class="flow-arrow" aria-hidden="true">→</div>
-        <div class="flow-node" style="--accent: #6c4bf0">
+        <div class="flow-node" style="--accent: var(--violet)">
           <strong
             ><span data-lang="pt">AGENTE</span
             ><span data-lang="en">AGENT</span></strong
@@ -1629,7 +1635,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         </div>
         <div class="flow-arrow" aria-hidden="true">→</div>
         <div>
-          <div class="flow-node" style="--accent: #0fb9a4">
+          <div class="flow-node" style="--accent: var(--teal)">
             <strong
               ><span data-lang="pt">FERRAMENTA</span
               ><span data-lang="en">TOOL</span></strong
@@ -2016,209 +2022,62 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         >
       </p>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1-label">
-        <div class="q" id="q1-label">
-          <span data-lang="pt"
-            >Q1. Quem realmente executa <code>npm test</code> após a chamada de
-            ferramenta?</span
-          ><span data-lang="en"
-            >Q1. Who actually executes <code>npm test</code> after the tool
-            call?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: o LLM pede a chamada; o harness valida e executa a ferramenta. O modelo: O modelo gera a solicitação estruturada, mas não possui um shell próprio. A skill: A skill ensina o procedimento; para agir, o agente ainda usa uma ferramenta. O protocolo: MCP transporta chamadas padronizadas; não é o executor universal do sistema."
+          data-explain-en="Exact: the LLM asks for the call; the harness validates and runs the tool. The model: The model emits the structured request, but has no shell of its own. The skill: The skill teaches the procedure; to act, the agent still uses a tool. The protocol: MCP carries standardized calls; it isn't the system's universal executor.">
+          <div class="ex-stem"><span data-lang="pt">Quem realmente executa <code>npm test</code> após a chamada de ferramenta?</span><span data-lang="en">Who actually executes <code>npm test</code> after the tool call?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O protocolo</span><span data-lang="en">The protocol</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">O harness</span><span data-lang="en">The harness</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O modelo</span><span data-lang="en">The model</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">A skill</span><span data-lang="en">The skill</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: o LLM pede a chamada; o harness valida e executa a ferramenta."
-            data-fb-en="Exact: the LLM asks for the call; the harness validates and runs the tool."
-          >
-            <span data-lang="pt">O harness</span
-            ><span data-lang="en">The harness</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="O modelo gera a solicitação estruturada, mas não possui um shell próprio."
-            data-fb-en="The model emits the structured request, but has no shell of its own."
-          >
-            <span data-lang="pt">O modelo</span
-            ><span data-lang="en">The model</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="A skill ensina o procedimento; para agir, o agente ainda usa uma ferramenta."
-            data-fb-en="The skill teaches the procedure; to act, the agent still uses a tool."
-          >
-            <span data-lang="pt">A skill</span
-            ><span data-lang="en">The skill</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="MCP transporta chamadas padronizadas; não é o executor universal do sistema."
-            data-fb-en="MCP carries standardized calls; it isn't the system's universal executor."
-          >
-            <span data-lang="pt">O protocolo</span
-            ><span data-lang="en">The protocol</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: a skill empacota instruções e recursos sem exigir uma nova ação. Uma ferramenta: Uma ferramenta cria uma ação chamável; o pedido aqui é ensinar um procedimento. Um harness: Um harness hospeda o sistema inteiro; seria uma camada muito maior que o necessário. Um modelo: Trocar o modelo muda o motor, não registra seu playbook de trabalho."
+          data-explain-en="Exact: a skill bundles instructions and resources without requiring a new action. A tool: A tool creates a callable action; the ask here is to teach a procedure. A harness: A harness hosts the whole system; that's a far bigger layer than needed. A model: Swapping the model changes the engine; it doesn't record your playbook.">
+          <div class="ex-stem"><span data-lang="pt">Você quer ensinar um procedimento reutilizável, sem adicionar uma nova ação. Use...</span><span data-lang="en">You want to teach a reusable procedure, without adding a new action. Use...</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Uma ferramenta</span><span data-lang="en">A tool</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Um harness</span><span data-lang="en">A harness</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Um modelo</span><span data-lang="en">A model</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Uma skill</span><span data-lang="en">A skill</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: MCP é o caminho; buscar_issue é a ferramenta que o agente pode chamar. um modelo: O servidor expõe capacidades; ele não substitui o LLM que decide o próximo passo. uma sessão: A sessão guarda histórico; não representa uma função exposta pelo servidor. um harness: O harness é o host operacional; uma função descoberta não se transforma nele."
+          data-explain-en="Exact: MCP is the path; buscar_issue is the tool the agent can call. a model: The server exposes capabilities; it doesn't replace the LLM that picks the next step. a session: The session stores history; it isn't a function the server exposes. a harness: The harness is the operational host; a discovered function doesn't become one.">
+          <div class="ex-stem"><span data-lang="pt">Um servidor MCP expõe <code>buscar_issue</code>. Para o agente, isso aparece como...</span><span data-lang="en">An MCP server exposes <code>buscar_issue</code>. To the agent, this appears as...</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">uma ferramenta</span><span data-lang="en">a tool</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">um modelo</span><span data-lang="en">a model</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">uma sessão</span><span data-lang="en">a session</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">um harness</span><span data-lang="en">a harness</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Exato: essa adaptação contínua por feedback é o loop do agente. O harness: O harness implementa e hospeda o loop, mas o comportamento orientado a objetivo é o agente. A skill: A skill fornece instruções; ela não é o sistema que conduz cada iteração. O servidor: O servidor oferece capacidades; ele não controla o objetivo e a condição de parada."
+          data-explain-en="Exact: that continuous adaptation by feedback is the agent loop. The harness: The harness implements and hosts the loop, but the goal-driven behavior is the agent. The skill: The skill supplies instructions; it isn't the system driving each iteration. The server: The server offers capabilities; it doesn't control the goal and stop condition.">
+          <div class="ex-stem"><span data-lang="pt">Qual conceito nomeia o sistema que escolhe novos passos a partir dos resultados até parar?</span><span data-lang="en">Which concept names the system that picks new steps from results until it stops?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">A skill</span><span data-lang="en">The skill</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">O servidor</span><span data-lang="en">The server</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O agente</span><span data-lang="en">The agent</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">O harness</span><span data-lang="en">The harness</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2-label">
-        <div class="q" id="q2-label">
-          <span data-lang="pt"
-            >Q2. Você quer ensinar um procedimento reutilizável, sem adicionar
-            uma nova ação. Use...</span
-          ><span data-lang="en"
-            >Q2. You want to teach a reusable procedure, without adding a new
-            action. Use...</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: a skill empacota instruções e recursos sem exigir uma nova ação."
-            data-fb-en="Exact: a skill bundles instructions and resources without requiring a new action."
-          >
-            <span data-lang="pt">Uma skill</span
-            ><span data-lang="en">A skill</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Uma ferramenta cria uma ação chamável; o pedido aqui é ensinar um procedimento."
-            data-fb-en="A tool creates a callable action; the ask here is to teach a procedure."
-          >
-            <span data-lang="pt">Uma ferramenta</span
-            ><span data-lang="en">A tool</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Um harness hospeda o sistema inteiro; seria uma camada muito maior que o necessário."
-            data-fb-en="A harness hosts the whole system; that's a far bigger layer than needed."
-          >
-            <span data-lang="pt">Um harness</span
-            ><span data-lang="en">A harness</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Trocar o modelo muda o motor, não registra seu playbook de trabalho."
-            data-fb-en="Swapping the model changes the engine; it doesn't record your playbook."
-          >
-            <span data-lang="pt">Um modelo</span
-            ><span data-lang="en">A model</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3-label">
-        <div class="q" id="q3-label">
-          <span data-lang="pt"
-            >Q3. Um servidor MCP expõe <code>buscar_issue</code>. Para o agente,
-            isso aparece como...</span
-          ><span data-lang="en"
-            >Q3. An MCP server exposes <code>buscar_issue</code>. To the agent,
-            this appears as...</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: MCP é o caminho; buscar_issue é a ferramenta que o agente pode chamar."
-            data-fb-en="Exact: MCP is the path; buscar_issue is the tool the agent can call."
-          >
-            <span data-lang="pt">uma ferramenta</span
-            ><span data-lang="en">a tool</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="O servidor expõe capacidades; ele não substitui o LLM que decide o próximo passo."
-            data-fb-en="The server exposes capabilities; it doesn't replace the LLM that picks the next step."
-          >
-            <span data-lang="pt">um modelo</span
-            ><span data-lang="en">a model</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="A sessão guarda histórico; não representa uma função exposta pelo servidor."
-            data-fb-en="The session stores history; it isn't a function the server exposes."
-          >
-            <span data-lang="pt">uma sessão</span
-            ><span data-lang="en">a session</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="O harness é o host operacional; uma função descoberta não se transforma nele."
-            data-fb-en="The harness is the operational host; a discovered function doesn't become one."
-          >
-            <span data-lang="pt">um harness</span
-            ><span data-lang="en">a harness</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q4" role="group" aria-labelledby="q4-label">
-        <div class="q" id="q4-label">
-          <span data-lang="pt"
-            >Q4. Qual conceito nomeia o sistema que escolhe novos passos a
-            partir dos resultados até parar?</span
-          ><span data-lang="en"
-            >Q4. Which concept names the system that picks new steps from
-            results until it stops?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: essa adaptação contínua por feedback é o loop do agente."
-            data-fb-en="Exact: that continuous adaptation by feedback is the agent loop."
-          >
-            <span data-lang="pt">O agente</span
-            ><span data-lang="en">The agent</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="O harness implementa e hospeda o loop, mas o comportamento orientado a objetivo é o agente."
-            data-fb-en="The harness implements and hosts the loop, but the goal-driven behavior is the agent."
-          >
-            <span data-lang="pt">O harness</span
-            ><span data-lang="en">The harness</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="A skill fornece instruções; ela não é o sistema que conduz cada iteração."
-            data-fb-en="The skill supplies instructions; it isn't the system driving each iteration."
-          >
-            <span data-lang="pt">A skill</span
-            ><span data-lang="en">The skill</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="O servidor oferece capacidades; ele não controla o objetivo e a condição de parada."
-            data-fb-en="The server offers capabilities; it doesn't control the goal and stop condition."
-          >
-            <span data-lang="pt">O servidor</span
-            ><span data-lang="en">The server</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: no exemplo do checkout, o que a skill fez e o que ela não fez?</span><span data-lang="en">Recall: in the checkout example, what did the skill do and not do?</span></summary>
+        <p><span data-lang="pt">Ensinou o método (reproduzir, traçar chamadores, corrigir a causa, deixar uma verificação). Não tocou no código: quem age são as ferramentas.</span><span data-lang="en">It taught the method (reproduce, trace callers, fix the cause, leave a check). It didn't touch the code: tools do the acting.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: para o agente, como aparece uma ferramenta vinda de um servidor MCP?</span><span data-lang="en">Recall: to the agent, what does a tool from an MCP server look like?</span></summary>
+        <p><span data-lang="pt">Como mais uma ferramenta. MCP foi só o caminho que a tornou descobrível e chamável; o Pi puro não inclui MCP.</span><span data-lang="en">Like any other tool. MCP was just the path that made it discoverable and callable; plain Pi doesn't ship MCP.</span></p>
+      </details>
 
       <div class="print-answer-key">
         <strong
@@ -2383,7 +2242,7 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte ao seu professor.</span
             ><span data-lang="en">Ask your teacher.</span></strong
@@ -2403,18 +2262,11 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próximo passo →</span
-            ><span data-lang="en">Next step →</span>
-          </div>
-          <div class="t">
-            <span data-lang="pt">Explique o mapa de memória em 60 segundos</span
-            ><span data-lang="en">Explain the memory map in 60 seconds</span>
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+      <div class="callout tip">
+        <p><strong><span data-lang="pt">Próximo passo →</span
+            ><span data-lang="en">Next step →</span></strong> <strong><span data-lang="pt">Explique o mapa de memória em 60 segundos</span
+            ><span data-lang="en">Explain the memory map in 60 seconds</span></strong></p>
+        <p><span data-lang="pt"
               >Use a frase: “LLM propõe; agente decide em loop; harness hospeda;
               ferramenta age; skill ensina; MCP conecta.” Depois invente um
               exemplo seu para cada peça.</span
@@ -2422,16 +2274,24 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               >Use the line: “LLM proposes; agent decides in a loop; harness
               hosts; tool acts; skill teaches; MCP connects.” Then invent your
               own example for each piece.</span
-            >
-          </p>
+            ></p>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
         </div>
-        <div style="flex: 0 1 240px">
-          <div class="lbl">
-            <span data-lang="pt">Revisar</span
-            ><span data-lang="en">Review</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="./0001-the-core-loop.html"
+        <a class="next-card" href="./0009-orquestra-de-agentes.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt">Lição 9 — Orquestra de agentes</span><span data-lang="en">Lesson 9 — Agent orchestra</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="./0001-the-core-loop.html"
               ><span data-lang="pt">Lição 1 · Core loop</span
               ><span data-lang="en">Lesson 1 · Core loop</span></a
             >
@@ -2441,62 +2301,52 @@ const pageStyle = ".memory-line {\n        display: grid;\n        grid-template
               ><span data-lang="en">Lesson 5 · Skills</span></a
             >
             ·
-            <a href="../reference/pi-glossary.html"
+            <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário</span
               ><span data-lang="en">Glossary</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
     <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
+      document.addEventListener("DOMContentLoaded", () => {
+        // Stage schema: see the header of assets/stage.js.
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "who", label: { pt: "Quem age", en: "Who acts" } }],
+          nodes: {
+            you: { kind: "person", at: [-6, 0], color: "amber", label: { pt: "Você", en: "You" } },
+            harness: { kind: "server", at: [-2, 0], color: "violet", label: "Harness (Pi)" },
+            llm: { kind: "eye", at: [2, -2.5], color: "teal", label: "LLM" },
+            skill: { kind: "doc", at: [-2, -3.5], color: "amber", label: "SKILL.md" },
+            code: { kind: "bug", at: [2, 2.5], color: "rose", label: "checkout.ts" },
+            mcp: { kind: "platform", at: [5.5, 0], color: "teal", label: "MCP · Sentry" },
+          },
+          steps: [
+            { name: "Harness", lit: ["you", "harness"], flows: [{ path: ["you", "harness"], color: "amber" }], chips: { who: "harness" },
+              title: { pt: "O harness monta o contexto", en: "The harness builds the context" },
+              body: { pt: "O Pi junta prompt do sistema, histórico, AGENTS.md, **nome + descrição das skills** e schemas das ferramentas, e envia ao LLM.", en: "Pi gathers the system prompt, history, AGENTS.md, **skill names + descriptions** and tool schemas, and sends them to the LLM." } },
+            { name: "LLM", lit: ["harness", "llm"], flows: [{ path: ["harness", "llm"], color: "violet" }], chips: { who: "LLM" },
+              title: { pt: "O LLM reconhece a tarefa", en: "The LLM recognizes the task" },
+              body: { pt: "É um diagnóstico. Em vez de responder com texto, ele **pede** `read(.../diagnosing-bugs/SKILL.md)`.", en: "It's a diagnosis. Instead of replying with text, it **asks** for `read(.../diagnosing-bugs/SKILL.md)`." } },
+            { name: "Skill", lit: ["skill", "harness", "llm"], flows: [{ path: ["skill", "harness", "llm"], color: "amber" }], chips: { who: "skill" },
+              title: { pt: "A skill entra no contexto", en: "The skill enters the context" },
+              body: { pt: "O playbook: reproduza, trace os chamadores, corrija a causa. Ensinou o **método**; não tocou no código.", en: "The playbook: reproduce, trace callers, fix the cause. It taught the **method**; it didn't touch the code." } },
+            { name: { pt: "Ferramenta", en: "Tool" }, lit: ["llm", "harness", "code"], flows: [{ path: ["llm", "harness", "code"], color: "teal" }], chips: { who: "harness" },
+              title: { pt: "Ferramenta + harness", en: "Tool + harness" },
+              body: { pt: "O LLM emite `read checkout.ts`; o **harness valida e executa**. O conteúdo real volta ao modelo.", en: "The LLM emits `read checkout.ts`; the **harness validates and runs it**. The real content returns to the model." } },
+            { name: { pt: "Loop", en: "Loop" }, lit: ["llm", "harness", "code"], flows: [{ path: ["code", "harness", "llm", "harness", "code"], color: "violet" }], chips: { who: "agent loop" },
+              title: { pt: "O agente em loop", en: "The agent loops" },
+              body: { pt: "`edit` para a correção, depois `bash(\"npm test\")`. Falhou? Outra volta. Passou? O modelo **para de chamar ferramentas**.", en: "`edit` for the fix, then `bash(\"npm test\")`. Failed? Another lap. Passed? The model **stops calling tools**." } },
+            { name: "MCP", lit: ["harness", "mcp", "llm"], flows: [{ path: ["mcp", "harness", "llm"], color: "teal" }], chips: { who: "MCP" },
+              title: { pt: "MCP, um ramo opcional", en: "MCP, an optional branch" },
+              body: { pt: "Com uma integração MCP, `sentry_get_issue` aparece como **mais uma ferramenta**. O Pi puro não inclui MCP.", en: "With an MCP integration, `sentry_get_issue` shows up as **just another tool**. Plain Pi doesn't ship MCP." } },
+            { name: { pt: "Mapa", en: "Map" }, lit: [], flows: [{ path: ["you", "harness", "llm", "harness", "code", "harness", "you"], color: "violet" }],
+              title: { pt: "Seis papéis, um pedido", en: "Six roles, one request" },
+              body: { pt: "“O agente decidiu” = o LLM gerou a próxima ação; o **harness** aplicou regras, executou e trouxe feedback.", en: "“The agent decided” = the LLM generated the next action; the **harness** applied rules, ran it and brought feedback." },
+              key: { pt: "LLM propõe, harness executa.", en: "The LLM proposes, the harness executes." } },
+          ],
         });
       });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
     </script>
   </Fragment>
 </Lesson>

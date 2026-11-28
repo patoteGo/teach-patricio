@@ -154,8 +154,8 @@
 }
 .playground button {
 	cursor: pointer;
-	background: var(--violet);
-	color: #fff;
+	background: var(--primary-fill);
+	color: var(--on-primary);
 	font-weight: 700;
 }
 .result {
@@ -219,8 +219,8 @@
 	font-weight: 700;
 }
 .sandbox-actions .primary {
-	background: var(--violet);
-	color: #fff;
+	background: var(--primary-fill);
+	color: var(--on-primary);
 }
 .sandbox-feedback {
 	min-height: 60px;
@@ -391,12 +391,12 @@
 .mcq-opt.right {
 	background: var(--teal-50);
 	border-color: var(--teal);
-	color: #077568;
+	color: var(--teal);
 }
 .mcq-opt.wrong {
 	background: var(--rose-50);
 	border-color: var(--rose);
-	color: #b42346;
+	color: var(--rose);
 }
 .mcq-fb {
 	margin-top: 10px;
@@ -405,10 +405,10 @@
 	font-size: 0.9rem;
 }
 .mcq-fb.good {
-	color: #077568;
+	color: var(--teal);
 }
 .mcq-fb.bad {
-	color: #b42346;
+	color: var(--rose);
 }
 /* Kafka-style append-only log simulator */
 .log-sim {
@@ -494,8 +494,8 @@
 	padding: 8px 14px;
 	border: 1px solid var(--line);
 	border-radius: 9px;
-	background: var(--violet);
-	color: #fff;
+	background: var(--primary-fill);
+	color: var(--on-primary);
 	font-weight: 700;
 	cursor: pointer;
 }
@@ -556,10 +556,10 @@
 	font-size: 0.9rem;
 }
 .redis-fb.good {
-	color: #077568;
+	color: var(--teal);
 }
 .redis-fb.bad {
-	color: #b42346;
+	color: var(--rose);
 }
 .redis-meter {
 	margin-top: 10px;
@@ -628,8 +628,8 @@
 	padding: 8px 14px;
 	border: 1px solid var(--line);
 	border-radius: 9px;
-	background: var(--violet);
-	color: #fff;
+	background: var(--primary-fill);
+	color: var(--on-primary);
 	cursor: pointer;
 	font-weight: 700;
 }
@@ -697,3 +697,9 @@
 		transition: none;
 	}
 }
+
+/* code highlight inside the always-dark .code-stage (replaces inline hex) */
+.code-stage .k { color: #c4b5fd; } /* keyword */
+.code-stage .s { color: #5eead4; } /* string / value */
+.code-stage .c { color: #8b88b8; } /* comment */
+.code-stage .n { color: #fbbf24; } /* highlight */

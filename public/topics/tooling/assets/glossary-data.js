@@ -1,0 +1,43 @@
+/* Tooling — glossary, single source of truth.
+   Rendered by reference/glossary (cards + search) and used by course.js for
+   hover tooltips on the first mention of each term in a lesson.
+   match: case-insensitive phrases to find in lesson text (both languages).
+   lesson: 1-based index into nav.js pages[] (links the card back). */
+window.GLOSSARY = [
+	{ term: "Modal editing", match: ["modal"], lesson: 1,
+		pt: "Vim tem modos: a mesma tecla faz coisas diferentes em cada um.", en: "Vim has modes: the same key does different things in each." },
+	{ term: "Normal mode", match: ["normal"], lesson: 1,
+		pt: "O modo inicial: teclas são comandos (mover, apagar, desfazer).", en: "The starting mode: keys are commands (move, delete, undo)." },
+	{ term: "Insert mode", match: ["insert"], lesson: 1,
+		pt: "Modo em que as teclas viram texto. Entra com i, sai com Esc.", en: "The mode where keys become text. Enter with i, leave with Esc." },
+	{ term: "Esc", match: ["esc"], lesson: 1,
+		pt: "Volta para Normal. O botão de pânico do Vim.", en: "Back to Normal. Vim's panic button." },
+	{ term: "hjkl", match: ["hjkl", "h j k l"], lesson: 1,
+		pt: "Movimento: esquerda, baixo, cima, direita.", en: "Movement: left, down, up, right." },
+	{ term: "dd", match: ["dd"], lesson: 1,
+		pt: "Apaga a linha inteira.", en: "Deletes the whole line." },
+	{ term: "u (undo)", match: ["undo", "desfazer"], lesson: 1,
+		pt: "Desfaz a última mudança.", en: "Undoes the last change." },
+	{ term: ":wq / :q!", match: [":wq", ":q!"], lesson: 1,
+		pt: "Salvar e sair / sair descartando mudanças.", en: "Save and quit / quit discarding changes." },
+	{ term: "vimtutor", match: ["vimtutor"], lesson: 1,
+		pt: "Tutorial interativo que vem com o Vim; ótimo para 5 minutos de treino.", en: "Interactive tutorial that ships with Vim; great for a 5-minute drill." },
+	{ term: "ADE", match: ["ade", "agent development environment"], lesson: 2,
+		pt: "Agent Development Environment: roda vários agentes CLI lado a lado.", en: "Agent Development Environment: runs several CLI agents side by side." },
+	{ term: "Worktree", match: ["worktree", "worktrees"], lesson: 2,
+		pt: "Um git worktree real por tarefa: pasta e branch próprias, com terminal, agente e navegador.", en: "A real git worktree per task: its own folder and branch, with terminal, agent and browser." },
+	{ term: "Command palette", match: ["paleta", "palette"], lesson: 2,
+		pt: "Cmd-J: pula entre worktrees, acha por nome ou #PR, cria worktree novo.", en: "Cmd-J: jumps between worktrees, finds by name or #PR, creates a new worktree." },
+	{ term: "Status dots", match: ["amarelo", "yellow"], lesson: 2,
+		pt: "Na sidebar: verde = agente trabalhando, amarelo = esperando você.", en: "In the sidebar: green = agent working, yellow = waiting for you." },
+	{ term: "Split", match: ["split", "divida"], lesson: 2,
+		pt: "Dois painéis lado a lado (Cmd-\\); Shift-Enter abre um worktree num split.", en: "Two panes side by side (Cmd-\\); Shift-Enter opens a worktree in a split." },
+	{ term: "Parallel fan-out", match: ["fan-out"], lesson: 2,
+		pt: "O mesmo prompt em N agentes, um por worktree; mescle o melhor diff.", en: "The same prompt to N agents, one per worktree; merge the best diff." },
+	{ term: "Design Mode", match: ["design mode"], lesson: 2,
+		pt: "Clique num elemento no navegador embutido e mande HTML, CSS e screenshot ao prompt.", en: "Click an element in the embedded browser and send HTML, CSS and a screenshot to the prompt." },
+	{ term: "Quick Commands", match: ["quick commands"], lesson: 2,
+		pt: "Comandos ou prompts salvos, rodados pelo tab bar ou menu do terminal.", en: "Saved commands or prompts, run from the tab bar or terminal menu." },
+	{ term: "orca CLI", match: ["orca-cli", "orca cli"], lesson: 2,
+		pt: "A CLI que deixa agentes dirigirem o Orca; o guia vem de orca skills get orca-cli.", en: "The CLI that lets agents drive Orca; the guide comes from orca skills get orca-cli." },
+];

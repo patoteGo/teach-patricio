@@ -309,14 +309,19 @@
 			});
 			render();
 		};
+		const setBtn = (btn, ic, label) => {
+			const i = document.createElement("i");
+			i.className = "ph ph-" + ic;
+			btn.replaceChildren(i, " " + label);
+		};
 		sim.querySelector("[data-log-toggle]").addEventListener("click", (e) => {
 			if (timer) {
 				clearInterval(timer);
 				timer = null;
-				e.currentTarget.textContent = L("▶ Retomar", "▶ Resume");
+				setBtn(e.currentTarget, "play", L("Retomar", "Resume"));
 			} else {
 				timer = setInterval(tick, 1200);
-				e.currentTarget.textContent = L("⏸ Pausar", "⏸ Pause");
+				setBtn(e.currentTarget, "pause", L("Pausar", "Pause"));
 			}
 		});
 		sim.querySelector("[data-log-reset]").addEventListener("click", () => {

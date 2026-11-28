@@ -2,17 +2,26 @@
 // Migrated verbatim from public/topics/behavioral-interview/lessons/0003-the-pitch.html (URL unchanged: builds to 0003-the-pitch.html).
 // Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
 import Lesson from "../../../../layouts/Lesson.astro";
-const titlePt = "Behavioral Interview · Lição 3 — O Pitch";
+const titlePt = "Entrevista Comportamental · Lição 3 — O Pitch";
 const titleEn = "Behavioral Interview · Lesson 3 — The Pitch";
-const titleFallback = "Behavioral Interview · Lição 3 — O Pitch";
-const bodyClass = "lang-pt";
+const titleFallback = "Entrevista Comportamental · Lição 3 — O Pitch";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -20,7 +29,6 @@ const assets = [
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -49,26 +57,12 @@ const assets = [
             spend the hour recovering. Here's the senior-grade structure.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">Parte de</span
-          ><span data-lang="en">Part of</span>
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">anterior</span
-          ><span data-lang="en">prev</span>:
-          <a href="./0002-the-dojo.html"
-            ><span data-lang="pt">O Dojo</span
-            ><span data-lang="en">The Dojo</span></a
-          >
-          · <span data-lang="pt">próxima</span><span data-lang="en">next</span>:
-          <a href="./0004-follow-ups.html"
-            ><span data-lang="pt">Follow-ups</span
-            ><span data-lang="en">Follow-ups</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: "Me conte sobre você" — você começa pelo primeiro emprego ou pelo que faz hoje? Por quê?</span><span data-lang="en">Before reading: "Tell me about yourself" — do you start with your first job or with what you do today? Why?</span></summary>
+        <p><span data-lang="pt">Pelo que faz hoje (Presente). O pitch é um grande BLUF: sua linha de base primeiro, depois 2–3 destaques do passado, e termina apontando para <em>eles</em> (Futuro). Começar pelo primeiro emprego vira leitura de currículo.</span><span data-lang="en">With what you do today (Present). The pitch is one big BLUF: your bottom line first, then 2–3 past highlights, and it ends pointing at <em>them</em> (Future). Starting with your first job turns into a resume recital.</span></p>
+      </details>
 
       <!-- ===================== 1. WHY ===================== -->
       <h2 class="section">
@@ -104,6 +98,12 @@ const assets = [
           >
         </p>
       </div>
+
+
+      <blockquote class="keyphrase" data-id="bi-l3-bigbluf">
+        <span data-lang="pt">O pitch é um grande <mark>BLUF</mark>: quem você é e o impacto que gera, logo de cara.</span>
+        <span data-lang="en">The pitch is one big <mark>BLUF</mark>: who you are and the impact you drive, up front.</span>
+      </blockquote>
 
       <!-- ===================== 2. STRUCTURE ===================== -->
       <h2 class="section">
@@ -145,7 +145,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" style="fill: var(--violet)" />
             </marker>
           </defs>
           <g font-family="Space Grotesk" font-weight="700">
@@ -155,14 +155,14 @@ const assets = [
               width="240"
               height="120"
               rx="14"
-              fill="#8b6ff7"
+              style="fill: var(--primary-fill)"
             />
             <text
               x="140"
               y="74"
               text-anchor="middle"
               font-size="15"
-              fill="#fff"
+              style="fill: var(--on-primary)"
               data-pt="① PRESENTE"
               data-en="① PRESENT"
             >
@@ -175,7 +175,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="11"
-              fill="rgba(255,255,255,.92)"
+              style="fill: var(--on-primary)" fill-opacity=".92"
               data-pt="Quem você é hoje"
               data-en="Who you are now"
             >
@@ -188,7 +188,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="11"
-              fill="rgba(255,255,255,.92)"
+              style="fill: var(--on-primary)" fill-opacity=".92"
               data-pt="cargo · anos · domínio"
               data-en="role · years · domain"
             >
@@ -200,7 +200,7 @@ const assets = [
               text-anchor="middle"
               font-family="JetBrains Mono"
               font-size="10"
-              fill="rgba(255,255,255,.8)"
+              style="fill: var(--on-primary)" fill-opacity=".8"
               data-pt="~20s"
               data-en="~20s"
             >
@@ -213,14 +213,14 @@ const assets = [
               width="240"
               height="120"
               rx="14"
-              fill="#2dd4bf"
+              style="fill: var(--teal)"
             />
             <text
               x="410"
               y="74"
               text-anchor="middle"
               font-size="15"
-              fill="#fff"
+              style="fill: var(--on-secondary)"
               data-pt="② PASSADO"
               data-en="② PAST"
             >
@@ -233,7 +233,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="11"
-              fill="rgba(255,255,255,.92)"
+              style="fill: var(--on-secondary)" fill-opacity=".92"
               data-pt="2–3 destaques"
               data-en="2–3 highlight beats"
             >
@@ -246,7 +246,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="11"
-              fill="rgba(255,255,255,.92)"
+              style="fill: var(--on-secondary)" fill-opacity=".92"
               data-pt="impacto · escopo · stack"
               data-en="impact · scope · stack"
             >
@@ -258,7 +258,7 @@ const assets = [
               text-anchor="middle"
               font-family="JetBrains Mono"
               font-size="10"
-              fill="rgba(255,255,255,.85)"
+              style="fill: var(--on-secondary)" fill-opacity=".85"
               data-pt="~40s"
               data-en="~40s"
             >
@@ -271,14 +271,14 @@ const assets = [
               width="240"
               height="120"
               rx="14"
-              fill="#fbbf24"
+              style="fill: var(--amber)"
             />
             <text
               x="680"
               y="74"
               text-anchor="middle"
               font-size="15"
-              fill="#fff"
+              style="fill: var(--on-primary)"
               data-pt="③ FUTURO"
               data-en="③ FUTURE"
             >
@@ -291,7 +291,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="11"
-              fill="rgba(255,255,255,.92)"
+              style="fill: var(--on-primary)" fill-opacity=".92"
               data-pt="Por que ESTA vaga"
               data-en="Why THIS role"
             >
@@ -304,7 +304,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="11"
-              fill="rgba(255,255,255,.92)"
+              style="fill: var(--on-primary)" fill-opacity=".92"
               data-pt="o gancho"
               data-en="the hook"
             >
@@ -316,7 +316,7 @@ const assets = [
               text-anchor="middle"
               font-family="JetBrains Mono"
               font-size="10"
-              fill="rgba(255,255,255,.85)"
+              style="fill: var(--on-primary)" fill-opacity=".85"
               data-pt="~20s"
               data-en="~20s"
             >
@@ -325,14 +325,14 @@ const assets = [
           </g>
           <path
             d="M262 100 L286 100"
-            stroke="#8b6ff7"
+            style="stroke: var(--violet)"
             stroke-width="3"
             fill="none"
             marker-end="url(#p)"
           />
           <path
             d="M532 100 L556 100"
-            stroke="#8b6ff7"
+            style="stroke: var(--violet)"
             stroke-width="3"
             fill="none"
             marker-end="url(#p)"
@@ -361,16 +361,22 @@ I'm known for [your signature strength: scaling X / cleaning up Y / shipping Z].
 que prova que você pesquisou sobre eles] — e é exatamente por isso que esta vaga me animou."</span><span data-lang="en">"Now I'm looking to bring that to [this company] because [specific reason
 that proves you researched them] — and that's exactly why this role excited me."</span></span></pre>
 
+
+      <blockquote class="keyphrase" data-id="bi-l3-ppf">
+        <span data-lang="pt">Três tempos, ~60–90 segundos: <mark>Presente</mark> → Passado → Futuro, terminando neles.</span>
+        <span data-lang="en">Three beats, ~60–90 seconds: <mark>Present</mark> → Past → Future, ending on them.</span>
+      </blockquote>
+
       <!-- ===================== 3. SENIOR ===================== -->
       <h2 class="section">
         <span class="num">3</span><span data-lang="pt">Faça soar sênior</span
         ><span data-lang="en">Make it sound senior</span>
       </h2>
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">✅ Comece pelo escopo</span
-            ><span data-lang="en">✅ Lead with scope</span>
+            <span data-lang="pt"><i class="ph ph-check-circle"></i> Comece pelo escopo</span
+            ><span data-lang="en"><i class="ph ph-check-circle"></i> Lead with scope</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -383,10 +389,10 @@ that proves you researched them] — and that's exactly why this role excited me
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">❌ Não recite seu currículo</span
-            ><span data-lang="en">❌ Don't recite your resume</span>
+            <span data-lang="pt"><i class="ph ph-x-circle"></i> Não recite seu currículo</span
+            ><span data-lang="en"><i class="ph ph-x-circle"></i> Don't recite your resume</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -400,10 +406,10 @@ that proves you researched them] — and that's exactly why this role excited me
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #8b6ff7">
+        <div class="card" style="border-left: 4px solid var(--violet)">
           <h4>
-            <span data-lang="pt">✅ Adapte o Futuro para eles</span
-            ><span data-lang="en">✅ Tailor the Future to them</span>
+            <span data-lang="pt"><i class="ph ph-check-circle"></i> Adapte o Futuro para eles</span
+            ><span data-lang="en"><i class="ph ph-check-circle"></i> Tailor the Future to them</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -417,10 +423,10 @@ that proves you researched them] — and that's exactly why this role excited me
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fbbf24">
+        <div class="card" style="border-left: 4px solid var(--amber)">
           <h4>
-            <span data-lang="pt">✅ Termine com um gancho</span
-            ><span data-lang="en">✅ End on a hook</span>
+            <span data-lang="pt"><i class="ph ph-check-circle"></i> Termine com um gancho</span
+            ><span data-lang="en"><i class="ph ph-check-circle"></i> End on a hook</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -450,147 +456,56 @@ that proves you researched them] — and that's exactly why this role excited me
         </p>
       </div>
 
+
+      <blockquote class="keyphrase" data-id="bi-l3-tight">
+        <span data-lang="pt">Mire 60–75 segundos: <mark>enxuto</mark> vence completo.</span>
+        <span data-lang="en">Aim for 60–75 seconds: <mark>tight</mark> beats thorough.</span>
+      </blockquote>
+
       <!-- ===================== 4. QUIZ ===================== -->
       <h2 class="section">
         <span class="num">4</span><span data-lang="pt">Confira seu pitch</span
         ><span data-lang="en">Check your pitch</span>
       </h2>
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt">Q1. O pitch deve terminar apontando para…</span
-          ><span data-lang="en">Q1. The pitch should end pointing toward…</span>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Responda de memória, sem rolar para cima.</span><span data-lang="en">Answer from memory, without scrolling up.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Termine apontando para a vaga deles." data-explain-en="End pointing at their role.">
+          <div class="ex-stem"><span data-lang="pt">O pitch deve terminar apontando para…</span ><span data-lang="en">The pitch should end pointing toward…</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Seu passado</span ><span data-lang="en">Your past</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Esta vaga</span ><span data-lang="en">This role</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Seu salário</span ><span data-lang="en">Your salary</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Seus hobbies</span ><span data-lang="en">Your hobbies</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: termine apontando para a vaga deles."
-            data-fb-en="Exact: end pointing at their role."
-          >
-            <span data-lang="pt">Esta vaga</span
-            ><span data-lang="en">This role</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o passado é o meio, não o fim."
-            data-fb-en="No — the past is the middle, not the end."
-          >
-            <span data-lang="pt">Seu passado</span
-            ><span data-lang="en">Your past</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — salário é conversa de encerramento, não de abertura."
-            data-fb-en="No — salary is a closing talk, not an opener."
-          >
-            <span data-lang="pt">Seu salário</span
-            ><span data-lang="en">Your salary</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — hobbies não vendem senioridade."
-            data-fb-en="No — hobbies don't sell seniority."
-          >
-            <span data-lang="pt">Seus hobbies</span
-            ><span data-lang="en">Your hobbies</span>
-          </button>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="~60–90s é o ponto certo." data-explain-en="~60–90s is the sweet spot.">
+          <div class="ex-stem"><span data-lang="pt">Quanto tempo deve durar seu pitch?</span ><span data-lang="en">How long should your pitch run?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Cinco minutos inteiros</span ><span data-lang="en">Five whole minutes</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Trinta minutos inteiros</span ><span data-lang="en">Thirty full minutes</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Noventa segundos</span ><span data-lang="en">Ninety seconds</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Uma única frase</span ><span data-lang="en">One single sentence</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="É um BLUF — sua linha de base, logo de cara." data-explain-en="It's a BLUF — your bottom line, up front.">
+          <div class="ex-stem"><span data-lang="pt" >O pitch é melhor tratado como um grande…</span ><span data-lang="en">The pitch is best treated as one big…</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Leitura de currículo</span ><span data-lang="en">Resume recital</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">História de vida inteira</span ><span data-lang="en">Full life story</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Pergunta de salário</span ><span data-lang="en">Salary question</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Resumo principal (BLUF)</span ><span data-lang="en">Bottom line</span></button>
+          </div>
+        </div>
       </div>
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt">Q2. Quanto tempo deve durar seu pitch?</span
-          ><span data-lang="en">Q2. How long should your pitch run?</span>
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: ~60–90s é o ponto certo."
-            data-fb-en="Exact: ~60–90s is the sweet spot."
-          >
-            <span data-lang="pt">Noventa segundos</span
-            ><span data-lang="en">Ninety seconds</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — cinco minutos e você os perdeu."
-            data-fb-en="No — five minutes and you've lost them."
-          >
-            <span data-lang="pt">Cinco minutos inteiros</span
-            ><span data-lang="en">Five whole minutes</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — isso é uma palestra, não um pitch."
-            data-fb-en="No — that's a lecture, not a pitch."
-          >
-            <span data-lang="pt">Trinta minutos inteiros</span
-            ><span data-lang="en">Thirty full minutes</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — uma frase não dá espaço para os destaques."
-            data-fb-en="No — one sentence leaves no room for highlights."
-          >
-            <span data-lang="pt">Uma única frase</span
-            ><span data-lang="en">One single sentence</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. O pitch é melhor tratado como um grande…</span
-          ><span data-lang="en">Q3. The pitch is best treated as one big…</span>
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: é um BLUF — sua linha de base, logo de cara."
-            data-fb-en="Exact: it's a BLUF — your bottom line, up front."
-          >
-            <span data-lang="pt">Resumo principal (BLUF)</span
-            ><span data-lang="en">Bottom line</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — recital de currículo é um anti-padrão."
-            data-fb-en="No — resume recital is an anti-pattern."
-          >
-            <span data-lang="pt">Leitura de currículo</span
-            ><span data-lang="en">Resume recital</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — história de vida é enfeite."
-            data-fb-en="No — life story is filler."
-          >
-            <span data-lang="pt">História de vida inteira</span
-            ><span data-lang="en">Full life story</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — salário não abre um pitch."
-            data-fb-en="No — salary doesn't open a pitch."
-          >
-            <span data-lang="pt">Pergunta de salário</span
-            ><span data-lang="en">Salary question</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+
+
+      <details>
+        <summary><span data-lang="pt">Recall: o que vai em cada um dos três tempos do pitch?</span><span data-lang="en">Recall: what goes in each of the pitch's three beats?</span></summary>
+        <p><span data-lang="pt">Presente: sua linha de base (senioridade, cargo, domínio, escala). Passado: 2–3 destaques com impacto, não uma leitura de currículo. Futuro: algo específico sobre <em>eles</em> e por que esta vaga, terminando num gancho.</span><span data-lang="en">Present: your bottom line (seniority, role, domain, scale). Past: 2–3 highlights with impact, not a resume recital. Future: something specific about <em>them</em> and why this role, ending on a hook.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">5</span
@@ -646,106 +561,40 @@ that proves you researched them] — and that's exactly why this role excited me
       <div class="callout key">
         <p>
           <span data-lang="pt"
-            >🗣️ <strong>Escreva seu pitch comigo agora.</strong> Solte seus
+            ><i class="ph ph-microphone"></i> <strong>Escreva seu pitch comigo agora.</strong> Solte seus
             anos, stack, um destaque de impacto, e por que você quer esta vaga —
             eu modelo isso em 60–90 segundos que soam como você no seu melhor
             dia.</span
           ><span data-lang="en"
-            >🗣️ <strong>Draft your pitch with me now.</strong> Drop your years,
+            ><i class="ph ph-microphone"></i> <strong>Draft your pitch with me now.</strong> Drop your years,
             stack, one impact highlight, and why you want this role — I'll shape
             it into 60–90 seconds that sounds like you on your best day.</span
           >
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next →</span>
-          </div>
-          <div class="t">
-            <a href="./0004-follow-ups.html"
-              ><span data-lang="pt">Follow-ups: sobrevivendo à sondagem</span
-              ><span data-lang="en">Follow-ups: surviving the probe</span></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
-              >O que fazer <em>depois</em> da sua resposta — as perguntas que
-              cavam fundo e separam os seniores.</span
-            ><span data-lang="en"
-              >What to do <em>after</em> your answer — the digging questions
-              that separate seniors.</span
-            >
-          </p>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a> · <a href="../reference/question-bank.html">banco de perguntas</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a> · <a href="../reference/question-bank.html">question bank</a>.</span>
         </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/question-bank.html"
-              ><span data-lang="pt">Banco de perguntas</span
-              ><span data-lang="en">Question bank</span></a
-            >
-            ·
-            <a href="../MISSION.md"
-              ><span data-lang="pt">Missão</span
-              ><span data-lang="en">Mission</span></a
-            >
-          </p>
+        <div>
+          <span data-lang="pt">Próxima: o que fazer <em>depois</em> da sua resposta — as perguntas que cavam fundo e separam os seniores.</span>
+          <span data-lang="en">Next: what to do <em>after</em> your answer — the digging questions that separate seniors.</span>
+        </div>
+        <a class="next-card" href="0004-follow-ups.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 4 — Follow-ups: sobrevivendo à sondagem →</span><span data-lang="en">Lesson 4 — Follow-ups: surviving the probe →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
         </div>
       </footer>
     </article>
-    <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
-    </script>
   </Fragment>
 </Lesson>

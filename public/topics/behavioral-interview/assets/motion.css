@@ -1,0 +1,62 @@
+/* AI code review — motion layer (shared). Paired with motion.js.
+   Everything lives behind prefers-reduced-motion: no-preference. */
+@media (prefers-reduced-motion: no-preference) {
+	/* ---------- entrance ---------- */
+	.hero .eyebrow, .hero h1, .hero .lead { animation: mo-up .8s cubic-bezier(.2,.7,.2,1) both; }
+	.hero h1 { animation-delay: .08s; }
+	.hero .lead { animation-delay: .18s; }
+	.mo-reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+	.mo-reveal.mo-in { opacity: 1; transform: none; }
+	h2.section .num { transition: transform .5s cubic-bezier(.3,1.6,.5,1), box-shadow .5s; }
+	h2.section.mo-in .num { animation: mo-pop .6s cubic-bezier(.3,1.6,.5,1) both; box-shadow: 0 0 0 6px var(--violet-50); }
+
+
+	/* ---------- buttons & answers ---------- */
+	.ex-opt, .sim-btn, .lab-btns button { transition: transform .15s ease, background .2s, border-color .2s, box-shadow .2s, color .2s; }
+	.ex-opt:hover:not(:disabled), .sim-btn:hover:not(:disabled), .lab-btns button:hover { transform: translateY(-2px); box-shadow: 0 6px 18px -8px var(--violet); }
+	.ex-opt:active, .sim-btn:active, .lab-btns button:active { transform: scale(.95); }
+	.ex-opt.right { animation: mo-pop .5s cubic-bezier(.3,1.6,.5,1); }
+	.ex-opt.wrong { animation: mo-shake .45s ease; }
+	.ex-fb.ok, .ex-fb.no, .lab-why:not([hidden]), .hunt-fb:not(:empty) { animation: mo-up .4s ease both; }
+	.lab-card[data-human] { animation: mo-pop .35s ease; }
+	.chip { animation: mo-up .35s ease both; animation-delay: var(--d, 0ms); }
+	.mo-bump { animation: mo-pop .45s cubic-bezier(.3,1.6,.5,1); display: inline-block; }
+
+	/* ---------- cards & panels ---------- */
+	.next-card, .lab-card, .gate-kpi, .runner, .gate-sim, .callout, .code-hunt { transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
+	.next-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px var(--violet); }
+	.lab-card:hover, .code-hunt:hover { transform: translateY(-2px); }
+	.callout:hover { transform: translateX(3px); }
+
+	/* ---------- EvalKit matrix ---------- */
+	.ek-cell { animation: mo-pop .45s cubic-bezier(.3,1.6,.5,1) both; }
+	.ek-cell:nth-child(5) { animation-delay: .06s; }
+	.ek-cell:nth-child(6) { animation-delay: .12s; }
+	.ek-cell:nth-child(8) { animation-delay: .18s; }
+	.ek-cell:nth-child(9) { animation-delay: .24s; }
+	.ek-fill { transition: width .9s cubic-bezier(.2,.8,.2,1); }
+
+	/* ---------- code hunt ---------- */
+	.code-hunt li { transition: background .2s, padding-left .2s; }
+	.code-hunt:not(.done) li:hover { padding-left: 6px; }
+	.code-hunt li.picked-ok { animation: mo-flash .8s ease; }
+	.code-hunt[data-result="no"] { animation: mo-shake .45s ease; }
+	.code-hunt li.answer { transition: box-shadow .5s ease; }
+
+	/* ---------- gate simulator ---------- */
+	.gate-row { transition: background .3s, border-color .3s, transform .3s; }
+	.gate-row.false-low { animation: mo-alarm 1.8s ease-in-out infinite; }
+	.gate-goal.won { animation: mo-pop .6s cubic-bezier(.3,1.6,.5,1); }
+	.gate-goal.won::after { content: ""; }
+
+}
+
+@keyframes mo-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes mo-fade { from { opacity: 0; } }
+@keyframes mo-pop { 0% { transform: scale(.85); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes mo-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes mo-flash { 0% { background: var(--teal); } 100% { background: var(--teal-50); } }
+@keyframes mo-alarm { 50% { box-shadow: 0 0 0 4px var(--rose-50), 0 0 18px -4px var(--rose); } }
+
+
+@media print { .mo-reveal { opacity: 1 !important; transform: none !important; } }

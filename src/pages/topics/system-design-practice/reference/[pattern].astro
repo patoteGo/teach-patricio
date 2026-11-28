@@ -47,6 +47,13 @@ const Pattern = p.C;
   titleEn={`${p.num} · ${p.titleEn} — Repertoire`}
   titleFallback={p.num}
 >
+  <Fragment set:html={`<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+<!-- design system, injected in the slot (Reference.astro is shared and already loads @phosphor-icons/web, style/dark/i18n.css, i18n.js, nav.js) -->
+<link rel="stylesheet" href="../assets/motion.css" />
+<link rel="stylesheet" href="../assets/course.css" />
+<script src="../assets/motion.js" defer></script>
+<script src="../assets/glossary-data.js" defer></script>
+<script src="../assets/course.js" defer></script>`} />
   <Pattern />
 </Reference>
 

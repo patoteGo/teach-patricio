@@ -5,14 +5,23 @@ import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Entrevista Comportamental · Lição 1 — BLUF + STAR";
 const titleEn = "Behavioral Interview · Lesson 1 — BLUF + STAR";
 const titleFallback = "Entrevista Comportamental · Lição 1 — BLUF + STAR";
-const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -20,7 +29,6 @@ const assets = [
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -51,25 +59,12 @@ const assets = [
             can learn before tomorrow.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">Parte do curso</span
-          ><span data-lang="en">Part of the</span>
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">próxima</span><span data-lang="en">next</span>:
-          <a href="./0002-the-dojo.html"
-            ><span data-lang="pt">O Dojo (ferramenta de prática)</span
-            ><span data-lang="en">The Dojo (practice tool)</span></a
-          >
-          · <span data-lang="pt">ref.:</span><span data-lang="en">ref:</span>
-          <a href="../reference/question-bank.html"
-            ><span data-lang="pt">Banco de perguntas</span
-            ><span data-lang="en">Question bank</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: numa resposta comportamental, o que deveria vir na primeira frase — o contexto ou o resultado? Por quê?</span><span data-lang="en">Before reading: in a behavioral answer, what should come in the first sentence — the context or the result? Why?</span></summary>
+        <p><span data-lang="pt">O resultado (o impacto). Contexto primeiro faz o entrevistador esperar 90 segundos para saber o que você fez; o resultado primeiro faz ele <em>querer</em> o detalhe. Isso é o BLUF, seção 1.</span><span data-lang="en">The result (the impact). Context first makes the interviewer wait 90 seconds to learn what you did; the result first makes them <em>want</em> the detail. That's BLUF, section 1.</span></p>
+      </details>
 
       <!-- ===================== 1. WHY BLUF ===================== -->
       <h2 class="section">
@@ -91,10 +86,10 @@ const assets = [
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">❌ Enterrando o gancho</span
-            ><span data-lang="en">❌ Burying the lede</span>
+            <span data-lang="pt"><i class="ph ph-x-circle"></i> Enterrando o gancho</span
+            ><span data-lang="en"><i class="ph ph-x-circle"></i> Burying the lede</span>
           </h4>
           <p class="mono" style="font-size: 0.9rem; color: var(--ink)">
             <span data-lang="pt"
@@ -116,10 +111,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">✅ BLUF primeiro</span
-            ><span data-lang="en">✅ BLUF first</span>
+            <span data-lang="pt"><i class="ph ph-check-circle"></i> BLUF primeiro</span
+            ><span data-lang="en"><i class="ph ph-check-circle"></i> BLUF first</span>
           </h4>
           <p class="mono" style="font-size: 0.9rem; color: var(--ink)">
             <span data-lang="pt"
@@ -177,6 +172,12 @@ const assets = [
         >.
       </p>
 
+
+      <blockquote class="keyphrase" data-id="bi-l1-claim">
+        <span data-lang="pt">Não narre: <mark>reivindique</mark> um resultado, depois prove-o.</span>
+        <span data-lang="en">Don't narrate: <mark>claim</mark> a result, then prove it.</span>
+      </blockquote>
+
       <!-- ===================== 2. BLUF + STAR ===================== -->
       <h2 class="section">
         <span class="num">2</span
@@ -211,14 +212,14 @@ const assets = [
             Manchete BLUF empilhada sobre a prova STAR
           </title>
           <!-- BLUF layer -->
-          <rect x="20" y="20" width="780" height="70" rx="14" fill="#8b6ff7" />
+          <rect x="20" y="20" width="780" height="70" rx="14" style="fill: var(--primary-fill)" />
           <text
             x="44"
             y="50"
             font-family="Space Grotesk"
             font-size="14"
             font-weight="700"
-            fill="#fff"
+            style="fill: var(--on-primary)"
             data-pt="BLUF · a manchete (diga isso primeiro)"
             data-en="BLUF · the headline (say this first)"
           >
@@ -229,7 +230,7 @@ const assets = [
             y="74"
             font-family="Inter"
             font-size="12.5"
-            fill="rgba(255,255,255,.95)"
+            style="fill: var(--on-primary)" fill-opacity=".95"
             data-pt='"O resultado-chave foi ___ — isso ___ (impacto)."'
             data-en='"The key result was ___ — it ___ (impact)."'
           >
@@ -239,7 +240,7 @@ const assets = [
           <!-- connector -->
           <path
             d="M410 92 L410 118"
-            stroke="#8b6ff7"
+            style="stroke: var(--violet)"
             stroke-width="3"
             fill="none"
             marker-end="url(#q1)"
@@ -253,7 +254,7 @@ const assets = [
               refY="8"
               orient="auto"
             >
-              <path d="M0,0 L10,8 L0,16 Z" fill="#8b6ff7" />
+              <path d="M0,0 L10,8 L0,16 Z" style="fill: var(--violet)" />
             </marker>
           </defs>
           <text
@@ -261,7 +262,7 @@ const assets = [
             y="112"
             font-family="Inter"
             font-size="11"
-            fill="#8b6ff7"
+            style="fill: var(--violet)"
             font-weight="600"
             data-pt='"…é assim."'
             data-en='"…here&apos;s how."'
@@ -277,15 +278,15 @@ const assets = [
               width="186"
               height="146"
               rx="12"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              style="fill: var(--paper-2); stroke: var(--teal)"
+              
               stroke-width="2"
             />
             <text
               x="113"
               y="148"
               text-anchor="middle"
-              fill="#2dd4bf"
+              style="fill: var(--teal)"
               data-pt="S — Situação"
               data-en="S — Situation"
             >
@@ -297,7 +298,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="Retries do SendGrid"
               data-en="SendGrid retries"
             >
@@ -309,7 +310,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="estavam inflando"
               data-en="were inflating"
             >
@@ -321,7 +322,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="as métricas de campanha."
               data-en="campaign metrics."
             >
@@ -334,15 +335,15 @@ const assets = [
               width="186"
               height="146"
               rx="12"
-              fill="#181a26"
-              stroke="#fbbf24"
+              style="fill: var(--paper-2); stroke: var(--amber)"
+              
               stroke-width="2"
             />
             <text
               x="311"
               y="148"
               text-anchor="middle"
-              fill="#fbbf24"
+              style="fill: var(--amber)"
               data-pt="T — Tarefa"
               data-en="T — Task"
             >
@@ -354,7 +355,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="Descobrir por que os números"
               data-en="Find why numbers"
             >
@@ -366,7 +367,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="estavam errados, e"
               data-en="were wrong, and"
             >
@@ -378,7 +379,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="estancar a sangria."
               data-en="stop the bleeding."
             >
@@ -391,15 +392,15 @@ const assets = [
               width="186"
               height="146"
               rx="12"
-              fill="#181a26"
-              stroke="#8b6ff7"
+              style="fill: var(--paper-2); stroke: var(--violet)"
+              
               stroke-width="2"
             />
             <text
               x="509"
               y="148"
               text-anchor="middle"
-              fill="#8b6ff7"
+              style="fill: var(--violet)"
               data-pt="A — Ação"
               data-en="A — Action"
             >
@@ -411,7 +412,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="Cavou nos logs →"
               data-en="Dug into logs →"
             >
@@ -423,7 +424,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="IDs de mensagem"
               data-en="duplicated message"
             >
@@ -435,7 +436,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="duplicados → dedupe,"
               data-en="IDs → deduped,"
             >
@@ -447,7 +448,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="adicionou observabilidade."
               data-en="added observability."
             >
@@ -460,15 +461,15 @@ const assets = [
               width="186"
               height="146"
               rx="12"
-              fill="#181a26"
-              stroke="#fb7185"
+              style="fill: var(--paper-2); stroke: var(--rose)"
+              
               stroke-width="2"
             />
             <text
               x="707"
               y="148"
               text-anchor="middle"
-              fill="#fb7185"
+              style="fill: var(--rose)"
               data-pt="R — Resultado"
               data-en="R — Result"
             >
@@ -480,7 +481,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="Números corretos;"
               data-en="Correct numbers;"
             >
@@ -492,7 +493,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="próximo incidente"
               data-en="next incident"
             >
@@ -504,7 +505,7 @@ const assets = [
               font-family="Inter"
               font-weight="400"
               font-size="10.5"
-              fill="#9ea2b8"
+              style="fill: var(--ink-soft)"
               data-pt="diagnosticado em minutos."
               data-en="diagnosed in minutes."
             >
@@ -560,10 +561,10 @@ const assets = [
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #2dd4bf">
+        <div class="card" style="border-top: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">📋 Tópicos, não roteiros</span
-            ><span data-lang="en">📋 Bullet points, not scripts</span>
+            <span data-lang="pt"><i class="ph ph-clipboard-text"></i> Tópicos, não roteiros</span
+            ><span data-lang="en"><i class="ph ph-clipboard-text"></i> Bullet points, not scripts</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -577,10 +578,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #8b6ff7">
+        <div class="card" style="border-top: 4px solid var(--violet)">
           <h4>
-            <span data-lang="pt">🗣️ Ensaiar em voz alta</span
-            ><span data-lang="en">🗣️ Rehearse aloud</span>
+            <span data-lang="pt"><i class="ph ph-microphone"></i> Ensaiar em voz alta</span
+            ><span data-lang="en"><i class="ph ph-microphone"></i> Rehearse aloud</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -609,10 +610,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fbbf24">
+        <div class="card" style="border-top: 4px solid var(--amber)">
           <h4>
-            <span data-lang="pt">🔢 Números concretos</span
-            ><span data-lang="en">🔢 Concrete numbers</span>
+            <span data-lang="pt"><i class="ph ph-hash"></i> Números concretos</span
+            ><span data-lang="en"><i class="ph ph-hash"></i> Concrete numbers</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -625,10 +626,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fb7185">
+        <div class="card" style="border-top: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">♻️ Uma história → muitas perguntas</span
-            ><span data-lang="en">♻️ One story → many questions</span>
+            <span data-lang="pt"><i class="ph ph-recycle"></i> Uma história → muitas perguntas</span
+            ><span data-lang="en"><i class="ph ph-recycle"></i> One story → many questions</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -661,6 +662,12 @@ const assets = [
         </p>
       </div>
 
+
+      <blockquote class="keyphrase" data-id="bi-l1-beats">
+        <span data-lang="pt">Decore os <mark>beats</mark> (BLUF + S/T/A/R), nunca as frases.</span>
+        <span data-lang="en">Memorize the <mark>beats</mark> (BLUF + S/T/A/R), never the sentences.</span>
+      </blockquote>
+
       <!-- ===================== 4. SENIOR SIGNALS ===================== -->
       <h2 class="section">
         <span class="num">4</span
@@ -681,8 +688,8 @@ const assets = [
       <div class="grid cols-3" style="margin-top: 18px">
         <div class="card">
           <h4>
-            <span data-lang="pt">🎯 Posse</span
-            ><span data-lang="en">🎯 Ownership</span>
+            <span data-lang="pt"><i class="ph ph-target"></i> Posse</span
+            ><span data-lang="en"><i class="ph ph-target"></i> Ownership</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -696,8 +703,8 @@ const assets = [
         </div>
         <div class="card">
           <h4>
-            <span data-lang="pt">📐 Escopo &amp; escala</span
-            ><span data-lang="en">📐 Scope &amp; scale</span>
+            <span data-lang="pt"><i class="ph ph-ruler"></i> Escopo &amp; escala</span
+            ><span data-lang="en"><i class="ph ph-ruler"></i> Scope &amp; scale</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -711,8 +718,8 @@ const assets = [
         </div>
         <div class="card">
           <h4>
-            <span data-lang="pt">⚖️ Trade-offs</span
-            ><span data-lang="en">⚖️ Tradeoffs</span>
+            <span data-lang="pt"><i class="ph ph-scales"></i> Trade-offs</span
+            ><span data-lang="en"><i class="ph ph-scales"></i> Tradeoffs</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -726,8 +733,8 @@ const assets = [
         </div>
         <div class="card">
           <h4>
-            <span data-lang="pt">🤝 Influência</span
-            ><span data-lang="en">🤝 Influence</span>
+            <span data-lang="pt"><i class="ph ph-handshake"></i> Influência</span
+            ><span data-lang="en"><i class="ph ph-handshake"></i> Influence</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -741,8 +748,8 @@ const assets = [
         </div>
         <div class="card">
           <h4>
-            <span data-lang="pt">🌱 Mentoria</span
-            ><span data-lang="en">🌱 Mentorship</span>
+            <span data-lang="pt"><i class="ph ph-plant"></i> Mentoria</span
+            ><span data-lang="en"><i class="ph ph-plant"></i> Mentorship</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -756,8 +763,8 @@ const assets = [
         </div>
         <div class="card">
           <h4>
-            <span data-lang="pt">🌫️ Ambiguidade</span
-            ><span data-lang="en">🌫️ Ambiguity</span>
+            <span data-lang="pt"><i class="ph ph-cloud-fog"></i> Ambiguidade</span
+            ><span data-lang="en"><i class="ph ph-cloud-fog"></i> Ambiguity</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -830,159 +837,62 @@ const assets = [
         </p>
       </div>
 
+
+      <blockquote class="keyphrase" data-id="bi-l1-bridge">
+        <span data-lang="pt">Sem história? Reconhecer, <mark>ponte</mark>, aterrissar. Honesto + ponte vence uma mentira confiante.</span>
+        <span data-lang="en">No story? Acknowledge, <mark>bridge</mark>, land. Honest + a bridge beats a confident lie.</span>
+      </blockquote>
+
       <!-- ===================== QUIZ ===================== -->
       <h2 class="section">
         <span class="num">6</span
         ><span data-lang="pt">Confira seus reflexos</span
         ><span data-lang="en">Check your reflexes</span>
       </h2>
-
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >P1. No BLUF + STAR, o que você diz PRIMEIRO?</span
-          ><span data-lang="en"
-            >Q1. In BLUF + STAR, what do you say FIRST?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Responda de memória, sem rolar para cima.</span><span data-lang="en">Answer from memory, without scrolling up.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="O impacto primeiro — é o BLUF." data-explain-en="Impact first — that's BLUF.">
+          <div class="ex-stem"><span data-lang="pt" >No BLUF + STAR, o que você diz PRIMEIRO?</span ><span data-lang="en" >In BLUF + STAR, what do you say FIRST?</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O contexto</span ><span data-lang="en">The context</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">O impacto</span ><span data-lang="en">The impact</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O problema</span ><span data-lang="en">The problem</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Seu histórico</span ><span data-lang="en">Your background</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: o impacto primeiro — é o BLUF."
-            data-fb-en="Exact: impact first — that's BLUF."
-          >
-            <span data-lang="pt">O impacto</span
-            ><span data-lang="en">The impact</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o contexto vem depois, na prova."
-            data-fb-en="No — context comes later, in the proof."
-          >
-            <span data-lang="pt">O contexto</span
-            ><span data-lang="en">The context</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — comece pelo resultado, não pelo problema."
-            data-fb-en="No — lead with the result, not the problem."
-          >
-            <span data-lang="pt">O problema</span
-            ><span data-lang="en">The problem</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — seu histórico não é o BLUF."
-            data-fb-en="No — your background isn't the BLUF."
-          >
-            <span data-lang="pt">Seu histórico</span
-            ><span data-lang="en">Your background</span>
-          </button>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Eles testam se a história é verdadeira." data-explain-en="They test whether the story is real.">
+          <div class="ex-stem"><span data-lang="pt" >Entrevistadores sênior sondam sua história para checar…</span ><span data-lang="en" >Senior interviewers probe your story to check…</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Seu vocabulário</span ><span data-lang="en">Your vocabulary</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Sua velocidade de fala</span ><span data-lang="en">Your speaking speed</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Se é real</span ><span data-lang="en">It is real</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">As datas do seu currículo</span ><span data-lang="en">Your resume dates</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Reconheça e desvie para uma força real." data-explain-en="Acknowledge and bridge to a real strength.">
+          <div class="ex-stem"><span data-lang="pt" >Surge uma pergunta sem história pronta. Melhor jogada?</span ><span data-lang="en" >A question comes up with no ready story. Best move?</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Inventar algo</span ><span data-lang="en">Invent something</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Dizer nada</span ><span data-lang="en">Say nothing</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Mudar de assunto</span ><span data-lang="en">Change the subject</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Desviar com honestidade</span ><span data-lang="en">Bridge honestly</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >P2. Entrevistadores sênior sondam sua história para checar…</span
-          ><span data-lang="en"
-            >Q2. Senior interviewers probe your story to check…</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: eles testam se a história é verdadeira."
-            data-fb-en="Exact: they test whether the story is real."
-          >
-            <span data-lang="pt">Se é real</span
-            ><span data-lang="en">It is real</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — eles não estão medindo vocabulário."
-            data-fb-en="No — they aren't measuring vocabulary."
-          >
-            <span data-lang="pt">Seu vocabulário</span
-            ><span data-lang="en">Your vocabulary</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — velocidade não é o foco."
-            data-fb-en="No — speed isn't the focus."
-          >
-            <span data-lang="pt">Sua velocidade de fala</span
-            ><span data-lang="en">Your speaking speed</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — datas não é o que sondam aqui."
-            data-fb-en="No — dates aren't what they probe here."
-          >
-            <span data-lang="pt">As datas do seu currículo</span
-            ><span data-lang="en">Your resume dates</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
 
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >P3. Surge uma pergunta sem história pronta. Melhor jogada?</span
-          ><span data-lang="en"
-            >Q3. A question comes up with no ready story. Best move?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: reconheça e desvie para uma força real."
-            data-fb-en="Exact: acknowledge and bridge to a real strength."
-          >
-            <span data-lang="pt">Desviar com honestidade</span
-            ><span data-lang="en">Bridge honestly</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — blefe desmorona na segunda pergunta."
-            data-fb-en="No — bluffing collapses on the second question."
-          >
-            <span data-lang="pt">Inventar algo</span
-            ><span data-lang="en">Invent something</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — silêncio total custa a vaga."
-            data-fb-en="No — total silence costs you the job."
-          >
-            <span data-lang="pt">Dizer nada</span
-            ><span data-lang="en">Say nothing</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — desviar bruscamente passa mal."
-            data-fb-en="No — abruptly changing subject reads badly."
-          >
-            <span data-lang="pt">Mudar de assunto</span
-            ><span data-lang="en">Change the subject</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais são as duas camadas de uma resposta sênior, e qual é a ordem?</span><span data-lang="en">Recall: what are the two layers of a senior answer, and in what order?</span></summary>
+        <p><span data-lang="pt">BLUF por cima (a manchete, 1–2 frases com o impacto), STAR por baixo (Situação, Tarefa, Ação, Resultado) como prova. Reivindique, depois prove.</span><span data-lang="en">BLUF on top (the headline, 1–2 sentences with the impact), STAR underneath (Situation, Task, Action, Result) as proof. Claim, then prove.</span></p>
+      </details>
+
+      <details>
+        <summary><span data-lang="pt">Recall: quais são os três passos da ponte quando você não tem uma história?</span><span data-lang="en">Recall: what are the three steps of the bridge when you have no story?</span></summary>
+        <p><span data-lang="pt">Reconhecer ("eu não peguei exatamente isso"), ponte ("a coisa mais próxima foi…"), aterrissar ("o princípio que eu levaria é X"). Nunca blefe.</span><span data-lang="en">Acknowledge ("I haven't hit exactly that"), bridge ("the closest thing was…"), land ("the principle I'd carry is X"). Never bluff.</span></p>
+      </details>
 
       <!-- ===================== PRIMARY SOURCE + FOOTER ===================== -->
       <h2 class="section">
@@ -1059,7 +969,7 @@ const assets = [
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-microphone"></i>
           <strong
             ><span data-lang="pt">Sou seu entrevistador simulado.</span
             ><span data-lang="en">I'm your mock interviewer.</span></strong
@@ -1078,97 +988,28 @@ const assets = [
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima →</span
-            ><span data-lang="en">Next →</span>
-          </div>
-          <div class="t">
-            <a href="./0002-the-dojo.html"
-              ><span data-lang="pt">O Dojo: pratique até ficar natural</span
-              ><span data-lang="en"
-                >The Dojo: practice until it's natural</span
-              ></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
-              >Perguntas aleatórias, um construtor BLUF+STAR, um cronômetro e
-              sua própria biblioteca de histórias salva.</span
-            ><span data-lang="en"
-              >Random questions, a BLUF+STAR builder, a timer, and your own
-              saved story library.</span
-            >
-          </p>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a> · <a href="../reference/question-bank.html">banco de perguntas</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a> · <a href="../reference/question-bank.html">question bank</a>.</span>
         </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/question-bank.html"
-              ><span data-lang="pt">Banco de perguntas</span
-              ><span data-lang="en">Question bank</span></a
-            >
-            ·
-            <a href="../MISSION.md"
-              ><span data-lang="pt">Missão</span
-              ><span data-lang="en">Mission</span></a
-            >
-          </p>
+        <div>
+          <span data-lang="pt">Próxima: perguntas aleatórias, um construtor BLUF+STAR, um cronômetro e sua própria biblioteca de histórias salva.</span>
+          <span data-lang="en">Next: random questions, a BLUF+STAR builder, a timer, and your own saved story library.</span>
+        </div>
+        <a class="next-card" href="0002-the-dojo.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 2 — O Dojo: pratique até ficar natural →</span><span data-lang="en">Lesson 2 — The Dojo: practice until it's natural →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
         </div>
       </footer>
     </article>
-
-    <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
-    </script>
   </Fragment>
 </Lesson>

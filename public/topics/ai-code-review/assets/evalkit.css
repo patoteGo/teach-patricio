@@ -1,0 +1,89 @@
+/* AI code review — shared interactive components:
+   EvalKit matrix/meters, label cards, clickable code, gate simulator. */
+
+/* ---------- EvalKit: confusion matrix + meters ---------- */
+.ek { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: center; margin: 16px 0; }
+@media (max-width: 720px) { .ek { grid-template-columns: 1fr; } }
+.ek-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; }
+.ek-h { font: 700 .7rem "Space Grotesk", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: center; align-self: end; }
+.ek-side { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; }
+.ek-cell { position: relative; overflow: hidden; border-radius: 10px; padding: 14px 10px; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1.5px solid var(--line); background: var(--paper); }
+.ek-cell::before { content: ""; position: absolute; inset: 0; opacity: calc(.12 + var(--fill, 0) * .8); }
+.ek-good::before { background: var(--teal); }
+.ek-bad::before { background: var(--rose); }
+.ek-cell > * { position: relative; }
+.ek-cell strong { font: 700 1.7rem "Space Grotesk", sans-serif; color: var(--ink); line-height: 1; }
+.ek-cell span { font-size: .72rem; color: var(--ink); margin-top: 4px; text-align: center; }
+.ek-meters { display: grid; gap: 12px; }
+.ek-meter { display: grid; grid-template-columns: 96px 1fr 48px; gap: 10px; align-items: center; font-size: .85rem; }
+.ek-lbl { font: 700 .75rem "Space Grotesk", sans-serif; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+.ek-bar { height: 12px; border-radius: 99px; background: var(--surface-muted, var(--line)); overflow: hidden; }
+.ek-fill { height: 100%; border-radius: 99px; transition: width .45s ease; }
+.ek-fill.hi { background: var(--teal); }
+.ek-fill.mid { background: var(--amber); }
+.ek-fill.lo { background: var(--rose); }
+.ek-val { font: 700 .9rem "JetBrains Mono", monospace; text-align: right; color: var(--ink); }
+
+/* ---------- Label cards (human labels a comment) ---------- */
+.lab { display: grid; gap: 12px; margin: 16px 0; }
+.lab-card { border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper-2); padding: 14px 16px; display: grid; gap: 10px; transition: border-color .2s; }
+.lab-card[data-human="pass"] { border-color: var(--teal); }
+.lab-card[data-human="fail"] { border-color: var(--rose); }
+.lab-top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.lab-n { font: 700 .72rem "JetBrains Mono", monospace; color: var(--violet); }
+.lab-loc { font: .75rem "JetBrains Mono", monospace; color: var(--ink-soft); }
+.lab-text { font-family: "JetBrains Mono", monospace; font-size: .86rem; color: var(--ink); }
+.lab-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lab-btns button, .sim-btn { cursor: pointer; font: inherit; font-size: .85rem; padding: 7px 14px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+.lab-btns button[aria-pressed="true"][data-v="pass"] { background: var(--teal-50); border-color: var(--teal); }
+.lab-btns button[aria-pressed="true"][data-v="fail"] { background: var(--rose-50); border-color: var(--rose); }
+.lab-why { font-size: .85rem; color: var(--ink-soft); border-left: 3px solid var(--violet); padding-left: 10px; }
+.lab-why[hidden] { display: none; }
+.chip { display: inline-block; font: 700 .68rem "JetBrains Mono", monospace; padding: 3px 8px; border-radius: 99px; border: 1.5px solid currentColor; }
+.chip.pass { color: var(--teal); }
+.chip.fail { color: var(--rose); }
+.chip.miss { background: var(--rose-50); }
+
+/* ---------- Judge runner ---------- */
+.runner { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow); }
+.runner-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sim-btn:disabled { opacity: .45; cursor: not-allowed; }
+.sim-btn[aria-pressed="true"] { border-color: var(--violet); background: var(--violet-50); color: var(--violet); font-weight: 700; }
+.runner-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.runner-prompt { font: .8rem/1.5 "JetBrains Mono", monospace; white-space: pre-wrap; background: var(--paper); border: 1px dashed var(--line-strong, var(--line)); border-radius: 10px; padding: 10px 12px; margin-top: 12px; color: var(--ink); }
+.runner textarea { width: 100%; min-height: 120px; font: .82rem "JetBrains Mono", monospace; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; box-sizing: border-box; }
+
+/* ---------- Clickable code (find the seeded bug) ---------- */
+.code-hunt { border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 14px 0; background: var(--paper-2); }
+.code-hunt-head { display: flex; justify-content: space-between; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); font: .78rem "JetBrains Mono", monospace; color: var(--ink-soft); }
+.code-hunt ol { list-style: none; margin: 0; padding: 6px 0; counter-reset: ln; overflow-x: auto; }
+.code-hunt li { counter-increment: ln; display: flex; cursor: pointer; font: .82rem/1.65 "JetBrains Mono", monospace; white-space: pre; color: var(--ink); padding-right: 14px; }
+.code-hunt li::before { content: "+" counter(ln); width: 44px; flex: none; text-align: right; padding-right: 12px; color: var(--teal); opacity: .8; }
+.code-hunt li:hover { background: var(--violet-50); }
+.code-hunt.done li { cursor: default; }
+.code-hunt.done li:hover { background: none; }
+.code-hunt li.picked-ok { background: var(--teal-50); }
+.code-hunt li.picked-no { background: var(--rose-50); }
+.code-hunt li.answer { box-shadow: inset 4px 0 0 var(--teal); }
+.code-hunt .hunt-fb { padding: 10px 14px; border-top: 1px solid var(--line); font-size: .88rem; }
+.code-hunt .hunt-fb:empty { display: none; }
+
+/* ---------- Gate simulator ---------- */
+.gate-sim { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); padding: 18px 20px; margin: 18px 0; box-shadow: var(--shadow); }
+.gate-controls { display: grid; gap: 10px; }
+.gate-controls label { display: flex; gap: 10px; align-items: center; font-size: .9rem; }
+.gate-controls input[type="range"] { flex: 1; accent-color: var(--violet); }
+.gate-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.gate-kpi { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; text-align: center; background: var(--paper); }
+.gate-kpi strong { display: block; font: 700 1.6rem "Space Grotesk", sans-serif; color: var(--ink); }
+.gate-kpi span { font-size: .72rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+.gate-kpi.bad strong { color: var(--rose); }
+.gate-kpi.good strong { color: var(--teal); }
+.gate-line { width: 100%; height: auto; display: block; }
+.gate-list { display: grid; gap: 6px; margin-top: 10px; }
+.gate-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--paper); font-size: .84rem; }
+.gate-row .score { font: 700 .8rem "JetBrains Mono", monospace; color: var(--ink-soft); }
+.gate-row .why { font-size: .72rem; color: var(--ink-soft); display: block; }
+.gate-row.false-low { border-color: var(--rose); background: var(--rose-50); }
+.gate-goal { margin-top: 12px; font-weight: 700; padding: 10px 12px; border-radius: 10px; border: 1.5px dashed var(--line); }
+.gate-goal.won { border-style: solid; border-color: var(--teal); background: var(--teal-50); color: var(--ink); }

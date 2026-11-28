@@ -1,0 +1,70 @@
+---
+// Glossary page — renders assets/glossary-data.js (cards + search).
+import Lesson from "../../../../layouts/Lesson.astro";
+const titlePt = "Pi — glossário";
+const titleEn = "Pi — glossary";
+const titleFallback = titleEn;
+const viewport = "width=device-width, initial-scale=1.0";
+const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+];
+---
+<Lesson
+	titlePt={titlePt}
+	titleEn={titleEn}
+	titleFallback={titleFallback}
+	viewport={viewport}
+	assets={assets}
+>
+	<Fragment is:raw>
+    <article class="lesson">
+      <header class="hero">
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Pi · Referência</span>
+          <span data-lang="en">⬡ Pi · Reference</span>
+        </span>
+        <h1>
+          <span data-lang="pt">O glossário do Pi</span>
+          <span data-lang="en">The Pi glossary</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="pt">Cada termo específico do Pi num só lugar. Este é o documento que você vai revisitar: lições vão e vêm, o glossário fica.</span>
+          <span data-lang="en">Every Pi-specific term in one place. This is the doc you'll revisit: lessons come and go, the glossary stays.</span>
+        </p>
+      </header>
+
+      <p class="kicker">
+        <span data-lang="pt">Passe o mouse num termo sublinhado em qualquer lição para ver a definição. Aqui estão todos, com busca.</span>
+        <span data-lang="en">Hover any dotted term in a lesson to see its definition. Here they all are, searchable.</span>
+      </p>
+      <div id="gl-root"></div>
+
+      <h2 class="section">
+        <span class="num">+</span>
+        <span data-lang="pt">Leituras de apoio</span>
+        <span data-lang="en">Further reading</span>
+      </h2>
+      <ul>
+        <li><a href="https://pi.dev/docs/latest" target="_blank" rel="noopener">pi.dev/docs/latest</a> <span data-lang="pt">— documentação canônica, a fonte da verdade.</span><span data-lang="en">— canonical docs, the source of truth.</span></li>
+        <li><a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills specification</a> <span data-lang="pt">— o padrão aberto que as skills do Pi seguem.</span><span data-lang="en">— the open standard Pi skills follow.</span></li>
+        <li><a href="https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/" target="_blank" rel="noopener"><span data-lang="pt">“E se você não precisar de MCP?”</span><span data-lang="en">“What if you don't need MCP at all?”</span></a> <span data-lang="pt">— por que o Pi deixa MCP fora do núcleo.</span><span data-lang="en">— why Pi keeps MCP out of core.</span></li>
+      </ul>
+
+      <footer class="lesson-foot">
+        <span data-lang="pt"><a href="../lessons/0001-the-core-loop.html">Lição 1</a> · <a href="../MISSION.md">missão</a> · <a href="../RESOURCES.md">recursos</a></span>
+        <span data-lang="en"><a href="../lessons/0001-the-core-loop.html">Lesson 1</a> · <a href="../MISSION.md">mission</a> · <a href="../RESOURCES.md">resources</a></span>
+      </footer>
+    </article>
+	</Fragment>
+</Lesson>

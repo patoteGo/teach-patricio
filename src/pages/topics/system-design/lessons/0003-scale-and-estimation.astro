@@ -8,13 +8,22 @@ const titleFallback = "System Design · Lição 3 — Escala e estimativa";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/exercises.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -55,20 +64,12 @@ const assets = [
             back-of-envelope reflex.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <a href="../MISSION.md">System Design</a> ·
-          <span data-lang="pt">anterior</span><span data-lang="en">prev</span>:
-          <a href="./0002-the-four-forces.html"
-            ><span data-lang="pt">As quatro forças</span
-            ><span data-lang="en">The four forces</span></a
-          >
-          · <span data-lang="pt">próxima</span><span data-lang="en">next</span>:
-          <em
-            ><span data-lang="pt">Estado e limites</span
-            ><span data-lang="en">State &amp; boundaries</span></em
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">50M usuários mandam 40 mensagens por dia cada. Quantas mensagens por segundo, em ordem de grandeza?</span><span data-lang="en">50M users each send 40 messages a day. How many messages per second, as an order of magnitude?</span></summary>
+        <p><span data-lang="pt">~20 mil/s: 2 bilhões por dia ÷ ~10⁵ segundos. No pico (×3), ~60 mil/s. A seção 3 faz a conta inteira.</span><span data-lang="en">~20k/s: 2 billion a day ÷ ~10⁵ seconds. At peak (×3), ~60k/s. Section 3 does the whole calculation.</span></p>
+      </details>
 
       <!-- ============ 1. CONSTANTS + LATENCY LADDER ============ -->
       <h2 class="section">
@@ -105,7 +106,7 @@ const assets = [
         >
       </p>
 
-      <div class="scroll-x" style="margin: 22px 0 8px">
+      <div class="scroll-x" style="margin: 22px auto 8px; max-width: 860px">
         <svg
           viewBox="0 0 720 348"
           width="100%"
@@ -127,7 +128,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="11"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="escala log · latência"
             data-en="log scale · latency"
           >
@@ -136,7 +137,7 @@ const assets = [
 
           <!-- decade gridlines: 1ns 1µs 1ms 100ms 1s -->
           <g
-            stroke="#3a3f55"
+            stroke="var(--line-strong)"
             stroke-width="1"
             stroke-dasharray="2 5"
             opacity=".55"
@@ -149,19 +150,19 @@ const assets = [
           </g>
 
           <!-- bars (length = log of latency; gutter starts at x=104) -->
-          <rect x="104" y="34" width="26" height="24" rx="4" fill="#2dd4bf" />
-          <rect x="104" y="76" width="150" height="24" rx="4" fill="#2dd4bf" />
-          <rect x="104" y="118" width="337" height="24" rx="4" fill="#8b6ff7" />
-          <rect x="104" y="160" width="381" height="24" rx="4" fill="#8b6ff7" />
-          <rect x="104" y="202" width="461" height="24" rx="4" fill="#fbbf24" />
-          <rect x="104" y="244" width="524" height="24" rx="4" fill="#fb7185" />
+          <rect x="104" y="34" width="26" height="24" rx="4" fill="var(--teal)" />
+          <rect x="104" y="76" width="150" height="24" rx="4" fill="var(--teal)" />
+          <rect x="104" y="118" width="337" height="24" rx="4" fill="var(--violet)" />
+          <rect x="104" y="160" width="381" height="24" rx="4" fill="var(--violet)" />
+          <rect x="104" y="202" width="461" height="24" rx="4" fill="var(--amber)" />
+          <rect x="104" y="244" width="524" height="24" rx="4" fill="var(--rose)" />
 
           <!-- rung names (left) -->
           <g
             font-family="Inter"
             font-size="11.5"
             font-weight="700"
-            fill="#eceef6"
+            fill="var(--ink)"
             text-anchor="end"
           >
             <text x="98" y="50" data-pt="L1 (cache)" data-en="L1 (cache)">
@@ -190,7 +191,7 @@ const assets = [
           </g>
 
           <!-- values (right of bars) -->
-          <g font-family="JetBrains Mono" font-size="10.5" fill="#eceef6">
+          <g font-family="JetBrains Mono" font-size="10.5" fill="var(--ink)">
             <text x="136" y="50" data-pt="~1 ns" data-en="~1 ns">~1 ns</text>
             <text x="260" y="92" data-pt="~100 ns" data-en="~100 ns">
               ~100 ns
@@ -220,13 +221,13 @@ const assets = [
             y1="284"
             x2="690"
             y2="284"
-            stroke="#3a3f55"
+            stroke="var(--line-strong)"
             stroke-width="1.5"
           />
           <g
             font-family="Inter"
             font-size="10"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             text-anchor="middle"
           >
             <text x="130" y="300" data-pt="1 ns" data-en="1 ns">1 ns</text>
@@ -243,7 +244,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="cada grade ≈ ×10 — de L1 a WAN são ~8 décadas (10⁸×)"
             data-en="each gridline ≈ ×10 — L1 to WAN span ~8 decades (10⁸×)"
           >
@@ -263,6 +264,12 @@ const assets = [
         ><span data-lang="en">the canonical table from L1 to network.</span>
       </p>
 
+
+      <blockquote class="keyphrase" data-id="sd-l3-ladder">
+        <span data-lang="pt">Cada degrau da escada de latência é ~10× mais lento: decore a <mark>ordem de grandeza</mark>, não os dígitos.</span>
+        <span data-lang="en">Each rung of the latency ladder is ~10× slower: memorize the <mark>order of magnitude</mark>, not the digits.</span>
+      </blockquote>
+
       <!-- ============ 2. THE METHOD ============ -->
       <h2 class="section">
         <span class="num">2</span
@@ -279,7 +286,7 @@ const assets = [
         >
       </p>
       <div class="grid cols-2" style="margin-top: 14px">
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
             <span data-lang="pt">1 · Assuma</span
             ><span data-lang="en">1 · Assume</span>
@@ -294,7 +301,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #8b6ff7">
+        <div class="card" style="border-left: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt">2 · Arredonde</span
             ><span data-lang="en">2 · Round</span>
@@ -307,7 +314,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #8b6ff7">
+        <div class="card" style="border-left: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt">3 · Por segundo</span
             ><span data-lang="en">3 · Per second</span>
@@ -322,7 +329,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
             <span data-lang="pt">4 · Multiplique</span
             ><span data-lang="en">4 · Multiply</span>
@@ -339,6 +346,12 @@ const assets = [
         </div>
       </div>
 
+
+      <blockquote class="keyphrase" data-id="sd-l3-day">
+        <span data-lang="pt">Um dia tem ~<mark>10⁵</mark> segundos; dimensione para o pico, não para a média.</span>
+        <span data-lang="en">A day has ~<mark>10⁵</mark> seconds; size for the peak, not the average.</span>
+      </blockquote>
+
       <!-- ============ 3. WORKED EXAMPLE ============ -->
       <h2 class="section">
         <span class="num">3</span
@@ -354,6 +367,8 @@ const assets = [
           before you touch any technology.</span
         >
       </p>
+
+      <div id="story"></div>
 
       <pre
         class="block"
@@ -390,7 +405,7 @@ const assets = [
         >
       </p>
       <div class="grid cols-2" style="margin-top: 14px">
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
             <span data-lang="pt">leitura/escrita → cache</span
             ><span data-lang="en">read/write → cache</span>
@@ -405,7 +420,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fbbf24">
+        <div class="card" style="border-left: 4px solid var(--amber)">
           <h4>
             <span data-lang="pt"
               >crescimento = escrita × payload × retenção</span
@@ -436,11 +451,17 @@ const assets = [
         </p>
       </div>
 
+
+      <blockquote class="keyphrase" data-id="sd-l3-number">
+        <span data-lang="pt">Converta usuários em <mark>QPS</mark> e banda antes de falar em tecnologia.</span>
+        <span data-lang="en">Convert users into <mark>QPS</mark> and bandwidth before naming a technology.</span>
+      </blockquote>
+
       <!-- ============ 5. QUIZ ============ -->
       <h2 class="section">
         <span class="num">★</span
-        ><span data-lang="pt">🧠 Calculadora: back-of-envelope</span
-        ><span data-lang="en">🧠 Calculator: back-of-envelope</span>
+        ><span data-lang="pt"><i class="ph ph-brain"></i> Calculadora: back-of-envelope</span
+        ><span data-lang="en"><i class="ph ph-brain"></i> Calculator: back-of-envelope</span>
       </h2>
       <div class="ex calc" id="ex-boe">
         <div class="calc-grid">
@@ -542,150 +563,67 @@ const assets = [
         ><span data-lang="en">Check the mental model</span>
       </h2>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Leitura SSD (~100 µs) é, na ordem de grandeza, quanto mais
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Teste rápido</span><span data-lang="en">Quick check</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: 100 µs ÷ 100 ns = 1000× — três décadas. Não: 100 µs vs 100 ns são ×1000, não ×10." data-explain-en="Exact: 100 µs ÷ 100 ns = 1000× — three decades. No: 100 µs vs 100 ns is ×1000, not ×10.">
+          <div class="ex-stem"><span data-lang="pt"
+            >Leitura SSD (~100 µs) é, na ordem de grandeza, quanto mais
             lenta que a memória (~100 ns)?</span
           ><span data-lang="en"
-            >Q1. SSD read (~100 µs) is roughly how much slower than main memory
+            >SSD read (~100 µs) is roughly how much slower than main memory
             (~100 ns)?</span
-          >
+          ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">~10× mais lenta</span
+            ><span data-lang="en">~10× slower</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">~1000× mais lenta</span
+            ><span data-lang="en">~1000× slower</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">~igual (1×)</span
+            ><span data-lang="en">~equal (1×)</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">~1 000 000× mais lenta</span
+            ><span data-lang="en">~1,000,000× slower</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: 100 µs ÷ 100 ns = 1000× — três décadas."
-            data-fb-en="Exact: 100 µs ÷ 100 ns = 1000× — three decades."
-          >
-            <span data-lang="pt">~1000× mais lenta</span
-            ><span data-lang="en">~1000× slower</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: 100 µs vs 100 ns são ×1000, não ×10."
-            data-fb-en="No: 100 µs vs 100 ns is ×1000, not ×10."
-          >
-            <span data-lang="pt">~10× mais lenta</span
-            ><span data-lang="en">~10× slower</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: µs é 1000× maior que ns — ordens de grandeza."
-            data-fb-en="No: µs is 1000× larger than ns — orders of magnitude."
-          >
-            <span data-lang="pt">~igual (1×)</span
-            ><span data-lang="en">~equal (1×)</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: isso seriam seis décadas; aqui são três."
-            data-fb-en="No: that's six decades; here it's three."
-          >
-            <span data-lang="pt">~1 000 000× mais lenta</span
-            ><span data-lang="en">~1,000,000× slower</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. Um serviço faz 86 400 req/dia; por segundo isso é ~:</span
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: 86 400 ÷ ~10⁵ s ≈ 1/s. Não: 86 400/dia ÷ 10⁵ s ≈ 1/s, não 1000/s." data-explain-en="Exact: 86,400 ÷ ~10⁵ s ≈ 1/s. No: 86,400/day ÷ 10⁵ s ≈ 1/s, not 1000/s.">
+          <div class="ex-stem"><span data-lang="pt"
+            >Um serviço faz 86 400 req/dia; por segundo isso é ~:</span
           ><span data-lang="en"
-            >Q2. A service does 86,400 req/day; per second that's ~:</span
-          >
+            >A service does 86,400 req/day; per second that's ~:</span
+          ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">~1000/s</span
+            ><span data-lang="en">~1000/s</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">~86 400/s</span
+            ><span data-lang="en">~86,400/s</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">~60/s</span><span data-lang="en">~60/s</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">~1/s</span><span data-lang="en">~1/s</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: 86 400 ÷ ~10⁵ s ≈ 1/s."
-            data-fb-en="Exact: 86,400 ÷ ~10⁵ s ≈ 1/s."
-          >
-            <span data-lang="pt">~1/s</span><span data-lang="en">~1/s</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: 86 400/dia ÷ 10⁵ s ≈ 1/s, não 1000/s."
-            data-fb-en="No: 86,400/day ÷ 10⁵ s ≈ 1/s, not 1000/s."
-          >
-            <span data-lang="pt">~1000/s</span
-            ><span data-lang="en">~1000/s</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: isso é o dia inteiro num único segundo."
-            data-fb-en="No: that's the whole day in one second."
-          >
-            <span data-lang="pt">~86 400/s</span
-            ><span data-lang="en">~86,400/s</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: 60/s ≈ 5,2M/dia, não 86 400."
-            data-fb-en="No: 60/s ≈ 5.2M/day, not 86,400."
-          >
-            <span data-lang="pt">~60/s</span><span data-lang="en">~60/s</span>
-          </button>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: arredondado basta para escolher os blocos. Não: precisão ao byte é falsa sem dados reais." data-explain-en="Exact: rounded is enough to pick the blocks. No: exact-to-the-byte is false without real data.">
+          <div class="ex-stem"><span data-lang="pt"
+            >Estimativas de back-of-envelope devem ser:</span
+          ><span data-lang="en">Back-of-envelope estimates should be:</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">ordem de grandeza</span
+            ><span data-lang="en">order of magnitude</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">exato ao byte</span
+            ><span data-lang="en">exact to the byte</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">por simulação</span
+            ><span data-lang="en">by simulation</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">pulando tudo</span
+            ><span data-lang="en">skipping it all</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
       </div>
 
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. Estimativas de back-of-envelope devem ser:</span
-          ><span data-lang="en">Q3. Back-of-envelope estimates should be:</span>
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: arredondado basta para escolher os blocos."
-            data-fb-en="Exact: rounded is enough to pick the blocks."
-          >
-            <span data-lang="pt">ordem de grandeza</span
-            ><span data-lang="en">order of magnitude</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: precisão ao byte é falsa sem dados reais."
-            data-fb-en="No: exact-to-the-byte is false without real data."
-          >
-            <span data-lang="pt">exato ao byte</span
-            ><span data-lang="en">exact to the byte</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: simulação vem depois do envelope, não no lugar dele."
-            data-fb-en="No: simulation comes after the envelope, not instead."
-          >
-            <span data-lang="pt">por simulação</span
-            ><span data-lang="en">by simulation</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não: sem estimativa você escolhe os blocos às cegas."
-            data-fb-en="No: without estimates you pick blocks blind."
-          >
-            <span data-lang="pt">pulando tudo</span
-            ><span data-lang="en">skipping it all</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: quais são os quatro passos do back-of-envelope, na ordem?</span><span data-lang="en">Recall: what are the four back-of-envelope steps, in order?</span></summary>
+        <p><span data-lang="pt">1 · Assuma (usuários, payload, leitura/escrita, retenção) · 2 · Arredonde (potências de 10) · 3 · Por segundo (÷ 10⁵ s, pico 2–10×) · 4 · Multiplique (payload × QPS = banda; taxa × payload × retenção = armazenamento).</span><span data-lang="en">1 · Assume (users, payload, read/write, retention) · 2 · Round (powers of 10) · 3 · Per second (÷ 10⁵ s, peak 2–10×) · 4 · Multiply (payload × QPS = bandwidth; rate × payload × retention = storage).</span></p>
+      </details>
 
       <!-- ============ 6. SOURCE ============ -->
       <h2 class="section">
@@ -726,7 +664,7 @@ const assets = [
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte ao seu professor.</span
             ><span data-lang="en">Ask your teacher.</span></strong
@@ -746,81 +684,62 @@ const assets = [
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <a href="./0004-state-and-boundaries.html"
-              ><span data-lang="pt">Estado e limites</span
-              ><span data-lang="en">State &amp; boundaries</span></a
-            >
-          </div>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a> · revisar <a href="0001-the-design-loop.html">Lição 1 · O loop</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a> · review <a href="0001-the-design-loop.html">Lesson 1 · The loop</a>.</span>
         </div>
-        <div style="flex: 0 1 240px">
-          <div class="lbl">
-            <span data-lang="pt">Revisar</span
-            ><span data-lang="en">Review</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="./0001-the-design-loop.html"
-              ><span data-lang="pt">Lição 1 · O loop</span
-              ><span data-lang="en">Lesson 1 · The loop</span></a
-            >
-            ·
-            <a href="../RESOURCES.md"
-              ><span data-lang="pt">Recursos</span
-              ><span data-lang="en">Resources</span></a
-            >
-          </p>
+        <a class="next-card" href="0004-state-and-boundaries.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">Estado e fronteiras →</span><span data-lang="en">State and boundaries →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
         </div>
       </footer>
     </article>
 
+    
     <script>
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const fallback =
-          PiI18n.lang === "en" ? "Re-read this section." : "Releia esta seção.";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "day", label: { pt: "Msgs/dia", en: "Msgs/day" } },
+            { id: "rps", label: { pt: "Msgs/s", en: "Msgs/s" } },
+            { id: "peak", label: { pt: "Pico", en: "Peak" } },
+            { id: "st", label: { pt: "Armaz./ano", en: "Storage/yr" } },
+            { id: "bw", label: { pt: "Banda", en: "Bandwidth" } },
+          ],
+          nodes: {
+            users: { kind: "person", at: [-6, 0], color: "violet", label: { pt: "50M usuários", en: "50M users" } },
+            api: { kind: "server", at: [-1.5, 0], color: "teal", label: { pt: "serviço de chat", en: "chat service" } },
+            db: { kind: "vault", at: [3, -2.5], color: "amber", label: { pt: "armazenamento", en: "storage" } },
+            pipe: { kind: "bars", at: [3, 2.8], color: "teal", label: { pt: "carga", en: "load" } },
+          },
+          steps: [
+            { name: { pt: "Assuma", en: "Assume" }, lit: ["users"],
+              title: { pt: "1 · Declare as premissas", en: "1 · State the assumptions" },
+              body: { pt: "50M usuários · 40 msgs/usuário/dia · 100 B/msg · reter 1 ano. **Em voz alta**, antes de qualquer tecnologia.", en: "50M users · 40 msgs/user/day · 100 B/msg · retain 1 year. **Out loud**, before any technology." } },
+            { name: { pt: "Por dia", en: "Per day" }, lit: ["users", "api"], flows: [{ path: ["users", "api"], color: "violet" }], chips: { day: "2 B" },
+              title: { pt: "2 · Total diário", en: "2 · Daily total" },
+              body: { pt: "50M × 40 = **2 bilhões** de mensagens por dia.", en: "50M × 40 = **2 billion** messages a day." } },
+            { name: { pt: "Por segundo", en: "Per second" }, lit: ["api", "pipe"], flows: [{ path: ["users", "api"], color: "violet" }], chips: { rps: "20k/s", peak: "60k/s" }, bars: { pipe: [1, 3] },
+              title: { pt: "3 · Divida por 10⁵ s", en: "3 · Divide by 10⁵ s" },
+              body: { pt: "2B ÷ 10⁵ ≈ **20k/s** em média. Pico ×3 ≈ 60k/s: **dimensione para o pico**.", en: "2B ÷ 10⁵ ≈ **20k/s** on average. Peak ×3 ≈ 60k/s: **size for the peak**." } },
+            { name: { pt: "Armazenar", en: "Store" }, lit: ["api", "db"], flows: [{ path: ["api", "db"], color: "amber" }], chips: { st: "73 TB" },
+              title: { pt: "4 · Escrita × payload × retenção", en: "4 · Writes × payload × retention" },
+              body: { pt: "2B × 100 B × 365 ≈ **73 TB** por ano. A retenção decide o banco, então defina-a antes.", en: "2B × 100 B × 365 ≈ **73 TB** a year. Retention decides the store, so set it first." } },
+            { name: { pt: "Banda", en: "Bandwidth" }, lit: ["users", "api"], flows: [{ path: ["users", "api", "db"], color: "teal" }], chips: { bw: "2 MB/s" },
+              title: { pt: "5 · Payload × QPS", en: "5 · Payload × QPS" },
+              body: { pt: "20k/s × 100 B ≈ **2 MB/s**. Banda pequena; o peso está no armazenamento.", en: "20k/s × 100 B ≈ **2 MB/s**. Small bandwidth; the weight is in storage." } },
+            { name: { pt: "Decidir", en: "Decide" }, lit: [], flows: [{ path: ["users", "api", "db"], color: "violet" }],
+              title: { pt: "Os números escolhem os blocos", en: "The numbers pick the blocks" },
+              body: { pt: "Com QPS de pico, armazenamento e banda na mão, você decide se precisa de **cache, shard ou nada disso**, antes de citar uma tecnologia.", en: "With peak QPS, storage and bandwidth in hand, you decide whether you need **a cache, a shard, or none of it**, before naming a technology." },
+              key: { pt: "Quem fala número primeiro, ganha a entrevista.", en: "Whoever speaks a number first wins the interview." } },
+          ],
         });
       });
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
     </script>
   </Fragment>
 </Lesson>

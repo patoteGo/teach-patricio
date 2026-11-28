@@ -1,190 +1,246 @@
+/* =========================================================================
+   Course sidebar (design-system component). Styles in course.css.
+   Per-topic config: COURSE_TITLE, COURSE_ICON and pages[] below; the rest is shared.
+   - Collapsible: 280px panel <-> 72px icon rail (remembered), drawer < 1024px
+   - Phosphor icon per lesson + progress ring from reading-ui's section checks
+   - "On this page" outline with scrollspy for the current lesson
+   - Light/dark toggle (hub-theme; the head script applies it before paint)
+   - Exposes window.COURSE = { pages } for course.js (hero meta, glossary)
+   ========================================================================= */
 (() => {
-	const lessons = [
-		{
-			file: "0001-sql-foundations.html",
-			n: "01",
-			pt: "Fundamentos de SQL",
-			en: "SQL foundations",
-		},
-		{
-			file: "0002-oauth-flow.html",
-			n: "02",
-			pt: "Fluxo OAuth",
-			en: "OAuth flow",
-		},
-		{
-			file: "0003-sql-sandbox.html",
-			n: "03",
-			pt: "Sandbox SQL",
-			en: "SQL sandbox",
-		},
-		{
-			file: "0004-relational-keys.html",
-			n: "04",
-			pt: "Chaves PK/FK",
-			en: "PK/FK keys",
-		},
-		{
-			file: "0005-estimation.html",
-			n: "05",
-			pt: "Estimativa (DAU/QPS)",
-			en: "Estimation (DAU/QPS)",
-		},
-		{
-			file: "0006-cache-hit-rate.html",
-			n: "06",
-			pt: "Cache e taxa de hit",
-			en: "Cache hit rate",
-		},
-		{
-			file: "0007-aws-sqs.html",
-			n: "07",
-			pt: "AWS SQS",
-			en: "AWS SQS",
-			group: "aws",
-		},
-		{
-			file: "0008-aws-s3.html",
-			n: "08",
-			pt: "AWS S3",
-			en: "AWS S3",
-			group: "aws",
-		},
-		{
-			file: "0009-apache-kafka.html",
-			n: "09",
-			pt: "Apache Kafka",
-			en: "Apache Kafka",
-		},
-		{
-			file: "0010-redis.html",
-			n: "10",
-			pt: "Redis",
-			en: "Redis",
-		},
-		{
-			file: "0011-postgres-vs-mysql.html",
-			n: "11",
-			pt: "Postgres vs MySQL",
-			en: "Postgres vs MySQL",
-		},
-		{
-			file: "0012-load-balancer.html",
-			n: "12",
-			pt: "Load balancer",
-			en: "Load balancer",
-		},
-		{
-			file: "0013-aws-lambda.html",
-			n: "13",
-			pt: "AWS Lambda",
-			en: "AWS Lambda",
-		},
+	const COURSE_TITLE = "Software concepts";
+	const COURSE_ICON = "cpu"; // Phosphor name
+	const pages = [
+		{ file: "0001-sql-foundations.html", icon: "database", pt: "Fundamentos de SQL", en: "SQL foundations" },
+		{ file: "0002-oauth-flow.html", icon: "key", pt: "Fluxo OAuth", en: "OAuth flow" },
+		{ file: "0003-sql-sandbox.html", icon: "terminal-window", pt: "Sandbox SQL", en: "SQL sandbox" },
+		{ file: "0004-relational-keys.html", icon: "link", pt: "Chaves PK/FK", en: "PK/FK keys" },
+		{ file: "0005-estimation.html", icon: "calculator", pt: "Estimativa (DAU/QPS)", en: "Estimation (DAU/QPS)" },
+		{ file: "0006-cache-hit-rate.html", icon: "lightning", pt: "Cache e taxa de hit", en: "Cache hit rate" },
+		{ file: "0007-aws-sqs.html", icon: "queue", pt: "AWS SQS", en: "AWS SQS" },
+		{ file: "0008-aws-s3.html", icon: "archive-box", pt: "AWS S3", en: "AWS S3" },
+		{ file: "0009-apache-kafka.html", icon: "scroll", pt: "Apache Kafka", en: "Apache Kafka" },
+		{ file: "0010-redis.html", icon: "memory", pt: "Redis", en: "Redis" },
+		{ file: "0011-postgres-vs-mysql.html", icon: "scales", pt: "Postgres vs MySQL", en: "Postgres vs MySQL" },
+		{ file: "0012-load-balancer.html", icon: "arrows-split", pt: "Load balancer", en: "Load balancer" },
+		{ file: "0013-aws-lambda.html", icon: "function", pt: "AWS Lambda", en: "AWS Lambda" },
 	];
-	const groups = {
-		aws: { pt: "AWS", en: "AWS" },
-	};
+	window.COURSE = { pages, title: COURSE_TITLE };
+
 	const path = location.pathname.replace(/\\/g, "/");
 	const here = path.split("/").pop();
 	const inReference = path.includes("/reference/");
-	const language = () => window.PiI18n?.lang || "pt";
-	const text = (pt, en) => (language() === "en" ? en : pt);
+	const lessonsBase = inReference ? "../lessons/" : "";
+	const refBase = inReference ? "" : "../reference/";
+	const en = () => window.PiI18n?.lang === "en";
+	const t = (pt, e) => (en() ? e : pt);
+	const read = (k, d) => {
+		try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; }
+	};
+	const write = (k, v) => {
+		try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+	};
+	const el = (tag, cls, text) => {
+		const n = document.createElement(tag);
+		if (cls) n.className = cls;
+		if (text != null) n.textContent = text;
+		return n;
+	};
+	const icon = (name) => el("i", "ph ph-" + name);
 
-	const style = document.createElement("style");
-	style.textContent = `
-	.sc-nav{position:fixed;inset:0 auto 0 0;width:250px;z-index:200;display:flex;flex-direction:column;overflow-y:auto;background:var(--paper-2);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .2s ease}.sc-nav.open{transform:none}.sc-head{padding:22px 18px 14px;border-bottom:1px solid var(--line)}.sc-title{display:block;font:700 1.05rem "Space Grotesk";color:var(--ink)}.sc-sub,.sc-section{display:block;margin-top:5px;font:700 .62rem "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}.sc-section{padding:16px 18px 5px;color:var(--ink-soft)}.sc-link{display:flex;gap:10px;align-items:center;min-height:46px;padding:10px 18px;border-left:3px solid transparent;color:var(--ink-soft);text-decoration:none}.sc-link:hover{color:var(--ink);background:rgba(255,255,255,.04)}.sc-link.active{border-left-color:var(--violet);background:var(--violet-50);color:var(--violet);font-weight:700}.sc-num{min-width:22px;font:700 .68rem "JetBrains Mono"}.sc-group{display:block;padding:12px 18px 2px;font:700 .58rem "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}.sc-foot{margin-top:auto;padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:9px}.sc-foot a{color:var(--ink-soft);text-decoration:none}.sc-toggle,.sc-close{position:fixed;z-index:202;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);color:var(--ink);cursor:pointer;font-size:1.15rem}.sc-toggle{top:16px;left:16px}.sc-close{position:absolute;top:10px;right:10px;border:0;background:transparent}.sc-backdrop{position:fixed;inset:0;z-index:199;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}.sc-backdrop.show{opacity:1;pointer-events:auto}@media(min-width:1024px){body.sc-has-nav{padding-left:250px}.sc-nav{transform:none}.sc-toggle,.sc-close,.sc-backdrop{display:none}}@media(max-width:1023px){body.sc-has-nav .hero .eyebrow{padding-left:52px}}`;
-	document.head.append(style);
+	// remember this lesson's section count so other pages can draw its ring
+	const sections = [...document.querySelectorAll("article.lesson h2.section")];
+	// keyed by path: every topic has its own 0001-*.html
+	if (sections.length && pages.some((p) => p.file === here)) write("hub-sections:" + location.pathname, sections.length);
+	const pathOf = (href) => new URL(href, location.href).pathname;
+	const progress = (file) => {
+		const total = read("hub-sections:" + pathOf(lessonsBase + file), 0);
+		const state = read("pi-study:" + pathOf(lessonsBase + file), {});
+		const done = Object.values(state).filter(Boolean).length;
+		return { done, total, pct: total ? Math.min(1, done / total) : 0 };
+	};
 
-	const nav = document.createElement("nav");
-	nav.className = "sc-nav";
-	nav.setAttribute("aria-label", "Software concepts");
-	const head = document.createElement("div");
-	head.className = "sc-head";
-	const title = document.createElement("strong");
-	title.className = "sc-title";
-	const sub = document.createElement("span");
-	sub.className = "sc-sub";
-	head.append(title, sub);
-	nav.append(head);
-	const section = document.createElement("span");
-	section.className = "sc-section";
-	nav.append(section);
-	const labels = [];
-	const groupEls = [];
-	lessons.forEach((lesson, i) => {
-		if (lesson.group && lessons[i - 1]?.group !== lesson.group) {
-			const group = document.createElement("span");
-			group.className = "sc-group";
-			nav.append(group);
-			groupEls.push({ el: group, id: lesson.group });
+	/* ---------- build ---------- */
+	const nav = el("aside", "cn");
+	nav.setAttribute("aria-label", COURSE_TITLE);
+	const head = el("div", "cn-head");
+	const logo = el("div", "cn-logo");
+	logo.append(icon(COURSE_ICON));
+	const title = el("div", "cn-title");
+	const titleMain = el("strong", null, COURSE_TITLE);
+	const titleSub = el("small");
+	title.append(titleMain, titleSub);
+	head.append(logo, title);
+
+	const scroll = el("div", "cn-scroll");
+	const secLessons = el("span", "cn-sec");
+	scroll.append(secLessons);
+	const NS = "http://www.w3.org/2000/svg";
+	const C = 2 * Math.PI * 14;
+	const links = pages.map((p, i) => {
+		const a = el("a", "cn-link");
+		a.href = lessonsBase + p.file;
+		if (here === p.file) a.classList.add("active");
+		const ico = el("span", "cn-ico");
+		const ring = document.createElementNS(NS, "svg");
+		ring.setAttribute("class", "cn-ring");
+		ring.setAttribute("viewBox", "0 0 32 32");
+		const bg = document.createElementNS(NS, "circle");
+		const fg = document.createElementNS(NS, "circle");
+		[bg, fg].forEach((c, k) => {
+			c.setAttribute("cx", 16);
+			c.setAttribute("cy", 16);
+			c.setAttribute("r", 14);
+			c.setAttribute("class", k ? "fg" : "bg");
+		});
+		fg.style.strokeDasharray = C;
+		ring.append(bg, fg);
+		ico.append(ring, icon(p.icon));
+		const txt = el("span", "cn-text");
+		const name = el("b");
+		const sub = el("small");
+		txt.append(name, sub);
+		a.append(ico, txt);
+		scroll.append(a);
+		let toc = null;
+		if (here === p.file && sections.length) {
+			toc = el("nav", "cn-toc");
+			sections.forEach((h, k) => {
+				if (!h.id) h.id = "s" + (k + 1);
+				const l = el("a");
+				l.href = "#" + h.id;
+				toc.append(l);
+			});
+			scroll.append(toc);
 		}
-		const link = document.createElement("a");
-		link.className = "sc-link";
-		link.href = (inReference ? "../lessons/" : "") + lesson.file;
-		if (here === lesson.file) link.classList.add("active");
-		const number = document.createElement("span");
-		number.className = "sc-num";
-		number.textContent = lesson.n;
-		const label = document.createElement("span");
-		link.append(number, label);
-		nav.append(link);
-		labels.push({ label, lesson });
+		return { a, p, i, fg, name, sub, toc };
 	});
-	const ref = document.createElement("a");
-	ref.className = "sc-link";
-	ref.href = inReference
-		? "software-concepts-cheatsheet.html"
-		: "../reference/software-concepts-cheatsheet.html";
-	if (here === "software-concepts-cheatsheet.html") ref.classList.add("active");
-	const refLabel = document.createElement("span");
-	ref.append(refLabel);
-	nav.append(ref);
-	const foot = document.createElement("div");
-	foot.className = "sc-foot";
-	const hub = document.createElement("a");
-	hub.href = "../../../index.html";
-	const sql = document.createElement("a");
-	sql.href = inReference
-		? "../lessons/0003-sql-sandbox.html"
-		: "0003-sql-sandbox.html";
-	foot.append(hub, sql);
-	nav.append(foot);
-	const close = document.createElement("button");
-	close.className = "sc-close";
-	close.type = "button";
-	close.textContent = "×";
-	nav.append(close);
-	const toggle = document.createElement("button");
-	toggle.className = "sc-toggle";
-	toggle.type = "button";
-	toggle.textContent = "☰";
-	const backdrop = document.createElement("div");
-	backdrop.className = "sc-backdrop";
-	document.body.append(nav, toggle, backdrop);
-	document.body.classList.add("sc-has-nav");
+	const secRef = el("span", "cn-sec");
+	scroll.append(secRef);
+	const gl = el("a", "cn-link");
+	gl.href = refBase + "glossary.html";
+	if (here === "glossary.html") gl.classList.add("active");
+	const glIco = el("span", "cn-ico");
+	glIco.append(icon("book-open-text"));
+	const glTxt = el("span", "cn-text");
+	const glName = el("b");
+	const glSub = el("small");
+	glTxt.append(glName, glSub);
+	gl.append(glIco, glTxt);
+	scroll.append(gl);
+
+	const foot = el("div", "cn-foot");
+	const home = el("a", "cn-btn");
+	home.href = "../../../index.html";
+	home.append(icon("house"));
+	const theme = el("button", "cn-btn cn-theme");
+	theme.type = "button";
+	const collapse = el("button", "cn-btn cn-collapse");
+	collapse.type = "button";
+	collapse.append(icon("caret-double-left"));
+	foot.append(home, theme, collapse);
+	nav.append(head, scroll, foot);
+
+	const burger = el("button", "cn-burger");
+	burger.type = "button";
+	burger.append(icon("list"));
+	const backdrop = el("div", "cn-backdrop");
+	const tip = el("div", "cn-tip");
+	document.body.append(nav, burger, backdrop, tip);
+	document.body.classList.add("cn-has-nav");
+	if (read("hub-nav-collapsed", false)) document.body.classList.add("cn-collapsed");
+
+	/* ---------- behavior ---------- */
+	collapse.addEventListener("click", () => {
+		const on = !document.body.classList.contains("cn-collapsed");
+		document.body.classList.toggle("cn-collapsed", on);
+		write("hub-nav-collapsed", on);
+		dispatchEvent(new Event("resize")); // let canvases re-fit
+	});
 	const setOpen = (open) => {
 		nav.classList.toggle("open", open);
 		backdrop.classList.toggle("show", open);
 	};
-	toggle.addEventListener("click", () => setOpen(true));
-	close.addEventListener("click", () => setOpen(false));
+	burger.addEventListener("click", () => setOpen(true));
 	backdrop.addEventListener("click", () => setOpen(false));
-	const render = () => {
-		title.textContent = text("Conceitos de Software", "Software Concepts");
-		sub.textContent = text("Curso", "Course");
-		section.textContent = text("Lições", "Lessons");
-		labels.forEach(({ label, lesson }) => {
-			label.textContent = text(lesson.pt, lesson.en);
+
+	// tooltips in rail mode
+	const isLight = () => document.documentElement.dataset.theme === "light";
+	theme.addEventListener("click", () => {
+		const next = isLight() ? "dark" : "light";
+		document.documentElement.dataset.theme = next;
+		try { localStorage.setItem("hub-theme", next); } catch {}
+		dispatchEvent(new Event("themechange")); // 3D stages rebuild their palette
+		render();
+	});
+
+	[...links.map((l) => l.a), gl, home, theme, collapse].forEach((a) => {
+		a.addEventListener("mouseenter", () => {
+			if (!document.body.classList.contains("cn-collapsed") && ![home, theme, collapse].includes(a)) return;
+			tip.textContent = a.dataset.tip || "";
+			const r = a.getBoundingClientRect();
+			tip.style.left = r.right + 10 + "px";
+			tip.style.top = r.top + r.height / 2 - 14 + "px";
+			tip.classList.add("show");
 		});
-		groupEls.forEach(({ el, id }) => {
-			el.textContent = text(groups[id].pt, groups[id].en);
+		a.addEventListener("mouseleave", () => tip.classList.remove("show"));
+	});
+
+	// scrollspy for "On this page"
+	const cur = links.find((l) => l.toc);
+	if (cur) {
+		const tocLinks = [...cur.toc.children];
+		const spy = () => {
+			let on = 0;
+			sections.forEach((h, k) => {
+				if (h.getBoundingClientRect().top < innerHeight * 0.35) on = k;
+			});
+			tocLinks.forEach((l, k) => l.classList.toggle("on", k === on));
+		};
+		addEventListener("scroll", spy, { passive: true });
+		spy();
+		tocLinks.forEach((l) => l.addEventListener("click", () => setOpen(false)));
+	}
+
+	function render() {
+		titleSub.textContent = t(`Curso · ${pages.length} lições`, `Course · ${pages.length} lessons`);
+		secLessons.textContent = t("Lições", "Lessons");
+		secRef.textContent = t("Referência", "Reference");
+		links.forEach(({ a, p, i, fg, name, sub, toc }) => {
+			const pr = progress(p.file);
+			fg.style.strokeDashoffset = C * (1 - pr.pct);
+			name.textContent = t(p.pt, p.en);
+			sub.textContent = pr.total
+				? `${String(i + 1).padStart(2, "0")} · ${pr.done}/${pr.total} ${t("seções", "sections")}`
+				: `${String(i + 1).padStart(2, "0")} · ${t("não iniciada", "not started")}`;
+			a.dataset.tip = `${i + 1}. ${t(p.pt, p.en)}`;
+			if (toc) {
+				const state = read("pi-study:" + location.pathname, {});
+				[...toc.children].forEach((l, k) => {
+					// heading text without its number badge, check button, or the other language
+					const h = sections[k].cloneNode(true);
+					h.querySelectorAll(`.num, .section-check, [data-lang="${en() ? "pt" : "en"}"]`).forEach((x) => x.remove());
+					l.textContent = h.textContent.replace(/\s+/g, " ").trim();
+					l.classList.toggle("done", !!state[k]);
+				});
+			}
 		});
-		refLabel.textContent = text("📖 Folha rápida", "📖 Cheat sheet");
-		hub.textContent = text("⬡ Hub · todos os tópicos", "⬡ Hub · all topics");
-		sql.textContent = text("⌨ Praticar SQL", "⌨ Practice SQL");
-		toggle.setAttribute("aria-label", text("Abrir lições", "Open lessons"));
-		close.setAttribute("aria-label", text("Fechar lições", "Close lessons"));
-	};
+		glName.textContent = t("Glossário", "Glossary");
+		const terms = (window.GLOSSARY || []).length; // glossary-data.js loads after nav.js: re-rendered on DOMContentLoaded
+		glSub.textContent = terms ? t(`${terms} termos`, `${terms} terms`) : "";
+		gl.dataset.tip = t("Glossário", "Glossary");
+		home.dataset.tip = t("Início · todos os tópicos", "Home · all topics");
+		home.setAttribute("aria-label", home.dataset.tip);
+		theme.replaceChildren(icon(isLight() ? "moon" : "sun"));
+		theme.dataset.tip = isLight() ? t("Modo escuro", "Dark mode") : t("Modo claro", "Light mode");
+		theme.setAttribute("aria-label", theme.dataset.tip);
+		collapse.dataset.tip = t("Recolher / expandir", "Collapse / expand");
+		collapse.setAttribute("aria-label", collapse.dataset.tip);
+		burger.setAttribute("aria-label", t("Abrir menu", "Open menu"));
+	}
 	render();
+	document.addEventListener("DOMContentLoaded", render);
 	window.PiI18n?.on(render);
+	// section checkboxes (reading-ui) update rings + outline
+	document.addEventListener("click", (e) => e.target.closest?.(".section-check") && setTimeout(render, 0));
 })();

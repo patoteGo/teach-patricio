@@ -1,21 +1,28 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0007-aws-sqs.html (URL unchanged: builds to 0007-aws-sqs.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 7 — course design system (see .claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "AWS SQS — a fila que desacopla";
 const titleEn = "AWS SQS — the queue that decouples";
 const titleFallback = "AWS SQS";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
 ];
 
 ---
@@ -23,7 +30,6 @@ const assets = [
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -31,8 +37,8 @@ const assets = [
     <article class="lesson">
       <header class="hero">
         <span class="eyebrow"
-          >⬡ <span data-lang="pt">Conceitos · AWS SQS</span
-          ><span data-lang="en">Concepts · AWS SQS</span></span
+          ><span data-lang="pt">⬡ Conceitos · AWS SQS · Lição 7</span
+          ><span data-lang="en">⬡ Concepts · AWS SQS · Lesson 7</span></span
         >
         <h1>
           <span data-lang="pt"
@@ -59,19 +65,11 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0006-cache-hit-rate.html"
-          ><span data-lang="pt">← Cache</span
-          ><span data-lang="en">← Cache</span></a
-        ><a href="0005-estimation.html"
-          ><span data-lang="pt">Estimativa</span
-          ><span data-lang="en">Estimation</span></a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha</span><span data-lang="en">Cheat</span></a
-        ><a href="0008-aws-s3.html"
-          ><span data-lang="pt">S3 →</span><span data-lang="en">S3 →</span></a
-        >
-      </nav>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: colocar uma fila entre o checkout e o serviço de e-mail deixa o envio do e-mail mais rápido?</span><span data-lang="en">Before reading: does putting a queue between checkout and the email service make sending the email faster?</span></summary>
+        <p><span data-lang="pt">Não. O e-mail sai no ritmo do consumidor, talvez até depois. O que a fila compra é que o checkout responde em ~10ms mesmo no pico e nada se perde se um worker cair.</span><span data-lang="en">No. The email goes out at the consumer's pace, maybe even later. What the queue buys is that checkout answers in ~10ms even at peak and nothing is lost if a worker crashes.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -117,11 +115,17 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l7-buffer">
+        <span data-lang="pt">Fila = <mark>amortecimento de pico</mark> + desacoplamento: o pico vira uma fila que esvazia aos poucos.</span>
+        <span data-lang="en">Queue = <mark>peak absorption</mark> + decoupling: the spike becomes a queue that drains slowly.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">O modelo mental (3 atores)</span
         ><span data-lang="en">The mental model (3 actors)</span>
       </h2>
+      <div id="story"></div>
       <div class="flow-board" data-flow>
         <div class="flow-row">
           <span class="step">1</span>
@@ -251,6 +255,10 @@ const assets = [
           >
         </p>
       </div>
+      <blockquote class="keyphrase" data-id="sc-l7-idempotent">
+        <span data-lang="pt">Entrega <mark>pelo menos uma vez</mark>: o consumidor tem que ser <mark>idempotente</mark>.</span>
+        <span data-lang="en"><mark>At-least-once</mark> delivery: the consumer must be <mark>idempotent</mark>.</span>
+      </blockquote>
       <p>
         <span data-lang="pt"
           >Regra prática: visibility timeout > tempo máximo de processamento
@@ -367,12 +375,12 @@ const assets = [
         ><span data-lang="en">The interview move (30 seconds)</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8">// checkout: registra e segue a vida (~10ms)</span>
+        <pre><code><span data-lang="pt"><span class="c">// checkout: registra e segue a vida (~10ms)</span>
 aws sqs send-message \
   --queue-url $ORDERS_QUEUE \
   --message-body '{"orderId": 42, "email": "ana@ex.com"}'
 
-<span style="color:#8b88b8">// worker: puxa até 10, processa 20s, apaga</span>
+<span class="c">// worker: puxa até 10, processa 20s, apaga</span>
 aws sqs receive-message \
   --queue-url $ORDERS_QUEUE \
   --max-number-of-messages 10 \
@@ -380,12 +388,12 @@ aws sqs receive-message \
 
 aws sqs delete-message \
   --queue-url $ORDERS_QUEUE \
-  --receipt-handle $HANDLE</span><span data-lang="en"><span style="color:#8b88b8">// checkout: record and move on (~10ms)</span>
+  --receipt-handle $HANDLE</span><span data-lang="en"><span class="c">// checkout: record and move on (~10ms)</span>
 aws sqs send-message \
   --queue-url $ORDERS_QUEUE \
   --message-body '{"orderId": 42, "email": "ana@ex.com"}'
 
-<span style="color:#8b88b8">// worker: pull up to 10, process 20s, delete</span>
+<span class="c">// worker: pull up to 10, process 20s, delete</span>
 aws sqs receive-message \
   --queue-url $ORDERS_QUEUE \
   --max-number-of-messages 10 \
@@ -413,105 +421,49 @@ aws sqs delete-message \
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >O worker recebeu a mensagem, travou no meio do processamento e
-            nunca chamou DeleteMessage. O que acontece?</span
-          ><span data-lang="en"
-            >The worker received the message, hung mid-processing, and never
-            called DeleteMessage. What happens?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="A mensagem não sai da fila no Receive — fica invisível. Só o Delete a remove."
-            data-fb-en="The message doesn't leave the queue on Receive — it goes invisible. Only Delete removes it."
-          >
-            <span data-lang="pt">A mensagem se perde</span
-            ><span data-lang="en">The message is lost</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: o visibility timeout expira, a mensagem volta a ficar visível e outro worker puxa. Por isso o processamento pode rodar duas vezes — consumidor idempotente."
-            data-fb-en="Exactly: the visibility timeout expires, the message becomes visible again, and another worker pulls it. That's why processing may run twice — idempotent consumer."
-          >
-            <span data-lang="pt"
-              >O visibility timeout expira e outro worker recebe a mesma
-              mensagem</span
-            ><span data-lang="en"
-              >The visibility timeout expires and another worker gets the same
-              message</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="SQS não sabe — e não julga — se o worker travou. Só marca tempo. É você quem apaga."
-            data-fb-en="SQS doesn't know — or judge — that the worker hung. It only counts time. You do the deleting."
-          >
-            <span data-lang="pt"
-              >O SQS detecta o travamento e reinicia o worker</span
-            ><span data-lang="en"
-              >SQS detects the hang and restarts the worker</span
-            >
-          </button>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">O que acontece com a mensagem? Uma carta por cenário.</span><span data-lang="en">What happens to the message? One card per scenario.</span></h3></div>
+        <div class="ex-item" data-correct="timeout"
+          data-explain-pt="No Receive a mensagem só fica invisível; o visibility timeout expira, ela volta a ficar visível e outro worker puxa. O SQS não detecta travamento, só conta tempo. Por isso o processamento pode rodar duas vezes." data-explain-en="On Receive the message only goes invisible; the visibility timeout expires, it becomes visible again, and another worker pulls it. SQS doesn't detect hangs, it only counts time. That's why processing may run twice.">
+          <div class="ex-stem"><span data-lang="pt">O worker recebeu a mensagem, travou no meio do processamento e nunca chamou DeleteMessage. O que acontece?</span><span data-lang="en">The worker received the message, hung mid-processing, and never called DeleteMessage. What happens?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="lost"><span data-lang="pt">A mensagem se perde</span><span data-lang="en">The message is lost</span></button>
+            <button class="ex-opt" data-pick="restart"><span data-lang="pt">O SQS reinicia o worker</span><span data-lang="en">SQS restarts the worker</span></button>
+            <button class="ex-opt" data-pick="timeout"><span data-lang="pt">Volta após o timeout, outro worker pega</span><span data-lang="en">Returns after the timeout, another worker takes it</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
-
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Sua fila Standard duplicou uma entrega e o cliente recebeu dois
-            e-mails. Culpa do SQS?</span
-          ><span data-lang="en"
-            >Your Standard queue duplicated a delivery and the customer got two
-            emails. SQS's fault?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Escolher FIFO não elimina a raiz: seu consumidor precisa ser idempotente de qualquer forma (rede também repete)."
-            data-fb-en="Switching to FIFO doesn't fix the root: your consumer needs to be idempotent anyway (networks repeat too)."
-          >
-            <span data-lang="pt">Sim — deveria ter usado FIFO</span
-            ><span data-lang="en">Yes — should have used FIFO</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: Standard promete “pelo menos uma vez”, e isso é documentado. O contrato do consumidor é tratar duplicata como normal (chave de idempotência: orderId no banco antes de agir)."
-            data-fb-en="Correct: Standard promises “at least once,” and that's documented. The consumer's contract is to treat duplicates as normal (idempotency key: check orderId in the DB before acting)."
-          >
-            <span data-lang="pt"
-              >Não — duplicata é esperado; consumidor tem que ser
-              idempotente</span
-            ><span data-lang="en"
-              >No — duplicates are expected; the consumer must be
-              idempotent</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="visibility timeout maior reduz duplicatas, mas não garante zero. Idempotência é a única defesa completa."
-            data-fb-en="A longer visibility timeout reduces duplicates, but guarantees nothing. Idempotency is the only complete defense."
-          >
-            <span data-lang="pt"
-              >Sim — configurei o visibility timeout errado</span
-            ><span data-lang="en"
-              >Yes — I configured the visibility timeout wrong</span
-            >
-          </button>
+        <div class="ex-item" data-correct="idem"
+          data-explain-pt="Standard promete "pelo menos uma vez", e isso é documentado. FIFO ou um timeout maior não eliminam a raiz (a rede também repete): o consumidor tem que ser idempotente (cheque o orderId no banco antes de agir)." data-explain-en="Standard promises "at least once," and that's documented. FIFO or a longer timeout don't fix the root (networks repeat too): the consumer must be idempotent (check orderId in the DB before acting).">
+          <div class="ex-stem"><span data-lang="pt">Sua fila Standard duplicou uma entrega e o cliente recebeu dois e-mails. Culpa do SQS?</span><span data-lang="en">Your Standard queue duplicated a delivery and the customer got two emails. SQS's fault?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="fifo"><span data-lang="pt">Sim, deveria ter usado FIFO</span><span data-lang="en">Yes, should have used FIFO</span></button>
+            <button class="ex-opt" data-pick="idem"><span data-lang="pt">Não, o consumidor tem que ser idempotente</span><span data-lang="en">No, the consumer must be idempotent</span></button>
+            <button class="ex-opt" data-pick="vt"><span data-lang="pt">Sim, o visibility timeout estava errado</span><span data-lang="en">Yes, the visibility timeout was wrong</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="std"
+          data-explain-pt="Default honesto: Standard. FIFO é o remédio para "a ordem importa"; sem essa necessidade, você paga throughput (~300 msg/s por grupo) por nada." data-explain-en="Honest default: Standard. FIFO is the cure for "order matters"; without that need, you pay throughput (~300 msg/s per group) for nothing.">
+          <div class="ex-stem"><span data-lang="pt">Você vai enfileirar e-mails de confirmação; a ordem não importa. Standard ou FIFO?</span><span data-lang="en">You'll queue confirmation emails; order doesn't matter. Standard or FIFO?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="std"><span data-lang="pt">Standard, o default</span><span data-lang="en">Standard, the default</span></button>
+            <button class="ex-opt" data-pick="fifo"><span data-lang="pt">FIFO, por segurança</span><span data-lang="en">FIFO, to be safe</span></button>
+            <button class="ex-opt" data-pick="both"><span data-lang="pt">Tanto faz, custam igual</span><span data-lang="en">Either, they cost the same</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="dlq"
+          data-explain-pt="Mensagens venenosas vão para uma DLQ (dead-letter queue) em vez de rodar em loop para sempre." data-explain-en="Poison messages go to a DLQ (dead-letter queue) instead of looping forever.">
+          <div class="ex-stem"><span data-lang="pt">Uma mensagem falha toda vez que é processada. Para onde ela deve ir?</span><span data-lang="en">A message fails every time it's processed. Where should it end up?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="loop"><span data-lang="pt">Volta à fila para sempre</span><span data-lang="en">Back in the queue forever</span></button>
+            <button class="ex-opt" data-pick="dlq"><span data-lang="pt">Para uma dead-letter queue</span><span data-lang="en">Into a dead-letter queue</span></button>
+            <button class="ex-opt" data-pick="drop"><span data-lang="pt">Apagada em silêncio</span><span data-lang="en">Deleted silently</span></button>
+          </div>
+        </div>
       </div>
+      <details>
+        <summary><span data-lang="pt">Recall: qual a regra prática para o visibility timeout, e que tipo de polling usar?</span><span data-lang="en">Recall: what's the rule of thumb for the visibility timeout, and which kind of polling should you use?</span></summary>
+        <p><span data-lang="pt">Visibility timeout > tempo máximo de processamento, com folga de ~6×. Long polling (<code>WaitTimeSeconds=20</code>): o consumidor espera em vez de perguntar a cada segundo.</span><span data-lang="en">Visibility timeout > max processing time, with ~6× headroom. Long polling (<code>WaitTimeSeconds=20</code>): the consumer waits instead of asking every second.</span></p>
+      </details>
 
       <p class="cite-line">
         <span data-lang="pt">Revisão:</span><span data-lang="en">Review:</span>
@@ -525,6 +477,76 @@ aws sqs delete-message \
           >AWS SQS Developer Guide</a
         >.
       </p>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html">AWS SQS Developer Guide</a>.</span>
+          <span data-lang="en">Sources: <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html">AWS SQS Developer Guide</a>.</span>
+        </div>
+        <a class="next-card" href="0008-aws-s3.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 8 — AWS S3 →</span><span data-lang="en">Lesson 8 — AWS S3 →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <a class="next-card" href="../reference/software-concepts-cheatsheet.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Folha rápida →</span><span data-lang="en">Cheat sheet →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "depth", label: { pt: "Mensagens na fila", en: "Queue depth" } },
+            { id: "resp", label: { pt: "Resposta do checkout", en: "Checkout response" } },
+            { id: "vt", label: "Visibility timeout" },
+          ],
+          nodes: {
+            checkout: { kind: "laptop", at: [-6, 0], color: "violet", label: { pt: "CHECKOUT (produtor)", en: "CHECKOUT (producer)" } },
+            sqs: { kind: "stack", at: [-1.5, 0], color: "teal", label: "SQS" },
+            a: { kind: "server", at: [3.5, -3], color: "violet", label: "WORKER A" },
+            b: { kind: "server", at: [3.5, 3], color: "violet", label: "WORKER B" },
+            dlq: { kind: "vault", at: [-1.5, -4.5], color: "rose", label: "DLQ" },
+          },
+          steps: [
+            { name: "SendMessage", lit: ["checkout", "sqs"], flows: [{ path: ["checkout", "sqs"], color: "violet" }], chips: { depth: 1, resp: "~10ms" },
+              title: { pt: "O produtor deixa a mensagem e vai embora", en: "The producer drops the message and leaves" },
+              body: { pt: "O checkout grava a mensagem (até 256 KB) e responde ao usuário em ~10ms. Não sabe, nem liga, quem vai processar.", en: "Checkout writes the message (up to 256 KB) and answers the user in ~10ms. It doesn't know, or care, who will process it." } },
+            { name: { pt: "Pico", en: "Peak" }, lit: ["checkout", "sqs"], flows: [{ path: ["checkout", "sqs"], color: "amber" }], chips: { depth: "5.000", resp: "~10ms" },
+              title: { pt: "Black Friday: a fila absorve o pico", en: "Black Friday: the queue absorbs the peak" },
+              body: { pt: "O pico vira uma **fila que esvazia aos poucos**, em vez de um serviço de e-mail que morre e derruba o checkout junto.", en: "The spike becomes a **queue that drains slowly**, instead of an email service that dies and takes checkout down with it." },
+              key: { pt: "Fila = amortecimento de pico + desacoplamento.", en: "Queue = peak absorption + decoupling." } },
+            { name: "ReceiveMessage", lit: ["sqs", "a"], flows: [{ path: ["a", "sqs", "a"], color: "teal" }], chips: { vt: "30s" },
+              title: { pt: "O worker puxa; a mensagem fica invisível", en: "The worker pulls; the message goes invisible" },
+              body: { pt: "Ninguém é notificado: o worker **puxa** (long polling, `WaitTimeSeconds=20`). A mensagem não sai da fila, fica invisível pelo visibility timeout.", en: "Nobody is notified: the worker **pulls** (long polling, `WaitTimeSeconds=20`). The message doesn't leave the queue, it goes invisible for the visibility timeout." } },
+            { name: { pt: "Travou", en: "Hung" }, lit: ["a", "sqs"], chips: { vt: "0s" },
+              title: { pt: "O worker A trava e nunca apaga", en: "Worker A hangs and never deletes" },
+              body: { pt: "O SQS não detecta o travamento, só conta tempo. O timer expira e a mensagem **volta sozinha** a ficar visível.", en: "SQS doesn't detect the hang, it only counts time. The timer expires and the message **comes back on its own**." } },
+            { name: { pt: "De novo", en: "Again" }, lit: ["sqs", "b"], flows: [{ path: ["b", "sqs", "b"], color: "teal" }], chips: { vt: "30s" },
+              title: { pt: "O worker B recebe a mesma mensagem", en: "Worker B gets the same message" },
+              body: { pt: "Entrega **pelo menos uma vez**: o processamento pode rodar duas vezes. O consumidor tem que ser idempotente: não cobrar dois cartões, não mandar dois e-mails.", en: "**At-least-once** delivery: processing may run twice. The consumer must be idempotent: no two charges, no two emails." },
+              key: { pt: "Receber não é processar: consumidor idempotente.", en: "Receiving isn't processing: idempotent consumer." } },
+            { name: "DeleteMessage", lit: ["b", "sqs"], flows: [{ path: ["b", "sqs"], color: "violet" }], chips: { depth: "4.999" },
+              title: { pt: "Só depois do sucesso, apaga", en: "Delete only after success" },
+              body: { pt: "O worker B processa e chama `DeleteMessage`. Só o Delete remove a mensagem da fila.", en: "Worker B processes and calls `DeleteMessage`. Only Delete removes the message from the queue." } },
+            { name: "DLQ", lit: ["sqs", "dlq"], flows: [{ path: ["sqs", "dlq"], color: "rose" }],
+              title: { pt: "Mensagens venenosas vão para a DLQ", en: "Poison messages go to the DLQ" },
+              body: { pt: "Uma mensagem que falha repetidamente vai para a dead-letter queue em vez de rodar em loop para sempre.", en: "A message that keeps failing goes to the dead-letter queue instead of looping forever." } },
+            { name: { pt: "O mapa", en: "The map" }, lit: [],
+              flows: [{ path: ["checkout", "sqs", "a"], color: "violet" }, { path: ["sqs", "b"], color: "teal" }, { path: ["sqs", "dlq"], color: "rose" }],
+              title: { pt: "Produtor e consumidor nunca se falam", en: "Producer and consumer never talk" },
+              body: { pt: "Send, Receive (invisível), Delete. Se um worker morre, a mensagem volta. A fila não torna nada mais rápido: torna tudo à prova de queda.", en: "Send, Receive (invisible), Delete. If a worker dies, the message returns. The queue doesn't make anything faster: it makes everything crash-proof." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

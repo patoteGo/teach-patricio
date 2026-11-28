@@ -1,29 +1,34 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0009-apache-kafka.html (URL unchanged: builds to 0009-apache-kafka.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 9 — course design system (scaffold: _template/lessons/0001-start-here.astro).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Apache Kafka — o log que não apaga";
 const titleEn = "Apache Kafka — the log that doesn't delete";
 const titleFallback = "Apache Kafka";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -55,17 +60,10 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0008-aws-s3.html"
-          ><span data-lang="pt">← S3</span><span data-lang="en">← S3</span></a
-        ><a href="0005-estimation.html"
-          ><span data-lang="pt">Estimativa</span
-          ><span data-lang="en">Estimation</span></a
-        ><a href="0010-redis.html"
-          ><span data-lang="pt">Redis →</span
-          ><span data-lang="en">Redis →</span></a
-        >
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: pagamentos, estoque e analytics precisam do evento “pedido pago”, e o analytics quer reler a semana passada. Uma fila SQS resolve?</span><span data-lang="en">Before you read: payments, inventory and analytics all need the “order paid” event, and analytics wants to re-read last week. Does an SQS queue solve it?</span></summary>
+        <p><span data-lang="pt">Não. A fila entrega cada mensagem a <em>um</em> consumidor e apaga: você teria que publicar em várias filas, e reler a semana passada é impossível. O Kafka guarda o evento num log retido, e cada grupo lê com o próprio offset.</span><span data-lang="en">No. A queue delivers each message to <em>one</em> consumer and deletes it: you'd have to publish to several queues, and re-reading last week is impossible. Kafka keeps the event in a retained log, and each group reads with its own offset.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -104,11 +102,18 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l9-log">
+        <span data-lang="pt">Kafka não é fila: é um <mark>log</mark> append-only que fica dias, consumido ou não.</span>
+        <span data-lang="en">Kafka isn't a queue: it's an append-only <mark>log</mark> that stays for days, consumed or not.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">O modelo mental (5 passos)</span
         ><span data-lang="en">The mental model (5 steps)</span>
       </h2>
+
+      <div id="story"></div>
       <div class="flow-board" data-flow>
         <div class="flow-row">
           <span class="step">1</span>
@@ -253,8 +258,8 @@ const assets = [
         <div data-log-stage></div>
         <div class="flow-controls">
           <button type="button" data-log-toggle>
-            <span data-lang="pt">⏸ Pausar</span
-            ><span data-lang="en">⏸ Pause</span>
+            <i class="ph ph-pause"></i> <span data-lang="pt">Pausar</span
+            ><span data-lang="en">Pause</span>
           </button>
           <button type="button" data-log-reset>
             <span data-lang="pt">Reiniciar</span
@@ -278,6 +283,11 @@ const assets = [
           >
         </p>
       </div>
+
+      <blockquote class="keyphrase" data-id="sc-l9-offset">
+        <span data-lang="pt">Cada grupo guarda o próprio <mark>offset</mark>: todos os grupos recebem todas as mensagens, cada um no seu ritmo.</span>
+        <span data-lang="en">Each group keeps its own <mark>offset</mark>: every group gets every message, each at its own pace.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">4</span
@@ -335,6 +345,11 @@ const assets = [
           >
         </p>
       </div>
+
+      <blockquote class="keyphrase" data-id="sc-l9-partition">
+        <span data-lang="pt">A ordem é por <mark>partição</mark>, não por tópico: mesma chave, mesma partição.</span>
+        <span data-lang="en">Order is per <mark>partition</mark>, not per topic: same key, same partition.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">5</span><span data-lang="pt">Kafka vs SQS</span
@@ -440,22 +455,22 @@ const assets = [
         ><span data-lang="en">The interview move (30 seconds)</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8"># produtor: append no log (o offset cresce sozinho)</span>
+        <pre><code><span data-lang="pt"><span style="color:var(--ink-soft)"># produtor: append no log (o offset cresce sozinho)</span>
 kcat -P -b broker:9092 -t orders
 42:{"orderId":42,"total":189.90}
 
-<span style="color:#8b88b8"># grupo novo: lê TUDO desde o começo — impossível no SQS</span>
+<span style="color:var(--ink-soft)"># grupo novo: lê TUDO desde o começo — impossível no SQS</span>
 kcat -C -b broker:9092 -t orders -o beginning
 
-<span style="color:#8b88b8"># bug no analytics? reposiciona o offset e relê</span>
-kcat -C -b broker:9092 -t orders -o 1234</span><span data-lang="en"><span style="color:#8b88b8"># producer: append to the log (the offset grows on its own)</span>
+<span style="color:var(--ink-soft)"># bug no analytics? reposiciona o offset e relê</span>
+kcat -C -b broker:9092 -t orders -o 1234</span><span data-lang="en"><span style="color:var(--ink-soft)"># producer: append to the log (the offset grows on its own)</span>
 kcat -P -b broker:9092 -t orders
 42:{"orderId":42,"total":189.90}
 
-<span style="color:#8b88b8"># new group: read EVERYTHING from the start — impossible in SQS</span>
+<span style="color:var(--ink-soft)"># new group: read EVERYTHING from the start — impossible in SQS</span>
 kcat -C -b broker:9092 -t orders -o beginning
 
-<span style="color:#8b88b8"># bug in analytics? move the offset back and re-read</span>
+<span style="color:var(--ink-soft)"># bug in analytics? move the offset back and re-read</span>
 kcat -C -b broker:9092 -t orders -o 1234</span></code></pre>
       </div>
       <div class="callout key">
@@ -478,101 +493,69 @@ kcat -C -b broker:9092 -t orders -o 1234</span></code></pre>
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Pagamentos e auditoria leem o mesmo tópico, cada um com seu grupo.
-            O que o grupo de pagamentos recebe?</span
-          ><span data-lang="en"
-            >Payments and audit read the same topic, each with its own group.
-            What does the payments group receive?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Nada impede os dois: offset é por grupo, então cada um percorre o log inteiro por conta própria."
-            data-fb-en="Nothing stops both: the offset is per group, so each walks the whole log on its own."
-          >
-            <span data-lang="pt"
-              >Só as mensagens que a auditoria ainda não leu</span
-            ><span data-lang="en">Only messages audit hasn't read yet</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: offsets são independentes por grupo — todos os grupos recebem todas as mensagens. É por isso que Kafka serve para vários times ouvirem o mesmo evento."
-            data-fb-en="Exactly: offsets are independent per group — every group gets every message. That's why Kafka works for many teams listening to the same event."
-          >
-            <span data-lang="pt"
-              >Todas as mensagens — cada grupo tem offset próprio</span
-            ><span data-lang="en"
-              >Every message — each group has its own offset</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Ninguém remove mensagem por leitura no Kafka — a saída é por retenção (dias), independente de quantos grupos leram."
-            data-fb-en="Nobody removes a message by reading in Kafka — messages leave by retention (days), regardless of how many groups read them."
-          >
-            <span data-lang="pt"
-              >Só o que sobrou depois que a auditoria leu e apagou</span
-            ><span data-lang="en"
-              >Only what survived after audit read and deleted</span
-            >
-          </button>
+      <h2 class="section">
+        <span class="num">7</span>
+        <span data-lang="pt">Treino</span>
+        <span data-lang="en">Drill</span>
+      </h2>
+
+      <div class="ex classify">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Responda cada cenário antes de reler as seções 3 e 4.</span><span data-lang="en">Answer each scenario before rereading sections 3 and 4.</span></h3>
+          <span class="ex-score"></span>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="all"
+          data-explain-pt="Offsets são independentes por grupo: todo grupo recebe toda mensagem. Ninguém apaga nada ao ler; a saída é por retenção. Por isso o Kafka serve para vários times ouvirem o mesmo evento."
+          data-explain-en="Offsets are independent per group: every group gets every message. Nobody deletes anything by reading; messages leave by retention. That&#x27;s why Kafka works for many teams listening to the same event.">
+          <div class="ex-stem"><span data-lang="pt">Pagamentos e auditoria leem o mesmo tópico, cada um com seu grupo. O que o grupo de pagamentos recebe?</span><span data-lang="en">Payments and audit read the same topic, each with its own group. What does the payments group receive?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="unread"><span data-lang="pt">Só o que a auditoria não leu</span><span data-lang="en">Only what audit hasn't read</span></button>
+            <button class="ex-opt" data-pick="all"><span data-lang="pt">Tudo: cada grupo tem seu offset</span><span data-lang="en">Everything: each group has its offset</span></button>
+            <button class="ex-opt" data-pick="left"><span data-lang="pt">Só o que sobrou após a auditoria</span><span data-lang="en">Only what's left after audit</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="partition"
+          data-explain-pt="Sem chave (ou com chaves diferentes), os dois eventos caíram em partições distintas, e ordem só existe dentro de uma partição. O Kafka não reordena por conta própria. Use o userId como chave."
+          data-explain-en="Without a key (or with different keys), the two events landed on different partitions, and order only exists within a partition. Kafka doesn&#x27;t reorder on its own. Use userId as the key.">
+          <div class="ex-stem"><span data-lang="pt">Os eventos “débito” e “crédito” do mesmo usuário chegaram fora de ordem. Por quê?</span><span data-lang="en">The “debit” and “credit” events for the same user arrived out of order. Why?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="reorder"><span data-lang="pt">O Kafka reordenou por performance</span><span data-lang="en">Kafka reordered for performance</span></button>
+            <button class="ex-opt" data-pick="fewer"><span data-lang="pt">Deveria ter usado menos partições</span><span data-lang="en">Should have used fewer partitions</span></button>
+            <button class="ex-opt" data-pick="partition"><span data-lang="pt">Caíram em partições diferentes</span><span data-lang="en">They hit different partitions</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="four"
+          data-explain-pt="Dentro de um grupo, cada partição é lida por no máximo um consumidor. 4 partições = no máximo 4 consumidores úteis; para escalar além, crie partições."
+          data-explain-en="Within a group, each partition is read by at most one consumer. 4 partitions = at most 4 useful consumers; to scale past that, add partitions.">
+          <div class="ex-stem"><span data-lang="pt">Um tópico tem 4 partições e você sobe 6 consumidores no mesmo grupo. Quantos trabalham?</span><span data-lang="en">A topic has 4 partitions and you start 6 consumers in the same group. How many do work?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="four"><span data-lang="pt">4; os outros 2 ficam ociosos</span><span data-lang="en">4; the other 2 sit idle</span></button>
+            <button class="ex-opt" data-pick="six"><span data-lang="pt">Os 6, dividindo as mensagens</span><span data-lang="en">All 6, sharing the messages</span></button>
+            <button class="ex-opt" data-pick="one"><span data-lang="pt">Só 1, o líder do grupo</span><span data-lang="en">Only 1, the group leader</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="sqs"
+          data-explain-pt="Um produtor, um worker, sem replay: SQS basta. Kafka é para evento com vários destinos, replay ou stream."
+          data-explain-en="One producer, one worker, no replay: SQS is enough. Kafka is for events with several destinations, replay, or streaming.">
+          <div class="ex-stem"><span data-lang="pt">O evento tem um único destino: um worker que redimensiona imagens. Ninguém precisa reler. Qual ferramenta?</span><span data-lang="en">The event has a single destination: a worker that resizes images. Nobody needs to re-read. Which tool?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="kafka"><span data-lang="pt">Kafka, com um grupo</span><span data-lang="en">Kafka, with one group</span></button>
+            <button class="ex-opt" data-pick="sqs"><span data-lang="pt">SQS, uma fila simples</span><span data-lang="en">SQS, a plain queue</span></button>
+            <button class="ex-opt" data-pick="both"><span data-lang="pt">Os dois, por garantia</span><span data-lang="en">Both, just in case</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Seus eventos “débito” e “crédito” do mesmo usuário chegaram fora de
-            ordem. Por quê?</span
-          ><span data-lang="en"
-            >Your “debit” and “credit” events for the same user arrived out of
-            order. Why?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Kafka entrega na ordem de chegada dentro de cada partição. Ele não reordena nem atrasa por conta própria."
-            data-fb-en="Kafka delivers in arrival order within each partition. It doesn't reorder or delay on its own."
-          >
-            <span data-lang="pt">O Kafka reordenou por performance</span
-            ><span data-lang="en">Kafka reordered for performance</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Partições em si são o mecanismo de ordem — o problema é a mensagem cair em partições diferentes por falta de chave."
-            data-fb-en="Partitions are themselves the ordering mechanism — the problem is messages landing on different partitions for lack of a key."
-          >
-            <span data-lang="pt">Deveria ter usado menos partições</span
-            ><span data-lang="en">Should have used fewer partitions</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: sem chave (ou com chave diferente), os dois eventos caíram em partições distintas — e ordem só existe dentro de uma partição. Use userId como chave."
-            data-fb-en="Correct: without a key (or with different keys), the two events landed on different partitions — and order only exists within a partition. Use userId as the key."
-          >
-            <span data-lang="pt"
-              >Foram para partições diferentes — ordem é por partição</span
-            ><span data-lang="en"
-              >They hit different partitions — order is per partition</span
-            >
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: o que é lag, e por que a auditoria com lag alto não é um problema?</span><span data-lang="en">Recall: what is lag, and why is audit with high lag not a problem?</span></summary>
+        <p><span data-lang="pt">Lag é a distância entre o offset de um grupo e o fim do log: o “comprimento da fila” do Kafka. Cada grupo lê no próprio ritmo; auditoria lenta não atrasa pagamentos, porque os offsets são independentes. Você monitora o lag por grupo e escala consumidores (até o número de partições).</span><span data-lang="en">Lag is the distance between a group's offset and the end of the log: Kafka's “queue depth.” Each group reads at its own pace; slow audit doesn't delay payments, because offsets are independent. You monitor per-group lag and scale consumers (up to the partition count).</span></p>
+      </details>
 
-      <p class="cite-line">
+      <p class="cite">
         <span data-lang="pt">Revisão:</span><span data-lang="en">Review:</span>
         <a href="0007-aws-sqs.html"
           ><span data-lang="pt">AWS SQS (a fila que o Kafka não é)</span
@@ -582,14 +565,62 @@ kcat -C -b broker:9092 -t orders -o 1234</span></code></pre>
         <a href="https://kafka.apache.org/documentation/#intro"
           >Kafka — Introduction (kafka.apache.org)</a
         >.
-        <span data-lang="pt"
-          >Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e
-          pode destrinchar qualquer seção.</span
-        ><span data-lang="en"
-          >Stuck on any part? Ask the agent — it's your teacher and can break
-          down any section.</span
-        >
       </p>
+      <footer class="lesson-foot" id="next">
+        <div><span data-lang="pt">Relacionadas: <a href="0008-aws-s3.html">← S3</a> · <a href="0005-estimation.html">Estimativa</a>.</span><span data-lang="en">Related: <a href="0008-aws-s3.html">← S3</a> · <a href="0005-estimation.html">Estimation</a>.</span></div>
+        <a class="next-card" href="0010-redis.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 10 — Redis →</span><span data-lang="en">Lesson 10 — Redis →</span></div></a
+        >
+        <div><span data-lang="pt">Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e pode destrinchar qualquer seção.</span><span data-lang="en">Stuck on any part? Ask the agent — it's your teacher and can break down any section.</span></div>
+      </footer>
     </article>
-  </Fragment>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "offset", label: "Offset" },
+            { id: "retention", label: { pt: "Retenção", en: "Retention" } },
+            { id: "lagPay", label: { pt: "Lag pagamentos", en: "Payments lag" } },
+            { id: "lagAudit", label: { pt: "Lag auditoria", en: "Audit lag" } },
+          ],
+          nodes: {
+            producer: { kind: "server", at: [-6, 0], color: "violet", label: { pt: "PRODUTOR · pedidos", en: "PRODUCER · orders" } },
+            p0: { kind: "stack", at: [-1.5, -2], color: "teal", label: { pt: "PARTIÇÃO 0", en: "PARTITION 0" } },
+            p1: { kind: "stack", at: [-1.5, 2], color: "teal", label: { pt: "PARTIÇÃO 1", en: "PARTITION 1" } },
+            pay: { kind: "server", at: [4, -3.5], color: "violet", label: { pt: "GRUPO pagamentos", en: "GROUP payments" } },
+            audit: { kind: "eye", at: [4.5, 0], color: "amber", label: { pt: "GRUPO auditoria", en: "GROUP audit" } },
+            analytics: { kind: "laptop", at: [4, 3.5], color: "rose", label: { pt: "GRUPO analytics", en: "GROUP analytics" } },
+          },
+          steps: [
+            { name: { pt: "Append", en: "Append" }, lit: ["producer", "p0"], flows: [{ path: ["producer", "p0"], color: "violet" }], chips: { offset: 1234 },
+              title: { pt: "O produtor escreve no fim do log", en: "The producer writes at the end of the log" },
+              body: { pt: "O evento “pedido pago” vira uma linha no **fim** do log. O Kafka grava em disco e replica para outros brokers: durável por padrão. O offset cresce sozinho.", en: "The “order paid” event becomes a line at the **end** of the log. Kafka persists to disk and replicates to other brokers: durable by default. The offset grows on its own." } },
+            { name: { pt: "Chave", en: "Key" }, lit: ["producer", "p0", "p1"], flows: [{ path: ["producer", "p0"], color: "violet" }, { path: ["producer", "p1"], color: "teal" }],
+              title: { pt: "A chave escolhe a partição", en: "The key picks the partition" },
+              body: { pt: "O tópico `orders` é dividido em partições; cada uma é um log ordenado. Chave `42` cai **sempre** na mesma partição, então os eventos do usuário 42 ficam em ordem.", en: "The `orders` topic is split into partitions; each one is an ordered log. Key `42` **always** lands on the same partition, so user 42's events stay in order." },
+              key: { pt: "Ordem é por partição, não por tópico.", en: "Order is per partition, not per topic." } },
+            { name: { pt: "Retenção", en: "Retention" }, lit: ["p0", "p1"], chips: { retention: "7 d" },
+              title: { pt: "A mensagem fica, não é entregue", en: "The message stays, it isn't delivered" },
+              body: { pt: "As mensagens permanecem por tempo configurável (padrão **7 dias**), consumidas ou não. Saem por **retenção**, nunca porque alguém leu.", en: "Messages remain for a configurable time (default **7 days**), consumed or not. They leave by **retention**, never because someone read them." } },
+            { name: { pt: "Pagamentos", en: "Payments" }, lit: ["p0", "pay"], flows: [{ path: ["p0", "pay"], color: "violet" }], chips: { lagPay: 2 },
+              title: { pt: "Um grupo lê no próprio ritmo", en: "A group reads at its own pace" },
+              body: { pt: "O grupo de pagamentos guarda o **próprio offset**, lê rápido e faz commit depois de processar. Lag baixo. Se um consumidor cai, o grupo faz rebalance e outro continua do último commit.", en: "The payments group keeps its **own offset**, reads fast and commits after processing. Low lag. If a consumer dies, the group rebalances and another resumes from the last commit." } },
+            { name: { pt: "Auditoria", en: "Audit" }, lit: ["p0", "pay", "audit"], flows: [{ path: ["p0", "pay"], color: "violet" }, { path: ["p0", "audit"], color: "amber" }], chips: { lagAudit: 480 },
+              title: { pt: "Outro grupo lê o mesmo log", en: "Another group reads the same log" },
+              body: { pt: "A auditoria lê **as mesmas mensagens**, com offset independente. Anda devagar, lag alto, e está tudo bem: o lag por grupo é o número que você monitora e usa para escalar.", en: "Audit reads **the same messages**, with an independent offset. It's slow, high lag, and that's fine: per-group lag is the number you monitor and scale on." } },
+            { name: "Replay", lit: ["p0", "analytics"], flows: [{ path: ["p0", "analytics"], color: "rose" }], chips: { offset: "1234 ← 900" },
+              title: { pt: "Bug no analytics? Releia", en: "Bug in analytics? Re-read" },
+              body: { pt: "O analytics corrige o bug, **reposiciona o offset** para trás e relê ontem. Impossível no SQS: lá a mensagem morreu no DeleteMessage.", en: "Analytics fixes its bug, **moves the offset back** and re-reads yesterday. Impossible in SQS: there the message died at DeleteMessage." } },
+            { name: { pt: "O quadro", en: "The picture" }, lit: [],
+              flows: [{ path: ["producer", "p0"], color: "violet" }, { path: ["producer", "p1"], color: "teal" }, { path: ["p0", "pay"], color: "violet" }, { path: ["p0", "audit"], color: "amber" }, { path: ["p0", "analytics"], color: "rose" }],
+              title: { pt: "Um log, N leitores", en: "One log, N readers" },
+              body: { pt: "O produtor só faz append. Cada grupo guarda o seu offset e recebe **todas** as mensagens. A retenção, não a leitura, decide quando elas saem.", en: "The producer only appends. Each group keeps its own offset and gets **every** message. Retention, not reading, decides when they leave." },
+              key: { pt: "Kafka não é fila: é um diário que vários times leem e releem.", en: "Kafka isn't a queue: it's a diary several teams read and re-read." } },
+          ],
+        });
+      });
+    </script>
+	</Fragment>
 </Lesson>

@@ -1,0 +1,466 @@
+---
+// AI code review · Lesson 1 — the landscape as three layers (reviewer / gate / judge).
+// Bilingual data-lang spans, is:raw body, shared assets, no emojis.
+import Lesson from "../../../../layouts/Lesson.astro";
+const titlePt = "Revisão de código com IA · Lição 1 — O mapa";
+const titleEn = "AI code review · Lesson 1 — The map";
+const titleFallback = "AI code review · Lesson 1 — The map";
+const viewport = "width=device-width, initial-scale=1.0";
+const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+];
+---
+<Lesson
+	titlePt={titlePt}
+	titleEn={titleEn}
+	titleFallback={titleFallback}
+	viewport={viewport}
+	assets={assets}
+>
+	<Fragment is:raw>
+    <article class="lesson">
+      <header class="hero">
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Revisão com IA · Lição 1</span>
+          <span data-lang="en">⬡ AI code review · Lesson 1</span>
+        </span>
+        <h1>
+          <span data-lang="pt">O mapa: revisor, portão e juiz.</span>
+          <span data-lang="en">The map: reviewer, gate, and judge.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="pt">
+            Em 2026, quase todo produto de "revisão com IA" é uma de
+            <strong>três camadas</strong>: quem acha bugs, quem decide se um
+            humano precisa olhar, e quem mede se os dois funcionam. Saber em qual
+            camada uma ferramenta está diz o que ela promete e como ela falha.
+          </span>
+          <span data-lang="en">
+            In 2026, almost every "AI review" product is one of
+            <strong>three layers</strong>: something that finds bugs, something
+            that decides whether a human must look, and something that measures
+            whether the other two work. Knowing a tool's layer tells you what it
+            promises and how it fails.
+          </span>
+        </p>
+      </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de começar: o que é mais perigoso, um bot que comenta demais ou um bot que aprova demais? Por quê?</span><span data-lang="en">Before you start: which is more dangerous, a bot that comments too much or a bot that approves too much? Why?</span></summary>
+        <p><span data-lang="pt">O que aprova demais. Comentário demais só irrita (ruído); aprovação errada deixa um PR perigoso passar sem ninguém olhar. É o <em>falso LOW</em> da seção 2.</span><span data-lang="en">The one that approves too much. Too many comments only annoy (noise); a wrong approval lets a dangerous PR through with nobody looking. It's the <em>false LOW</em> in section 2.</span></p>
+      </details>
+
+      <h2 class="section">
+        <span class="num">1</span>
+        <span data-lang="pt">As três camadas</span>
+        <span data-lang="en">The three layers</span>
+      </h2>
+
+      <div id="story"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang="pt">Camada</span><span data-lang="en">Layer</span></th>
+              <th><span data-lang="pt">Pergunta</span><span data-lang="en">Question</span></th>
+              <th><span data-lang="pt">Exemplos reais</span><span data-lang="en">Real examples</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Reviewer</strong></td>
+              <td><span data-lang="pt">"Tem bug neste diff?"</span><span data-lang="en">"Is there a bug in this diff?"</span></td>
+              <td>Claude Code Review, <code>/code-review</code>, Cursor Bugbot, Copilot review, CodeRabbit, Greptile</td>
+            </tr>
+            <tr>
+              <td><strong>Gate</strong></td>
+              <td><span data-lang="pt">"Um humano precisa olhar?"</span><span data-lang="en">"Does a human need to look?"</span></td>
+              <td>Claude Approvals (<code>.claude/approvals.yml</code>), Vercel auto-approve</td>
+            </tr>
+            <tr>
+              <td><strong>Judge</strong></td>
+              <td><span data-lang="pt">"Esse output está certo?"</span><span data-lang="en">"Is this output right?"</span></td>
+              <td><span data-lang="pt">LLM-as-judge, Jev, benchmarks (ReviewBench, Qodo)</span><span data-lang="en">LLM-as-judge, Jev, benchmarks (ReviewBench, Qodo)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote class="keyphrase" data-id="acr-l1-layers">
+        <span data-lang="pt">Toda ferramenta de revisão com IA é uma de três camadas: o <mark>revisor</mark> acha bugs, o <mark>portão</mark> decide quem olha, o <mark>juiz</mark> mede os dois.</span>
+        <span data-lang="en">Every AI review tool is one of three layers: the <mark>reviewer</mark> finds bugs, the <mark>gate</mark> decides who looks, the <mark>judge</mark> measures both.</span>
+      </blockquote>
+
+      <p>
+        <span data-lang="pt">
+          A tendência de 2026 é a <strong>camada do portão</strong>. Não basta
+          comentar no PR; agora um classificador dá nota de risco e decide quantas
+          aprovações humanas o PR precisa. A Vercel diz que 58% dos PRs do maior
+          monorepo dela já fazem merge sem revisão humana.
+        </span>
+        <span data-lang="en">
+          The 2026 trend is the <strong>gate layer</strong>. Commenting on the PR
+          isn't the whole job anymore: a classifier scores the risk and decides
+          how many human approvals the PR needs. Vercel reports that 58% of PRs
+          in its largest monorepo now merge without human review.
+        </span>
+      </p>
+      <p class="cite">
+        <a href="https://code.claude.com/docs/en/approvals-classifiers.md">Claude Approvals — classifiers</a> ·
+        <a href="https://vercel.com/blog/58-percent-of-prs-in-our-largest-monorepo-merge-without-human-review">Vercel (figures unverified)</a>
+      </p>
+
+      <h2 class="section">
+        <span class="num">2</span>
+        <span data-lang="pt">Como cada camada falha</span>
+        <span data-lang="en">How each layer fails</span>
+      </h2>
+      <p>
+        <span data-lang="pt">
+          <strong>Reviewer → ruído.</strong> Um revisor que solta 20 comentários
+          vagos é ignorado. As boas ferramentas ganham com uma etapa de
+          <em>verificação</em>: o Bugbot rodava 8 passadas e só mantinha bugs
+          achados por mais de uma, e a Anthropic exige que o revisor prove o achado.
+        </span>
+        <span data-lang="en">
+          <strong>Reviewer → noise.</strong> A reviewer that posts 20 vague
+          comments gets ignored. The good tools win with a
+          <em>verification</em> step: Bugbot ran 8 passes and kept only bugs found
+          by more than one, and Anthropic makes its reviewers prove each finding.
+        </span>
+      </p>
+      <p>
+        <span data-lang="pt">
+          <strong>Gate → falso LOW.</strong> O erro caro é chamar um PR perigoso de
+          baixo risco. Por isso se calibra para preferir falso HIGH, regras duras
+          ficam <em>fora</em> do LLM (100+ arquivos, CODEOWNERS), e começa em
+          <code>mode: observe</code>. A doc também alerta que o texto do PR pode
+          tentar manipular o classificador (prompt injection).
+        </span>
+        <span data-lang="en">
+          <strong>Gate → false LOW.</strong> The costly error is calling a dangerous
+          PR low-risk. So you tune it to prefer false HIGH, keep hard rules
+          <em>outside</em> the LLM (100+ files, CODEOWNERS), and start in
+          <code>mode: observe</code>. The docs also warn that the PR text can try
+          to steer the classifier (prompt injection).
+        </span>
+      </p>
+      <p>
+        <span data-lang="pt">
+          <strong>Judge → autoavaliação.</strong> Ninguém tem um benchmark neutro.
+          O ReviewBench do GitHub coloca o Copilot em 1º, mas o Copilot ajudou a
+          montar o gabarito. Um juiz só vale se você o
+          <em>calibrar contra rótulos humanos</em>.
+        </span>
+        <span data-lang="en">
+          <strong>Judge → grading its own homework.</strong> Nobody has a neutral
+          benchmark. GitHub's ReviewBench ranks Copilot first, but Copilot helped
+          build the answer key. A judge is only worth something once you
+          <em>calibrate it against human labels</em>.
+        </span>
+      </p>
+      <blockquote class="keyphrase" data-id="acr-l1-falselow">
+        <span data-lang="pt">O erro caro do portão é o <mark>falso LOW</mark>: um PR perigoso que passa sem ninguém olhar.</span>
+        <span data-lang="en">The gate's costly error is a <mark>false LOW</mark>: a dangerous PR that passes with nobody looking.</span>
+      </blockquote>
+      <p class="cite">
+        <a href="https://cursor.com/blog/building-bugbot">Cursor — Building Bugbot</a> ·
+        <a href="https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle">Anthropic SDLC</a> ·
+        <a href="https://deepsource.com/blog/ai-code-review-benchmarks">DeepSource on benchmarks</a>
+      </p>
+
+      <blockquote class="keyphrase" data-id="acr-l1-resolution">
+        <span data-lang="pt">Meça um revisor pela <mark>resolution rate</mark>: quantos comentários foram corrigidos, não quantos bugs ele "achou".</span>
+        <span data-lang="en">Measure a reviewer by <mark>resolution rate</mark>: how many comments got fixed, not how many bugs it "found".</span>
+      </blockquote>
+
+      <h2 class="section">
+        <span class="num">3</span>
+        <span data-lang="pt">Onde o Jev entra</span>
+        <span data-lang="en">Where Jev fits</span>
+      </h2>
+      <p>
+        <span data-lang="pt">
+          O Jev que você viu no YouTube é da TypeSafe AI (set/2026). Ele
+          <strong>não gera texto</strong>: você manda um estado e perguntas
+          tipadas (Choice, Score) e recebe probabilidades calibradas em 70 a 500 ms.
+          Ou seja, é um <em>juiz barato e rápido</em>, camada 3.
+        </span>
+        <span data-lang="en">
+          The Jev you saw on YouTube is from TypeSafe AI (Sept 2026). It
+          <strong>doesn't generate text</strong>: you send a state plus typed
+          questions (Choice, Score) and get calibrated probabilities back in
+          70–500 ms. In other words, it's a <em>cheap, fast judge</em>, layer 3.
+        </span>
+      </p>
+      <p>
+        <span data-lang="pt">
+          É relevante, com ressalvas. A Tessl trocou o juiz LLM dela pelo Jev em
+          ~2.700 checagens de padrão de código e ficou 13,6x mais rápido, com 85,9%
+          de concordância. Mas ele foi <em>mais leniente</em>, e um paper
+          independente achou 27% de falsos alarmes em entradas benignas. Ele também
+          não entra no Claude Approvals, que só aceita modelos Claude.
+        </span>
+        <span data-lang="en">
+          It's relevant, with caveats. Tessl swapped its LLM judge for Jev on
+          ~2,725 code-standards checks and got 13.6× speed with 85.9% agreement.
+          But it was <em>more lenient</em>, and an independent paper found 27%
+          false flags on benign inputs. It also can't plug into Claude
+          Approvals, which only accepts Claude models.
+        </span>
+      </p>
+      <p class="cite">
+        <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe — Jev</a> ·
+        <a href="https://tessl.io/blog/jev-is-136x-faster-and-27x-cheaper-than-gpt-luna-6-for-tessl-verifiers-try-it-yourself">Tessl</a> ·
+        <a href="https://arxiv.org/abs/2610.17820">arXiv 2610.17820</a>
+      </p>
+
+      <h2 class="section">
+        <span class="num">4</span>
+        <span data-lang="pt">Treino: qual camada?</span>
+        <span data-lang="en">Drill: which layer?</span>
+      </h2>
+      <div class="ex classify" id="ex-layer">
+        <div class="ex-head">
+          <h3>
+            <span data-lang="pt">Classifique cada cenário. Responda antes de reler a seção 1.</span
+            ><span data-lang="en">Classify each scenario. Answer before rereading section 1.</span>
+          </h3>
+          <span class="ex-score"></span>
+        </div>
+
+        <div class="ex-item" data-correct="gate"
+          data-explain-pt="Decidir quantas aprovações humanas o PR precisa é o portão."
+          data-explain-en="Deciding how many human approvals a PR needs is the gate.">
+          <div class="ex-stem">
+            <span data-lang="pt">Um PR que só mexe em <code>docs/</code> recebe risco LOW e faz merge com <code>seats: 0</code>.</span
+            ><span data-lang="en">A PR touching only <code>docs/</code> gets risk LOW and merges with <code>seats: 0</code>.</span>
+          </div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="reviewer"><span data-lang="pt">Revisor</span><span data-lang="en">Reviewer</span></button
+            ><button class="ex-opt" data-pick="gate"><span data-lang="pt">Portão</span><span data-lang="en">Gate</span></button
+            ><button class="ex-opt" data-pick="judge"><span data-lang="pt">Juiz</span><span data-lang="en">Judge</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="judge"
+          data-explain-pt="Medir se os comentários foram corrigidos avalia o revisor, então é o juiz."
+          data-explain-en="Measuring whether comments got fixed evaluates the reviewer, so it's the judge.">
+          <div class="ex-stem">
+            <span data-lang="pt">No merge, um LLM confere se cada bug apontado pelo bot foi realmente corrigido.</span
+            ><span data-lang="en">At merge time, an LLM checks whether each bug the bot flagged was actually fixed.</span>
+          </div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="reviewer"><span data-lang="pt">Revisor</span><span data-lang="en">Reviewer</span></button
+            ><button class="ex-opt" data-pick="gate"><span data-lang="pt">Portão</span><span data-lang="en">Gate</span></button
+            ><button class="ex-opt" data-pick="judge"><span data-lang="pt">Juiz</span><span data-lang="en">Judge</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="reviewer"
+          data-explain-pt="Achar um bug no diff e comentar é o revisor."
+          data-explain-en="Finding a bug in the diff and commenting is the reviewer.">
+          <div class="ex-stem">
+            <span data-lang="pt">Um bot comenta: "falta <code>await</code> em <code>saveLead()</code>, a Lambda retorna antes de gravar".</span
+            ><span data-lang="en">A bot comments: "missing <code>await</code> on <code>saveLead()</code>, the Lambda returns before writing".</span>
+          </div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="reviewer"><span data-lang="pt">Revisor</span><span data-lang="en">Reviewer</span></button
+            ><button class="ex-opt" data-pick="gate"><span data-lang="pt">Portão</span><span data-lang="en">Gate</span></button
+            ><button class="ex-opt" data-pick="judge"><span data-lang="pt">Juiz</span><span data-lang="en">Judge</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="judge"
+          data-explain-pt="Pontuar outputs com probabilidades, sem gerar texto, é trabalho de juiz."
+          data-explain-en="Scoring outputs with probabilities, without generating text, is judge work.">
+          <div class="ex-stem">
+            <span data-lang="pt">Você troca o GPT pelo Jev para dar pass/fail em 2.700 checagens de padrão de código.</span
+            ><span data-lang="en">You swap GPT for Jev to give pass/fail on 2,700 code-standards checks.</span>
+          </div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="reviewer"><span data-lang="pt">Revisor</span><span data-lang="en">Reviewer</span></button
+            ><button class="ex-opt" data-pick="gate"><span data-lang="pt">Portão</span><span data-lang="en">Gate</span></button
+            ><button class="ex-opt" data-pick="judge"><span data-lang="pt">Juiz</span><span data-lang="en">Judge</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="gate"
+          data-explain-pt="Regra dura fora do LLM que força revisão humana: ainda é o portão."
+          data-explain-en="A hard rule outside the LLM that forces human review: still the gate.">
+          <div class="ex-stem">
+            <span data-lang="pt">Todo PR com 100+ arquivos é forçado para HIGH, não importa o que o LLM diga.</span
+            ><span data-lang="en">Every PR with 100+ files is forced to HIGH, whatever the LLM says.</span>
+          </div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="reviewer"><span data-lang="pt">Revisor</span><span data-lang="en">Reviewer</span></button
+            ><button class="ex-opt" data-pick="gate"><span data-lang="pt">Portão</span><span data-lang="en">Gate</span></button
+            ><button class="ex-opt" data-pick="judge"><span data-lang="pt">Juiz</span><span data-lang="en">Judge</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+      </div>
+
+      <details>
+        <summary>
+          <span data-lang="pt">Recall: qual erro do portão é o caro, e quais 2 defesas existem?</span
+          ><span data-lang="en">Recall: which gate error is the costly one, and what are 2 defenses?</span>
+        </summary>
+        <p>
+          <span data-lang="pt">Falso LOW. Defesas: calibrar para preferir falso HIGH; regras duras fora do LLM (tamanho, CODEOWNERS); começar em <code>mode: observe</code>.</span
+          ><span data-lang="en">False LOW. Defenses: tune to prefer false HIGH; hard rules outside the LLM (size, CODEOWNERS); start in <code>mode: observe</code>.</span>
+        </p>
+      </details>
+
+      <h2 class="section">
+        <span class="num">5</span>
+        <span data-lang="pt">Faça esta semana (15 min)</span>
+        <span data-lang="en">Do this week (15 min)</span>
+      </h2>
+      <p>
+        <span data-lang="pt">
+          O primeiro passo de qualquer eval é <strong>olhar dados reais e rotular à mão</strong>.
+          Escolha um PR seu, de preferência um que teve bug depois do merge.
+        </span>
+        <span data-lang="en">
+          The first step of any eval is <strong>looking at real data and labeling it by hand</strong>.
+          Pick one of your PRs, ideally one that turned out to have a bug after merge.
+        </span>
+      </p>
+<pre class="block"><code># 1. check out the PR branch, then in Claude Code:
+/code-review main
+
+# 2. one line per comment:  label | comment | your one-sentence why
+echo "valid | saveLead() is not awaited | real bug: Lambda returns before the write" &gt;&gt; labels.txt
+echo "noise | rename d to data            | style only"                              &gt;&gt; labels.txt</code></pre>
+      <p>
+        <span data-lang="pt">
+          Conte: quantos <em>valid</em> de quantos comentários? Esse arquivo de
+          rótulos (mesmo com 5 a 10 linhas) é a matéria-prima da Lição 2, em que um
+          juiz LLM vai tentar concordar com <em>você</em>.
+        </span>
+        <span data-lang="en">
+          Count: how many <em>valid</em> out of how many comments? That labels file
+          (even 5–10 lines) is the raw material for Lesson 2, where an LLM judge
+          will try to agree with <em>you</em>.
+        </span>
+      </p>
+
+      <div class="callout warn">
+        <span data-lang="pt">
+          <strong>Leitura principal:</strong>
+          <a href="https://cursor.com/blog/building-bugbot">Cursor — Building Bugbot</a>.
+          É o caso mais completo publicado: revisor com votação, validador e juiz de
+          resolution rate, tudo num post só.
+        </span>
+        <span data-lang="en">
+          <strong>Primary read:</strong>
+          <a href="https://cursor.com/blog/building-bugbot">Cursor — Building Bugbot</a>.
+          It's the most complete published case: a voting reviewer, a validator,
+          and a resolution-rate judge, all in one post.
+        </span>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="0002-calibrate-a-judge.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 2 — Calibre um juiz →</span><span data-lang="en">Lesson 2 — Calibrate a judge →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"
+            ><span data-lang="pt">Referência</span
+            ><span data-lang="en">Reference</span></span
+          >
+          <div class="t">
+            <span data-lang="pt">Glossário →</span
+            ><span data-lang="en">Glossary →</span>
+          </div></a
+        >
+        <div>
+          <span data-lang="pt"
+            >Algo não ficou claro? Pergunte ao agente, ele é seu professor. Traga
+            seu <code>labels.txt</code> para a próxima sessão.</span
+          ><span data-lang="en"
+            >Anything unclear? Ask the agent, it's your teacher. Bring your
+            <code>labels.txt</code> to the next session.</span
+          >
+        </div>
+      </footer>
+    </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "comments", label: { pt: "Comentários", en: "Comments" } },
+            { id: "verified", label: { pt: "Verificados", en: "Verified" } },
+            { id: "risk", label: { pt: "Risco", en: "Risk" } },
+            { id: "seats", label: "Seats" },
+            { id: "resolution", label: "Resolution" },
+          ],
+          nodes: {
+            dev: { kind: "laptop", at: [-6, 0], color: "violet", label: { pt: "você · PR #42", en: "you · PR #42" } },
+            reviewer: { kind: "server", at: [-2, 0], color: "violet", label: "1 · REVIEWER" },
+            gate: { kind: "gate", at: [2, 0], color: "teal", label: "2 · GATE" },
+            merge: { kind: "platform", at: [6, -3], color: "teal", label: "AUTO-MERGE" },
+            human: { kind: "person", at: [6, 3], color: "rose", label: { pt: "HUMANO", en: "HUMAN" } },
+            judge: { kind: "eye", at: [-0.5, -4.5], color: "amber", label: "3 · JUDGE" },
+          },
+          steps: [
+            { name: { pt: "PR aberto", en: "PR opened" }, lit: ["dev"],
+              title: { pt: "Você abre o PR #42", en: "You open PR #42" },
+              body: { pt: "Um handler novo de Lambda que grava leads no DynamoDB. Antes de um humano olhar, **três camadas** de IA podem agir sobre ele.", en: "A new Lambda handler that writes leads to DynamoDB. Before a human looks, **three layers** of AI can act on it." } },
+            { name: { pt: "Revisor", en: "Reviewer" }, lit: ["dev", "reviewer"], flows: [{ path: ["dev", "reviewer"], color: "violet" }], chips: { comments: 5 },
+              title: { pt: "O revisor lê o diff", en: "The reviewer reads the diff" },
+              body: { pt: "Vários agentes leem o diff e o código em volta, em paralelo, e soltam **candidatos** a bug. Ainda não são comentários.", en: "Several agents read the diff and the surrounding code in parallel and emit bug **candidates**. They aren't comments yet." } },
+            { name: { pt: "Verificação", en: "Verification" }, lit: ["reviewer"], chips: { verified: "1 / 5" },
+              title: { pt: "A verificação corta o ruído", en: "Verification cuts the noise" },
+              body: { pt: "Uma segunda passada tenta **provar** cada achado. O que não se sustenta morre antes de virar comentário. O Bugbot rodava 8 passadas e só mantinha bugs achados mais de uma vez.", en: "A second pass tries to **prove** each finding. What doesn't hold up dies before it becomes a comment. Bugbot ran 8 passes and kept only bugs found more than once." },
+              key: { pt: "Revisor bom = poucos comentários, todos reais.", en: "A good reviewer = few comments, all real." } },
+            { name: { pt: "Nota de risco", en: "Risk score" }, lit: ["reviewer", "gate"], flows: [{ path: ["reviewer", "gate"], color: "teal" }], chips: { risk: "LOW" },
+              title: { pt: "O portão dá nota de risco", en: "The gate scores the risk" },
+              body: { pt: "Um classificador lê o PR e responde **low / medium / high**. É a tendência de 2026: decidir quem precisa olhar.", en: "A classifier reads the PR and answers **low / medium / high**. It's the 2026 trend: deciding who needs to look." } },
+            { name: "Auto-merge", lit: ["gate", "merge"], flows: [{ path: ["gate", "merge"], color: "teal" }], chips: { seats: 0 },
+              title: { pt: "Risco baixo: merge sem humano", en: "Low risk: merge with no human" },
+              body: { pt: "Review passou e o risco é low: `seats: 0`. A Vercel diz que 58% dos PRs do maior monorepo dela já seguem esse caminho.", en: "The review passed and risk is low: `seats: 0`. Vercel says 58% of PRs in its largest monorepo already take this path." } },
+            { name: { pt: "Risco alto", en: "High risk" }, lit: ["gate", "human"], flows: [{ path: ["dev", "reviewer", "gate", "human"], color: "rose" }], chips: { risk: "HIGH", seats: 2 },
+              title: { pt: "O PR #43 mexe em auth: um humano", en: "PR #43 touches auth: a human" },
+              body: { pt: "Outro PR mexe em `src/auth/`. Uma **regra dura** fora do LLM manda para revisão humana, diga o classificador o que disser.", en: "Another PR touches `src/auth/`. A **hard rule** outside the LLM sends it to human review, whatever the classifier says." },
+              key: { pt: "O erro caro é o falso LOW: um PR perigoso que passa sem ninguém olhar.", en: "The costly error is a false LOW: a dangerous PR that passes with nobody looking." } },
+            { name: { pt: "O juiz", en: "The judge" }, lit: ["judge", "reviewer", "gate"], flows: [{ path: ["judge", "reviewer"], color: "amber" }, { path: ["judge", "gate"], color: "amber" }], chips: { resolution: "70%" },
+              title: { pt: "O juiz mede os dois", en: "The judge measures both" },
+              body: { pt: "Um juiz (um LLM, ou um modelo rápido como o **Jev**) confere: os comentários foram corrigidos? O risco estava certo? Sem ele, você não sabe se as camadas 1 e 2 funcionam.", en: "A judge (an LLM, or a fast model like **Jev**) checks: did the comments get fixed? Was the risk right? Without it, you can't know whether layers 1 and 2 work." } },
+            { name: { pt: "O mapa", en: "The map" }, lit: [],
+              flows: [{ path: ["dev", "reviewer", "gate", "merge"], color: "teal" }, { path: ["gate", "human"], color: "rose" }, { path: ["judge", "reviewer"], color: "amber" }],
+              title: { pt: "O mapa inteiro", en: "The whole map" },
+              body: { pt: "O revisor acha bugs. O portão decide quem olha. O juiz mede os dois. Toda ferramenta de 2026 que você encontrar é uma dessas camadas.", en: "The reviewer finds bugs. The gate decides who looks. The judge measures both. Every 2026 tool you'll meet is one of these layers." },
+              key: { pt: "Qual camada? Isso diz o que a ferramenta promete e como ela falha.", en: "Which layer? That tells you what the tool promises and how it fails." } },
+          ],
+        });
+      });
+    </script>
+	</Fragment>
+</Lesson>

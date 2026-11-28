@@ -1,29 +1,34 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0010-redis.html (URL unchanged: builds to 0010-redis.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 10 — course design system (scaffold: _template/lessons/0001-start-here.astro).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Redis — memória com TTL";
 const titleEn = "Redis — memory with a TTL";
 const titleFallback = "Redis";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -57,20 +62,10 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0009-apache-kafka.html"
-          ><span data-lang="pt">← Kafka</span
-          ><span data-lang="en">← Kafka</span></a
-        ><a href="0006-cache-hit-rate.html"
-          ><span data-lang="pt">Hit rate</span
-          ><span data-lang="en">Hit rate</span></a
-        ><a href="0011-postgres-vs-mysql.html"
-          ><span data-lang="pt">Postgres vs MySQL</span
-          ><span data-lang="en">Postgres vs MySQL</span></a
-        ><a href="0007-aws-sqs.html"
-          ><span data-lang="pt">SQS</span><span data-lang="en">SQS</span></a
-        >
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: por que um GET no Redis custa ~1 ms e a mesma leitura no banco ~100 ms?</span><span data-lang="en">Before you read: why does a GET on Redis cost ~1 ms and the same read on the database ~100 ms?</span></summary>
+        <p><span data-lang="pt">Porque tudo no Redis vive em RAM, numa tabela hash gigante: sem busca em disco, sem plano de consulta. O banco paga disco e planejamento; o Redis só procura a chave.</span><span data-lang="en">Because everything in Redis lives in RAM, in one giant hash table: no disk seeks, no query plans. The database pays for disk and planning; Redis just looks up the key.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -131,11 +126,18 @@ const assets = [
         </div>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l10-ttl">
+        <span data-lang="pt">Cada chave tem seu <mark>TTL</mark>: o dado frio sai sozinho, sem ninguém rodar limpeza.</span>
+        <span data-lang="en">Every key has its own <mark>TTL</mark>: cold data leaves on its own, without anyone running cleanup.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">O padrão: cache-aside</span
         ><span data-lang="en">The pattern: cache-aside</span>
       </h2>
+
+      <div id="story"></div>
       <div class="flow-board" data-flow>
         <div class="flow-row">
           <span class="step">1</span>
@@ -320,27 +322,37 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l10-eviction">
+        <span data-lang="pt">Expirar não é <mark>eviction</mark>: com a memória cheia, o LRU tira a chave antes do TTL acabar.</span>
+        <span data-lang="en">Expiring isn't <mark>eviction</mark>: when memory fills up, LRU removes the key before its TTL ends.</span>
+      </blockquote>
+
+      <blockquote class="keyphrase" data-id="sc-l10-truth">
+        <span data-lang="pt">O Redis é o atalho; a <mark>fonte da verdade</mark> é o banco.</span>
+        <span data-lang="en">Redis is the shortcut; the <mark>source of truth</mark> is the database.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">A jogada de entrevista (30 segundos)</span
         ><span data-lang="en">The interview move (30 seconds)</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8"># repõe o cache no caminho do miss (cache-aside)</span>
+        <pre><code><span data-lang="pt"><span style="color:var(--ink-soft)"># repõe o cache no caminho do miss (cache-aside)</span>
 redis-cli setex user:42 60 '{"name":"Ana","plan":"pro"}'
 
-<span style="color:#8b88b8"># leitura: 1 ms quando quente, 100 ms quando fria</span>
+<span style="color:var(--ink-soft)"># leitura: 1 ms quando quente, 100 ms quando fria</span>
 redis-cli get user:42
 
-<span style="color:#8b88b8"># além de cache: contador atômico (rate limit)</span>
+<span style="color:var(--ink-soft)"># além de cache: contador atômico (rate limit)</span>
 redis-cli incr rate:api:42
-redis-cli expire rate:api:42 60</span><span data-lang="en"><span style="color:#8b88b8"># refill the cache on the miss path (cache-aside)</span>
+redis-cli expire rate:api:42 60</span><span data-lang="en"><span style="color:var(--ink-soft)"># refill the cache on the miss path (cache-aside)</span>
 redis-cli setex user:42 60 '{"name":"Ana","plan":"pro"}'
 
-<span style="color:#8b88b8"># read: 1 ms when warm, 100 ms when cold</span>
+<span style="color:var(--ink-soft)"># read: 1 ms when warm, 100 ms when cold</span>
 redis-cli get user:42
 
-<span style="color:#8b88b8"># beyond cache: atomic counter (rate limiting)</span>
+<span style="color:var(--ink-soft)"># beyond cache: atomic counter (rate limiting)</span>
 redis-cli incr rate:api:42
 redis-cli expire rate:api:42 60</span></code></pre>
       </div>
@@ -364,103 +376,69 @@ redis-cli expire rate:api:42 60</span></code></pre>
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >O Redis reiniciou e a memória está vazia. O que os usuários
-            notam?</span
-          ><span data-lang="en"
-            >Redis restarted and memory is empty. What do users notice?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: o cache-aside repõe cada chave no primeiro miss. Alguns ~100 ms no começo e depois volta a ~1 ms — perder o cache esquenta o banco, não derruba o sistema."
-            data-fb-en="Correct: cache-aside refills each key on first miss. A few ~100 ms reads at first, then back to ~1 ms — losing the cache warms the DB load, it doesn't kill the system."
-          >
-            <span data-lang="pt"
-              >Alguns misses mais lentos; o cache se repõe sozinho</span
-            ><span data-lang="en"
-              >Some slower misses; the cache refills itself</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Nada se perde de verdade: a fonte da verdade é o banco. O Redis era cópia quente — por isso o padrão cache-aside existe."
-            data-fb-en="No truth is lost: the source of truth is the database. Redis was the warm copy — that's the whole point of cache-aside."
-          >
-            <span data-lang="pt">Erro 500 — os dados se perderam</span
-            ><span data-lang="en">Error 500 — the data is gone</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Redis até tem persistência (RDB/AOF), mas o contrato do cache não pode depender disso. O sistema deve funcionar com o Redis vazio."
-            data-fb-en="Redis does have persistence (RDB/AOF), but the cache contract must not depend on it. The system must work with Redis empty."
-          >
-            <span data-lang="pt"
-              >Nada — o RDB restaura tudo instantaneamente</span
-            ><span data-lang="en"
-              >Nothing — RDB restores everything instantly</span
-            >
-          </button>
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Treino</span>
+        <span data-lang="en">Drill</span>
+      </h2>
+
+      <div class="ex classify">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Responda cada cenário antes de reler a seção 4.</span><span data-lang="en">Answer each scenario before rereading section 4.</span></h3>
+          <span class="ex-score"></span>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="refill"
+          data-explain-pt="O cache-aside repõe cada chave no primeiro miss: alguns ~100 ms no começo e depois volta a ~1 ms. Nada se perde, a verdade é o banco. O Redis tem persistência (RDB/AOF), mas o contrato do cache não pode depender dela."
+          data-explain-en="Cache-aside refills each key on its first miss: a few ~100 ms reads at first, then back to ~1 ms. Nothing is lost, the truth is the database. Redis has persistence (RDB/AOF), but the cache contract must not depend on it.">
+          <div class="ex-stem"><span data-lang="pt">O Redis reiniciou e a memória está vazia. O que os usuários notam?</span><span data-lang="en">Redis restarted and memory is empty. What do users notice?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="refill"><span data-lang="pt">Misses lentos; o cache se repõe</span><span data-lang="en">Slow misses; the cache refills</span></button>
+            <button class="ex-opt" data-pick="lost"><span data-lang="pt">Erro 500: os dados se perderam</span><span data-lang="en">Error 500: the data is gone</span></button>
+            <button class="ex-opt" data-pick="rdb"><span data-lang="pt">Nada: o RDB restaura na hora</span><span data-lang="en">Nothing: RDB restores instantly</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="lru"
+          data-explain-pt="O TTL não foi o motivo: memória cheia acionou a eviction (allkeys-lru) e a chave menos usada saiu antes da hora. O servidor é single-threaded, então corrida de TTL não existe. Solução: mais RAM ou chaves menores."
+          data-explain-en="The TTL wasn&#x27;t the cause: full memory triggered eviction (allkeys-lru) and the least recently used key left early. The server is single-threaded, so there&#x27;s no TTL race. Fix: more RAM or smaller keys.">
+          <div class="ex-stem"><span data-lang="pt">Uma chave popular sumiu antes do TTL acabar. Causa mais provável?</span><span data-lang="en">A popular key vanished before its TTL ended. Most likely cause?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="race"><span data-lang="pt">Corrida entre dois GETs simultâneos</span><span data-lang="en">A race between two simultaneous GETs</span></button>
+            <button class="ex-opt" data-pick="lru"><span data-lang="pt">Memória cheia: a eviction LRU levou</span><span data-lang="en">Memory full: LRU eviction took it</span></button>
+            <button class="ex-opt" data-pick="disk"><span data-lang="pt">Falta de disco: purgou chaves frias</span><span data-lang="en">Out of disk: cold keys were purged</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="stampede"
+          data-explain-pt="É o cache stampede: 500 misses juntos viram 500 leituras idênticas no banco. Primeira defesa: TTL com jitter (60 s ± aleatório) e repovoamento único."
+          data-explain-en="It&#x27;s a cache stampede: 500 misses together become 500 identical DB reads. First defense: TTL with jitter (60 s ± random) and single-flight refill.">
+          <div class="ex-stem"><span data-lang="pt">Uma chave popular expira e 500 pedidos dão miss ao mesmo tempo. O banco engasga. Nome e primeira defesa?</span><span data-lang="en">A popular key expires and 500 requests miss at once. The database chokes. Name and first defense?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="evict"><span data-lang="pt">Eviction: aumentar o maxmemory</span><span data-lang="en">Eviction: raise maxmemory</span></button>
+            <button class="ex-opt" data-pick="lock"><span data-lang="pt">Race condition: lock global</span><span data-lang="en">Race condition: a global lock</span></button>
+            <button class="ex-opt" data-pick="stampede"><span data-lang="pt">Stampede: TTL com jitter</span><span data-lang="en">Stampede: TTL with jitter</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="incr"
+          data-explain-pt="INCR é atômico (servidor single-threaded, sem corrida) e EXPIRE zera a janela sozinho: incr rate:api:42 + expire rate:api:42 60, como no código da seção 5."
+          data-explain-en="INCR is atomic (single-threaded server, no races) and EXPIRE resets the window on its own: incr rate:api:42 + expire rate:api:42 60, as in section 5&#x27;s code.">
+          <div class="ex-stem"><span data-lang="pt">Você precisa de um rate limit: no máximo 100 chamadas por minuto por usuário.</span><span data-lang="en">You need a rate limit: at most 100 calls per minute per user.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="incr"><span data-lang="pt">INCR + EXPIRE numa chave</span><span data-lang="en">INCR + EXPIRE on one key</span></button>
+            <button class="ex-opt" data-pick="count"><span data-lang="pt">SELECT COUNT(*) no banco</span><span data-lang="en">SELECT COUNT(*) on the DB</span></button>
+            <button class="ex-opt" data-pick="var"><span data-lang="pt">Variável na memória da app</span><span data-lang="en">A variable in app memory</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Uma chave popular sumiu antes do TTL acabar. Investigação mais
-            provável?</span
-          ><span data-lang="en"
-            >A popular key vanished before its TTL ended. Most likely
-            cause?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: TTL não foi o motivo — memória cheia acionou a eviction (allkeys-lru) e a chave menos usada saiu antes da hora. Solução: mais RAM ou chaves/ttl menores."
-            data-fb-en="Exactly: the TTL wasn't the cause — full memory triggered eviction (allkeys-lru) and the least recently used key left early. Fix: more RAM or fewer/smaller keys."
-          >
-            <span data-lang="pt"
-              >Memória cheia — a eviction LRU levou a chave</span
-            ><span data-lang="en"
-              >Memory filled — LRU eviction took the key</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="O servidor é single-threaded e os comandos são atômicos — corrida de TTL não existe. Procure memória, não concorrência."
-            data-fb-en="The server is single-threaded and commands are atomic — there is no TTL race. Look at memory, not concurrency."
-          >
-            <span data-lang="pt"
-              >Condição de corrida entre dois GETs simultâneos</span
-            ><span data-lang="en"
-              >A race condition between two simultaneous GETs</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Expurgo de chaves frias é justamente o que o LRU faz — e é comportamento configurado, não falha. O ponto é dimensionar maxmemory."
-            data-fb-en="Purging cold keys is exactly what LRU does — and it's configured behavior, not a fault. The point is sizing maxmemory."
-          >
-            <span data-lang="pt"
-              >Falta de disco — o Redis purgou chaves frias</span
-            ><span data-lang="en">Out of disk — Redis purged cold keys</span>
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: descreva os 4 passos do cache-aside, com as latências.</span><span data-lang="en">Recall: describe the 4 steps of cache-aside, with the latencies.</span></summary>
+        <p><span data-lang="pt">1) A aplicação faz GET no Redis primeiro. 2) Hit: responde em ~1 ms. 3) Miss: lê do banco (~100 ms). 4) Devolve o dado e repõe o cache com SETEX + TTL, para o próximo leitor pagar 1 ms.</span><span data-lang="en">1) The application GETs from Redis first. 2) Hit: answers in ~1 ms. 3) Miss: reads from the database (~100 ms). 4) Returns the data and refills the cache with SETEX + TTL, so the next reader pays 1 ms.</span></p>
+      </details>
 
-      <p class="cite-line">
+      <p class="cite">
         <span data-lang="pt">Revisão:</span><span data-lang="en">Review:</span>
         <a href="0006-cache-hit-rate.html"
           ><span data-lang="pt">Hit rate (a matemática deste cache)</span
@@ -470,14 +448,58 @@ redis-cli expire rate:api:42 60</span></code></pre>
         <a href="https://redis.io/docs/latest/develop/use/client-side-caching/"
           >Redis — Client-side caching (redis.io)</a
         >.
-        <span data-lang="pt"
-          >Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e
-          pode destrinchar qualquer seção.</span
-        ><span data-lang="en"
-          >Stuck on any part? Ask the agent — it's your teacher and can break
-          down any section.</span
-        >
       </p>
+      <footer class="lesson-foot" id="next">
+        <div><span data-lang="pt">Relacionadas: <a href="0009-apache-kafka.html">← Kafka</a> · <a href="0006-cache-hit-rate.html">Hit rate</a> · <a href="0007-aws-sqs.html">SQS</a>.</span><span data-lang="en">Related: <a href="0009-apache-kafka.html">← Kafka</a> · <a href="0006-cache-hit-rate.html">Hit rate</a> · <a href="0007-aws-sqs.html">SQS</a>.</span></div>
+        <a class="next-card" href="0011-postgres-vs-mysql.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 11 — Postgres vs MySQL →</span><span data-lang="en">Lesson 11 — Postgres vs MySQL →</span></div></a
+        >
+        <div><span data-lang="pt">Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e pode destrinchar qualquer seção.</span><span data-lang="en">Stuck on any part? Ask the agent — it's your teacher and can break down any section.</span></div>
+      </footer>
     </article>
-  </Fragment>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "latency", label: { pt: "Latência", en: "Latency" } },
+            { id: "ttl", label: "TTL user:42" },
+            { id: "dbReads", label: { pt: "Leituras no banco", en: "DB reads" } },
+          ],
+          nodes: {
+            user: { kind: "person", at: [-6, 0], color: "violet", label: { pt: "USUÁRIO", en: "USER" } },
+            app: { kind: "server", at: [-2, 0], color: "violet", label: { pt: "APLICAÇÃO", en: "APPLICATION" } },
+            redis: { kind: "vault", at: [2.5, -3], color: "teal", label: "REDIS · RAM" },
+            db: { kind: "stack", at: [3, 3], color: "amber", label: { pt: "BANCO · verdade", en: "DATABASE · truth" } },
+          },
+          steps: [
+            { name: "GET", lit: ["user", "app", "redis"], flows: [{ path: ["user", "app", "redis"], color: "violet" }], chips: { ttl: "42 s" },
+              title: { pt: "A aplicação pergunta primeiro ao Redis", en: "The application asks Redis first" },
+              body: { pt: "Chega um pedido e a aplicação faz `GET user:42` no Redis **antes** do banco. O banco nem sabe que existiu uma leitura.", en: "A request arrives and the application runs `GET user:42` on Redis **before** the database. The database never knows a read happened." } },
+            { name: "Hit", lit: ["app", "redis"], flows: [{ path: ["redis", "app", "user"], color: "teal" }], chips: { latency: "~1 ms" },
+              title: { pt: "Hit: resposta em ~1 ms", en: "Hit: answer in ~1 ms" },
+              body: { pt: "A chave está lá e o TTL ainda não expirou. Tudo vive em **RAM**, numa tabela hash: sem busca em disco, sem plano de consulta.", en: "The key is there and the TTL hasn't expired. Everything lives in **RAM**, in a hash table: no disk seeks, no query plans." } },
+            { name: { pt: "TTL expira", en: "TTL expires" }, lit: ["redis"], chips: { ttl: "0 s" },
+              title: { pt: "O TTL derrete e a chave sai sozinha", en: "The TTL melts and the key leaves on its own" },
+              body: { pt: "Ninguém roda limpeza: o dado frio sai quando o **TTL** acaba. Cache morre sozinho.", en: "Nobody runs cleanup: cold data leaves when the **TTL** runs out. Caches die on their own." } },
+            { name: "Miss", lit: ["app", "redis", "db"], flows: [{ path: ["app", "db"], color: "amber" }], chips: { latency: "~100 ms", dbReads: 1 },
+              title: { pt: "Miss: a leitura vai ao banco", en: "Miss: the read goes to the database" },
+              body: { pt: "A chave não está (nunca entrou, TTL expirou, ou foi despejada). A leitura vai ao banco: a parte cara, o **preço do miss**.", en: "The key isn't there (never stored, TTL expired, or evicted). The read goes to the database: the expensive part, the **price of a miss**." } },
+            { name: "SETEX", lit: ["app", "redis"], flows: [{ path: ["app", "redis"], color: "teal" }], chips: { ttl: "60 s", latency: "~1 ms" },
+              title: { pt: "Repõe o cache com TTL", en: "Refill the cache with a TTL" },
+              body: { pt: "A aplicação devolve o dado **e** faz `SETEX user:42 60`. O próximo leitor paga 1 ms em vez de 100.", en: "The application returns the data **and** runs `SETEX user:42 60`. The next reader pays 1 ms instead of 100." } },
+            { name: "Stampede", lit: ["user", "app", "db"], flows: [{ path: ["user", "app", "db"], color: "rose" }], chips: { dbReads: 500 },
+              title: { pt: "O susto: cache stampede", en: "The scare: cache stampede" },
+              body: { pt: "Uma chave popular expira e **500 pedidos** dão miss juntos: 500 leituras idênticas no banco ao mesmo tempo. Primeira defesa: TTL com jitter e repovoamento único.", en: "A popular key expires and **500 requests** miss together: 500 identical DB reads at once. First defense: TTL with jitter and single-flight refill." } },
+            { name: { pt: "O quadro", en: "The picture" }, lit: [],
+              flows: [{ path: ["user", "app", "redis"], color: "teal" }, { path: ["app", "db"], color: "amber" }],
+              title: { pt: "O atalho e a verdade", en: "The shortcut and the truth" },
+              body: { pt: "Hits baratos no Redis, misses ocasionais no banco. O Redis pode cair e perder calor; a verdade vive no **banco**.", en: "Cheap hits in Redis, occasional misses to the database. Redis can crash and lose warmth; truth lives in the **database**." },
+              key: { pt: "Redis é o atalho; o banco é a fonte da verdade.", en: "Redis is the shortcut; the database is the source of truth." } },
+          ],
+        });
+      });
+    </script>
+	</Fragment>
 </Lesson>

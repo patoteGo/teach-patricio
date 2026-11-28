@@ -8,13 +8,21 @@ const titleFallback = "System Design · Lição 1 — O loop de design";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -56,17 +64,12 @@ const assets = [
             locks in the loop and the tradeoff reflex.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">Parte do curso</span
-          ><span data-lang="en">Part of the</span>
-          <a href="../MISSION.md">System Design</a> ·
-          <span data-lang="pt">próxima</span><span data-lang="en">next</span>:
-          <em
-            ><span data-lang="pt">As quatro forças</span
-            ><span data-lang="en">The four forces</span></em
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Alguém diz: “Desenhe o Twitter.” Qual é o seu primeiro movimento?</span><span data-lang="en">Someone says: “Design Twitter.” What's your first move?</span></summary>
+        <p><span data-lang="pt">Perguntar, não desenhar. Clarifique o que o sistema faz e quão bem (leitura/escrita, escala, escopo). Desenhar antes disso é o erro nº 1 da seção 1.</span><span data-lang="en">Ask, don't draw. Clarify what the system does and how well (read/write, scale, scope). Drawing before that is the #1 mistake in section 1.</span></p>
+      </details>
 
       <!-- ============ 1. THE LOOP ============ -->
       <h2 class="section">
@@ -86,7 +89,7 @@ const assets = [
         >
       </p>
 
-      <div class="scroll-x" style="margin: 22px 0 8px">
+      <div class="scroll-x" style="margin: 22px auto 8px; max-width: 520px">
         <svg
           viewBox="0 0 460 360"
           width="100%"
@@ -110,7 +113,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--violet)" />
             </marker>
           </defs>
           <!-- ring -->
@@ -119,26 +122,26 @@ const assets = [
             cy="180"
             r="120"
             fill="none"
-            stroke="#3a3f55"
+            stroke="var(--line-strong)"
             stroke-width="2"
             stroke-dasharray="3 6"
           />
           <!-- arcs clockwise between 5 nodes -->
-          <g fill="none" stroke="#8b6ff7" stroke-width="2.4">
+          <g fill="none" stroke="var(--violet)" stroke-width="2.4">
             <path d="M 286 74  A 120 120 0 0 1 350 230" marker-end="url(#da)" />
             <path d="M 320 274 A 120 120 0 0 1 140 274" marker-end="url(#da)" />
             <path d="M 110 230 A 120 120 0 0 1 174 74" marker-end="url(#da)" />
             <path d="M 200 62  A 120 120 0 0 1 260 62" marker-end="url(#da)" />
           </g>
           <!-- nodes -->
-          <g font-family="Space Grotesk" font-weight="700" fill="#fff">
-            <circle cx="230" cy="60" r="34" fill="#6c4bf0" />
+          <g font-family="Space Grotesk" font-weight="700" fill="var(--on-primary)">
+            <circle cx="230" cy="60" r="34" fill="var(--primary-fill)" />
             <text x="230" y="68" text-anchor="middle" font-size="20">1</text>
-            <circle cx="350" cy="180" r="34" fill="#6c4bf0" />
+            <circle cx="350" cy="180" r="34" fill="var(--primary-fill)" />
             <text x="350" y="188" text-anchor="middle" font-size="20">2</text>
-            <circle cx="230" cy="300" r="34" fill="#0fb9a4" />
+            <circle cx="230" cy="300" r="34" fill="var(--teal)" />
             <text x="230" y="308" text-anchor="middle" font-size="20">3</text>
-            <circle cx="110" cy="180" r="34" fill="#f59e0b" />
+            <circle cx="110" cy="180" r="34" fill="var(--amber)" />
             <text x="110" y="188" text-anchor="middle" font-size="20">4</text>
           </g>
           <!-- node labels -->
@@ -146,7 +149,7 @@ const assets = [
             font-family="Inter"
             font-size="11.5"
             font-weight="700"
-            fill="#eceef6"
+            fill="var(--ink)"
           >
             <text
               x="230"
@@ -193,7 +196,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="12"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="5 · Negociar"
             data-en="5 · Trade off"
           >
@@ -205,7 +208,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="10"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="o tempo todo"
             data-en="all the time"
           >
@@ -215,7 +218,7 @@ const assets = [
       </div>
 
       <div class="grid cols-2" style="margin-top: 14px">
-        <div class="card" style="border-left: 4px solid #8b6ff7">
+        <div class="card" style="border-left: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt">1 · Clarificar</span
             ><span data-lang="en">1 · Clarify</span>
@@ -230,7 +233,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #8b6ff7">
+        <div class="card" style="border-left: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt">2 · Estimar</span
             ><span data-lang="en">2 · Estimate</span>
@@ -245,7 +248,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
             <span data-lang="pt">3 · Esboçar</span
             ><span data-lang="en">3 · Sketch</span>
@@ -260,7 +263,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fbbf24">
+        <div class="card" style="border-left: 4px solid var(--amber)">
           <h4>
             <span data-lang="pt">4 · Aprofundar</span
             ><span data-lang="en">4 · Deep-dive</span>
@@ -275,7 +278,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card span-2" style="border-left: 4px solid #fb7185">
+        <div class="card span-2" style="border-left: 4px solid var(--rose)">
           <h4>
             <span data-lang="pt">5 · Negociar (o tempo todo)</span
             ><span data-lang="en">5 · Trade off (all the time)</span>
@@ -305,6 +308,12 @@ const assets = [
           >
         </p>
       </div>
+
+
+      <blockquote class="keyphrase" data-id="sd-l1-clarify">
+        <span data-lang="pt"><mark>Clarifique</mark> antes de esboçar: requisitos primeiro, caixinhas depois.</span>
+        <span data-lang="en"><mark>Clarify</mark> before you sketch: requirements first, boxes later.</span>
+      </blockquote>
 
       <!-- ============ 2. REQUIREMENTS ============ -->
       <h2 class="section">
@@ -343,8 +352,8 @@ const assets = [
             cx="360"
             cy="115"
             r="56"
-            fill="#211d33"
-            stroke="#8b6ff7"
+            fill="var(--violet-50)"
+            stroke="var(--violet)"
             stroke-width="2.5"
           />
           <text
@@ -354,7 +363,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="14"
             font-weight="700"
-            fill="#eceef6"
+            fill="var(--ink)"
             data-pt="SISTEMA"
             data-en="SYSTEM"
           >
@@ -366,7 +375,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="10"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="em equilíbrio?"
             data-en="in balance?"
           >
@@ -380,14 +389,14 @@ const assets = [
                 width="120"
                 height="30"
                 rx="15"
-                fill="#0c2a27"
-                stroke="#2dd4bf"
+                fill="var(--teal-50)"
+                stroke="var(--teal)"
               />
               <text
                 x="360"
                 y="27"
                 text-anchor="middle"
-                fill="#2dd4bf"
+                fill="var(--teal)"
                 data-pt="Latência"
                 data-en="Latency"
               >
@@ -401,14 +410,14 @@ const assets = [
                 width="120"
                 height="30"
                 rx="15"
-                fill="#221a3d"
-                stroke="#8b6ff7"
+                fill="var(--violet-50)"
+                stroke="var(--violet)"
               />
               <text
                 x="360"
                 y="211"
                 text-anchor="middle"
-                fill="#8b6ff7"
+                fill="var(--violet)"
                 data-pt="Disponibilidade"
                 data-en="Availability"
               >
@@ -422,14 +431,14 @@ const assets = [
                 width="120"
                 height="30"
                 rx="15"
-                fill="#2b2110"
-                stroke="#fbbf24"
+                fill="var(--amber-50)"
+                stroke="var(--amber)"
               />
               <text
                 x="620"
                 y="119"
                 text-anchor="middle"
-                fill="#fbbf24"
+                fill="var(--amber)"
                 data-pt="Custo"
                 data-en="Cost"
               >
@@ -443,14 +452,14 @@ const assets = [
                 width="130"
                 height="30"
                 rx="15"
-                fill="#2c1622"
-                stroke="#fb7185"
+                fill="var(--rose-50)"
+                stroke="var(--rose)"
               />
               <text
                 x="105"
                 y="119"
                 text-anchor="middle"
-                fill="#fb7185"
+                fill="var(--rose)"
                 data-pt="Consistência"
                 data-en="Consistency"
               >
@@ -464,14 +473,14 @@ const assets = [
                 width="120"
                 height="30"
                 rx="15"
-                fill="#0c2a27"
-                stroke="#2dd4bf"
+                fill="var(--teal-50)"
+                stroke="var(--teal)"
               />
               <text
                 x="620"
                 y="199"
                 text-anchor="middle"
-                fill="#2dd4bf"
+                fill="var(--teal)"
                 data-pt="Throughput"
                 data-en="Throughput"
               >
@@ -479,7 +488,7 @@ const assets = [
               </text>
             </g>
           </g>
-          <g stroke="#3a3f55" stroke-width="1.5" fill="none">
+          <g stroke="var(--line-strong)" stroke-width="1.5" fill="none">
             <line x1="360" y1="38" x2="360" y2="59" />
             <line x1="360" y1="171" x2="360" y2="192" />
             <line x1="560" y1="115" x2="416" y2="115" />
@@ -504,6 +513,12 @@ const assets = [
           <strong>reliability, scalability, maintainability</strong>.</span
         >
       </p>
+
+
+      <blockquote class="keyphrase" data-id="sd-l1-forces">
+        <span data-lang="pt">Requisitos não-funcionais são as <mark>forças</mark>: atributos de qualidade que puxam o design.</span>
+        <span data-lang="en">Non-functional requirements are the <mark>forces</mark>: quality attributes that pull the design.</span>
+      </blockquote>
 
       <!-- ============ 3. ESTIMATE ============ -->
       <h2 class="section">
@@ -632,16 +647,24 @@ const assets = [
         </p>
       </div>
 
+
+      <blockquote class="keyphrase" data-id="sd-l1-cost">
+        <span data-lang="pt">Toda proposta termina com “e o <mark>custo</mark> é…”.</span>
+        <span data-lang="en">Every proposal ends with “and the <mark>cost</mark> is…”.</span>
+      </blockquote>
+
       <!-- ============ 5. WORKED EXAMPLE ============ -->
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">Exemplo aplicado: “Encurtador de URL”</span
         ><span data-lang="en">Worked example: “URL shortener”</span>
       </h2>
+      <div id="story"></div>
+
       <ol class="trace" style="list-style: none; margin: 18px 0; padding: 0">
         <li
           style="
-            --accent: #8b6ff7;
+            --accent: var(--violet);
             display: grid;
             grid-template-columns: 40px 1fr;
             gap: 12px;
@@ -656,13 +679,13 @@ const assets = [
               width: 40px;
               height: 40px;
               border-radius: 50%;
-              background: #8b6ff7;
-              color: #fff;
+              background: var(--primary-fill);
+              color: var(--on-primary);
               font-weight: 800;
             "
             >1</span
           >
-          <div style="border-left: 3px solid #8b6ff7; padding-left: 12px">
+          <div style="border-left: 3px solid var(--violet); padding-left: 12px">
             <b>Clarify:</b>
             <span data-lang="pt"
               >leitura dominante? URLs expiram? analytics? usuários
@@ -674,7 +697,7 @@ const assets = [
         </li>
         <li
           style="
-            --accent: #8b6ff7;
+            --accent: var(--violet);
             display: grid;
             grid-template-columns: 40px 1fr;
             gap: 12px;
@@ -689,13 +712,13 @@ const assets = [
               width: 40px;
               height: 40px;
               border-radius: 50%;
-              background: #8b6ff7;
-              color: #fff;
+              background: var(--primary-fill);
+              color: var(--on-primary);
               font-weight: 800;
             "
             >2</span
           >
-          <div style="border-left: 3px solid #8b6ff7; padding-left: 12px">
+          <div style="border-left: 3px solid var(--violet); padding-left: 12px">
             <b>Estimate:</b>
             <span data-lang="pt"
               >100M URLs, 10k leituras/s, 100:1 leitura/escrita → 50 GB, cache
@@ -708,7 +731,7 @@ const assets = [
         </li>
         <li
           style="
-            --accent: #2dd4bf;
+            --accent: var(--teal);
             display: grid;
             grid-template-columns: 40px 1fr;
             gap: 12px;
@@ -723,13 +746,13 @@ const assets = [
               width: 40px;
               height: 40px;
               border-radius: 50%;
-              background: #2dd4bf;
-              color: #fff;
+              background: var(--teal);
+              color: var(--on-secondary);
               font-weight: 800;
             "
             >3</span
           >
-          <div style="border-left: 3px solid #2dd4bf; padding-left: 12px">
+          <div style="border-left: 3px solid var(--teal); padding-left: 12px">
             <b>Sketch:</b>
             <span data-lang="pt"
               >cliente → API → (cache) → armazenamento KV → redirecionamento
@@ -741,7 +764,7 @@ const assets = [
         </li>
         <li
           style="
-            --accent: #fbbf24;
+            --accent: var(--amber);
             display: grid;
             grid-template-columns: 40px 1fr;
             gap: 12px;
@@ -756,13 +779,13 @@ const assets = [
               width: 40px;
               height: 40px;
               border-radius: 50%;
-              background: #fbbf24;
-              color: #fff;
+              background: var(--amber);
+              color: var(--on-primary);
               font-weight: 800;
             "
             >4</span
           >
-          <div style="border-left: 3px solid #fbbf24; padding-left: 12px">
+          <div style="border-left: 3px solid var(--amber); padding-left: 12px">
             <b>Deep-dive:</b>
             <span data-lang="pt"
               >geração de ID — contador vs hash; colisões; base62.</span
@@ -773,7 +796,7 @@ const assets = [
         </li>
         <li
           style="
-            --accent: #fb7185;
+            --accent: var(--rose);
             display: grid;
             grid-template-columns: 40px 1fr;
             gap: 12px;
@@ -787,13 +810,13 @@ const assets = [
               width: 40px;
               height: 40px;
               border-radius: 50%;
-              background: #fb7185;
-              color: #fff;
+              background: var(--rose);
+              color: var(--on-primary);
               font-weight: 800;
             "
             >5</span
           >
-          <div style="border-left: 3px solid #fb7185; padding-left: 12px">
+          <div style="border-left: 3px solid var(--rose); padding-left: 12px">
             <b>Trade off:</b>
             <span data-lang="pt"
               >301 (cacheável, barato) vs 302 (rastreável); consistência
@@ -819,16 +842,17 @@ const assets = [
       <!-- ============ 6. PRACTICE + QUIZ ============ -->
       <h2 class="section">
         <span class="num">★</span
-        ><span data-lang="pt">🧠 Prática ativa: desembale os requisitos</span
-        ><span data-lang="en">🧠 Active practice: unpack the requirements</span>
+        ><span data-lang="pt"><i class="ph ph-brain"></i> Prática ativa: desembale os requisitos</span
+        ><span data-lang="en"><i class="ph ph-brain"></i> Active practice: unpack the requirements</span>
       </h2>
       <div class="ex classify" id="ex-req">
-        <p class="ex-prompt">
+        <div class="ex-head"><h3>
           <span data-lang="pt"
             >Classifique cada item (para um encurtador de URL):</span
           ><span data-lang="en">Classify each item (for a URL shortener):</span>
-        </p>
-        <div class="ex-item" data-correct="f">
+        </h3></div>
+        <div class="ex-item" data-correct="f"
+          data-explain-pt="Comportamento: é o que o sistema faz para o usuário." data-explain-en="Behavior: it's what the system does for the user.">
           <div class="ex-stem">
             <span data-lang="pt"
               >Encurtar uma URL longa num código de 7 chars.</span
@@ -848,9 +872,9 @@ const assets = [
               ><span data-lang="en">Out of scope</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
         </div>
-        <div class="ex-item" data-correct="nf">
+        <div class="ex-item" data-correct="nf"
+          data-explain-pt="Uma meta de disponibilidade é um atributo de qualidade, não um comportamento." data-explain-en="An availability target is a quality attribute, not a behavior.">
           <div class="ex-stem">
             <span data-lang="pt">99,9% dos redirecionamentos têm sucesso.</span
             ><span data-lang="en">99.9% of redirects succeed.</span>
@@ -869,9 +893,9 @@ const assets = [
               ><span data-lang="en">Out of scope</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
         </div>
-        <div class="ex-item" data-correct="o">
+        <div class="ex-item" data-correct="o"
+          data-explain-pt="Cor da marca não muda arquitetura nem comportamento do encurtador." data-explain-en="Brand color changes neither the architecture nor the shortener's behavior.">
           <div class="ex-stem">
             <span data-lang="pt">O logo usa o azul da marca.</span
             ><span data-lang="en">The logo uses brand blue.</span>
@@ -890,9 +914,9 @@ const assets = [
               ><span data-lang="en">Out of scope</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
         </div>
-        <div class="ex-item" data-correct="nf">
+        <div class="ex-item" data-correct="nf"
+          data-explain-pt="Throughput e latência p99 são forças (qualidade), não recursos." data-explain-en="Throughput and p99 latency are forces (quality), not features.">
           <div class="ex-stem">
             <span data-lang="pt"
               >Servir 10k redirecionamentos/s com p99 &lt; 100ms.</span
@@ -914,9 +938,9 @@ const assets = [
               ><span data-lang="en">Out of scope</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
         </div>
-        <div class="ex-item" data-correct="f">
+        <div class="ex-item" data-correct="f"
+          data-explain-pt="Apelido customizado é algo que o usuário faz: comportamento." data-explain-en="A custom alias is something the user does: behavior.">
           <div class="ex-stem">
             <span data-lang="pt"
               >Usuários podem escolher um apelido customizado.</span
@@ -936,9 +960,7 @@ const assets = [
               ><span data-lang="en">Out of scope</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
         </div>
-        <div class="ex-score"></div>
       </div>
 
       <h2 class="section">
@@ -956,149 +978,66 @@ const assets = [
         >
       </p>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt">Q1. Escolha a pergunta de maior alavanca:</span
-          ><span data-lang="en">Q1. Pick the highest-leverage question:</span>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Teste rápido</span><span data-lang="en">Quick check</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: a proporção leitura/escrita define o design inteiro. Fonte/tweet é cosmético; não move a arquitetura." data-explain-en="Exact: read/write ratio shapes the whole design. Tweet font is cosmetic; it doesn't move architecture.">
+          <div class="ex-stem"><span data-lang="pt">Escolha a pergunta de maior alavanca:</span
+          ><span data-lang="en">Pick the highest-leverage question:</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Qual fonte dos tweets?</span
+            ><span data-lang="en">Which font for tweets?</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Qual a proporção leitura/escrita?</span
+            ><span data-lang="en">What's the read/write ratio?</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Qual recurso favorito?</span
+            ><span data-lang="en">What's your favorite feature?</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Usamos React?</span
+            ><span data-lang="en">Should we use React?</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: a proporção leitura/escrita define o design inteiro."
-            data-fb-en="Exact: read/write ratio shapes the whole design."
-          >
-            <span data-lang="pt">Qual a proporção leitura/escrita?</span
-            ><span data-lang="en">What's the read/write ratio?</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Fonte/tweet é cosmético; não move a arquitetura."
-            data-fb-en="Tweet font is cosmetic; it doesn't move architecture."
-          >
-            <span data-lang="pt">Qual fonte dos tweets?</span
-            ><span data-lang="en">Which font for tweets?</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Recurso favorito é sobre produto, não sobre escala."
-            data-fb-en="Favorite feature is product talk, not scale."
-          >
-            <span data-lang="pt">Qual recurso favorito?</span
-            ><span data-lang="en">What's your favorite feature?</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Framework de FE é detalhe de implementação, não requisito."
-            data-fb-en="FE framework is an implementation detail, not a requirement."
-          >
-            <span data-lang="pt">Usamos React?</span
-            ><span data-lang="en">Should we use React?</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: clarificar antes de esboçar. Banco vem depois dos requisitos e da escala." data-explain-en="Exact: clarify before you sketch. The DB comes after requirements and scale.">
+          <div class="ex-stem"><span data-lang="pt"
+            >O que você faz PRIMEIRO num design de sistema?</span
+          ><span data-lang="en"
+            >What do you do FIRST in a system design?</span
+          ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Escolher o banco</span
+            ><span data-lang="en">Choose the database</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Esboçar a arquitetura</span
+            ><span data-lang="en">Sketch the architecture</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Estimar o tráfego</span
+            ><span data-lang="en">Estimate the traffic</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Clarificar os requisitos</span
+            ><span data-lang="en">Clarify the requirements</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: são os atributos de qualidade (as forças). Recursos do usuário são funcionais, não não-funcionais." data-explain-en="Exact: the quality attributes (the forces). User features are functional, not non-functional.">
+          <div class="ex-stem"><span data-lang="pt"
+            >Um requisito não-funcional é, na verdade, sobre:</span
+          ><span data-lang="en"
+            >A non-functional requirement is really about:</span
+          ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Atributos de qualidade</span
+            ><span data-lang="en">Quality attributes</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Recursos do usuário</span
+            ><span data-lang="en">User features</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Lógica de negócio</span
+            ><span data-lang="en">Business logic</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Pontos de API</span
+            ><span data-lang="en">API endpoints</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. O que você faz PRIMEIRO num design de sistema?</span
-          ><span data-lang="en"
-            >Q2. What do you do FIRST in a system design?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: clarificar antes de esboçar."
-            data-fb-en="Exact: clarify before you sketch."
-          >
-            <span data-lang="pt">Clarificar os requisitos</span
-            ><span data-lang="en">Clarify the requirements</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Banco vem depois dos requisitos e da escala."
-            data-fb-en="The DB comes after requirements and scale."
-          >
-            <span data-lang="pt">Escolher o banco</span
-            ><span data-lang="en">Choose the database</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Esboçar antes de clarificar desenha a coisa errada."
-            data-fb-en="Sketching before clarifying builds the wrong thing."
-          >
-            <span data-lang="pt">Esboçar a arquitetura</span
-            ><span data-lang="en">Sketch the architecture</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Estimar vem depois de saber o que escalar."
-            data-fb-en="Estimating comes after knowing what to scale."
-          >
-            <span data-lang="pt">Estimar o tráfego</span
-            ><span data-lang="en">Estimate the traffic</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
 
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. Um requisito não-funcional é, na verdade, sobre:</span
-          ><span data-lang="en"
-            >Q3. A non-functional requirement is really about:</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: são os atributos de qualidade (as forças)."
-            data-fb-en="Exact: the quality attributes (the forces)."
-          >
-            <span data-lang="pt">Atributos de qualidade</span
-            ><span data-lang="en">Quality attributes</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Recursos do usuário são funcionais, não não-funcionais."
-            data-fb-en="User features are functional, not non-functional."
-          >
-            <span data-lang="pt">Recursos do usuário</span
-            ><span data-lang="en">User features</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Lógica de negócio é funcional."
-            data-fb-en="Business logic is functional."
-          >
-            <span data-lang="pt">Lógica de negócio</span
-            ><span data-lang="en">Business logic</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Endpoints de API são funcionais."
-            data-fb-en="API endpoints are functional."
-          >
-            <span data-lang="pt">Pontos de API</span
-            ><span data-lang="en">API endpoints</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: diga os cinco estágios do loop, na ordem, e qual deles acontece o tempo todo.</span><span data-lang="en">Recall: name the five stages of the loop, in order, and which one happens all the time.</span></summary>
+        <p><span data-lang="pt">Clarificar → estimar → esboçar → aprofundar. Negociar (trade-off) acontece o tempo todo: toda escolha tem um custo, justificado com números.</span><span data-lang="en">Clarify → estimate → sketch → deep-dive. Trading off happens all the time: every choice has a cost, justified with numbers.</span></p>
+      </details>
 
       <!-- ============ 7. SOURCE ============ -->
       <h2 class="section">
@@ -1124,7 +1063,7 @@ const assets = [
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte ao seu professor.</span
             ><span data-lang="en">Ask your teacher.</span></strong
@@ -1144,84 +1083,61 @@ const assets = [
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <span data-lang="pt"
-              >As quatro forças: latência, throughput, disponibilidade,
-              consistência</span
-            ><span data-lang="en"
-              >The four forces: latency, throughput, availability,
-              consistency</span
-            >
-          </div>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a>.</span>
         </div>
-        <div style="flex: 0 1 240px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../RESOURCES.md"
-              ><span data-lang="pt">Recursos</span
-              ><span data-lang="en">Resources</span></a
-            >
-            ·
-            <a href="../MISSION.md"
-              ><span data-lang="pt">Missão</span
-              ><span data-lang="en">Mission</span></a
-            >
-          </p>
+        <a class="next-card" href="0002-the-four-forces.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">As quatro forças →</span><span data-lang="en">The four forces →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
         </div>
       </footer>
     </article>
 
+    
     <script>
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const fallback =
-          PiI18n.lang === "en" ? "Re-read this section." : "Releia esta seção.";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "data", label: { pt: "Dados", en: "Data" } },
+            { id: "ratio", label: { pt: "Leitura:escrita", en: "Read:write" } },
+            { id: "rps", label: { pt: "Leituras/s", en: "Reads/s" } },
+          ],
+          nodes: {
+            client: { kind: "laptop", at: [-6, 0], color: "violet", label: { pt: "cliente", en: "client" } },
+            api: { kind: "server", at: [-2, 0], color: "violet", label: "API" },
+            cache: { kind: "stack", at: [2.5, -3], color: "amber", label: "cache" },
+            kv: { kind: "vault", at: [2.5, 3], color: "teal", label: { pt: "armazenamento KV", en: "KV store" } },
+            ids: { kind: "doc", at: [6, 0], color: "rose", label: "base62 · 7 chars" },
+          },
+          steps: [
+            { name: { pt: "Clarificar", en: "Clarify" }, lit: ["client"],
+              title: { pt: "1 · Pergunte antes de desenhar", en: "1 · Ask before you draw" },
+              body: { pt: "Leitura dominante? URLs expiram? Analytics? Usuários anônimos? **Nada de caixinhas ainda.**", en: "Read-heavy? Do URLs expire? Analytics? Anonymous users? **No boxes yet.**" } },
+            { name: { pt: "Estimar", en: "Estimate" }, lit: ["client", "kv"], chips: { data: "50 GB", ratio: "100:1", rps: "10k" },
+              title: { pt: "2 · Números redondos", en: "2 · Round numbers" },
+              body: { pt: "100M URLs × 500 bytes ≈ **50 GB**: cabe num nó, mas replique. 100:1 leitura/escrita pede **cache no caminho de leitura**.", en: "100M URLs × 500 bytes ≈ **50 GB**: fits one node, but replicate it. 100:1 read/write calls for a **cache on the read path**." } },
+            { name: { pt: "Escrita", en: "Write" }, lit: ["client", "api", "kv"], flows: [{ path: ["client", "api", "kv"], color: "teal" }],
+              title: { pt: "3 · Esboço: o caminho de escrita", en: "3 · Sketch: the write path" },
+              body: { pt: "cliente → API → armazenamento KV. O código curto é a chave; a URL longa é o valor.", en: "client → API → KV store. The short code is the key; the long URL is the value." } },
+            { name: { pt: "Aprofundar", en: "Deep-dive" }, lit: ["api", "ids"], flows: [{ path: ["api", "ids"], color: "rose" }],
+              title: { pt: "4 · Aprofunde a geração de ID", en: "4 · Deep-dive ID generation" },
+              body: { pt: "Contador vs hash, colisões, **base62**: 62⁷ ≈ 3,4 trilhões de códigos, sobra folga.", en: "Counter vs hash, collisions, **base62**: 62⁷ ≈ 3.4 trillion codes, plenty of headroom." } },
+            { name: { pt: "Leitura", en: "Read" }, lit: ["client", "api", "cache", "kv"], flows: [{ path: ["client", "api", "cache"], color: "amber" }, { path: ["cache", "kv"], color: "teal" }],
+              title: { pt: "5 · O caminho de leitura passa pelo cache", en: "5 · The read path goes through the cache" },
+              body: { pt: "Acerto no cache responde direto; falha vai ao KV e preenche o cache. É aqui que mora o 100:1.", en: "A cache hit answers directly; a miss goes to the KV store and fills the cache. This is where the 100:1 lives." } },
+            { name: { pt: "Negociar", en: "Trade off" }, lit: [], flows: [{ path: ["client", "api", "cache", "api", "client"], color: "violet" }],
+              title: { pt: "6 · Redirecionamento e o custo", en: "6 · The redirect and its cost" },
+              body: { pt: "**301** é cacheável e barato; **302** é rastreável (analytics). O cache traz consistência eventual. Diga o custo de cada lado.", en: "**301** is cacheable and cheap; **302** is trackable (analytics). The cache brings eventual consistency. Name the cost of each side." },
+              key: { pt: "Clarificar → estimar → esboçar → aprofundar, negociando o tempo todo.", en: "Clarify → estimate → sketch → deep-dive, trading off all the time." } },
+          ],
         });
       });
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
     </script>
   </Fragment>
 </Lesson>

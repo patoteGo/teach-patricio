@@ -8,13 +8,19 @@ const titleFallback = "Falsos amigos espanhol–português";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"https://unpkg.com/@phosphor-icons/web@2.1.1\"></script>",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -29,10 +35,10 @@ const assets = [
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow"
-          >⬡ Português · <span data-lang="pt">referência</span
-          ><span data-lang="en">reference</span></span
-        >
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Português · Referência</span>
+          <span data-lang="en">⬡ Portuguese · Reference</span>
+        </span>
         <h1>
           <span data-lang="pt">Falsos amigos ES→PT</span
           ><span data-lang="en">False friends ES→PT</span>
@@ -214,6 +220,10 @@ const assets = [
             <span data-lang="pt">Falsos amigos traiçoeiros →</span
             ><span data-lang="en">Treacherous false friends →</span>
           </div></a
+        >
+        <a class="next-card" href="glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
         >
         <div>
           <span data-lang="pt"

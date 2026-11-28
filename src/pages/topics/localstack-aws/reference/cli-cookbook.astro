@@ -4,22 +4,29 @@ import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "LocalStack · Cookbook CLI + Terraform";
 const titleEn = "LocalStack · CLI + Terraform Cookbook";
 const titleFallback = "LocalStack · Cookbook CLI + Terraform";
-const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -68,7 +75,7 @@ awslocal sts get-caller-identity          <span class="c"># "vivo?" — sempre r
       </h2>
       <div class="grid cols-2">
         <div class="card">
-          <h3>S3 · criar bucket</h3>
+          <h3>S3 · <span data-lang="pt">criar bucket</span><span data-lang="en">create bucket</span></h3>
           <pre class="block"><code><span class="c"># CLI</span>
 awslocal s3 mb s3://b1
 <span class="c"># Python</span>
@@ -92,7 +99,7 @@ s3.put_object(Bucket=<span class="s">"b1"</span>,
   Body: <span class="s">"x"</span> }))</code></pre>
         </div>
         <div class="card">
-          <h3>SQS · consumir + apagar</h3>
+          <h3>SQS · <span data-lang="pt">consumir + apagar</span><span data-lang="en">consume + delete</span></h3>
           <pre class="block"><code><span class="c"># CLI</span>
 awslocal sqs receive-message --queue-url URL
 awslocal sqs delete-message --queue-url URL \
@@ -110,7 +117,7 @@ sqs.delete_message(QueueUrl=u,
   { QueueUrl: u, ReceiptHandle: m.ReceiptHandle! }));</code></pre>
         </div>
         <div class="card">
-          <h3>DynamoDB · contador</h3>
+          <h3>DynamoDB · <span data-lang="pt">contador</span><span data-lang="en">counter</span></h3>
           <pre class="block"><code><span class="c"># CLI</span>
 awslocal dynamodb get-item \
   --table-name visitas \
@@ -233,15 +240,15 @@ tflocal init | plan | apply -auto-approve | destroy -auto-approve
       <p class="cite">
         <a href="https://docs.localstack.cloud/aws/connecting/aws-cli/">awslocal</a> ·
         <a href="https://github.com/localstack/terraform-local">tflocal</a> ·
-        <a href="https://docs.localstack.cloud/aws/services/apigateway/">URLs do API GW</a> ·
-        <a href="https://www.localstack.cloud/pricing-comparison">planos</a>
+        <a href="https://docs.localstack.cloud/aws/services/apigateway/"><span data-lang="pt">URLs do API GW</span><span data-lang="en">API GW URLs</span></a> ·
+        <a href="https://www.localstack.cloud/pricing-comparison"><span data-lang="pt">planos</span><span data-lang="en">plans</span></a>
       </p>
 
       <footer class="lesson-foot">
         <div>
           <span data-lang="pt">Fontes:</span
           ><span data-lang="en">Sources:</span>
-          <a href="../RESOURCES.md">recursos do tópico</a>
+          <a href="../RESOURCES.md"><span data-lang="pt">recursos do tópico</span><span data-lang="en">topic resources</span></a>
         </div>
         <a class="next-card" href="../lessons/0001-localstack-up.html"
           ><span class="lbl"

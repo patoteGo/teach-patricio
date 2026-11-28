@@ -1,0 +1,41 @@
+/* Salesforce — glossary, single source of truth.
+   Rendered by reference/glossary (cards + search) and used by course.js for
+   hover tooltips on the first mention of each term in a lesson.
+   match: case-insensitive phrases to find in lesson text (both languages).
+   lesson: 1-based index into nav.js pages[] (links the card back). */
+window.GLOSSARY = [
+	{ term: "Apex", match: ["apex"], lesson: 1,
+		pt: "Linguagem server-side do Salesforce, tipada como Java, que roda dentro da plataforma.", en: "Salesforce's server-side language, typed like Java, running inside the platform." },
+	{ term: "Org", match: ["org"], lesson: 1,
+		pt: "A instância Salesforce da sua empresa, com seus dados, configuração e código.", en: "Your company's Salesforce instance, with its data, configuration and code." },
+	{ term: "Multi-tenant", match: ["multilocatário", "multi-tenant", "multi-tenancy"], lesson: 1,
+		pt: "Muitas orgs compartilham os mesmos servidores; por isso existem limites por transação.", en: "Many orgs share the same servers; that's why per-transaction limits exist." },
+	{ term: "Governor limits", match: ["governor limits", "governors"], lesson: 1,
+		pt: "Limites duros por transação (ex.: 100 SOQL, 150 DML, 10.000 linhas DML) que protegem os vizinhos.", en: "Hard per-transaction caps (e.g. 100 SOQL, 150 DML, 10,000 DML rows) that protect neighbors." },
+	{ term: "LimitException", match: ["limitexception"], lesson: 1,
+		pt: "Erro lançado ao estourar um governor limit; não pode ser capturado com try/catch.", en: "Error thrown when a governor limit is exceeded; it can't be caught with try/catch." },
+	{ term: "List / Map / Set", match: ["coleções", "collections"], lesson: 1,
+		pt: "As coleções do Apex: List ≈ Array, Map ≈ Map/Object, Set ≈ Set.", en: "Apex's collections: List ≈ Array, Map ≈ Map/Object, Set ≈ Set." },
+	{ term: "sObject", match: ["sobject"], lesson: 1,
+		pt: "Tipo de um registro do CRM em Apex (Account, Contact...); construído como um literal com campos.", en: "The Apex type of a CRM record (Account, Contact...); built like a literal with fields." },
+	{ term: "DML", match: ["dml"], lesson: 1,
+		pt: "Comandos de escrita do Apex: insert, update, delete, undelete (all-or-none por padrão).", en: "Apex write statements: insert, update, delete, undelete (all-or-none by default)." },
+	{ term: "Trigger", match: ["trigger"], lesson: 1,
+		pt: "Código Apex que dispara quando registros são inseridos, alterados ou apagados.", en: "Apex code that fires when records are inserted, updated or deleted." },
+	{ term: "Trigger.new", match: ["trigger.new"], lesson: 1,
+		pt: "O lote atual (até 200 registros) num trigger de insert/update/undelete.", en: "The current chunk (up to 200 records) in an insert/update/undelete trigger." },
+	{ term: "Bulkification", match: ["bulk", "bulkify"], lesson: 1,
+		pt: "Escrever para coleções: zero SOQL e zero DML dentro de loops.", en: "Coding for collections: zero SOQL and zero DML inside loops." },
+	{ term: "Batch Apex", match: ["batch apex"], lesson: 1,
+		pt: "Job que processa muitos registros em lotes; cada execute() é uma transação com limites zerados.", en: "A job that processes many records in chunks; each execute() is a transaction with fresh limits." },
+	{ term: "SOQL", match: ["soql"], lesson: 2,
+		pt: "Salesforce Object Query Language: SQL só de leitura com um objeto raiz.", en: "Salesforce Object Query Language: read-only SQL with one root object." },
+	{ term: "Object / record / field", match: ["objeto raiz", "root object"], lesson: 2,
+		pt: "Tabela vira objeto, linha vira registro, coluna vira campo.", en: "Table becomes object, row becomes record, column becomes field." },
+	{ term: "Relationship query", match: ["subquery", "relacionamento", "relationship"], lesson: 2,
+		pt: "Ponto sobe para o pai (Account.Name); subquery no SELECT desce para os filhos (FROM Contacts).", en: "A dot goes up to the parent (Account.Name); a SELECT subquery goes down to the children (FROM Contacts)." },
+	{ term: "__c / __r", match: ["__c", "__r"], lesson: 2,
+		pt: "Sufixos de itens customizados: __c para objetos e campos, __r para relacionamentos.", en: "Custom-item suffixes: __c for objects and fields, __r for relationships." },
+	{ term: "AggregateResult", match: ["aggregateresult"], lesson: 2,
+		pt: "Linha devolvida por GROUP BY no Apex; valores lidos com get('alias').", en: "Row returned by GROUP BY in Apex; values read with get('alias')." },
+];

@@ -1,0 +1,2947 @@
+---
+// Lesson 3 — the full ClearOne interview question bank (by Rick Martini):
+// every question with a model answer (EN — rehearse out loud), why it works (PT),
+// and inline SVG diagrams where a picture beats prose.
+import Lesson from "../../../../layouts/Lesson.astro";
+const titlePt = "ClearOne — banco de perguntas com respostas";
+const titleEn = "ClearOne — question bank with answers";
+const titleFallback = "ClearOne — banco de perguntas com respostas";
+const bodyClass = "lang-pt";
+const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+];
+const pageStyle = `.bank-h{display:flex;align-items:center;gap:12px;margin:38px 0 8px}
+.bank-h .badge{display:grid;place-items:center;min-width:46px;height:46px;border-radius:12px;background:var(--violet-50);border:1px solid var(--line);color:var(--violet);font-size:1.3rem;flex:none}
+.bank-h h3{margin:0;font-family:"Space Grotesk";font-size:1.26rem}
+.bank-h .cnt{margin-left:auto;font:700 .6rem "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.bank-sub{margin:0 0 10px;color:var(--ink-soft);font-size:.9rem}
+details.qa[open] summary{color:var(--violet)}
+.ans{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.9rem;line-height:1.65}
+.ans p{margin:0 0 6px}
+.say{padding:10px 14px;background:var(--teal-50,rgba(45,212,191,.08));border-left:3px solid var(--teal);border-radius:0 10px 10px 0;color:var(--ink)}
+.say .lbl{display:block;font:700 .6rem "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.why{display:flex;gap:9px;margin:8px 0 0;padding:9px 12px;background:var(--violet-50);border-radius:10px}
+.why i.ph{color:var(--violet);margin-top:2px;flex:none}
+.why p{margin:0!important;font-size:.86rem;line-height:1.6}
+.why b{color:var(--ink)}
+ul.probe{margin:8px 0 0;padding:8px 12px 8px 30px;background:var(--amber-50);border-radius:10px;font-size:.84rem;list-style:none;position:relative}
+ul.probe::before{content:"PROBES";display:block;font:700 .58rem "Space Grotesk";letter-spacing:.14em;color:var(--amber)}
+ul.probe li{margin:4px 0;padding-left:14px;position:relative}
+ul.probe li::before{content:"›";position:absolute;left:0;color:var(--amber);font-weight:700}
+.ans code,.bank-sub code,.why code{font-family:"JetBrains Mono";color:var(--violet);font-size:.85em;background:var(--violet-50);padding:0 4px;border-radius:4px}
+.tbl-wrap{margin:12px 0;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow)}
+.tbl-wrap table{width:100%;min-width:560px;border-collapse:collapse;font-size:.84rem}
+.tbl-wrap th{padding:9px 12px;text-align:left;background:var(--violet-50);color:var(--ink);font-family:"Space Grotesk"}
+.tbl-wrap td{padding:8px 12px;border-top:1px solid var(--line);color:var(--ink-soft);vertical-align:top}
+.tbl-wrap td b{color:var(--ink)}
+.dg{margin:14px 0;padding:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.dg .cap{font:700 .8rem "Space Grotesk";color:var(--teal);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.dg .scroll-x{overflow-x:auto}
+.dg .note{margin:8px 0 0;font-size:.82rem;color:var(--ink-soft)}
+
+/* long answers: flip swaps faces instead of stacking both heights */
+.flip:not(.predict) .flip-inner{display:block;transform:none!important}
+.flip:not(.predict) .flip-face.back{transform:none}
+.flip:not(.predict):not(.on) .flip-face.back,.flip:not(.predict).on .flip-face.front{display:none}
+.flip:not(.predict){max-width:none}`;
+---
+<Lesson
+	titlePt={titlePt}
+	titleEn={titleEn}
+	titleFallback={titleFallback}
+	bodyClass={bodyClass}
+	assets={assets}
+	pageStyle={pageStyle}
+>
+	<Fragment is:raw>
+    <article class="lesson">
+      <header class="hero">
+        <span class="eyebrow"
+          ><span data-lang="pt">⬡ ClearOne · Rick Martini · banco de perguntas</span
+          ><span data-lang="en">⬡ ClearOne · Rick Martini · question bank</span></span
+        >
+        <h1>
+          <span data-lang="pt">Todas as perguntas, com boas respostas.</span
+          ><span data-lang="en">Every question, with good answers.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="pt"
+            >O questionário completo da entrevista (hiring manager, tech team,
+            product owner, stakeholders) — <strong>45 perguntas</strong> com
+            resposta-modelo em inglês (ensaie em voz alta), explicação em
+            português do <em>por quê</em>, e diagramas onde uma imagem vale mais
+            que texto. Toque numa pergunta para revelar.</span
+          ><span data-lang="en"
+            >The full interview questionnaire (hiring manager, tech team,
+            product owner, stakeholders) — <strong>45 questions</strong> with a
+            model answer in English (rehearse out loud), a Portuguese
+            explanation of <em>why it works</em>, and diagrams where a picture
+            beats prose. Tap a question to reveal.</span
+          >
+        </p>
+      </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Perguntam sobre AWS Lambda, e seu hands-on é forte em SQS, não em Lambda. Você blefa ou admite?</span><span data-lang="en">They ask about AWS Lambda, and your hands-on is strong in SQS, not Lambda. Do you bluff or admit it?</span></summary>
+        <p><span data-lang="pt">Admite, e transforma o gap em <strong>modelo mental transferível</strong>: seu serviço de ingest já é “Lambda-shaped” (workers I/O stateless pequenos). Admitir o ramp é sinal de senioridade; blefe desmorona no follow-up.</span><span data-lang="en">Admit it, and turn the gap into a <strong>transferable mental model</strong>: your ingest service is already “Lambda-shaped” (small stateless I/O workers). Admitting the ramp is a seniority signal; a bluff collapses at the follow-up.</span></p>
+      </details>
+
+      <div class="callout key" style="margin-top: 18px">
+        <p>
+          <span data-lang="pt"
+            ><strong>Como usar:</strong> o bloco <em>Say this</em> é a resposta
+            em inglês (60–90s, adaptada ao seu background). O bloco destacado
+            explica <strong>por que a resposta funciona</strong> — o que o
+            entrevistador está medindo. <em>Probes</em> são os follow-ups mais
+            prováveis. Onde o questionário original repetia perguntas, elas
+            aparecem uma única vez.</span
+          ><span data-lang="en"
+            ><strong>How to use:</strong> the <em>Say this</em> block is the
+            English answer (60–90s, adapted to your background). The highlighted
+            block explains <strong>why the answer works</strong> — what the
+            interviewer is measuring. <em>Probes</em> are the most likely
+            follow-ups. Questions repeated in the original questionnaire appear
+            once.</span
+          >
+        </p>
+      </div>
+
+      <!-- ============ 1. HIRING MANAGER ============ -->
+      <h2 class="section">
+        <span class="num">1</span>
+        <span data-lang="pt">Hiring Manager</span>
+        <span data-lang="en">Hiring Manager</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt"
+          >Round de abertura: mapeamento do stack, senioridade e
+          honestidade.</span
+        ><span data-lang="en"
+          >Opening round: stack mapping, seniority, and honesty.</span
+        >
+      </p>
+
+      <details class="qa">
+        <summary
+          >This role requires significant experience across the full stack,
+          specifically with React, Node.js, and AWS. Can you summarize your
+          experience with these technologies and how you've used them to build
+          scalable and maintainable applications?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "I'm a senior full-stack engineer, deepest in React, Node and
+            TypeScript. At Cencosud, a large LATAM retailer, I built and owned a
+            Node service that ingested millions of delivery-tracking events per
+            day from many external partners — SQS in, normalized events, batch
+            inserts into Postgres, fully instrumented in New Relic. It absorbed
+            Black-Friday-scale spikes without the tracking view going stale. I
+            also led three developers through a full React rebuild of our
+            shipping interfaces, including shared FE/BE contract libraries.
+            Most recently I built an applied-AI SaaS from scratch on Next.js
+            App Router with React Server Components, deployed on Vercel. On AWS
+            my hands-on is strongest on the event-driven side — SQS, queues,
+            batching, monitoring — and I'm deliberately ramping on Lambda and
+            API Gateway; the mental model transfers directly."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                ><b>BLUF com números</b> (milhões de eventos/dia, 3 devs) e o
+                arco Cencosud → MyBetterAI cobre React + Node + serverless de
+                uma vez. Terminar admitindo o ramp em Lambda/API Gateway é
+                <b>posto de senioridade</b>, não fraqueza — entrevistador sênior
+                cava, e blefe desmorona no follow-up.</span
+              ><span data-lang="en"
+                ><b>BLUF with numbers</b> (millions of events/day, 3 devs) and
+                the Cencosud → MyBetterAI arc covers React + Node + serverless
+                in one breath. Admitting the Lambda/API Gateway ramp is a
+                <b>seniority signal</b>, not weakness.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"Scalable how?" → SQS to decouple spikes, idempotency for at-least-once, batch writes to protect the DB, autoscale on queue lag.</li>
+            <li>"Maintainable how?" → TypeScript strict, shared contract libraries, tests at the seams — see Q3 below.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you approach proactively improving system performance,
+          observability, and code quality? What testing tools have you
+          used?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Everything starts with measuring — I don't optimize what I can't
+            see. On the ingest service I lived in New Relic: p95/p99, error
+            rate, throughput, and queue lag, with alarms on symptoms so the
+            system pages us before customers feel it. For performance I hunt
+            the slow tail — the p99 outliers — and the hot path, then fix the
+            biggest cost first. For code quality: TypeScript strict mode, lint
+            and type gates in CI, a real review culture, and refactors shipped
+            alongside features rather than 'later'. For testing I've used Jest
+            and React Testing Library for units and components, Playwright and
+            Cypress for end-to-end, and contract-style tests between frontend
+            and backend. The testing pyramid I follow: many fast unit tests, a
+            focused set of integration tests, few reliable e2e tests."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >A palavra <b>“proactively”</b> na pergunta pede exemplos de
+                ação <em>antes</em> do incidente — alarms em sintomas,
+                gates no CI. A resposta mostra o loop completo: medir →
+                achar o gargalo → corrigir → prevenir.</span
+              ><span data-lang="en"
+                >The word <b>"proactively"</b> asks for action <em>before</em>
+                the incident — alarms on symptoms, CI gates. The answer shows
+                the full loop: measure → find the bottleneck → fix →
+                prevent.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"Give me a performance fix you did." → Consumer lag on sale days: autoscaled on queue depth (HPA) so the next spike self-healed.</li>
+            <li>"Playwright vs Cypress?" → Playwright: auto-waiting, parallel by default, multi-browser, one language for the team; Cypress: great DX for QA-heavy teams.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>How do you ensure long-term maintainability in your codebase?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Maintainability is mostly about the seams and the team. The
+            practices I lean on: TypeScript strict end to end so contracts
+            survive refactors; small modules with boring, predictable names;
+            and shared contract libraries between frontend and backend — at
+            Cencosud we modeled the FE/BE interfaces once, so integration
+            churn stayed low. Tests double as documentation: when I onboard, I
+            read the tests first. Decisions that matter get a short ADR —
+            context, options, choice — so future maintainers get the 'why',
+            not just the code. And debt is managed explicitly: on the shipping
+            rebuild we consciously took debt to hit a business deadline and
+            paired it with a sprint-by-sprint paydown plan. The inverse rule I
+            also apply: don't build for scale you don't have — I once
+            simplified an approval flow from four roles to two behind feature
+            flags: unblock first, then make it scalable."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Três histórias suas em uma resposta: <b>contract libs</b>
+                (#2), <b>paydown plan</b> (#2) e <b>CRM simplification</b>
+                (punchline “unblock first, then scale”). Isso é exatamente o
+                bullet da vaga: <em>simplify vs build for scale</em>.</span
+              ><span data-lang="en"
+                >Three of your stories in one answer: <b>contract libs</b> (#2),
+                <b>paydown plan</b> (#2), and the <b>CRM simplification</b>
+                (punchline "unblock first, then scale").</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Do you have experience with Next.js, TypeScript, or server-side
+          rendering?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "TypeScript is my home — I'm strict-mode-first, and I once taught it
+            by running a workshop on our own codebase's real use cases, then
+            followed up in code review so it stuck. Next.js: at MyBetterAI I
+            built an applied-AI SaaS from scratch on the App Router with React
+            Server Components. The pattern I leaned on: server components for
+            the data-heavy and AI-orchestration sections — less client
+            JavaScript, API keys stay server-side — and client components only
+            where interactivity demanded them. We shipped through Vercel
+            preview environments with continuous deployment. I'm comfortable
+            reasoning about SSR trade-offs: SSR/SSG/ISR per route, streaming
+            with Suspense, and hydration cost."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Next.js/SSR era um <b>gap</b> seu — a Story #5 (MyBetterAI)
+                o transformou em força. Cite RSC e a fronteira
+                server/client: é o vocabulário que eles esperam.</span
+              ><span data-lang="en"
+                >Next.js/SSR used to be your <b>gap</b> — Story #5 (MyBetterAI)
+                turned it into a strength. Name RSC and the server/client
+                boundary: that's the vocabulary they expect.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"Why RSC?" → Data-fetching moves to the server: less client JS, secrets stay server-side, hydrate only where needed.</li>
+            <li>"SSR vs SSG vs ISR?" → per-request HTML vs build-time HTML vs static + revalidation; marketing pages want SSG/ISR.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Are you familiar with experimentation platforms like VWO, Google
+          Optimize, or Optimizely?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "I haven't owned an experimentation platform end to end, so let me
+            tell you what I do bring and where I'd ramp. I've integrated
+            third-party analytics and tracking into React apps, and I
+            understand the mechanics underneath the tools: bucketing and
+            sticky assignment, firing exposure events when a variant is
+            actually seen, guarding against flicker, guardrail metrics, and
+            reading results with statistical significance rather than 'the
+            line went up'. Google Optimize is sunset, so the current
+            equivalents are VWO, Optimizely, Statsig, or GA4 plus a homegrown
+            assignment layer. Give me your stack and a week — I'd be reading
+            your experiment configs and shipping my first variant."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Gap tratado com o padrão <b>honest + conceitos + plano de
+                rampa</b>. Mostrar que você sabe o que existe <em>por baixo</em>
+                da ferramenta (assignment, exposure, flicker) prova que o ramp
+                é rápido. Detalhe: Google Optimize foi descontinuado em 2023 —
+                citar isso mostra que você está atualizado.</span
+              ><span data-lang="en"
+                >A gap handled with the <b>honest + concepts + ramp plan</b>
+                pattern. Knowing what lives <em>underneath</em> the tool
+                proves the ramp is fast. Bonus: Google Optimize was sunset in
+                2023 — mentioning that shows you're current.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Can you discuss your experience integrating with marketing tools
+          such as HubSpot, GA, or Tag Manager?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "My mental model for all of them is the same: the app emits a
+            clean, typed event taxonomy from one tracking module — not
+            scattered analytics calls — and the tools subscribe. With Google
+            Tag Manager that means pushing structured events to the
+            <code>dataLayer</code> and letting GTM's triggers map them to GA4,
+            ads, or chat tags; marketing can then change tag configuration
+            without a deploy. With GA4 the key is events plus parameters, not
+            pageview soup — especially in a SPA where route changes don't
+            reload. With HubSpot the typical integration surface is forms and
+            the tracking code: submit leads server-side through the Forms API
+            when possible so adblockers don't eat them, and identify users so
+            lifecycle stages stay accurate. I haven't owned HubSpot
+            operationally, but integrating with it is the same discipline as
+            any third-party: one seam, typed contract, tested."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Transforma “não usei HubSpot” em <b>arquitetura de
+                integração</b>: um módulo de tracking tipado como única
+                costura. O detalhe do <em>server-side forms</em> (adblocker)
+                é o tipo de profundidade que diferencia.</span
+              ><span data-lang="en"
+                >Turns "never owned HubSpot" into <b>integration
+                architecture</b>: one typed tracking seam. The server-side
+                forms detail (adblocker-proof) is the kind of depth that
+                separates candidates.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What monitoring and observability tools (e.g., New Relic, Sentry,
+          Datadog, CloudWatch) have you used?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "New Relic is my daily driver — on the ingest service I watched
+            throughput, error rate, p95/p99, and SQS queue depth, with alerts
+            wired to symptoms like consumer lag. For frontend errors I've used
+            Sentry-style triage: release-tagged errors, source maps, grouping,
+            and linking an error to the deploy that caused it. On AWS,
+            CloudWatch is the substrate: structured logs, Logs Insights
+            queries, metric filters, and alarms — which is what Lambda
+            observability is built on anyway. Datadog I know conceptually —
+            it's the same golden-signals discipline with better unified
+            search. My approach is tool-agnostic: structured JSON logs with
+            correlation IDs, RED metrics for services — rate, errors,
+            duration — and alerts that page on customer-visible symptoms, each
+            with a runbook, not on raw CPU noise."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Ferramenta X, conceito Y” para cada item da lista deles — e
+                fecha com a <b>filosofia</b> (golden signals, alerts em
+                sintomas com runbook). Isso responde “usou Datadog?” sem
+                blefe.</span
+              ><span data-lang="en"
+                >"Tool X, concept Y" for each item on their list — closing with
+                the <b>philosophy</b> (golden signals, symptom alerts with
+                runbooks) answers "did you use Datadog?" without bluffing.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How comfortable are you with building or contributing to reusable
+          component libraries?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Very — on two levels. At Cencosud we built shared libraries
+            modeling the frontend/backend contracts, which is a component
+            library's hardest problem: an API other teams build against. For
+            UI components, my rules: design tokens for color, spacing and
+            typography so themes don't fork the components; composition over
+            configuration — props for the 90% case, <code>children</code> and
+            render props for the rest; accessibility baked into the primitive,
+            not delegated to every consumer; and Storybook-style docs so the
+            API is discoverable. Then treat it as a product: semantic
+            versioning, a changelog, a deprecation policy — codemods for
+            breaking changes when feasible. A component library fails socially
+            before it fails technically, so I'd invest as much in docs and
+            versioning discipline as in the code."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Fails socially before it fails technically” é uma frase que
+                entrevistador anota. Mostra que você já viu biblioteca de
+                componentes morrer por governança, não por código.</span
+              ><span data-lang="en"
+                >"Fails socially before it fails technically" is the line they
+                write down — you've seen component libraries die of governance,
+                not code.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Are you familiar with test automation frameworks like Cypress,
+          Playwright, or Jest?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Yes — Jest plus React Testing Library for units and components,
+            and I've worked with both Playwright and Cypress for end-to-end.
+            My preference today is Playwright: auto-waiting removes most flaky
+            selectors, it's parallel out of the box, covers Chromium, Firefox
+            and WebKit, and TypeScript is native. Cypress has excellent dev
+            ergonomics, and I'd happily keep it where a team already leans on
+            it. Where I'm picky is strategy: the pyramid — many fast unit
+            tests, focused integration tests around real seams, a thin layer
+            of stable e2e smoke flows that mirror the money paths, like form
+            submit to confirmation. And for a marketing site specifically,
+            e2e tests can also assert the analytics contract — that the
+            <code>dataLayer</code> got the events the funnel expects."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >O fecho amarra e2e com <b>analytics contract</b> — ponte
+                direta para a seção de GTM deles. Elegante para uma vaga de
+                marketing-tech.</span
+              ><span data-lang="en"
+                >The closer ties e2e to the <b>analytics contract</b> — a
+                direct bridge to their GTM section. Elegant for a marketing-tech
+                role.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+      <!-- ============ 2. GTM ============ -->
+      <h2 class="section">
+        <span class="num">2</span>
+        <span data-lang="pt">Tech · Google Tag Manager</span>
+        <span data-lang="en">Tech · Google Tag Manager</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt"
+          >O problema central: SPA não recarrega a página — o pageview
+          “virtual” precisa ser emitido pelo router.</span
+        ><span data-lang="en"
+          >The core problem: an SPA never reloads — the "virtual pageview" has
+          to be emitted by the router.</span
+        >
+      </p>
+
+      <div class="dg">
+        <div class="cap"><i class="ph ph-tag-chevron"></i><span data-lang="pt">GTM numa SPA React</span><span data-lang="en">GTM in a React SPA</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 252" width="100%" style="min-width: 700px" role="img" aria-label="GTM data flow in a React SPA">
+            <defs>
+              <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" style="fill: var(--violet)"/></marker>
+            </defs>
+            <g font-family="Space Grotesk" text-anchor="middle">
+              <rect x="18" y="88" width="136" height="72" rx="14" style="fill: var(--paper); stroke: var(--teal)"/>
+              <text x="86" y="113" font-size="12" font-weight="700" style="fill: var(--teal)">REACT ROUTER</text>
+              <text x="86" y="132" font-size="11" style="fill: var(--ink)">route change</text>
+              <text x="86" y="148" font-size="10" style="fill: var(--ink-soft)">Link / pushState</text>
+            </g>
+            <path d="M154,124 H196" stroke-width="3" marker-end="url(#a1)" style="stroke: var(--violet)"/>
+            <text x="175" y="112" font-size="10" text-anchor="middle" font-family="Space Grotesk" style="fill: var(--ink-soft)">no reload</text>
+            <g text-anchor="middle" font-family="JetBrains Mono">
+              <rect x="198" y="74" width="196" height="100" rx="14" style="fill: var(--paper); stroke: var(--violet)"/>
+              <text x="296" y="97" font-size="12" font-weight="700" style="fill: var(--violet)">dataLayer</text>
+              <text x="296" y="116" font-size="9.5" style="fill: var(--ink)">push({</text>
+              <text x="296" y="130" font-size="9.5" style="fill: var(--ink)">event: "page_view",</text>
+              <text x="296" y="144" font-size="9.5" style="fill: var(--ink)">page: "/pricing",</text>
+              <text x="296" y="158" font-size="9.5" style="fill: var(--ink)">title: "Pricing"})</text>
+            </g>
+            <path d="M394,124 H436" stroke-width="3" marker-end="url(#a1)" style="stroke: var(--violet)"/>
+            <g font-family="Space Grotesk" text-anchor="middle">
+              <rect x="438" y="74" width="150" height="100" rx="14" style="fill: var(--paper); stroke: var(--teal)"/>
+              <text x="513" y="97" font-size="12" font-weight="700" style="fill: var(--teal)">GTM CONTAINER</text>
+              <text x="513" y="116" font-size="11" style="fill: var(--ink)">History Change</text>
+              <text x="513" y="130" font-size="11" style="fill: var(--ink)">trigger</text>
+              <text x="513" y="154" font-size="9.5" font-family="JetBrains Mono" style="fill: var(--ink-soft)">container snippet</text>
+            </g>
+            <path d="M588,100 L634,46" stroke-width="2.5" marker-end="url(#a1)" style="stroke: var(--violet)"/>
+            <path d="M588,124 L634,124" stroke-width="2.5" marker-end="url(#a1)" style="stroke: var(--violet)"/>
+            <path d="M588,148 L634,202" stroke-width="2.5" marker-end="url(#a1)" style="stroke: var(--violet)"/>
+            <g font-family="Space Grotesk" text-anchor="middle">
+              <rect x="636" y="20" width="106" height="52" rx="12" style="fill: var(--paper); stroke: var(--amber)"/>
+              <text x="689" y="42" font-size="11.5" font-weight="700" style="fill: var(--amber)">GA4</text>
+              <text x="689" y="58" font-size="9.5" style="fill: var(--ink-soft)">tag fires</text>
+              <rect x="636" y="98" width="106" height="52" rx="12" style="fill: var(--paper); stroke: var(--amber)"/>
+              <text x="689" y="120" font-size="11.5" font-weight="700" style="fill: var(--amber)">HubSpot</text>
+              <text x="689" y="136" font-size="9.5" style="fill: var(--ink-soft)">tag fires</text>
+              <rect x="636" y="176" width="106" height="52" rx="12" style="fill: var(--paper); stroke: var(--amber)"/>
+              <text x="689" y="198" font-size="11.5" font-weight="700" style="fill: var(--amber)">Meta Pixel</text>
+              <text x="689" y="214" font-size="9.5" style="fill: var(--ink-soft)">tag fires</text>
+            </g>
+            <text x="380" y="248" font-size="10.5" text-anchor="middle" font-style="italic" font-family="Space Grotesk" style="fill: var(--ink-soft)">Race condition: push the event only after document.title updates (useEffect cleanup) — else tags read the stale title.</text>
+          </svg>
+        </div>
+        <p class="note">
+          <span data-lang="pt"
+            >Uma SPA não tem pageviews naturais: o router vira a fonte do sinal,
+            o <code>dataLayer</code> vira o barramento, e o GTM apenas
+            traduz eventos em tags.</span
+          ><span data-lang="en"
+            >An SPA has no natural pageviews: the router becomes the signal
+            source, the <code>dataLayer</code> the bus, and GTM just translates
+            events into tags.</span
+          >
+        </p>
+      </div>
+
+      <details class="qa">
+        <summary
+          >How have you implemented Google Tag Manager in a React application?
+          What challenges did you face with dynamic routing or single-page app
+          behavior?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The container snippet loads once, in the document head, and after
+            that everything is events. The pattern I use: a small analytics
+            module owns a typed <code>track()</code> function that pushes to
+            <code>dataLayer</code>; on route changes — in Next.js that's a
+            <code>useEffect</code> keyed on the pathname, in React Router the
+            <code>location</code> prop — we push a
+            <code>page_view</code> event with path and title, and GTM's
+            <em>History Change</em> trigger turns it into virtual pageviews for
+            GA4, ads and chat tags. The real challenges are SPA-specific: no
+            reload means no natural page boundary, so you own firing order;
+            routes load data asynchronously, so you fire the event only after
+            the title and content commit, not on click; and back/forward
+            navigation needs deduping. Marketing keeps the agility they bought
+            GTM for — they change tags without deploys; we keep one clean seam
+            of typed events instead of scattered calls."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Nomear os <b>3 desafios reais</b> (sem page boundary, dados
+                async, back/forward) é o que separa quem leu a doc de quem já
+                sofreu com isso.</span
+              ><span data-lang="en"
+                >Naming the <b>3 real challenges</b> (no page boundary, async
+                data, back/forward) separates people who read the docs from
+                people who've suffered.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"Where does the snippet live in Next.js?" → <code>&lt;Script&gt;</code> with <code>afterInteractive</code> in the root layout — never blocking hydration.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you ensure dataLayer events are triggered correctly in a
+          React-based SPA? Can you describe a debugging process you've
+          used?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Three layers of confidence. First, contract: a typed event
+            taxonomy — event names and parameters defined in one module, so a
+            typo fails the build, not the funnel. Second, the debugging loop:
+            GTM Preview mode connects Tag Assistant to the page; I can watch
+            every <code>dataLayer.push</code> land, see which triggers matched,
+            which tags fired, and inspect the exact payload — plus the
+            <code>dataLayer</code> array right in the console for quick checks.
+            When an event doesn't fire I check in this order: did the push
+            happen at all (console) → did the trigger match (Preview) → did the
+            tag's firing conditions pass → did the tag send the right payload
+            (network tab, not Preview). Third, regression: end-to-end tests
+            assert the dataLayer received the events the funnel expects — so
+            the analytics contract is tested like any other contract. That
+            catches the classic SPA bug: someone refactors a component and an
+            event silently dies."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Debugging process” pede um <b>protocolo ordenado</b>, não
+                “olho o console”. A ordem push → trigger → tag → payload é o
+                protocolo; o teste e2e da dataLayer é o differentiador.</span
+              ><span data-lang="en"
+                >"Debugging process" asks for an <b>ordered protocol</b>, not
+                "I check the console". The push → trigger → tag → payload chain
+                is the protocol; the e2e dataLayer assertion is the
+                differentiator.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"Events firing twice?" → usually StrictMode double-effects in dev, or History Change trigger firing on hash + push — dedupe on path+title and gate in dev.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What's your approach to managing GTM containers across multiple
+          environments (e.g., staging vs. production)?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Two containers — one for staging, one for production — selected by
+            an environment variable, so the staging site can never publish to
+            production tags, and QA can exercise tag logic on staging against
+            the staging GA4 property and a sandboxed HubSpot portal. Inside a
+            container, structure keeps it sane: folders per team or surface,
+            naming conventions on triggers and variables, and a publish
+            workflow with at least two eyes on every version — a container
+            change is a production deploy, so it deserves the same review. GTM's
+            built-in versioning lets you compare and roll back a container the
+            way you'd revert a commit. And I treat tag QA as part of the
+            definition of done for tracking tickets: Preview mode on staging
+            first, then publish."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >A frase <b>“um publish de container é um deploy de
+                produção”</b> mostra maturidade: a maioria dos times trata GTM
+                como terra de ninguém. Dois containers + env var é a resposta
+                operacional padrão.</span
+              ><span data-lang="en"
+                >The line <b>"a container publish is a production deploy"</b>
+                shows maturity: most teams treat GTM as the wild west. Two
+                containers + env var is the standard operational answer.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ 3. NEXT.JS / VERCEL ============ -->
+      <h2 class="section">
+        <span class="num">3</span>
+        <span data-lang="pt">Tech · Next.js + React na Vercel</span>
+        <span data-lang="en">Tech · Next.js + React on Vercel</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt"
+          >Seção de marketing-site: performance, acessibilidade, vendors e
+          experimentação. Perguntas repetidas no questionário original aparecem
+          uma vez.</span
+        ><span data-lang="en"
+          >The marketing-site section: performance, accessibility, vendors and
+          experimentation. Questions repeated in the original questionnaire
+          appear once.</span
+        >
+      </p>
+
+      <details class="qa">
+        <summary>What browsers do you support at work today?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Modern evergreen browsers, driven by data, not opinion: the last
+            two major versions of Chrome, Edge, Firefox, and Safari — desktop
+            and iOS/Android. The browserslist config in the repo encodes it,
+            so transpilation and polyfills follow automatically. Two rules I
+            hold: support decisions come from real analytics — if 0.3% of
+            traffic is on something older, we degrade gracefully rather than
+            test everything; and progressive enhancement — core flows must
+            work before JavaScript enhancements kick in. I haven't supported
+            IE in years, and I'd want to see the analytics before committing to
+            anything unusual like enterprise-locked browser versions."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Driven by data, not opinion” + browserslist no repo = resposta
+                de quem <b>opera</b> suporte de browsers, não de quem
+                acha.</span
+              ><span data-lang="en"
+                >"Driven by data, not opinion" + browserslist in the repo =
+                someone who <b>operates</b> browser support, not someone with
+                opinions.</span
+              ></p
+            >
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Tier</th><th>Browsers</th><th>Policy</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b>1 · Full</b></td><td>Last 2 versions: Chrome, Edge, Firefox, Safari; iOS Safari</td><td>Tested in e2e matrix; full experience</td></tr>
+                <tr><td><b>2 · Degrade</b></td><td>Older versions still in analytics (&gt; ~0.5% traffic)</td><td>Core flow works; no pixel-perfection</td></tr>
+                <tr><td><b>3 · Out</b></td><td>IE, legacy locked browsers</td><td>Not supported; monitored via analytics</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>How do you handle accessibility at work today?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Accessibility is part of the definition of done, not a phase.
+            Practically: semantic HTML first — real buttons, real headings, real
+            labels — because native semantics beat bolted-on ARIA; keyboard
+            navigability for everything, including focus management on route
+            changes in a SPA, which is where most React apps fail blind users;
+            contrast and hit targets baked into the design tokens so every
+            screen inherits them; and automated guardrails — axe in unit tests
+            and Lighthouse, <code>eslint-plugin-jsx-a11y</code> in CI. Automated
+            catches maybe a third, so critical flows also get a manual pass
+            with a screen reader — VoiceOver or NVDA. For a debt-relief
+            product it's also a compliance topic, not just quality: forms,
+            disclosures, and money flows have to be usable non-visually."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Automated pega um terço; o resto é manual com screen reader”
+                é o dado que mostra experiência real. O fecho no domínio deles
+                (compliance em fintech) mostra produto-thinking.</span
+              ><span data-lang="en"
+                >"Automated catches a third; the rest is manual with a screen
+                reader" is the detail that shows real experience. Closing on
+                their domain (fintech compliance) shows product thinking.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"SPA focus problem?" → On route change, move focus to the new page's heading and announce it — otherwise screen-reader users are stranded on stale context.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="dg">
+        <div class="cap"><i class="ph ph-gauge"></i><span data-lang="pt">Core Web Vitals — para onde vai o tempo</span><span data-lang="en">Core Web Vitals — where the time goes</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 250" width="100%" style="min-width: 700px" role="img" aria-label="Waterfall comparing SSG/ISR vs CSR">
+            <g font-family="Space Grotesk" font-size="11" font-weight="700">
+              <text x="20" y="22" style="fill: var(--teal)">TTFB</text>
+              <text x="330" y="22" style="fill: var(--violet)">FCP</text>
+              <text x="540" y="22" style="fill: var(--ink)">LCP</text>
+              <text x="660" y="22" style="fill: var(--amber)">TTI</text>
+            </g>
+            <text x="20" y="62" font-size="12" font-weight="700" font-family="Space Grotesk" style="fill: var(--teal)">SSG / ISR · edge cache</text>
+            <g>
+              <rect x="20" y="70" width="120" height="18" rx="5" opacity="0.85" style="fill: var(--teal)"/>
+              <rect x="140" y="70" width="170" height="18" rx="5" opacity="0.9" style="fill: var(--violet)"/>
+              <rect x="310" y="70" width="190" height="18" rx="5" style="fill: var(--line)"/>
+              <rect x="500" y="70" width="145" height="18" rx="5" opacity="0.8" style="fill: var(--amber)"/>
+              <g font-family="JetBrains Mono" font-size="9.5" style="fill: var(--ink)">
+                <text x="74" y="104">TTFB</text>
+                <text x="210" y="104">FCP</text>
+                <text x="390" y="104">LCP</text>
+                <text x="565" y="104">TTI</text>
+              </g>
+              <text x="20" y="126" font-size="10" font-family="Space Grotesk" style="fill: var(--ink-soft)">first byte from CDN · real HTML paints early · hero + hydration follow</text>
+            </g>
+            <text x="20" y="168" font-size="12" font-weight="700" font-family="Space Grotesk" style="fill: var(--amber)">CSR SPA · client bundle</text>
+            <g>
+              <rect x="20" y="176" width="45" height="18" rx="5" opacity="0.85" style="fill: var(--teal)"/>
+              <rect x="65" y="176" width="300" height="18" rx="5" style="fill: var(--line)"/>
+              <rect x="365" y="176" width="205" height="18" rx="5" opacity="0.9" style="fill: var(--violet)"/>
+              <rect x="570" y="176" width="170" height="18" rx="5" opacity="0.8" style="fill: var(--amber)"/>
+              <g font-family="JetBrains Mono" font-size="9.5" style="fill: var(--ink)">
+                <text x="28" y="210">TTFB</text>
+                <text x="330" y="210">FCP</text>
+                <text x="490" y="210">LCP</text>
+                <text x="700" y="210">TTI</text>
+              </g>
+              <text x="20" y="232" font-size="10" font-family="Space Grotesk" style="fill: var(--ink-soft)">tiny shell, fast byte — then everything waits on the bundle: paint, hero, interactivity</text>
+            </g>
+          </svg>
+        </div>
+        <p class="note">
+          <span data-lang="pt"
+            >Leitura: TTI (âmbar) é onde os <b>scripts de vendor</b> moram — é o
+            balanço que a seção 3 pergunta diretamente.</span
+          ><span data-lang="en"
+            >Read: TTI (amber) is where <b>vendor scripts</b> live — exactly the
+            balance this section asks about.</span
+          >
+        </p>
+      </div>
+
+      <details class="qa">
+        <summary
+          >What are the performance implications of deploying a React (or
+          Next.js) app on Vercel? How do you optimize for TTFB?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Vercel's model is: static at the edge, compute close to the user.
+            The implications: prerendered pages — SSG and ISR — are served from
+            the edge CDN, so TTFB collapses to network distance, effectively
+            tens of milliseconds. SSR still runs on a serverless function, so
+            its TTFB is compute time plus data-fetch time plus region — that's
+            where optimization happens. My playbook for TTFB: prerender
+            everything that doesn't need per-request data, and use ISR with
+            revalidation for pages that change; when a page must be dynamic,
+            stream it — return the shell immediately with Suspense boundaries so
+            the first byte leaves while data is still resolving; kill data
+            waterfalls by fetching in parallel; keep the function region close
+            to the data, not just the user — a US function calling a distant
+            database erases the edge win; and set sane cache headers on
+            everything cacheable. At MyBetterAI this was the daily trade-off:
+            RSC pushed data-fetching server-side, and we kept AI-heavy sections
+            streaming so users saw structure instantly."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Estrutura da resposta = o diagrama acima: <b>edge cache</b>
+                (TTFB ~0), <b>SSR paga compute</b>, e o truque é
+                <em>streaming</em> + paralelismo + região perto do dado. Citar
+                MyBetterAI ancora em experiência real.</span
+              ><span data-lang="en"
+                >The answer's structure = the diagram above: <b>edge cache</b>
+                (TTFB ~0), <b>SSR pays compute</b>, and the trick is streaming
+                + parallelism + region near the data.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"ISR gotcha?" → Stale window is a product decision — set <code>revalidate</code> per route; consider <code>on-demand</code> revalidation from the CMS webhook.</li>
+            <li>"How do you measure TTFB in prod?" → RUM (web-vitals / Vercel Analytics), not just Lighthouse — lab vs field.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Have you used Vercel's edge functions or middleware? If so, how did
+          you integrate them with your application logic?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "I've deployed on Vercel with its CDN and preview environments in
+            daily use — at MyBetterAI, preview-per-PR was our whole feedback
+            loop with design. Middleware and edge functions are the layer I
+            reach for when logic must run <em>before</em> a page renders:
+            geolocation-based redirects, auth-session cookie checks that gate
+            routes, adding request IDs or headers, and — the marketing-site
+            killer use — <strong>A/B bucketing at the edge</strong>: middleware
+            reads or assigns a variant cookie and the request renders the right
+            variant server-side, which is exactly how you kill flicker. The
+            constraints I respect: it's a lightweight runtime, not Node — no
+            native modules, keep it fast and dependency-light — and it's the
+            wrong place for heavy work like direct database queries; keep that
+            in the region-locked functions and let middleware only route,
+            bucket, and gate."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >A resposta conecta middleware ao tema mais quente da vaga
+                (<b>A/B sem flicker</b>) e mostra que você sabe os
+                <em>limites</em> do runtime — sinal de quem entende a
+                plataforma, não só o nome.</span
+              ><span data-lang="en"
+                >Connects middleware to the role's hottest topic (<b>flicker-free
+                A/B</b>) and shows you know the runtime's <em>limits</em> — you
+                understand the platform, not just its name.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>How would you optimize a Next.js marketing site for fast load times?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "In priority order. One: rendering strategy — SSG or ISR for every
+            marketing page; nothing that can be static should pay for compute.
+            Two: JavaScript discipline — server components by default, client
+            components as islands, and route-level code splitting that comes
+            free with the App Router. Three: the media — images are usually
+            the LCP: <code>next/image</code> with AVIF/WebP, explicit
+            dimensions, priority on the hero, lazy everything below the fold;
+            fonts through <code>next/font</code> with subsetting and
+            <code>display: swap</code> so text never blocks. Four: third
+            parties — the classic marketing-site killer — every script through
+            <code>next/script</code> with an explicit strategy:
+            <code>afterInteractive</code> for analytics,
+            <code>lazyOnload</code> for chat and pixels, or load-on-interaction.
+            Five: measure and enforce — Lighthouse and web-vitals budgets in
+            CI, field data from RUM, because lab scores lie about real
+            devices. Then iterate on what the field data says, usually LCP and
+            INP on mobile."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Uma <b>lista priorizada</b> (não um saco de técnicas) com o
+                porquê de cada item. “Lab scores lie about real devices” é o
+                tipo de aspereza que convence.</span
+              ><span data-lang="en"
+                >A <b>prioritized list</b> (not a bag of tricks) with the why
+                for each. "Lab scores lie about real devices" is the kind of
+                edge that convinces.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you balance time to interactive vs. vendor integration
+          requirements?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "I treat it as a negotiation with data. Every vendor script — chat,
+            analytics, pixels, A/B — spends main-thread time from the same
+            budget that interactivity needs. So: first, inventory and challenge
+            — I ask what each script buys and whether it's still wired to
+            anything. Second, tiered loading: what must be early
+            (<code>afterInteractive</code>), what can be late
+            (<code>lazyOnload</code>), and what can be on-demand — chat loads
+            when the user shows intent, not on page load. Third, move work
+            server-side where possible: server-side tagging sends the same
+            events from the server, so adblockers and page weight both stop
+            being the client's problem. Fourth, make the trade-off visible:
+            performance budget in CI plus field vitals on a dashboard next to
+            the conversion dashboard, so when marketing asks for one more tag,
+            we're discussing a known cost — sometimes the conversion lift is
+            genuinely worth 80 milliseconds of INP, and then we say yes with
+            eyes open."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Discutir um custo conhecido” é o coração: você não diz
+                <em>não</em> ao marketing, você <b>preifica</b> o trade-off. As
+                duas dashboards lado a lado é a imagem que fica.</span
+              ><span data-lang="en"
+                >"Discussing a known cost" is the heart: you don't say
+                <em>no</em> to marketing, you <b>price</b> the trade-off. Two
+                dashboards side by side is the image that sticks.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <div class="dg">
+        <div class="cap"><i class="ph ph-flask"></i><span data-lang="pt">A/B em React — duas formas de atribuir</span><span data-lang="en">A/B in React — two ways to assign</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 286" width="100%" style="min-width: 700px" role="img" aria-label="Client-side vs edge-side A/B assignment">
+            <defs>
+              <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" style="fill: var(--violet)"/></marker>
+            </defs>
+            <g font-family="Space Grotesk">
+              <text x="20" y="24" font-size="12" font-weight="700" style="fill: var(--amber)">A · Client-side assignment — flickers</text>
+              <g text-anchor="middle">
+                <rect x="30" y="36" width="150" height="44" rx="12" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+                <text x="105" y="55" font-size="11" style="fill: var(--ink)">paint neutral</text>
+                <text x="105" y="70" font-size="9.5" style="fill: var(--ink-soft)">default variant</text>
+                <rect x="240" y="36" width="150" height="44" rx="12" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+                <text x="315" y="55" font-size="11" style="fill: var(--ink)">JS assigns variant</text>
+                <text x="315" y="70" font-size="9.5" style="fill: var(--ink-soft)">after hydration</text>
+                <rect x="450" y="36" width="160" height="44" rx="12" style="fill: var(--paper); stroke: var(--amber)"/>
+                <text x="530" y="55" font-size="11" style="fill: var(--amber)">repaint variant</text>
+                <text x="530" y="70" font-size="9.5" style="fill: var(--amber)">flash = FOUC</text>
+              </g>
+              <path d="M180,58 H236" stroke-width="2.5" marker-end="url(#a3)" style="stroke: var(--violet)"/>
+              <path d="M390,58 H446" stroke-width="2.5" marker-end="url(#a3)" style="stroke: var(--violet)"/>
+              <text x="646" y="62" font-size="10" font-style="italic" style="fill: var(--amber)">cached neutral</text>
+
+              <text x="20" y="132" font-size="12" font-weight="700" style="fill: var(--teal)">B · Assign at the edge (middleware) — no flicker</text>
+              <g text-anchor="middle">
+                <rect x="30" y="144" width="110" height="44" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="85" y="163" font-size="11" style="fill: var(--ink)">request</text>
+                <text x="85" y="178" font-size="9.5" style="fill: var(--ink-soft)">first visit</text>
+                <rect x="188" y="144" width="190" height="44" rx="12" style="fill: var(--paper); stroke: var(--violet)"/>
+                <text x="283" y="160" font-size="11" font-weight="700" style="fill: var(--violet)">middleware</text>
+                <text x="283" y="175" font-size="9.5" style="fill: var(--ink)">bucket → cookie (sticky)</text>
+                <rect x="426" y="144" width="170" height="44" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="511" y="163" font-size="11" style="fill: var(--ink)">SSR renders variant</text>
+                <text x="511" y="178" font-size="9.5" style="fill: var(--ink-soft)">right HTML, first paint</text>
+                <rect x="644" y="144" width="100" height="44" rx="12" style="fill: var(--paper); stroke: var(--amber)"/>
+                <text x="694" y="163" font-size="10.5" style="fill: var(--amber)">exposure</text>
+                <text x="694" y="177" font-size="10.5" style="fill: var(--amber)">event</text>
+              </g>
+              <path d="M140,166 H184" stroke-width="2.5" marker-end="url(#a3)" style="stroke: var(--violet)"/>
+              <path d="M378,166 H422" stroke-width="2.5" marker-end="url(#a3)" style="stroke: var(--violet)"/>
+              <path d="M596,166 H640" stroke-width="2.5" marker-end="url(#a3)" style="stroke: var(--violet)"/>
+
+              <rect x="110" y="212" width="560" height="56" rx="12" style="fill: var(--paper-2); stroke: var(--teal)"/>
+              <text x="390" y="234" font-size="11.5" font-weight="700" text-anchor="middle" style="fill: var(--teal)">JOIN · experiment_id + variant_id + user_id</text>
+              <text x="390" y="252" font-size="10" text-anchor="middle" font-family="JetBrains Mono" style="fill: var(--ink)">client exposure ↔ server-side conversions (form → API)</text>
+            </g>
+          </svg>
+        </div>
+        <p class="note">
+          <span data-lang="pt"
+            >O diagrama responde três perguntas desta seção de uma vez:
+            integração de A/B, FOUC e rastreamento full-stack do
+            experimento.</span
+          ><span data-lang="en"
+            >This diagram answers three questions in this section at once: A/B
+            integration, FOUC, and full-stack experiment tracking.</span
+          >
+        </p>
+      </div>
+
+      <details class="qa">
+        <summary>Describe how you integrate A/B testing tools into a React app.</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The architecture matters more than the vendor. Three layers.
+            Assignment — where the bucket is chosen: worst case a client SDK
+            after paint, best case at the edge in middleware, which writes a
+            sticky cookie so reloads and later visits keep the same variant.
+            Exposure — a <code>useExperiment(key)</code> hook or wrapper
+            component returns the variant and fires the
+            <code>experiment_viewed</code> event only when the variant actually
+            renders — that's the event results are computed on, so firing it on
+            assignment instead of render quietly corrupts data. Measurement —
+            conversions flow in from both sides: client events and server-side
+            events like 'form submitted', joined by user, experiment and
+            variant IDs. Add guardrails — metrics that must not regress, like
+            page speed or error rate — and a kill switch so shipping the winner
+            is a config change, not a refactor. With a tool like VWO or
+            Optimizely the SDK replaces my assignment layer, but the exposure
+            and measurement discipline is identical."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Camadas <b>assignment / exposure / measurement</b> é o
+                vocabulário que o time de experimentation usa; “fired on render,
+                não on assignment” mostra que você já viu dados de experimento
+                corrompidos.</span
+              ><span data-lang="en"
+                >The <b>assignment / exposure / measurement</b> layers are how
+                experimentation teams talk; "fire on render, not on assignment"
+                shows you've seen experiment data get corrupted.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"SSR + per-user variants?" → The page is no longer one cached HTML: bucket in middleware, then cache per variant key (or serve the dynamic shell + hydrate the variant island).</li>
+            <li>"How long do you run a test?" → Until the planned sample size / power is reached — never peek-and-ship; that's how you ship noise.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What do you do about FOUC, tracking full-stack experiment
+          results?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "FOUC in experiments is an <em>ordering</em> bug: the browser paints
+            the neutral variant before JavaScript assigns the real one, so a
+            chunk of users sees the control flash into the treatment. Fixes in
+            order of preference: assign before render — middleware or an
+            edge function reads or sets the bucket cookie and the server sends
+            the correct variant in the first HTML; if assignment must be
+            client-side, do it in a tiny blocking inline script before the app
+            mounts that sets a data attribute, and hide the experiment region
+            with CSS until it resolves — hiding has its own cost, so keep the
+            hidden region small; and respect the cache — a per-user variant
+            page can't be a single shared cache entry, so vary by bucket or
+            keep the variant in an island. For full-stack results: both worlds
+            emit events with the same experiment, variant and user IDs — client
+            for exposure and UI micro-conversions, server for the
+            business-consequential conversions, like the form that reaches the
+            API. Server-side conversions are more reliable — no adblockers, no
+            lost tabs — and joining on IDs gives the honest funnel."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Ordering bug” é o diagnóstico correto e econômico. E a frase
+                sobre <b>conversões server-side</b> (sem adblocker) conecta com
+                a resposta de HubSpot — consistência entre respostas é o que
+                constrói confiança numa entrevista.</span
+              ><span data-lang="en"
+                >"Ordering bug" is the correct, economical diagnosis. And the
+                <b>server-side conversions</b> point echoes your HubSpot answer —
+                consistency across answers builds trust.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>How have you implemented user tracking/telemetry/analytics in React apps?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "One seam, typed contract, tested like any other interface. A
+            tracking module exports a <code>track(event, properties)</code>
+            backed by a typed taxonomy — event names and parameters defined in
+            code, so renaming an event is a compile error, not a broken funnel.
+            Components never call vendors directly; the module fans out to
+            dataLayer, GA4, HubSpot — whatever's wired. Events get enriched
+            context — session, anonymous-plus-user ID, referrer — at the
+            module, not per call. Lifecycle details that bite: buffer events
+            until consent and tools are ready, flush on unload with
+            <code>sendBeacon</code> so the last action isn't lost, and keep PII
+            out of analytics payloads — emails become hashed IDs. Product
+            analytics is half of telemetry: the other half is operational —
+            client errors with release tags and source maps to Sentry, and
+            web-vitals RUM so we see real devices, not lab scores. Together
+            they answer both 'what are users doing' and 'what's breaking'."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“One seam, typed contract” espelha a resposta de marketing
+                tools — você tem <b>uma filosofia</b> e a aplica em toda
+                pergunta de tracking. Isso é memorável.</span
+              ><span data-lang="en"
+                >"One seam, typed contract" mirrors your marketing-tools answer
+                — you have <b>one philosophy</b> applied to every tracking
+                question. That's memorable.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"Consent handling?" → Events buffered until consent state resolves; the module is the single place the CMP gates.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What tradeoffs do you consider between business needs and user
+          experience?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "I look for the version where the business need and UX stop being
+            enemies. Example: marketing wants an exit-intent popup with the
+            offer; users hate being interrupted mid-read. The compromise was
+            triggering on genuine exit intent and scroll depth instead of a
+            timer — capture still happened, interruption dropped. My method:
+            quantify both sides — the conversion lift the business expects, and
+            the UX cost in measurable terms like INP, bounce, scroll depth;
+            timebox the experiment so we're arguing with data, not taste; and
+            keep a short list of non-negotiables that no business lift can
+            buy — accessibility, truth in pricing, performance floors. When
+            the data's in, I'm happy to ship the version marketing wanted —
+            including the popup — if the numbers say the trade is worth
+            it."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >O exemplo do popup (compromisso: exit-intent em vez de timer) é
+                concreto e a lista de <b>não-negociáveis</b> (a11y, verdade de
+                preço, floors de performance) mostra espinha dorsal sem
+                rigidez.</span
+              ><span data-lang="en"
+                >The popup example (exit-intent instead of a timer) is concrete,
+                and the <b>non-negotiables</b> list (a11y, truthful pricing,
+                performance floors) shows backbone without rigidity.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>What tools do you use for testing site performance?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Lab and field, because they disagree. Lab: Lighthouse — locally and
+            in CI on every PR so regressions block merge; WebPageTest for the
+            waterfall and filmstrip view — where a third-party script sits in
+            the critical path is something Lighthouse won't tell you; Chrome
+            DevTools Performance panel with CPU throttling and slow 4G to feel
+            the mobile reality; and k6 or similar when the question is load on
+            the APIs behind the site. Field: the web-vitals library reporting
+            LCP, INP and CLS to analytics — real devices, real networks, real
+            adblockers — plus Vercel Analytics or Datadog RUM to slice by route
+            and device. The rule: lab tools find the cause, field tools decide
+            what matters. Optimizing a Lighthouse score nobody's users
+            experience is theater."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Lab encontra a causa, field decide o que importa” resume a
+                filosofia em uma frase. WebPageTest para achar <em>onde</em> o
+                vendor senta no critical path é o detalhe específico desta
+                vaga.</span
+              ><span data-lang="en"
+                >"Lab finds the cause, field decides what matters" is the whole
+                philosophy in one line. WebPageTest for finding <em>where</em> a
+                vendor sits in the critical path is this role's specific
+                detail.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+      <!-- ============ 4. LAMBDA ============ -->
+      <h2 class="section">
+        <span class="num">4</span>
+        <span data-lang="pt">Tech · AWS Lambda</span>
+        <span data-lang="en">Tech · AWS Lambda</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt"
+          >Seu serverless hands-on é SQS-heavy; cada resposta aqui transforma o
+          gap em <em>modelo mental transferível</em>.</span
+        ><span data-lang="en"
+          >Your serverless hands-on is SQS-heavy; each answer here turns the gap
+          into a <em>transferable mental model</em>.</span
+        >
+      </p>
+
+      <div class="dg">
+        <div class="cap"><i class="ph ph-function"></i><span data-lang="pt">Cold start vs invocação quente</span><span data-lang="en">Cold start vs warm invocation</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 212" width="100%" style="min-width: 700px" role="img" aria-label="Lambda cold start timeline">
+            <defs>
+              <marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" style="fill: var(--violet)"/></marker>
+            </defs>
+            <g font-family="Space Grotesk">
+              <text x="20" y="26" font-size="12" font-weight="700" style="fill: var(--amber)">COLD · first request after idle / scale-out</text>
+              <g text-anchor="middle">
+                <rect x="20" y="38" width="76" height="40" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="58" y="62" font-size="11" style="fill: var(--ink)">request</text>
+                <rect x="124" y="38" width="262" height="40" rx="12" style="fill: var(--paper); stroke: var(--violet)"/>
+                <text x="255" y="54" font-size="11" font-weight="700" style="fill: var(--violet)">INIT phase</text>
+                <text x="255" y="70" font-size="9.5" style="fill: var(--ink-soft)">download code · init runtime · init handler</text>
+                <rect x="414" y="38" width="130" height="40" rx="12" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+                <text x="479" y="55" font-size="11" style="fill: var(--ink)">invoke handler</text>
+                <text x="479" y="70" font-size="9.5" style="fill: var(--ink-soft)">your code runs</text>
+                <rect x="572" y="38" width="90" height="40" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="617" y="62" font-size="11" style="fill: var(--ink)">response</text>
+              </g>
+              <path d="M96,58 H120" stroke-width="2.5" marker-end="url(#a4)" style="stroke: var(--violet)"/>
+              <path d="M386,58 H410" stroke-width="2.5" marker-end="url(#a4)" style="stroke: var(--violet)"/>
+              <path d="M544,58 H568" stroke-width="2.5" marker-end="url(#a4)" style="stroke: var(--violet)"/>
+              <text x="700" y="62" font-size="10" font-style="italic" style="fill: var(--amber)">+100s of ms</text>
+
+              <text x="20" y="122" font-size="12" font-weight="700" style="fill: var(--teal)">WARM · reused execution environment</text>
+              <g text-anchor="middle">
+                <rect x="20" y="134" width="76" height="40" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="58" y="158" font-size="11" style="fill: var(--ink)">request</text>
+                <rect x="124" y="134" width="130" height="40" rx="12" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+                <text x="189" y="151" font-size="11" style="fill: var(--ink)">invoke handler</text>
+                <text x="189" y="166" font-size="9.5" style="fill: var(--ink-soft)">init already done</text>
+                <rect x="282" y="134" width="90" height="40" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="327" y="158" font-size="11" style="fill: var(--ink)">response</text>
+              </g>
+              <path d="M96,154 H120" stroke-width="2.5" marker-end="url(#a4)" style="stroke: var(--violet)"/>
+              <path d="M254,154 H278" stroke-width="2.5" marker-end="url(#a4)" style="stroke: var(--violet)"/>
+              <text x="400" y="152" font-size="10.5" style="fill: var(--teal)">provisioned concurrency =</text>
+              <text x="400" y="166" font-size="10.5" style="fill: var(--teal)">pool of pre-INIT environments</text>
+              <text x="20" y="202" font-size="10.5" font-style="italic" style="fill: var(--ink-soft)">Optimize the INIT phase (bundle size, deps) for everyone; reserve provisioned concurrency only for the latency-critical paths.</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <details class="qa">
+        <summary
+          >Can you describe a Lambda function you've built that integrates with
+          a frontend application? What were the key design considerations?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The shape I've built — and would build behind API Gateway for a
+            marketing site — is the lead-capture flow: the React form submits to
+            an endpoint backed by a Lambda that validates, persists the lead,
+            and fans out the slow parts asynchronously. The design
+            considerations I'd flag: validate at the boundary — the function
+            never trusts the client, and returns a typed error contract so the
+            frontend can render field-level messages instead of a generic
+            failure; single-purpose handlers — one function per operation, not
+            a router disguised as a Lambda, which keeps cold-start surface and
+            blast radius small; idempotency on writes, because retries happen —
+            the same discipline I applied consuming SQS with at-least-once
+            delivery; async fan-out — third-party calls like CRM sync or email
+            go through a queue and the endpoint returns fast, so the user isn't
+            waiting on HubSpot; and operational hygiene — environment-based
+            config, least-privilege role, structured logging with a request ID
+            the frontend also receives, so a support ticket maps to one
+            searchable log."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Mesmo sem war-story de Lambda em produção, a resposta desenha a
+                arquitetura <b>com as lições do seu serviço de ingest</b>
+                (validação, idempotência, fan-out async, log correlacionado) —
+                o modelo mental é idêntico, só muda onde o código roda.</span
+              ><span data-lang="en"
+                >Even without a production Lambda war story, the answer designs
+                the architecture <b>with your ingest service's lessons</b>
+                (validation, idempotency, async fan-out, correlated logging) —
+                the mental model is identical, only where code runs changes.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"Limits that shaped the design?" → Payload and timeout ceilings push heavy work to queues; concurrency limits push bursts into SQS buffering.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you manage cold starts in AWS Lambda, especially for
+          latency-sensitive applications?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "First, make cold starts rare and cheap, then pay to eliminate them
+            only where latency is actually felt. Cheap: small bundles and lean
+            dependencies — every megabyte of code and every heavy import is INIT
+            time on every cold start; lazy-initialize clients outside the hot
+            path; skip the VPC attachment unless the function genuinely needs
+            it, since networking adds startup cost. Rare: steady traffic keeps
+            environments warm naturally. Eliminated: provisioned concurrency on
+            the latency-critical paths — the marketing site's API and the
+            checkout-equivalent — a pool of pre-initialized environments, which
+            is a cost decision I'd make with data: what's the p99 today, what
+            does the pool cost, what does a 300-millisecond tail cost in
+            conversion. And I'd architect around it too — cacheable responses in
+            front via CDN, and anything not user-facing goes asynchronous
+            through a queue where a cold start is invisible. The measurement
+            rule: judge by p99, never the average — averages hide exactly the
+            users you're worried about."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Estrutura <b>raro → barato → eliminado</b> + “p99, nunca
+                média” (eco da sua resposta de performance). Termina com
+                trade-off de custo quantificado — senior completo.</span
+              ><span data-lang="en"
+                >The <b>rare → cheap → eliminated</b> structure + "p99, never
+                the average" (echoing your performance answer), closing on a
+                quantified cost trade-off.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"SnapStart?" → JVM-focused init snapshot — not my stack's problem with Node, but good to know it exists for Java services.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What's your strategy for logging, monitoring, and debugging Lambda
+          functions in production?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Structured JSON logs with a correlation ID — the same request ID
+            the API returns — so CloudWatch Logs Insights can answer 'show me
+            everything about this failed submission' with one query. Metrics:
+            the built-in Lambda ones — duration, errors, throttles — plus
+            concurrent executions against the account limit, because throttling
+            is the failure mode that surprises teams under burst. Alarms on
+            customer-visible symptoms: error rate, p-duration, throttles, DLQ
+            depth — each alarm with a runbook. Tracing with X-Ray or the
+            OpenTelemetry layer when a request crosses API Gateway, Lambda, and
+            third parties — the question is always 'which hop was slow'.
+            Failures queue up in DLQs and I inspect and replay them rather than
+            losing events silently. For debugging: reproduce locally with a
+            Lambda emulator or by extracting the handler into a plain Node
+            function — if it's testable outside AWS, it's debuggable outside
+            AWS. And deploys go through aliases with weighted traffic, so a bad
+            version is a rollback, not an incident."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >A mesma filosofia da sua resposta de observabilidade (sintomas
+                + runbooks), agora no vocabulário Lambda (throttles, DLQ,
+                aliases). <b>Consistência entre respostas</b> é o que faz o
+                painel inteiro soar verdadeiro.</span
+              ><span data-lang="en"
+                >Same philosophy as your observability answer (symptoms +
+                runbooks), now in Lambda vocabulary (throttles, DLQs, aliases).
+                <b>Consistency across answers</b> makes the whole panel ring
+                true.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ 5. API GATEWAY ============ -->
+      <h2 class="section">
+        <span class="num">5</span>
+        <span data-lang="pt">Tech · AWS API Gateway</span>
+        <span data-lang="en">Tech · AWS API Gateway</span>
+      </h2>
+
+      <details class="qa">
+        <summary
+          >How do you structure and version your APIs in API Gateway? What's
+          your approach to managing breaking changes?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Structure: resources modeled on entities — <code>/leads</code>,
+            <code>/settlements</code> — with methods that map to operations,
+            and an OpenAPI spec as the source of truth that generates or
+            validates the gateway definition. Versioning: the major version in
+            the base path — <code>/v1/leads</code> — mapped to a stage, so v1
+            and v2 run in parallel during migration. The discipline that
+            matters: within a version, only additive changes — new optional
+            fields, new endpoints — never rename, remove, or repurpose; if the
+            shape must break, that's a new version with a deprecation plan:
+            announce, usage plans and API keys telling me exactly who still
+            calls v1, a sunset date communicated in advance, and old responses
+            carrying a deprecation header before the switch. And tooling:
+            contract tests diff the OpenAPI spec in CI, so an accidental
+            breaking change fails the build instead of reaching the frontend
+            team's error tracker first."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Additive-only dentro da versão” + sunset header +
+                <b>CI detecta breaking change via diff do OpenAPI</b> — três
+                práticas concretas que a maioria não tem.</span
+              ><span data-lang="en"
+                >"Additive-only within a version" + sunset headers + <b>CI
+                catching breaking changes via OpenAPI diff</b> — three concrete
+                practices most teams lack.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Have you used custom domain names and throttling settings with API
+          Gateway? How do you configure and test them?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Custom domains: the friendly, stable front door — a domain like
+            <code>api.example.com</code> with an ACM certificate, usually
+            edge-optimized when the audience is global, and base path mappings
+            so <code>api.example.com/v1</code> routes to the v1 stage and a
+            staging host maps to the staging stage — environments distinguished
+            by hostname, never by 'which URL did you say?'. DNS in Route 53.
+            Throttling is layered: account-level defaults, then per-stage and
+            per-method rate and burst limits matching the intended load, then
+            usage plans plus API keys or quotas per consumer, so one partner's
+            runaway cron job can't starve everyone else. Testing: load tests
+            against staging with k6 or Artillery ramping past the limits —
+            asserting two things: the gateway returns 429 with retry guidance,
+            and the client's backoff actually honors it. A throttle you've
+            never triggered in a test is a throttle you've configured, not
+            verified."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Configured, not verified” é o fecho que marca. A resposta
+                cobre os três níveis de throttle (account → stage/method →
+                usage plan) sem virar aula.</span
+              ><span data-lang="en"
+                >"Configured, not verified" is the closer that lands. Covers
+                all three throttle levels (account → stage/method → usage plan)
+                without becoming a lecture.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you secure your APIs exposed via API Gateway (e.g., IAM,
+          Cognito, API keys, JWT)?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Pick the mechanism per audience, and layer defenses. End users of
+            the app: JWTs — Cognito or any OIDC provider, validated by the
+            gateway's JWT authorizer, so tokens are checked before a Lambda is
+            ever invoked. Internal and service-to-service: IAM signing —
+            credentials never travel on the wire. Non-standard or legacy
+            identity: a Lambda authorizer that maps a token to a policy. And the
+            classic trap: API keys are <em>identification plus quota</em>, not
+            authentication — anyone who has the key is 'authorized', so they
+            belong on partner endpoints with usage plans, never as the only
+            gate on user data. Around all of it: request validation at the
+            gateway so garbage dies at the door, WAF in front for the
+            internet-facing surface, TLS everywhere, throttling as abuse
+            control, least-privilege execution roles, and secrets in Secrets
+            Manager — never in handler code or environment plaintext."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >O ponto que a pergunta está pescando: <b>API key não é
+                autenticação</b>. Dizer isso explicitamente + escolher
+                mecanismo por audiência responde o “e.g.” inteiro da
+                pergunta.</span
+              ><span data-lang="en"
+                >The point the question is fishing for: <b>API keys aren't
+                authentication</b>. Saying it explicitly + choosing per audience
+                answers the whole "e.g." list.</span
+              ></p
+            >
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Mechanism</th><th>What it does</th><th>Use for</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b>JWT / Cognito</b></td><td>Gateway validates OIDC token before invoke</td><td>End users of web/mobile apps</td></tr>
+                <tr><td><b>IAM (SigV4)</b></td><td>Signed requests; creds never on the wire</td><td>Internal services, tooling</td></tr>
+                <tr><td><b>Lambda authorizer</b></td><td>Custom token → IAM policy</td><td>Non-standard identity, fine-grained rules</td></tr>
+                <tr><td><b>API key + usage plan</b></td><td>Identification, quotas, throttling</td><td>Partners — <b>never the only auth</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ 6. TERRAFORM ============ -->
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Tech · Terraform</span>
+        <span data-lang="en">Tech · Terraform</span>
+      </h2>
+
+      <div class="dg">
+        <div class="cap"><i class="ph ph-cube"></i><span data-lang="pt">O fluxo do time — plan no PR, apply no merge</span><span data-lang="en">The team workflow — plan on PR, apply on merge</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 208" width="100%" style="min-width: 700px" role="img" aria-label="Terraform plan/apply pipeline with remote state">
+            <defs>
+              <marker id="a5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" style="fill: var(--violet)"/></marker>
+            </defs>
+            <g font-family="Space Grotesk" text-anchor="middle">
+              <rect x="16" y="24" width="120" height="58" rx="13" style="fill: var(--paper); stroke: var(--teal)"/>
+              <text x="76" y="46" font-size="11" font-weight="700" style="fill: var(--teal)">branch</text>
+              <text x="76" y="62" font-size="9.5" font-family="JetBrains Mono" style="fill: var(--ink)">main.tf edit</text>
+              <rect x="168" y="24" width="130" height="58" rx="13" style="fill: var(--paper); stroke: var(--violet)"/>
+              <text x="233" y="44" font-size="11" font-weight="700" style="fill: var(--violet)">PR · CI</text>
+              <text x="233" y="60" font-size="9.5" font-family="JetBrains Mono" style="fill: var(--ink)">terraform plan</text>
+              <text x="233" y="73" font-size="9" style="fill: var(--ink-soft)">plan posted for review</text>
+              <rect x="330" y="24" width="120" height="58" rx="13" style="fill: var(--paper); stroke: var(--teal)"/>
+              <text x="390" y="46" font-size="11" font-weight="700" style="fill: var(--teal)">review</text>
+              <text x="390" y="62" font-size="9.5" style="fill: var(--ink)">humans read the diff</text>
+              <rect x="482" y="24" width="120" height="58" rx="13" style="fill: var(--paper); stroke: var(--violet)"/>
+              <text x="542" y="44" font-size="11" font-weight="700" style="fill: var(--violet)">merge · CI</text>
+              <text x="542" y="60" font-size="9.5" font-family="JetBrains Mono" style="fill: var(--ink)">terraform apply</text>
+              <rect x="634" y="24" width="110" height="58" rx="13" style="fill: var(--paper); stroke: var(--amber)"/>
+              <text x="689" y="46" font-size="11" font-weight="700" style="fill: var(--amber)">AWS</text>
+              <text x="689" y="62" font-size="9.5" style="fill: var(--ink)">infra changes</text>
+            </g>
+            <path d="M136,53 H164" stroke-width="2.5" marker-end="url(#a5)" style="stroke: var(--violet)"/>
+            <path d="M298,53 H326" stroke-width="2.5" marker-end="url(#a5)" style="stroke: var(--violet)"/>
+            <path d="M450,53 H478" stroke-width="2.5" marker-end="url(#a5)" style="stroke: var(--violet)"/>
+            <path d="M602,53 H630" stroke-width="2.5" marker-end="url(#a5)" style="stroke: var(--violet)"/>
+            <rect x="130" y="128" width="500" height="56" rx="12" style="fill: var(--paper-2); stroke: var(--teal)"/>
+            <text x="380" y="150" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Space Grotesk" style="fill: var(--teal)">REMOTE STATE · S3 + DynamoDB lock</text>
+            <text x="380" y="168" font-size="10" text-anchor="middle" font-family="Space Grotesk" style="fill: var(--ink)">every apply serialized through the lock · never local state · one state per env/stack</text>
+          </svg>
+        </div>
+      </div>
+
+      <details class="qa">
+        <summary
+          >Can you walk us through how you've used Terraform to provision
+          infrastructure for a full-stack application?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The stack for a Next.js marketing-plus-app on AWS: the frontend
+            deploys to S3 behind CloudFront with a Route 53 record and an ACM
+            certificate; the API is API Gateway routes to Lambda functions,
+            each with its own least-privilege IAM role and log group; state
+            lives in DynamoDB or Postgres, with queues and topics where flows
+            are async; CloudWatch alarms on errors and latency; and the secrets
+            wired through parameter store. In Terraform terms: small modules —
+            one for the site's CDN bucket-and-distribution, one that wraps a
+            Lambda with its role and logging, one for the API's routes —
+            composed by root configurations, one per environment, sharing the
+            same modules with different variables. The workflow: CI runs
+            <code>terraform plan</code> on every PR and posts the plan for
+            review, and <code>apply</code> only runs from CI on merge — nobody
+            applies from a laptop. That's the same pipeline I've practiced with
+            LocalStack locally: write the module, apply it against the emulator,
+            iterate fast, then point it at real AWS."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Ninguém aplica do laptop” + plan no PR é a prática de time que
+                eles querem ouvir. A menção a <b>LocalStack</b> é verdadeira
+                para você (tópico localstack-aws deste hub) e mostra como você
+                rampou.</span
+              ><span data-lang="en"
+                >"Nobody applies from a laptop" + plan-on-PR is the team
+                practice they want to hear. The <b>LocalStack</b> mention is
+                true for you (this hub's localstack-aws topic) and shows how you
+                ramped.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you manage Terraform state in a team environment? What tools
+          or practices do you use to avoid conflicts?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "State is the database of your infrastructure, so it gets database
+            hygiene. Remote backend — S3 for the state file, DynamoDB for
+            locking — so every apply is serialized and two engineers can't
+            drift past each other; local state in a repo is how teams corrupt
+            infrastructure. Scope states small: one per environment, and split
+            within an environment when blast radius demands — the DNS record
+            doesn't need to live in the same state as the API that changes
+            weekly. Writes only through CI, where the plan was reviewed — the
+            state and the code move together. And recovery practices:
+            versioning on the state bucket for the bad day, and imports to
+            adopt resources created outside Terraform rather than pretending
+            they don't exist. The conflict-avoidance answer in one line: lock,
+            remote, small scopes, CI-only writes."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“State é o banco de dados da sua infraestrutura” é a frase-guia;
+                a lista final (lock, remote, small scopes, CI-only) é o
+                resumo-de-um-linha que entrevistador adota.</span
+              ><span data-lang="en"
+                >"State is the database of your infrastructure" is the guiding
+                line; the final list (lock, remote, small scopes, CI-only) is
+                the one-line summary interviewers adopt.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What's your approach to modularizing Terraform code for reusability
+          and maintainability?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "A module is a function: typed inputs, declared outputs, no hidden
+            side effects, and a version — consumed by tag, so consumers upgrade
+            deliberately. My rules: root configurations per environment stay
+            thin — they wire variables to modules and hold almost no resource
+            blocks; modules stay primitive and composable — a
+            <code>lambda-function</code> module that wraps role, log group and
+            function, rather than a mega-module that provision 'the whole
+            platform' and takes forty variables; extract on the rule of three —
+            the first copy lives inline, the second makes it a local module, the
+            third earns versioning — because premature module abstraction is
+            the Terraform version of over-engineering; and naming plus tagging
+            conventions applied module-wide, because consistent tags are what
+            make cost dashboards and audits possible later. The test that a
+            module is right: you can describe its interface in one sentence,
+            like 'given a function name, handler and env vars, return a working
+            Lambda with logging and least privilege'."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Module é uma função” + <b>rule of three</b> + o teste da frase
+                única — mesma disciplina anti-over-engineering que você aplica
+                em código, aplicada a infra.</span
+              ><span data-lang="en"
+                >"A module is a function" + the <b>rule of three</b> + the
+                one-sentence test — the same anti-over-engineering discipline
+                you apply to code, applied to infra.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+      <!-- ============ 7. CHATBOT ============ -->
+      <h2 class="section">
+        <span class="num">7</span>
+        <span data-lang="pt">Tech · Chatbot</span>
+        <span data-lang="en">Tech · Chatbot</span>
+      </h2>
+
+      <details class="qa">
+        <summary>Can you explain the difference between rule-based and AI-based chatbots?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Rule-based chatbots run on predefined decision trees and keyword
+            matching — every path is scripted. They're predictable, cheap, easy
+            to test, and fine for narrow flows like business hours or password
+            resets; but anything outside the script fails, and users feel it.
+            AI-based chatbots use NLP — intent classification and entity
+            extraction, or today LLMs with retrieval — so they handle paraphrase
+            and open questions naturally; the cost is that they need evaluation
+            and guardrails, and they can be confidently wrong. What I'd build
+            in production is the hybrid: deterministic flows for the sensitive,
+            transactional parts — anything touching balances, payment plans, or
+            regulated language — an intent router to catch what the rules miss,
+            LLM-plus-knowledge-base for open questions, and a one-click human
+            handoff. For a debt-relief company specifically, compliance is the
+            design constraint: the bot must never promise a settlement the
+            negotiators haven't approved, so guarded, reviewed answers beat
+            clever ones."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >O questionário já traz a resposta básica (regras vs ML/NLP) —
+                o differentiador é o <b>híbrido + compliance</b>, que traduz
+                uma pergunta conceitual para o domínio deles.</span
+              ><span data-lang="en"
+                >The questionnaire already contains the textbook answer (rules
+                vs ML/NLP) — the differentiator is <b>hybrid + compliance</b>,
+                translating a conceptual question into their domain.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>How do you ensure a chatbot provides accurate and relevant responses?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Ground, evaluate, bound, measure. Ground: retrieval over a curated
+            knowledge base — RAG — so answers are generated <em>from</em> source
+            documents and can cite them, not free-invented; when the retrieval
+            finds nothing relevant, the bot says so instead of guessing.
+            Evaluate: an eval set of real user questions with expected answers,
+            run as a regression on every prompt, model or knowledge-base change
+            — treat it like a test suite for conversation. Bound: confidence
+            thresholds hand off to a human instead of answering speculatively;
+            hard guardrails on topics the bot must not touch — legal promises,
+            specific settlement numbers — plus PII redaction in logs. Measure:
+            containment rate — resolved without a human — CSAT, and the
+            reasons for escalation, which feed back into the knowledge base.
+            Continuous training with real interactions matters, but the loop
+            only closes if you can see where it broke — that's what the
+            metrics are for."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Expande a resposta rasa do questionário (“continuous
+                training”) para um <b>sistema</b>: grounding, eval set,
+                guardrails, métricas. “Ground → evaluate → bound → measure” é
+                fácil de lembrar sob pressão.</span
+              ><span data-lang="en"
+                >Expands the questionnaire's shallow answer ("continuous
+                training") into a <b>system</b>: grounding, eval sets,
+                guardrails, metrics. "Ground → evaluate → bound → measure" is
+                easy to recall under pressure.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"How do you test a generative answer?" → Eval set with expected key facts per question + LLM-as-judge spot checks + human review of a weekly transcript sample.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- ============ 8. DATA MODELING ============ -->
+      <h2 class="section">
+        <span class="num">8</span>
+        <span data-lang="pt">Tech · Data Modeling &amp; Arquitetura</span>
+        <span data-lang="en">Tech · Data Modeling &amp; Architecture</span>
+      </h2>
+
+      <div class="dg">
+        <div class="cap"><i class="ph ph-tree-structure"></i><span data-lang="pt">Relacional vs NoSQL — a decisão</span><span data-lang="en">Relational vs NoSQL — the decision</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 226" width="100%" style="min-width: 700px" role="img" aria-label="Decision flow: relational vs NoSQL">
+            <defs>
+              <marker id="a6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" style="fill: var(--violet)"/></marker>
+            </defs>
+            <g font-family="Space Grotesk">
+              <g text-anchor="middle">
+                <rect x="20" y="20" width="330" height="44" rx="12" style="fill: var(--paper); stroke: var(--violet)"/>
+                <text x="185" y="38" font-size="11" font-weight="700" style="fill: var(--violet)">Multi-entity data · ad-hoc queries · joins · ACID?</text>
+                <text x="185" y="54" font-size="9.5" style="fill: var(--ink-soft)">money, lifecycle, "the business domain"</text>
+                <rect x="440" y="20" width="300" height="44" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="590" y="38" font-size="11.5" font-weight="700" style="fill: var(--teal)">PostgreSQL (RDS / Aurora)</text>
+                <text x="590" y="54" font-size="9.5" style="fill: var(--ink-soft)">normalized · flexible queries · transactions</text>
+              </g>
+              <path d="M350,42 H436" stroke-width="2.5" marker-end="url(#a6)" style="stroke: var(--violet)"/>
+              <text x="393" y="32" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--teal)">yes</text>
+
+              <g text-anchor="middle">
+                <rect x="20" y="92" width="330" height="44" rx="12" style="fill: var(--paper); stroke: var(--violet)"/>
+                <text x="185" y="110" font-size="11" font-weight="700" style="fill: var(--violet)">Fixed access patterns · key-based lookups · scale?</text>
+                <text x="185" y="126" font-size="9.5" style="fill: var(--ink-soft)">"always query by this exact key, millions of times"</text>
+                <rect x="440" y="92" width="300" height="44" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="590" y="110" font-size="11.5" font-weight="700" style="fill: var(--teal)">DynamoDB / document store</text>
+                <text x="590" y="126" font-size="9.5" style="fill: var(--ink-soft)">denormalized per query · no joins · predictable latency</text>
+              </g>
+              <path d="M350,114 H436" stroke-width="2.5" marker-end="url(#a6)" style="stroke: var(--violet)"/>
+              <text x="393" y="104" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--teal)">yes</text>
+
+              <g text-anchor="middle">
+                <rect x="20" y="164" width="330" height="44" rx="12" style="fill: var(--paper); stroke: var(--amber)"/>
+                <text x="185" y="182" font-size="11" font-weight="700" style="fill: var(--amber)">Both worlds?</text>
+                <text x="185" y="198" font-size="9.5" style="fill: var(--ink-soft)">transactional core + hot read path</text>
+                <rect x="440" y="164" width="300" height="44" rx="12" style="fill: var(--paper); stroke: var(--teal)"/>
+                <text x="590" y="182" font-size="11.5" font-weight="700" style="fill: var(--teal)">Relational core + read model</text>
+                <text x="590" y="198" font-size="9.5" style="fill: var(--ink-soft)">cache / projection fed by events — not a fork of truth</text>
+              </g>
+              <path d="M350,186 H436" stroke-width="2.5" marker-end="url(#a6)" style="stroke: var(--violet)"/>
+              <text x="20" y="222" font-size="10.5" font-style="italic" style="fill: var(--ink-soft)">Default rule: start relational; move a specific hot path to NoSQL when the access pattern proves it.</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <details class="qa">
+        <summary
+          >How do you decide between using a relational database vs. a NoSQL
+          solution? Can you give an example from your experience?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Three questions: is the data genuinely relational — many entities
+            that reference each other? Do consumers need ad-hoc queries and
+            joins, or a handful of fixed lookups? And does the write path need
+            multi-record ACID transactions? Relational wins the first two; a
+            NoSQL store like DynamoDB wins when access patterns are fixed,
+            key-shaped, and the scale is horizontal. From experience: at
+            Cencosud the tracking events I ingested were key-shaped and
+            high-volume — very DynamoDB-looking — but the consumers needed
+            relational queries across normalized events, joins to orders and
+            deliveries, so Postgres was right and we protected it with batch
+            writes. My default: start relational, and move a specific hot path
+            to NoSQL — or to a cache — when its access pattern proves the need.
+            Choosing NoSQL up front for flexibility usually buys the opposite:
+            you reimplement joins in application code."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >O exemplo real (eventos <em>pareciam</em> DynamoDB mas os
+                consumidores queriam joins → Postgres) mostra que a decisão é
+                guiada por <b>query patterns</b>, não por hype. E “reimplementar
+                joins em código” é a frase que fecha.</span
+              ><span data-lang="en"
+                >The real example (events <em>looked</em> DynamoDB-shaped but
+                consumers wanted joins → Postgres) shows the decision is driven
+                by <b>query patterns</b>, not hype.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Describe a time you had to design a schema for a new feature. What
+          were the key considerations?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Take the ingest service's normalized tracking event — same shape
+            of thinking as designing a lead or settlement feature here. The
+            process: first I model with the consumers, not alone — what queries
+            exist on day one, and which must stay fast at year one; the schema
+            is designed <em>for its queries</em>, indexes come from the real
+            query list, not from guessing. Then the lifecycle: statuses are a
+            state machine, expressed as constrained enums —
+            <code>received → normalized → published → failed</code> — with
+            timestamps per transition, because the questions later are always
+            'where is it stuck and since when'. The invariants live in the
+            database, not just the code: unique constraints for idempotency
+            (that's how SQS redeliveries didn't double-count), foreign keys,
+            check constraints. Money and quantities are decimals or integer
+            cents — never floats. Audit columns on everything: created, updated,
+            by whom. And the API contract is co-designed with the frontend —
+            OpenAPI first — so the schema and the interface the team builds
+            against evolve together."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Cada consideração vem de uma lição real sua: idempotência por
+                unique constraint (SQS), state machine de status, money nunca
+                float. <b>Schema desenhado para as queries</b> é a tese.</span
+              ><span data-lang="en"
+                >Every consideration comes from a real lesson of yours:
+                idempotency via unique constraint (SQS), status state machines,
+                money never floats. <b>Schema designed for its queries</b> is
+                the thesis.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <div class="dg">
+        <div class="cap"><i class="ph ph-arrows-out-line-vertical"></i><span data-lang="pt">Expand → migrate → contract</span><span data-lang="en">Expand → migrate → contract</span></div>
+        <div class="scroll-x">
+          <svg viewBox="0 0 760 176" width="100%" style="min-width: 700px" role="img" aria-label="Expand-contract migration pattern">
+            <defs>
+              <marker id="a7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" style="fill: var(--violet)"/></marker>
+            </defs>
+            <g font-family="Space Grotesk" text-anchor="middle">
+              <rect x="16" y="20" width="226" height="96" rx="13" style="fill: var(--paper); stroke: var(--teal)"/>
+              <text x="129" y="44" font-size="12" font-weight="700" style="fill: var(--teal)">1 · EXPAND</text>
+              <text x="129" y="64" font-size="10" style="fill: var(--ink)">add nullable columns / new table</text>
+              <text x="129" y="80" font-size="9.5" style="fill: var(--ink-soft)">old and new code both work</text>
+              <text x="129" y="96" font-size="9.5" style="fill: var(--ink-soft)">zero-risk deploy</text>
+
+              <rect x="268" y="20" width="226" height="96" rx="13" style="fill: var(--paper); stroke: var(--violet)"/>
+              <text x="381" y="44" font-size="12" font-weight="700" style="fill: var(--violet)">2 · MIGRATE</text>
+              <text x="381" y="64" font-size="10" style="fill: var(--ink)">backfill in batches</text>
+              <text x="381" y="80" font-size="9.5" style="fill: var(--ink-soft)">dual-write · verify counts</text>
+              <text x="381" y="96" font-size="9.5" style="fill: var(--ink-soft)">throttle — don't lock the hot table</text>
+
+              <rect x="520" y="20" width="226" height="96" rx="13" style="fill: var(--paper); stroke: var(--amber)"/>
+              <text x="633" y="44" font-size="12" font-weight="700" style="fill: var(--amber)">3 · CONTRACT</text>
+              <text x="633" y="64" font-size="10" style="fill: var(--ink)">drop old columns</text>
+              <text x="633" y="80" font-size="9.5" style="fill: var(--ink-soft)">only after the release that reads</text>
+              <text x="633" y="96" font-size="9.5" style="fill: var(--ink-soft)">them is fully retired</text>
+            </g>
+            <path d="M242,68 H264" stroke-width="2.5" marker-end="url(#a7)" style="stroke: var(--violet)"/>
+            <path d="M494,68 H516" stroke-width="2.5" marker-end="url(#a7)" style="stroke: var(--violet)"/>
+            <text x="380" y="146" font-size="10.5" text-anchor="middle" font-style="italic" font-family="Space Grotesk" style="fill: var(--ink-soft)">Rule: never drop in the same deploy that stops reading — that's the window where rollback survives.</text>
+            <text x="380" y="164" font-size="10.5" text-anchor="middle" font-family="Space Grotesk" style="fill: var(--ink-soft)">Every step is a small, reversible deploy — tested against a prod-like copy with realistic volume.</text>
+          </svg>
+        </div>
+      </div>
+
+      <details class="qa">
+        <summary
+          >How do you handle schema migrations in production environments?
+          What tools or practices do you use?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The rule that shapes everything: migrations are deploys — small,
+            reversible, and never mixed with the code change that depends on
+            them. The pattern I follow is expand-contract: add the new shape
+            first — nullable columns or a new table — so old code and new code
+            coexist; backfill in batches with throttling so the hot table never
+            locks, dual-writing during the transition; and only contract — drop
+            the old columns — after the release that still reads them is fully
+            retired, because the drop is the one step you can't roll back.
+            Tooling: versioned migrations in the repo — Knex, Prisma Migrate,
+            Flyway — applied by CI in order, with the migration files treated
+            as immutable history. Before any production migration: run it
+            against a production-like copy with realistic volume — I learned
+            this one the hard way, shipping a Chrome extension migration
+            tested only against a sanitized staging environment that broke in
+            production; the lesson is baked into my process now. For very
+            large tables, online schema-change tooling instead of raw DDL.
+            And always the boring checklist: backup verified, rollback plan
+            written, and a dry run of the exact statements."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Expand-contract é o padrão que a pergunta quer ouvir; a menção
+                honesta ao <b>MV3</b> (“aprendi do jeito difícil”) transforma
+                teoria em cicatriz — mas note que o exemplo vira <em>processo</em>,
+                não desculpa.</span
+              ><span data-lang="en"
+                >Expand-contract is the pattern the question wants; the honest
+                <b>MV3</b> mention ("learned it the hard way") turns theory
+                into a scar — and the example becomes <em>process</em>, not an
+                excuse.</span
+              ></p
+            >
+          </div>
+          <ul class="probe">
+            <li>"How do you verify a backfill?" → Counts old vs new, checksums on samples, and a canary read-path comparing results before cutover.</li>
+          </ul>
+        </div>
+      </details>
+      <!-- ============ 9. PRODUCT OWNER ============ -->
+      <h2 class="section">
+        <span class="num">9</span>
+        <span data-lang="pt">Product Owner</span>
+        <span data-lang="en">Product Owner</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt"
+          ><em>Produto-thinking</em> com as suas histórias: toda resposta termina
+          num takeaway nomeado.</span
+        ><span data-lang="en"
+          ><em>Product thinking</em> with your stories: every answer ends on a
+          named takeaway.</span
+        >
+      </p>
+
+      <details class="qa">
+        <summary
+          >How do you ensure the features you build align with user needs and
+          business goals?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Before building, I make the success metric explicit — one
+            sentence: 'we'll know this worked if X moves'. That single habit
+            filters features that sound good but move nothing. Then I go to the
+            source: support tickets, session data, and when possible actual
+            users — at MyBetterAI the prompt-builder only became usable because
+            the designer, the founder and I iterated in tight loops with real
+            usage in front of us; my first technically-elegant version was not
+            the version non-technical users could drive. And I look for the
+            overlap: the feature has to pay for itself in the business metric
+            and survive contact with the user. If those two pull apart, that's
+            a discussion to have before the sprint, with a prototype, not after
+            it with a retrospective."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Uma frase de métrica antes de construir” + a humildade técnica
+                do prompt-builder (“minha primeira versão elegante não era
+                usável”) = produto-thinking com prova.</span
+              ><span data-lang="en"
+                >"One metric sentence before building" + the prompt-builder
+                humility ("my first elegant version wasn't usable") = product
+                thinking with proof.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Can you share an example where your technical decision significantly
+          impacted the user experience or business outcome?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "At Cencosud I chose Node over the team's Java default for the
+            delivery-tracking ingest — an I/O-heavy workload Node handles on a
+            small footprint. The technical decision sounds internal, but the
+            outcome was user-facing: millions of events a day normalized into
+            one consistent tracking signal, so the customer-facing delivery
+            view stayed accurate even during Black-Friday-scale spikes. Had we
+            built it the default way, the same load would have cost more
+            infrastructure and delivered a staler view to every downstream
+            consumer. The second one: choosing React Server Components at
+            MyBetterAI pushed heavy AI orchestration off the client, and the
+            product felt faster on ordinary laptops — for non-technical users,
+            speed is the feature. Rule I follow: technical decisions are user
+            decisions with a longer fuse."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Dois exemplos, um back-end e um front-end, cada um com
+                <b>linha clara decisão técnica → efeito no usuário</b>. O fecho
+                (“decisões técnicas são decisões de usuário com pavio mais
+                longo”) é a frase que fica.</span
+              ><span data-lang="en"
+                >Two examples, one backend one frontend, each with a <b>clear
+                line: technical decision → user effect</b>. The closer line is
+                what sticks.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you balance technical complexity with delivering value
+          quickly?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "I simplify first and scale second — in that order. I once inherited
+            a CRM approval flow with four approval roles; the admin was the
+            bottleneck for the whole sales team. Instead of building the
+            'scalable' version of four roles, I cut it to two, shipped it
+            behind feature flags, and unblocked the team in days — the general
+            machinery never became necessary. The complement is deliberate
+            debt: on the shipping-UI rebuild we consciously took shortcuts to
+            hit a business date, paired with a sprint-by-sprint paydown plan
+            that we actually executed. What I refuse is accidental complexity:
+            speculative abstractions nobody asked for — that's the slowest way
+            to deliver nothing. The question I ask in planning: what's the
+            smallest version that unblocks the user, and what does the full
+            version cost if we need it later?"
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >O punchline da sua história CRM — <b>“unblock first, then
+                make it scalable — in this order”</b> — é literalmente o bullet
+                da vaga deles. A pergunta de fechamento é replicável em
+                qualquer planning.</span
+              ><span data-lang="en"
+                >Your CRM punchline — <b>"unblock first, then make it
+                scalable — in that order"</b> — is literally their JD bullet.
+                The closing planning question transfers anywhere.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Describe your experience working with product managers. How do you
+          handle disagreements about priorities or scope?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The healthiest pattern I've had: PM owns the what and the why, I
+            own the how and the real cost of the how — and I owe them options,
+            not vetoes. On disagreements: I engage their reasoning first. I had
+            a code-style disagreement with a teammate once where I was sure I
+            was right; I made myself argue his position back to him until he
+            agreed I'd understood it — and only then argued mine from project
+            context, not taste. We made it the team's call, not his or mine.
+            Same with PMs: if they want a feature I think is wrong, I don't
+            say no — I show the cost, the alternatives, and the risk, and let
+            the trade-off be explicit. Usually a third option appears that
+            neither of us had. And when the decision lands, I commit —
+            disagree-and-commit keeps the team fast."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Reutiliza a história <b>code-style disagreement</b> como método
+                (entender o raciocínio do outro → argumentar do contexto →
+                decisão do time) e termina em <em>disagree-and-commit</em>, o
+                termo que POs falam.</span
+              ><span data-lang="en"
+                >Reuses the <b>code-style disagreement</b> story as a method
+                (understand their reasoning → argue from context → team's
+                call), closing with <em>disagree-and-commit</em>.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you communicate technical trade-offs to non-technical
+          stakeholders?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Three tools. Menus, not monologues: I present options — fast,
+            cheap, and solid versions of the feature — each with cost, time,
+            and the specific risk it accepts; people make great trade-offs
+            when the trade is visible. Analogies pinned to their world:
+            explaining why a consumer queue was backing up, I used a loading
+            dock — trucks arriving faster than the dock can unload; the fix is
+            more docks or smaller, steady trucks — everyone in the room
+            understood the autoscaling decision instantly. And consequences
+            over mechanics: stakeholders don't need to know what a migration
+            is, they need to know 'without this pause, a bad deploy becomes
+            unfixable at 2am'. At Cencosud I presented our technical-debt
+            payback plan to the business as insurance premiums — small,
+            scheduled payments against a catastrophic one later — and got the
+            sprints I needed."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Três ferramentas nomeadas (<b>menus, analogias,
+                consequências</b>) com dois exemplos reais seus. A analogia do
+                loading dock é a que o stakeholder vai repetir pra outro
+                stakeholder.</span
+              ><span data-lang="en"
+                >Three named tools (<b>menus, analogies, consequences</b>) with
+                two real examples. The loading-dock analogy is the one
+                stakeholders retell.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What's your approach to estimating work and managing expectations
+          around delivery timelines?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Ranges with confidence levels, never single dates: 'three weeks if
+            the integration docs are right; five if we hit what the last
+            partner integration hit'. Milestones make progress visible — a
+            demo-able slice every week beats a big reveal. Testing is inside
+            the estimate, not after it — I shipped a Chrome extension
+            migration under commercial pressure with testing squeezed out, it
+            broke in production, and the rollback took hours; since then my
+            estimates visibly include a prod-like verification step, so the
+            date you hear already has quality paid for. And when reality
+            diverges — it does — I communicate the same day, with the new
+            range and what would trade against it. Stakeholders can handle
+            bad news; what they can't handle is surprises."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >A lição do <b>MV3</b> virando política de estimativa (“a data
+                que você ouve já tem qualidade paga”) é exatamente como
+                transformar cicatriz em processo. “Surpresa, não má notícia”
+                fecha.</span
+              ><span data-lang="en"
+                >The <b>MV3</b> lesson turned into estimating policy ("the
+                date you hear already has quality paid for") — a scar become
+                process. "Surprises, not bad news" closes it.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you incorporate feedback from users or stakeholders into your
+          development process?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Feedback works when the loop is short. At MyBetterAI we shipped
+            through Vercel preview environments, so the designer and founder
+            reviewed real builds continuously — feedback arrived while the
+            code was still warm, not at demo day, and the prompt-selector went
+            through many cheap iterations instead of one expensive rebuild.
+            For users: support tickets and session analytics reviewed on a
+            rhythm, not as anecdotes — I look for the pattern behind three
+            tickets saying the same confusing thing. And I close the loop:
+            when feedback changes the backlog, I say so — 'this changed
+            because of what you reported' — because people who see their
+            feedback land keep giving it. The failure mode I watch for is
+            feedback theater: collecting input into a backlog black hole."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Feedback while the code is still warm” + fechar o loop
+                publicamente + caçar <b>feedback theater</b> — três ideias que
+                PO reconhece como sinais de quem já rodou o processo.</span
+              ><span data-lang="en"
+                >"Feedback while the code is still warm" + closing the loop
+                publicly + hunting <b>feedback theater</b> — three signals a PO
+                recognizes from someone who's run the process.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Can you describe a time when you had to pivot or change direction
+          mid-sprint? How did you handle it?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "During a big sale day at Cencosud, the tracking consumer started
+            falling behind — queue lag climbing, and the customer-facing
+            delivery view about to go stale during the highest-traffic moment
+            of the year. We pivoted mid-sprint: the roadmap work paused, I
+            scaled consumers up to survive the day, and then — the part I'm
+            proudest of — the fix didn't stop at the incident. I tuned
+            autoscaling on queue depth so the next spike self-healed instead
+            of paging a human; the three sale days after that were boring,
+            which is the goal. Handling it: communicate the pivot immediately
+            and honestly — what's paused, what's promoted, why — so nobody
+            discovers the change from a stale ticket. Incidents are the
+            roadmap's most honest reprioritizer; the mistake is treating the
+            pivot as an interruption instead of information."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >História #1 recontada como <b>pivot de sprint</b>: incidente →
+                hotfix → fix estrutural (autoscaling). “O próximo pico foi
+                entediante, que é o objetivo” é punchline de senior.</span
+              ><span data-lang="en"
+                >Story #1 retold as a <b>sprint pivot</b>: incident → hotfix →
+                structural fix. "The next spike was boring, which is the goal"
+                is a senior punchline.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you ensure that what's being built is what was intended by
+          the product team?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Short loops with working software in front of the intent.
+            Acceptance criteria written before the build — in the ticket, in
+            the product team's language, not engineering jargon. Preview links
+            for anything visual: a URL beats a paragraph of description, and
+            at MyBetterAI every PR had one — misunderstandings died in minutes,
+            not at review. Demos of slices at sprint review, walking the
+            actual acceptance criteria one by one. And one habit that catches
+            the subtle drift: when I finish, I re-read the original ticket
+            before I call it done — it's amazing how a week of implementation
+            details can quietly bend a feature away from its intent, and
+            thirty seconds of re-reading catches it."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >“Um URL bate um parágrafo de descrição” + reler o ticket
+                original antes de chamar de done — dois hábitos baratos que
+                quase ninguém formaliza.</span
+              ><span data-lang="en"
+                >"A URL beats a paragraph of description" + re-reading the
+                original ticket before calling it done — two cheap habits
+                almost nobody formalizes.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Tell me about a time you identified a product improvement
+          opportunity that wasn't on the roadmap. What did you do?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The CRM approval flow: it wasn't on any roadmap because nobody
+            experienced it as a product problem — it was 'how the process
+            works'. Four approval roles meant the admin was a human
+            bottleneck; the sales team waited on deals. I watched the friction
+            during a support conversation, sketched the two-role version,
+            showed the team the actual flow diagram with the wait states
+            marked, and proposed it behind feature flags so the rollback was
+            trivial. It shipped small and the cycle time dropped. The second,
+            quieter one: noticing the frontend team was scared of TypeScript,
+            I ran a workshop on our own codebase — not a roadmap item, but
+            the team's velocity changed permanently. My trigger for both:
+            friction people have normalized. 'That's just how it is' is a
+            product opportunity wearing a disguise."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >CRM + workshop de TS em uma resposta, com a tese <b>“fricção
+                normalizada é oportunidade disfarçada”</b>. O detalhe do
+                diagrama com wait states marcados mostra como você vende a
+                ideia.</span
+              ><span data-lang="en"
+                >CRM + the TS workshop in one answer, with the thesis
+                <b>"normalized friction is opportunity in disguise"</b>. The
+                wait-states diagram detail shows how you sold the idea.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >How do you prioritize technical debt or refactoring when working on
+          a fast-moving product team?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "I classify debt by what it costs daily. Friction debt — the
+            abstraction that makes every feature slower — gets paid inside
+            feature work, boy-scout style: when you touch the module, you
+            leave it better, and the estimate already includes it. Latent-risk
+            debt — the migration we haven't run, the uninstrumented path —
+            gets made visible as real tickets with consequences attached, and
+            competes in the same prioritization as features, because it
+            <em>is</em> a feature: 'the deploy that doesn't wake anyone up'.
+            What I don't do: the grand rewrite proposal nobody asked for. On
+            the shipping rebuild we took debt consciously, wrote the paydown
+            plan into the following sprints, and executed it — debt with a
+            payment schedule is a tool; debt without one is decay. The
+            one-liner: never let debt be invisible, and never pay it all at
+            once."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Tipologia <b>friction vs latent-risk</b> com estratégias
+                diferentes para cada uma + “débito com plano de pagamento é
+                ferramenta; sem plano é decadência”. Estrutura memorável.</span
+              ><span data-lang="en"
+                >The <b>friction vs latent-risk</b> split with different
+                strategies for each + "debt with a payment schedule is a tool;
+                without one it's decay."</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >What role do you think engineers should play in shaping the product
+          roadmap?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "An active one — engineers are usually the first to see where the
+            product's reality diverges from its plan, because we live in the
+            logs, the support escalations, and the code that hurts. Three
+            contributions I try to make: feasibility with options instead of
+            yes/no — 'we can have A in two weeks or a smaller A plus B in
+            three' reshapes the roadmap conversation; cost of delay made
+            visible — the deferred migration that quietly taxes every feature
+            after it; and user empathy from the inside — the prompt-selector at
+            MyBetterAI existed because engineering saw that non-technical users
+            hit a wall, and proposed the guided version. What engineers
+            shouldn't do is own prioritization — that's the PO's accountability
+            with business context we don't have. Contribute options, evidence,
+            and honest costs; let the product owner choose."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Equilíbrio exato que um PO quer ouvir: <b>contribuir opções,
+                evidência e custos — sem sequestrar a priorização</b>. O
+                exemplo do prompt-selector mostra engenharia originando
+                produto.</span
+              ><span data-lang="en"
+                >The exact balance a PO wants: <b>contribute options,
+                evidence, and costs — without hijacking prioritization</b>. The
+                prompt-selector example shows engineering originating
+                product.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <!-- ============ 10. STAKEHOLDERS ============ -->
+      <h2 class="section">
+        <span class="num">10</span>
+        <span data-lang="pt">Stakeholders</span>
+        <span data-lang="en">Stakeholders</span>
+      </h2>
+
+      <details class="qa">
+        <summary>Tell me about a time you had to deal with a difficult coworker.</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "A senior teammate and I disagreed sharply about a code-style
+            direction — he wanted his convention across the module, I thought
+            it was wrong for our context. What made it 'difficult' was that we
+            were both senior and both certain. What worked: I stopped arguing
+            position and engaged his reasoning — I argued his case back to him
+            until he agreed I'd understood it. Two things happened: I found the
+            parts of his argument that were genuinely right, and he dropped
+            his defenses because the conversation stopped being a contest.
+            Then I argued mine from project context — team skill, maintenance
+            path — not from taste. We took the decision to the team with both
+            cases written down and let them own it. We never became best
+            friends, but we shipped well together for years after. My rule
+            from that: make the disagreement about context, and make the
+            decision the team's."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >A pergunta pega “difícil” sem drama: a dificuldade é
+                <b>desacordo entre seniores</b>. “Não viramos melhores amigos,
+                mas shippamos bem por anos” é honesto — entrevistador sente
+                verdade.</span
+              ><span data-lang="en"
+                >The question gets "difficult" without drama: the difficulty is
+                <b>senior-vs-senior disagreement</b>. "We never became best
+                friends, but we shipped well for years" reads as true.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Describe a situation when you did much more than was expected from
+          you to get the project done.</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The ingest service at Cencosud. The expectation was: build a
+            service that consumes partner events. What I actually did: owned it
+            as a product — when consumer lag spiked on sale days, I didn't just
+            scale up pods and close the ticket; I tuned autoscaling on queue
+            depth so the class of problem disappeared, and the next three sale
+            events were uneventful. I instrumented it beyond the ask —
+            throughput, error rate, p95, queue depth in New Relic — because
+            'done' for an ingest service includes knowing it's healthy, not
+            just believing it. And when the frontend team needed to understand
+            the event shapes, I ran sessions on our own data model instead of
+            pointing at docs. The pattern in those three: I think the job is
+            the outcome the system needs, not the ticket as written."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Mesma história #1, enquadramento <em>beyond the ask</em>:
+                instrumentação além do pedido, fix estrutural do spike, ensino
+                ao time. Fecho: “o job é o outcome, não o ticket”.</span
+              ><span data-lang="en"
+                >Story #1 again, framed <em>beyond the ask</em>: extra
+                instrumentation, the structural fix, teaching the team. Closer:
+                "the job is the outcome, not the ticket".</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>Why do you want to work here?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Two reasons, and they compound. The mission is real: ClearOne
+            takes people in genuine financial hardship and gives them a path
+            out of debt without bankruptcy and without upfront fees — that's
+            the rare product where better engineering is directly someone's
+            life improving: a faster onboarding flow, an honest calculator, a
+            servicing platform that doesn't drop people. And the engineering
+            problem is exactly my shape: a marketing-plus-onboarding-plus-
+            servicing platform iterating at scale, on a modern stack — React,
+            Node, serverless — with an AI-first mindset. I've built the
+            high-volume backend and the customer-facing frontend; this role is
+            where those two meet, in a company whose mission I'd defend in a
+            room of strangers. I want my engineering to matter to someone's
+            Tuesday, not just to a dashboard."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Estrutura <b>missão (específica deles) + desafio (exatamente o
+                JD)</b> e termina emocional sem ser piegas (“importar na
+                terça-feira de alguém”). Decore os 3 fatos: sem falência, sem
+                taxa antecipada, fundada 2008.</span
+              ><span data-lang="en"
+                >Structure: <b>mission (specific to them) + challenge (their
+                exact JD)</b>, emotionally closing without being sappy. Memorize
+                the 3 facts: no bankruptcy, no upfront fees, founded
+                2008.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>How have you overcome issues when working on a team?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "The recurring one is knowledge asymmetry — someone stuck while the
+            answer lives in one head. Two stories: mentoring a junior at
+            Textus, I learned not to hand over answers but to teach how to
+            find them — 'what did you try, what did it say, what would you try
+            next' — because unblocking one ticket helps once, transferring the
+            method helps every ticket after. And on a distributed team, the fix
+            for timezone-induced stalls was making decisions written and
+            durable: ADRs, PR descriptions that explain the why, so the next
+            person in another timezone inherits reasoning, not folklore. The
+            common thread: most team issues are information-flow issues —
+            something known by one person, at one moment, in one channel. I
+            attack the flow, not the people."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Tese <b>“problemas de time são problemas de fluxo de
+                informação”</b> com as histórias Textus (mentoria) e ADRs
+                (time distribuído). Responde sem vilão — sempre bom sinal.</span
+              ><span data-lang="en"
+                >Thesis: <b>"team issues are information-flow issues"</b> with
+                the Textus mentoring and ADR stories. Answers without a
+                villain — always a good sign.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary>How do you collaborate with others?</summary>
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "Tight loops and written thinking. Tight loops: at MyBetterAI every
+            PR shipped a Vercel preview URL, so the designer and founder gave
+            feedback on running software — we converged in days of small
+            iterations on what would have taken weeks of spec ping-pong.
+            Written thinking: I put the why in PR descriptions and decisions in
+            short ADRs, so collaboration survives timezones and future
+            maintainers. In code review I teach rather than gate — the same
+            comment can make someone's next PR better or just make them feel
+            bad, and I choose the former. And I protect the team's flow: when
+            someone's stuck more than thirty minutes, the unblocking is the
+            priority — leading the shipping rebuild, distribution and
+            unblocking was literally my job. Collaboration to me is making
+            other people's work easier on purpose."
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Quatro práticas nomeadas com histórias de sustentação; o fecho
+                <b>“facilitar o trabalho dos outros de propósito”</b> é a
+                definição de colaboração que líder nenhum rejeita.</span
+              ><span data-lang="en"
+                >Four named practices with stories underneath; the closer
+                <b>"making other people's work easier on purpose"</b> is a
+                definition of collaboration no leader rejects.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary
+          >Tell me about a time you had to present a complex programming problem
+          to someone who didn't understand technical jargon. How did you ensure
+          that the other person understood you?</summary
+        >
+        <div class="ans">
+          <p class="say">
+            <span class="lbl"><span data-lang="pt">Diga isto</span><span data-lang="en">Say this</span></span>
+            "During the sale-day queue lag at Cencosud, I had to explain to
+            commercial stakeholders why the delivery-tracking view was behind —
+            and what we needed to fix it. I used their world: picture the
+            distribution center's loading dock. Partner events are trucks
+            arriving; our service is the dock. On a sale day, trucks arrive
+            three times faster than normal — no dock failure, just more trucks
+            than docks. The fix isn't yelling at the dock workers; it's opening
+            more docks automatically when the line grows — that's what
+            autoscaling on queue depth does. To check understanding — the part
+            most people skip — I asked them to tell me what they'd say if their
+            boss asked why it happened, and refined until their version was
+            right. The stakeholder retold the analogy in a steering meeting,
+            correctly. That's the test: can they retell it without you?"
+          </p>
+          <div class="why">
+            <i class="ph ph-target"></i>
+            <p
+              ><span data-lang="pt"
+                >Analogia do loading dock + a técnica de verificação
+                (<b>“peça para recontarem”</b>) + prova final (ele recontou
+                certo na reunião). É a resposta completa: explicar, verificar,
+                confirmar.</span
+              ><span data-lang="en"
+                >The loading-dock analogy + the verification technique
+                (<b>"ask them to retell it"</b>) + final proof (he retold it
+                correctly). Explain, verify, confirm — the complete answer.</span
+              ></p
+            >
+          </div>
+        </div>
+      </details>
+
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Os diagramas, em 5 cartas</span><span data-lang="en">The diagrams, in 5 cards</span></h3></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Uma SPA não tem pageviews naturais: o router vira a fonte do sinal, o dataLayer vira o barramento, e o GTM só traduz eventos em tags." data-explain-en="An SPA has no natural pageviews: the router becomes the signal source, the dataLayer the bus, and GTM just translates events into tags.">
+          <div class="ex-stem"><span data-lang="pt">Numa SPA React, o que vira a fonte do sinal de pageview para o GTM?</span><span data-lang="en">In a React SPA, what becomes the pageview signal source for GTM?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O router</span><span data-lang="en">The router</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">O dataLayer</span><span data-lang="en">The dataLayer</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O próprio GTM</span><span data-lang="en">GTM itself</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Plan no PR (postado para revisão), apply no merge via CI, com state remoto em S3 + lock no DynamoDB: nunca state local." data-explain-en="Plan on the PR (posted for review), apply on merge via CI, with remote state in S3 + a DynamoDB lock: never local state.">
+          <div class="ex-stem"><span data-lang="pt">Terraform em time: quando roda o <code>terraform apply</code>?</span><span data-lang="en">Terraform on a team: when does <code>terraform apply</code> run?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">No branch, localmente</span><span data-lang="en">On the branch, locally</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">No PR, junto do plan</span><span data-lang="en">On the PR, with the plan</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">No merge, via CI</span><span data-lang="en">On merge, via CI</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Nunca no mesmo deploy que para de ler: só depois que a release que a lê foi totalmente aposentada. É a janela em que o rollback sobrevive." data-explain-en="Never in the same deploy that stops reading it: only after the release that reads it is fully retired. That's the window where rollback survives.">
+          <div class="ex-stem"><span data-lang="pt">Expand → migrate → contract: quando você dropa a coluna antiga?</span><span data-lang="en">Expand → migrate → contract: when do you drop the old column?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">No deploy que para de ler</span><span data-lang="en">In the deploy that stops reading</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Após aposentar quem a lê</span><span data-lang="en">After retiring what reads it</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Antes do backfill</span><span data-lang="en">Before the backfill</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Atribuição no cliente pinta o padrão e depois troca: flicker (FOUC). Atribuir na edge entrega o HTML já na variante certa." data-explain-en="Client-side assignment paints the default and then swaps: flicker (FOUC). Assigning at the edge serves HTML already in the right variant.">
+          <div class="ex-stem"><span data-lang="pt">A/B em React sem flicker: onde atribuir a variante?</span><span data-lang="en">A/B in React without flicker: where do you assign the variant?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Na edge, antes do HTML</span><span data-lang="en">At the edge, before the HTML</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">No cliente, após o paint</span><span data-lang="en">On the client, after paint</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Cold = primeira requisição depois de ociosidade ou de um scale-out; invocações quentes reaproveitam o ambiente já iniciado." data-explain-en="Cold = the first request after idle or a scale-out; warm invocations reuse the already-initialized environment.">
+          <div class="ex-stem"><span data-lang="pt">Quando acontece um cold start no Lambda?</span><span data-lang="en">When does a Lambda cold start happen?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Em toda invocação</span><span data-lang="en">On every invocation</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Após ociosidade ou scale-out</span><span data-lang="en">After idle or a scale-out</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Só no primeiro deploy</span><span data-lang="en">Only on the first deploy</span></button>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="keyphrase" data-id="co-l3-ramp-is-seniority">
+        <span data-lang="pt">Admitir o ramp é sinal de <mark>senioridade</mark>, não fraqueza.</span>
+        <span data-lang="en">Admitting the ramp is a <mark>seniority</mark> signal, not weakness.</span>
+      </blockquote>
+      <blockquote class="keyphrase" data-id="co-l3-named-takeaway">
+        <span data-lang="pt">Toda resposta comportamental termina num <mark>takeaway</mark> nomeado.</span>
+        <span data-lang="en">Every behavioral answer ends on a named <mark>takeaway</mark>.</span>
+      </blockquote>
+      <blockquote class="keyphrase" data-id="co-l3-never-drop-same-deploy">
+        <span data-lang="pt">Nunca drope a coluna no mesmo <mark>deploy</mark> que para de lê-la.</span>
+        <span data-lang="en">Never drop a column in the same <mark>deploy</mark> that stops reading it.</span>
+      </blockquote>
+
+      <div class="callout key" style="margin-top: 26px">
+        <p>
+          <span data-lang="pt"
+            ><strong>Todas as respostas comportamentais terminam num
+            takeaway nomeado</strong> — “a regra que eu sigo agora é…”. Bank
+            completo de histórias em
+            <a href="../../behavioral-interview/my-stories.md">my-stories.md</a
+            >; ensaio cronometrado no
+            <a href="../../behavioral-interview/lessons/0002-the-dojo.html">Dojo</a
+            >.</span
+          ><span data-lang="en"
+            ><strong>Every behavioral answer ends on a named takeaway</strong> —
+            "the rule I now follow is…". Full story bank in
+            <a href="../../behavioral-interview/my-stories.md">my-stories.md</a
+            >; timed rehearsal in the
+            <a href="../../behavioral-interview/lessons/0002-the-dojo.html">Dojo</a
+            >.</span
+          >
+        </p>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <a href="../MISSION.md"><span data-lang="pt">Missão</span><span data-lang="en">Mission</span></a>
+          · <a href="../NOTES.md"><span data-lang="pt">Notas</span><span data-lang="en">Notes</span></a>
+        </div>
+        <a class="next-card" href="0001-clearone-playbook.html"
+          ><span class="lbl"><span data-lang="pt">Depois</span><span data-lang="en">Then</span></span>
+          <div class="t"><span data-lang="pt">Volte ao playbook comportamental →</span><span data-lang="en">Back to the behavioral playbook →</span></div></a
+        >
+        <a class="next-card" href="0002-stack-cheatsheet.html"
+          ><span class="lbl"><span data-lang="pt">Revisão</span><span data-lang="en">Review</span></span>
+          <div class="t"><span data-lang="pt">Lembretes do stack →</span><span data-lang="en">Stack reminders →</span></div></a
+        >
+        <a class="next-card" href="../reference/my-stories.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Suas histórias →</span><span data-lang="en">Your stories →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+      </footer>
+    </article>
+  </Fragment>
+</Lesson>

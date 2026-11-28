@@ -8,13 +8,21 @@ const titleFallback = "Sotaque — as cinco marcas que entregam";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"https://unpkg.com/@phosphor-icons/web@2.1.1\"></script>",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -29,7 +37,10 @@ const assets = [
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ Português · Lição 2</span>
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Português · Lição 2</span>
+          <span data-lang="en">⬡ Portuguese · Lesson 2</span>
+        </span>
         <h1>
           <span data-lang="pt">As cinco marcas que entregam.</span
           ><span data-lang="en">The five markers that give you away.</span>
@@ -50,6 +61,11 @@ const assets = [
           >
         </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Você já tem vocabulário. O que mais entrega que você fala espanhol: as palavras ou o som?</span><span data-lang="en">You already have the vocabulary. What gives away that you speak Spanish more: the words or the sound?</span></summary>
+        <p><span data-lang="pt">O <strong>som</strong>: vogais cheias demais e T e D duros demais. O espanhol tem cinco vogais fortes e estáveis; o português brasileiro reduz, nasaliza e palataliza.</span><span data-lang="en">The <strong>sound</strong>: vowels too full and T and D too hard. Spanish has five strong, stable vowels; Brazilian Portuguese reduces, nasalizes and palatalizes.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -84,6 +100,10 @@ const assets = [
           what this lesson assembles.</span
         >
       </div>
+      <blockquote class="keyphrase" data-id="pt-l2-mouth-correction">
+        <span data-lang="pt">Sotaque se conserta com <mark>boca</mark> + correção imediata + repetição.</span>
+        <span data-lang="en">Accent is fixed with the <mark>mouth</mark> + immediate correction + repetition.</span>
+      </blockquote>
       <p class="cite">
         <a
           href="https://www.coerll.utexas.edu/brazilpod/tafalado/lesson.php?p=01"
@@ -107,7 +127,7 @@ const assets = [
       </p>
       <div class="grid cols-2">
         <div class="card">
-          <h3>1 · Vogais átonas cheias</h3>
+          <h3><span data-lang="pt">1 · Vogais átonas cheias</span><span data-lang="en">1 · Full unstressed vowels</span></h3>
           <p>
             <span data-lang="pt"
               >ES diz "dedo" com dois e iguais.
@@ -125,7 +145,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>2 · T e D duros</h3>
+          <h3><span data-lang="pt">2 · T e D duros</span><span data-lang="en">2 · Hard T and D</span></h3>
           <p>
             <span data-lang="pt"
               >ES diz "tía" com T reto.
@@ -143,7 +163,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>3 · Vogal nasal ausente</h3>
+          <h3><span data-lang="pt">3 · Vogal nasal ausente</span><span data-lang="en">3 · Missing nasal vowel</span></h3>
           <p>
             <span data-lang="pt"
               >ES não tem vogais nasais: o brasileiro fecha e ressoa
@@ -161,7 +181,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>4 · R inicial de jota</h3>
+          <h3><span data-lang="pt">4 · R inicial de jota</span><span data-lang="en">4 · Initial R as a jota</span></h3>
           <p>
             <span data-lang="pt"
               >O rr espanhol vibra na garganta.
@@ -179,7 +199,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>5 · avó ≠ avô</h3>
+          <h3><span data-lang="pt">5 · avó ≠ avô</span><span data-lang="en">5 · avó ≠ avô</span></h3>
           <p>
             <span data-lang="pt"
               >Vogal tônica aberta/fechada muda o sentido:
@@ -224,82 +244,64 @@ const assets = [
         ><span data-lang="en">Retrieve without clues</span>
       </h2>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >1. A última vogal de "queijo", falada por um brasileiro, soa
-            como:</span
-          ><span data-lang="en"
-            >1. The last vowel of "queijo", as a Brazilian says it, sounds
-            like:</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Recupere sem pistas</span><span data-lang="en">Retrieve without clues</span></h3></div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="O o átono final vira u — 'queiju'. A não aparece aqui — a vogal escrita é o. O o final cheio é o hábito espanhol — o brasileiro reduz. I é o e final que vira i ('dedi'). Aqui é o." data-explain-en="The unstressed final o becomes u — 'queiju'. A isn't even written here — the written vowel is o. A full final o is the Spanish habit — Brazilians reduce it. I is what final e becomes ('dedi'). This one is o.">
+          <div class="ex-stem"><span data-lang="pt" >1. A última vogal de "queijo", falada por um brasileiro, soa como:</span ><span data-lang="en" >1. The last vowel of "queijo", as a Brazilian says it, sounds like:</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">a</button>
+            <button class="ex-opt" data-pick="b">o</button>
+            <button class="ex-opt" data-pick="c">u</button>
+            <button class="ex-opt" data-pick="d">i</button>
+          </div>
         </div>
-        <div class="options">
-          <button class="opt" data-correct="false" data-fb-pt="O o final cheio é o hábito espanhol — o brasileiro reduz." data-fb-en="A full final o is the Spanish habit — Brazilians reduce it.">o</button>
-          <button class="opt" data-correct="true" data-fb-pt="Exato: o o átono final vira u — 'queiju'." data-fb-en="Exact: the unstressed final o becomes u — 'queiju'.">u</button>
-          <button class="opt" data-correct="false" data-fb-pt="I é o e final que vira i ('dedi'). Aqui é o." data-fb-en="I is what final e becomes ('dedi'). This one is o.">i</button>
-          <button class="opt" data-correct="false" data-fb-pt="A não aparece aqui — a vogal escrita é o." data-fb-en="A isn't even written here — the written vowel is o.">a</button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="T + i vira tch — 'tchia'. Perdeu o T — a palatalização mantém o começo do som. Isso é o D (dia→djia). Para T é tch. T reto é a interferência espanhola — a marca nº 1 do sotaque." data-explain-en="T + i becomes tch — 'tchia'. That drops the T — palatalization keeps the sound's onset. That's the D (dia→djia). For T it's tch. A plain T is the Spanish interference — accent marker #1.">
+          <div class="ex-stem"><span data-lang="pt">Um brasileiro pronuncia "tia" como:</span ><span data-lang="en">A Brazilian pronounces "tia" as:</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">chia</button>
+            <button class="ex-opt" data-pick="b">djia</button>
+            <button class="ex-opt" data-pick="c">tia</button>
+            <button class="ex-opt" data-pick="d">tchia</button>
+          </div>
         </div>
-        <p class="verdict"></p>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="É nasal — o ar passa pelo nariz na vogal, não depois. Aberta/fechada é o par avó/avô — aqui a diferença é a nasalidade. A vogal não desaparece — ela ressoa no nariz. Cheia e oral é como o espanhol falaria — 'pao'." data-explain-en="It's nasal — air flows through the nose in the vowel, not after. Open/closed is the avó/avô pair — here the difference is nasality. The vowel doesn't vanish — it resonates through the nose. Full and oral is how Spanish would say it — 'pao'.">
+          <div class="ex-stem"><span data-lang="pt">O que acontece com a vogal de "pão"?</span ><span data-lang="en">What happens to the vowel in "pão"?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">fica nasal</button>
+            <button class="ex-opt" data-pick="b">fica aberta</button>
+            <button class="ex-opt" data-pick="c">some inteira</button>
+            <button class="ex-opt" data-pick="d">fica cheia</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Quase um H suave — 'Hio'. O R inicial existe, só não vibra — é suave. Vibrado é o R de 'caro', não o inicial. Gutural de jota é exatamente o hábito espanhol a matar." data-explain-en="Almost a soft H — 'Hio'. The initial R exists, it just doesn't tap — it's soft. Tapped is the R in 'caro', not the initial one. A guttural jota is exactly the Spanish habit to kill.">
+          <div class="ex-stem"><span data-lang="pt">O R de "Rio" em português brasileiro soa:</span ><span data-lang="en" >4. The R in "Rio" in Brazilian Portuguese sounds:</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">mudo</button>
+            <button class="ex-opt" data-pick="b">vibrado</button>
+            <button class="ex-opt" data-pick="c">gutural</button>
+            <button class="ex-opt" data-pick="d">aspirado</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Avô (fechado) = pai do pai; avó (aberto) = mãe. Pai da mãe também é avô — mas a opção clássica de contraste é pai do pai. Irmão do pai é tio. Mãe da mãe é avó — com ó aberto." data-explain-en="Avô (closed) = father's father; avó (open) = mother. Mother's father is also avô — but the classic contrast is father's father. Father's brother is tio. Mother's mother is avó — with open ó.">
+          <div class="ex-stem"><span data-lang="pt">"Avô" (com ô fechado) é o seu:</span ><span data-lang="en">"Avô" (closed ô) is your:</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a">pai da mãe</button>
+            <button class="ex-opt" data-pick="b">irmão do pai</button>
+            <button class="ex-opt" data-pick="c">mãe da mãe</button>
+            <button class="ex-opt" data-pick="d">pai do pai</button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt">2. Um brasileiro pronuncia "tia" como:</span
-          ><span data-lang="en">2. A Brazilian pronounces "tia" as:</span>
-        </div>
-        <div class="options">
-          <button class="opt" data-correct="false" data-fb-pt="T reto é a interferência espanhola — a marca nº 1 do sotaque." data-fb-en="A plain T is the Spanish interference — accent marker #1.">tia</button>
-          <button class="opt" data-correct="true" data-fb-pt="Exato: T + i vira tch — 'tchia'." data-fb-en="Exact: T + i becomes tch — 'tchia'.">tchia</button>
-          <button class="opt" data-correct="false" data-fb-pt="Perdeu o T — a palatalização mantém o começo do som." data-fb-en="That drops the T — palatalization keeps the sound's onset.">chia</button>
-          <button class="opt" data-correct="false" data-fb-pt="Isso é o D (dia→djia). Para T é tch." data-fb-en="That's the D (dia→djia). For T it's tch.">djia</button>
-        </div>
-        <p class="verdict"></p>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt">3. O que acontece com a vogal de "pão"?</span
-          ><span data-lang="en">3. What happens to the vowel in "pão"?</span>
-        </div>
-        <div class="options">
-          <button class="opt" data-correct="false" data-fb-pt="Cheia e oral é como o espanhol falaria — 'pao'." data-fb-en="Full and oral is how Spanish would say it — 'pao'.">fica cheia</button>
-          <button class="opt" data-correct="true" data-fb-pt="Exato: é nasal — o ar passa pelo nariz na vogal, não depois." data-fb-en="Exact: it's nasal — air flows through the nose in the vowel, not after.">fica nasal</button>
-          <button class="opt" data-correct="false" data-fb-pt="Aberta/fechada é o par avó/avô — aqui a diferença é a nasalidade." data-fb-en="Open/closed is the avó/avô pair — here the difference is nasality.">fica aberta</button>
-          <button class="opt" data-correct="false" data-fb-pt="A vogal não desaparece — ela ressoa no nariz." data-fb-en="The vowel doesn't vanish — it resonates through the nose.">some inteira</button>
-        </div>
-        <p class="verdict"></p>
-      </div>
-
-      <div class="quiz" id="q4" role="group" aria-labelledby="q4l">
-        <div class="q" id="q4l">
-          <span data-lang="pt">4. O R de "Rio" em português brasileiro soa:</span
-          ><span data-lang="en"
-            >4. The R in "Rio" in Brazilian Portuguese sounds:</span
-          >
-        </div>
-        <div class="options">
-          <button class="opt" data-correct="false" data-fb-pt="Vibrado é o R de 'caro', não o inicial." data-fb-en="Tapped is the R in 'caro', not the initial one.">vibrado</button>
-          <button class="opt" data-correct="false" data-fb-pt="Gutural de jota é exatamente o hábito espanhol a matar." data-fb-en="A guttural jota is exactly the Spanish habit to kill.">gutural</button>
-          <button class="opt" data-correct="true" data-fb-pt="Exato: quase um H suave — 'Hio'." data-fb-en="Exact: almost a soft H — 'Hio'.">aspirado</button>
-          <button class="opt" data-correct="false" data-fb-pt="O R inicial existe, só não vibra — é suave." data-fb-en="The initial R exists, it just doesn't tap — it's soft.">mudo</button>
-        </div>
-        <p class="verdict"></p>
-      </div>
-
-      <div class="quiz" id="q5" role="group" aria-labelledby="q5l">
-        <div class="q" id="q5l">
-          <span data-lang="pt">5. "Avô" (com ô fechado) é o seu:</span
-          ><span data-lang="en">5. "Avô" (closed ô) is your:</span>
-        </div>
-        <div class="options">
-          <button class="opt" data-correct="false" data-fb-pt="Mãe da mãe é avó — com ó aberto." data-fb-en="Mother's mother is avó — with open ó.">mãe da mãe</button>
-          <button class="opt" data-correct="true" data-fb-pt="Exato: avô (fechado) = pai do pai; avó (aberto) = mãe." data-fb-en="Exact: avô (closed) = father's father; avó (open) = mother.">pai do pai</button>
-          <button class="opt" data-correct="false" data-fb-pt="Pai da mãe também é avô — mas a opção clássica de contraste é pai do pai." data-fb-en="Mother's father is also avô — but the classic contrast is father's father.">pai da mãe</button>
-          <button class="opt" data-correct="false" data-fb-pt="Irmão do pai é tio." data-fb-en="Father's brother is tio.">irmão do pai</button>
-        </div>
-        <p class="verdict"></p>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: liste as cinco marcas que entregam o falante de espanhol, sem olhar.</span><span data-lang="en">Recall: list the five markers that give away a Spanish speaker, without looking.</span></summary>
+        <p><span data-lang="pt">1. Vogais átonas cheias; 2. T e D duros (sem o "tchi"/"dji"); 3. vogal nasal ausente; 4. R inicial pronunciado como jota; 5. confundir avó e avô (vogal aberta × fechada).</span><span data-lang="en">1. Full unstressed vowels; 2. hard T and D (no "tchi"/"dji"); 3. missing nasal vowel; 4. initial R said like a Spanish jota; 5. mixing up avó and avô (open × closed vowel).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">4</span
@@ -384,6 +386,10 @@ Comece agora: pergunte sobre o meu dia de hoje.</code></pre>
           listening.</span
         >
       </div>
+      <blockquote class="keyphrase" data-id="pt-l2-repeat-not-listen">
+        <span data-lang="pt">A boca aprende <mark>repetindo</mark>, não ouvindo.</span>
+        <span data-lang="en">The mouth learns by <mark>repeating</mark>, not by listening.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">5</span
@@ -463,7 +469,6 @@ Comece agora: pergunte sobre o meu dia de hoje.</code></pre>
             short).</span
           >
         </div>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap">
           <a class="next-card" href="0001-falsos-amigos-traicoeiros.html"
             ><span class="lbl"
               ><span data-lang="pt">Lição 1</span
@@ -484,7 +489,10 @@ Comece agora: pergunte sobre o meu dia de hoje.</code></pre>
               ><span data-lang="en">False-friends table →</span>
             </div></a
           >
-        </div>
+          <a class="next-card" href="../reference/glossary.html"
+            ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+            <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+          >
         <div>
           <span data-lang="pt"
             ><i class="ph ph-chat-circle-dots" aria-hidden="true"></i> O prompt
@@ -511,7 +519,7 @@ Comece agora: pergunte sobre o meu dia de hoje.</code></pre>
       function flashCopied() {
         const lbls = cbtn.querySelectorAll("[data-lang]");
         const prev = Array.from(lbls).map((l) => l.innerHTML);
-        lbls.forEach((l) => (l.textContent = "✓ Copiado"));
+        lbls.forEach((l) => (l.textContent = l.dataset.lang === "en" ? "Copied" : "Copiado"));
         setTimeout(() => {
           lbls.forEach((l, i) => (l.innerHTML = prev[i]));
         }, 1600);
@@ -536,50 +544,6 @@ Comece agora: pergunte sobre o meu dia de hoje.</code></pre>
         document.body.removeChild(ta);
       }
 
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section 2."
-            : "✗ Quase — releia a seção 2.";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
     </script>
   </Fragment>
 </Lesson>

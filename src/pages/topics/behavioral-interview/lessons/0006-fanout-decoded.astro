@@ -1,27 +1,70 @@
 ---
-// Migrated verbatim from public/topics/behavioral-interview/lessons/0006-fanout-decoded.html (URL unchanged: builds to 0006-fanout-decoded.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Behavioral interview · Lesson 6 — the fan-out probe from the Architecture Grill, decoded:
+// two paths out of the ingest service (event fan-out = push, Postgres table = pull).
+// Bilingual data-lang spans, is:raw body, design-system assets, no emojis.
 import Lesson from "../../../../layouts/Lesson.astro";
-const titlePt = "";
-const titleEn = "";
-const titleFallback = "Behavioral Interview · Lesson 6 — Fan-out, Decoded";
-const bodyClass = "";
-const htmlLang = "en";
+const titlePt = "Entrevista comportamental · Lição 6 — Fan-out, decodificado";
+const titleEn = "Behavioral interview · Lesson 6 — Fan-out, decoded";
+const titleFallback = titleEn;
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".flow {\n        width: 100%;\n        height: auto;\n        display: block;\n        margin: 10px 0;\n      }\n      .flow text {\n        font-family: inherit;\n      }\n      /* dark.css flips --ink, but SVG text defaults to black fill — inherit the page color */\n      .flow text:not([fill]) {\n        fill: currentColor;\n      }\n      .pulse {\n        fill: #6c4bf0;\n      }\n      .flow .edge {\n        stroke: #6c4bf0;\n        stroke-width: 2;\n        fill: none;\n        marker-end: url(#arr);\n      }\n      .flow .edge.bad {\n        stroke: #fb7185;\n      }\n      .flow .edge.query {\n        stroke: #0fb9a4;\n        stroke-dasharray: 6 4;\n      }\n      .anim-dot {\n        fill: #0fb9a4;\n      }\n      .anim-dot.bad {\n        fill: #fb7185;\n      }\n      .anim-dot.query {\n        fill: #f59e0b;\n      }\n      @keyframes travel {\n        from {\n          offset-distance: 0%;\n        }\n        to {\n          offset-distance: 100%;\n        }\n      }\n      .pathbox {\n        position: relative;\n        border: 1px solid var(--border, #d8d4e8);\n        border-radius: 14px;\n        padding: 16px 18px;\n        margin: 12px 0;\n      }\n      .pathbox h4 {\n        margin-top: 0;\n      }\n      .pathbox .tagline {\n        font-size: 12px;\n        font-weight: 700;\n        letter-spacing: 0.08em;\n        text-transform: uppercase;\n        opacity: 0.7;\n      }\n      table.decoded {\n        width: 100%;\n        border-collapse: collapse;\n        font-size: 15px;\n      }\n      table.decoded td {\n        border-top: 1px solid var(--border, #d8d4e8);\n        padding: 10px 10px;\n        vertical-align: top;\n      }\n      table.decoded td:first-child {\n        white-space: normal;\n        font-weight: 700;\n        color: #6c4bf0;\n        width: 50%;\n      }\n      .quiz .opt {\n        display: block;\n        width: 100%;\n        text-align: left;\n        margin: 6px 0;\n      }";
-
+const pageStyle = `
+.flow { width: 100%; height: auto; display: block; margin: 10px 0; }
+.flow text { font-family: inherit; fill: var(--ink); }
+.flow text.rose { fill: var(--rose); }
+.flow text.violet { fill: var(--violet); }
+.flow text.teal { fill: var(--teal); }
+.flow text.amber { fill: var(--amber); }
+.flow .box { fill: var(--paper-2); stroke: var(--line); }
+.flow .b-rose { fill: var(--rose-50); stroke: var(--rose); stroke-width: 2; }
+.flow .b-violet { fill: var(--violet-50); stroke: var(--violet); stroke-width: 2; }
+.flow .b-teal { fill: var(--teal-50); stroke: var(--teal); }
+.flow .b-amber { fill: var(--amber-50); stroke: var(--amber); stroke-width: 2; }
+.flow .b-amber.dash { stroke-width: 1; stroke-dasharray: 5 4; }
+.flow .m-rose { fill: var(--rose); }
+.flow .m-violet { fill: var(--violet); }
+.flow .m-teal { fill: var(--teal); }
+.flow .m-amber { fill: var(--amber); }
+.flow .dot-teal { fill: var(--teal); }
+.flow .e-rose, .flow .e-violet, .flow .e-teal, .flow .e-amber { fill: none; stroke-width: 2; }
+.flow .e-rose { stroke: var(--rose); }
+.flow .e-violet { stroke: var(--violet); }
+.flow .e-teal { stroke: var(--teal); stroke-width: 2.5; }
+.flow .e-amber { stroke: var(--amber); stroke-dasharray: 6 4; }
+.card.top-rose { border-top: 4px solid var(--rose); }
+.pathbox { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 12px 0; background: var(--paper-2); }
+.pathbox.teal { border-top: 4px solid var(--teal); }
+.pathbox.amber { border-top: 4px solid var(--amber); }
+.pathbox h4 { margin-top: 0; }
+.pathbox .tagline { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pathbox.teal .tagline { color: var(--teal); }
+.pathbox.amber .tagline { color: var(--amber); }
+table.decoded { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.decoded td { border-top: 1px solid var(--line); padding: 10px; vertical-align: top; }
+table.decoded td:first-child { font-weight: 700; color: var(--violet); width: 50%; }
+.say-it { margin: 0; font-size: 17px; line-height: 1.6; }
+`;
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
-	htmlLang={htmlLang}
 	viewport={viewport}
 	assets={assets}
 	pageStyle={pageStyle}
@@ -29,199 +72,164 @@ const pageStyle = ".flow {\n        width: 100%;\n        height: auto;\n       
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ Lesson 06 · Deep dive</span>
-        <h1>Fan-out, decoded:<br />who reads what, and how.</h1>
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Entrevista comportamental · Lição 6</span>
+          <span data-lang="en">⬡ Behavioral interview · Lesson 6</span>
+        </span>
+        <h1>
+          <span data-lang="pt">Fan-out, decodificado: quem lê o quê, e como.</span>
+          <span data-lang="en">Fan-out, decoded: who reads what, and how.</span>
+        </h1>
         <p class="lead">
-          One grill probe caused confusion:
-          <em>"How did downstream services read this? One big table?"</em> The
-          answer is <strong>two separate paths out of your service</strong> —
-          one you designed for the whole company (the
-          <strong>event fan-out</strong>), one you kept for yourself (the
-          <strong>persisted table</strong>). Confusing them is what makes the
-          model answer feel dense. This lesson separates them, visually, for
-          good.
-        </p>
-        <p class="lesson-nav-top">
-          ↑ Part of the <a href="../MISSION.md">course</a> · prev:
-          <a href="./0005-architecture-grill.html">The Architecture Grill</a>
-          (probe deck) · story source:
-          <a href="../my-stories.md">my-stories.md</a> (Story 1)
+          <span data-lang="pt">
+            Uma pergunta do grill causou confusão:
+            <em>"Como os serviços downstream liam isso? Uma tabela grande?"</em> A
+            resposta é <strong>dois caminhos separados saindo do seu serviço</strong>:
+            um que você desenhou para a empresa inteira (o
+            <strong>fan-out de eventos</strong>) e um que você guardou para si (a
+            <strong>tabela persistida</strong>). Misturar os dois é o que deixa a
+            resposta-modelo densa. Esta lição separa os dois, visualmente, de vez.
+          </span>
+          <span data-lang="en">
+            One grill probe caused confusion:
+            <em>"How did downstream services read this? One big table?"</em> The
+            answer is <strong>two separate paths out of your service</strong>:
+            one you designed for the whole company (the
+            <strong>event fan-out</strong>), one you kept for yourself (the
+            <strong>persisted table</strong>). Confusing them is what makes the
+            model answer feel dense. This lesson separates them, visually, for
+            good.
+          </span>
         </p>
       </header>
 
+      <details class="predict">
+        <summary><span data-lang="pt">O entrevistador pergunta: "Os serviços downstream liam de uma tabela grande?" O que há de errado em dizer "sim"?</span><span data-lang="en">The interviewer asks: "Did downstream services read from one big table?" What's wrong with saying "yes"?</span></summary>
+        <p><span data-lang="pt">Seu banco vira uma dependência compartilhada da empresa, seu schema vira API pública e todo mundo precisa fazer polling. A resposta sênior são <strong>dois caminhos</strong>: o evento empurrado para a fila de cada consumidor, e a tabela só para consultas e auditoria.</span><span data-lang="en">Your database becomes a company-wide shared dependency, your schema becomes a public API, and everyone has to poll. The senior answer is <strong>two paths</strong>: the event pushed to each consumer's own queue, and the table only for queries and audit.</span></p>
+      </details>
+
       <!-- ============ 1. THE TRAP ============ -->
       <h2 class="section">
-        <span class="num">1</span>First, the trap: "one big table"
+        <span class="num">1</span>
+        <span data-lang="pt">Primeiro, a armadilha: "uma tabela grande"</span>
+        <span data-lang="en">First, the trap: "one big table"</span>
       </h2>
       <p class="kicker">
-        The interviewer hands you the lazy answer. Taking it means every service
-        in the company reads
-        <strong>your</strong> database. Watch what that looks like — five teams,
-        one Postgres:
+        <span data-lang="pt">
+          O entrevistador te entrega a resposta preguiçosa. Aceitá-la significa que
+          todo serviço da empresa lê o <strong>seu</strong> banco. Veja como isso
+          fica: cinco times, um Postgres.
+        </span>
+        <span data-lang="en">
+          The interviewer hands you the lazy answer. Taking it means every service
+          in the company reads <strong>your</strong> database. Watch what that
+          looks like: five teams, one Postgres.
+        </span>
       </p>
+      <div class="scroll-x">
       <svg
         class="flow"
-        viewBox="0 0 760 300"
+        viewBox="0 0 760 320"
         role="img"
         aria-label="Trap architecture: every downstream service querying the ingest service's database directly"
       >
         <defs>
-          <marker
-            id="arr"
-            markerWidth="8"
-            markerHeight="8"
-            refX="7"
-            refY="4"
-            orient="auto"
-          >
-            <path d="M0,0 L8,4 L0,8 z" fill="#fb7185" />
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path class="m-rose" d="M0,0 L8,4 L0,8 z" />
           </marker>
         </defs>
         <!-- DB -->
         <g>
-          <rect
-            x="300"
-            y="110"
-            width="160"
-            height="80"
-            rx="10"
-            fill="rgba(251,113,133,.12)"
-            stroke="#fb7185"
-            stroke-width="2"
-          />
-          <text
-            x="380"
-            y="142"
-            text-anchor="middle"
-            font-size="15"
-            font-weight="700"
-            fill="#fb7185"
-          >
-            Postgres
-          </text>
-          <text
-            x="380"
-            y="162"
-            text-anchor="middle"
-            font-size="12"
-            fill="#fb7185"
-          >
-            the "one big table"
-          </text>
+          <rect class="b-rose" x="300" y="110" width="160" height="80" rx="10" />
+          <text class="rose" x="380" y="142" text-anchor="middle" font-size="15" font-weight="700">Postgres</text>
+          <text class="rose" x="380" y="162" text-anchor="middle" font-size="12" data-pt="a &quot;tabela grande&quot;" data-en="the &quot;one big table&quot;">the "one big table"</text>
         </g>
         <!-- consumers -->
         <g font-size="13" font-weight="600">
-          <rect
-            x="20"
-            y="20"
-            width="150"
-            height="40"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
+          <rect class="box" x="20" y="20" width="150" height="40" rx="9" />
           <text x="95" y="45" text-anchor="middle">notifications</text>
-          <rect
-            x="20"
-            y="85"
-            width="150"
-            height="40"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
+          <rect class="box" x="20" y="85" width="150" height="40" rx="9" />
           <text x="95" y="110" text-anchor="middle">CRM</text>
-          <rect
-            x="20"
-            y="150"
-            width="150"
-            height="40"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
+          <rect class="box" x="20" y="150" width="150" height="40" rx="9" />
           <text x="95" y="175" text-anchor="middle">analytics</text>
-          <rect
-            x="20"
-            y="215"
-            width="150"
-            height="40"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
+          <rect class="box" x="20" y="215" width="150" height="40" rx="9" />
           <text x="95" y="240" text-anchor="middle">refunds</text>
-          <rect
-            x="20"
-            y="270"
-            width="150"
-            height="40"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
+          <rect class="box" x="20" y="270" width="150" height="40" rx="9" />
           <text x="95" y="295" text-anchor="middle">support tool</text>
         </g>
         <!-- polling arrows -->
-        <g class="edge bad">
+        <g class="e-rose" marker-end="url(#arr)">
           <path d="M170,40  C250,40 250,130 298,138" />
           <path d="M170,105 C240,105 240,145 298,148" />
           <path d="M170,170 C240,170 240,162 298,155" />
           <path d="M170,235 C240,235 240,175 298,165" />
           <path d="M170,290 C250,290 250,180 298,172" />
         </g>
-        <text x="510" y="120" font-size="13" fill="#fb7185" font-weight="700">
-          poll · poll · poll · poll · poll
-        </text>
-        <text x="510" y="140" font-size="12" fill="#fb7185" opacity=".85">
-          everyone couples to:
-        </text>
-        <text x="510" y="158" font-size="12" fill="#fb7185" opacity=".85">
-          your schema · your load ·
-        </text>
-        <text x="510" y="176" font-size="12" fill="#fb7185" opacity=".85">
-          your migrations · your outages
-        </text>
+        <text class="rose" x="480" y="120" font-size="13" font-weight="700">poll · poll · poll · poll · poll</text>
+        <text class="rose" x="480" y="140" font-size="12" opacity=".85" data-pt="todos ficam acoplados a:" data-en="everyone couples to:">everyone couples to:</text>
+        <text class="rose" x="480" y="158" font-size="12" opacity=".85" data-pt="seu schema · sua carga ·" data-en="your schema · your load ·">your schema · your load ·</text>
+        <text class="rose" x="480" y="176" font-size="12" opacity=".85" data-pt="suas migrations · suas quedas" data-en="your migrations · your outages">your migrations · your outages</text>
       </svg>
+      </div>
       <div class="grid cols-3" style="margin-top: 6px">
-        <div class="card" style="border-top: 4px solid #fb7185">
-          <h4>Shared dependency</h4>
+        <div class="card top-rose">
+          <h4><span data-lang="pt">Dependência compartilhada</span><span data-lang="en">Shared dependency</span></h4>
           <p>
-            Your DB is now load-bearing for the whole company. A slow query or
-            sale-day write spike on your side becomes everyone's latency.
+            <span data-lang="pt">Seu banco agora sustenta a empresa inteira. Uma query lenta ou um pico de escrita em dia de promoção do seu lado vira a latência de todo mundo.</span>
+            <span data-lang="en">Your DB is now load-bearing for the whole company. A slow query or sale-day write spike on your side becomes everyone's latency.</span>
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fb7185">
-          <h4>Schema = public API</h4>
+        <div class="card top-rose">
+          <h4><span data-lang="pt">Schema = API pública</span><span data-lang="en">Schema = public API</span></h4>
           <p>
-            You can't rename a column without breaking five teams. The
-            "microservice" boundary evaporates — that's a
-            <strong>distributed monolith</strong>.
+            <span data-lang="pt">Você não consegue renomear uma coluna sem quebrar cinco times. A fronteira de "microsserviço" evapora: isso é um <strong>monólito distribuído</strong>.</span>
+            <span data-lang="en">You can't rename a column without breaking five teams. The "microservice" boundary evaporates: that's a <strong>distributed monolith</strong>.</span>
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fb7185">
-          <h4>Polling latency</h4>
+        <div class="card top-rose">
+          <h4><span data-lang="pt">Latência de polling</span><span data-lang="en">Polling latency</span></h4>
           <p>
-            Readers must ask "anything new for order 123?" over and over.
-            Latency = poll interval; cost = wasted queries when nothing changed.
+            <span data-lang="pt">Quem lê precisa perguntar "algo novo para o pedido 123?" sem parar. Latência = intervalo de polling; custo = queries desperdiçadas quando nada mudou.</span>
+            <span data-lang="en">Readers must ask "anything new for order 123?" over and over. Latency = poll interval; cost = wasted queries when nothing changed.</span>
           </p>
         </div>
       </div>
-      <p class="callout">
-        A senior candidate <strong>flinches</strong> at "one big table." The
-        question is bait — the flinch is the answer's opening move.
-      </p>
+      <div class="callout">
+        <p>
+          <span data-lang="pt">Um candidato sênior <strong>recua</strong> diante de "uma tabela grande". A pergunta é isca, e o recuo é o primeiro movimento da resposta.</span>
+          <span data-lang="en">A senior candidate <strong>flinches</strong> at "one big table." The question is bait, and the flinch is the answer's opening move.</span>
+        </p>
+      </div>
+      <blockquote class="keyphrase" data-id="bi-l6-flinch">
+        <span data-lang="pt">Um sênior <mark>recua</mark> diante de "uma tabela grande": um banco compartilhado transforma seu schema na API de todo mundo.</span>
+        <span data-lang="en">A senior <mark>flinches</mark> at "one big table": a shared database turns your schema into everyone's API.</span>
+      </blockquote>
 
       <!-- ============ 2. THE REAL DESIGN ============ -->
       <h2 class="section">
-        <span class="num">2</span>What we built: two paths out
+        <span class="num">2</span>
+        <span data-lang="pt">O que construímos: dois caminhos de saída</span>
+        <span data-lang="en">What we built: two paths out</span>
       </h2>
       <p class="kicker">
-        The normalized event leaves the service <strong>twice</strong>, for two
-        different audiences. Purple = the ingest you know. Teal =
-        <strong>Path A, push</strong> (real-time fan-out). Amber dashed =
-        <strong>Path B, pull</strong> (queries &amp; audit).
+        <span data-lang="pt">
+          O evento normalizado sai do serviço <strong>duas vezes</strong>, para dois
+          públicos diferentes. Amarelo = a ingestão que você conhece. Azul =
+          <strong>Caminho A, push</strong> (fan-out em tempo real). Laranja tracejado =
+          <strong>Caminho B, pull</strong> (consultas e auditoria). Passe pelo fluxo
+          passo a passo:
+        </span>
+        <span data-lang="en">
+          The normalized event leaves the service <strong>twice</strong>, for two
+          different audiences. Yellow = the ingest you know. Blue =
+          <strong>Path A, push</strong> (real-time fan-out). Orange dashed =
+          <strong>Path B, pull</strong> (queries &amp; audit). Step through the flow:
+        </span>
       </p>
+
+      <div id="story"></div>
+
+      <div class="scroll-x">
       <svg
         class="flow"
         viewBox="0 0 900 420"
@@ -229,652 +237,442 @@ const pageStyle = ".flow {\n        width: 100%;\n        height: auto;\n       
         aria-label="Real architecture: partners to SQS to the ingest service, which fans out normalized events to per-consumer queues and persists to Postgres"
       >
         <defs>
-          <marker
-            id="arr2"
-            markerWidth="8"
-            markerHeight="8"
-            refX="7"
-            refY="4"
-            orient="auto"
-          >
-            <path d="M0,0 L8,4 L0,8 z" fill="#6c4bf0" />
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path class="m-violet" d="M0,0 L8,4 L0,8 z" />
           </marker>
-          <marker
-            id="arrT"
-            markerWidth="8"
-            markerHeight="8"
-            refX="7"
-            refY="4"
-            orient="auto"
-          >
-            <path d="M0,0 L8,4 L0,8 z" fill="#0fb9a4" />
+          <marker id="arrT" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path class="m-teal" d="M0,0 L8,4 L0,8 z" />
           </marker>
-          <marker
-            id="arrA"
-            markerWidth="8"
-            markerHeight="8"
-            refX="7"
-            refY="4"
-            orient="auto"
-          >
-            <path d="M0,0 L8,4 L0,8 z" fill="#f59e0b" />
+          <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path class="m-amber" d="M0,0 L8,4 L0,8 z" />
           </marker>
         </defs>
         <!-- partners -->
         <g font-size="13" font-weight="600">
-          <rect
-            x="20"
-            y="60"
-            width="140"
-            height="38"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
-          <text x="90" y="84" text-anchor="middle">partner A fmt</text>
-          <rect
-            x="20"
-            y="130"
-            width="140"
-            height="38"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
-          <text x="90" y="154" text-anchor="middle">partner B fmt</text>
-          <rect
-            x="20"
-            y="200"
-            width="140"
-            height="38"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
-          <text x="90" y="224" text-anchor="middle">partner C fmt</text>
+          <rect class="box" x="20" y="60" width="140" height="38" rx="9" />
+          <text x="90" y="84" text-anchor="middle" data-pt="formato parceiro A" data-en="partner A fmt">partner A fmt</text>
+          <rect class="box" x="20" y="130" width="140" height="38" rx="9" />
+          <text x="90" y="154" text-anchor="middle" data-pt="formato parceiro B" data-en="partner B fmt">partner B fmt</text>
+          <rect class="box" x="20" y="200" width="140" height="38" rx="9" />
+          <text x="90" y="224" text-anchor="middle" data-pt="formato parceiro C" data-en="partner C fmt">partner C fmt</text>
         </g>
         <!-- SQS in -->
-        <rect
-          x="230"
-          y="120"
-          width="130"
-          height="60"
-          rx="10"
-          fill="rgba(108,75,240,.12)"
-          stroke="#6c4bf0"
-          stroke-width="2"
-        />
-        <text
-          x="295"
-          y="146"
-          text-anchor="middle"
-          font-size="14"
-          font-weight="700"
-          fill="#6c4bf0"
-        >
-          SQS (in)
-        </text>
-        <text
-          x="295"
-          y="164"
-          text-anchor="middle"
-          font-size="11"
-          fill="#6c4bf0"
-        >
-          absorb spikes
-        </text>
+        <rect class="b-violet" x="230" y="120" width="130" height="60" rx="10" />
+        <text class="violet" x="295" y="146" text-anchor="middle" font-size="14" font-weight="700" data-pt="SQS (entrada)" data-en="SQS (in)">SQS (in)</text>
+        <text class="violet" x="295" y="164" text-anchor="middle" font-size="11" data-pt="absorve picos" data-en="absorb spikes">absorb spikes</text>
         <!-- service -->
-        <rect
-          x="430"
-          y="95"
-          width="180"
-          height="110"
-          rx="10"
-          fill="rgba(108,75,240,.12)"
-          stroke="#6c4bf0"
-          stroke-width="2.5"
-        />
-        <text
-          x="520"
-          y="122"
-          text-anchor="middle"
-          font-size="15"
-          font-weight="700"
-          fill="#6c4bf0"
-        >
-          ingest service
-        </text>
-        <text x="520" y="142" text-anchor="middle" font-size="11.5">
-          normalize (N fmts → 1)
-        </text>
-        <text x="520" y="158" text-anchor="middle" font-size="11.5">
-          idempotent upserts
-        </text>
-        <text x="520" y="174" text-anchor="middle" font-size="11.5">
-          publish internal event
-        </text>
+        <rect class="b-violet" x="430" y="95" width="180" height="110" rx="10" style="stroke-width: 2.5" />
+        <text class="violet" x="520" y="122" text-anchor="middle" font-size="15" font-weight="700">ingest service</text>
+        <text x="520" y="142" text-anchor="middle" font-size="11.5" data-pt="normaliza (N fmts → 1)" data-en="normalize (N fmts → 1)">normalize (N fmts → 1)</text>
+        <text x="520" y="158" text-anchor="middle" font-size="11.5" data-pt="upserts idempotentes" data-en="idempotent upserts">idempotent upserts</text>
+        <text x="520" y="174" text-anchor="middle" font-size="11.5" data-pt="publica evento interno" data-en="publish internal event">publish internal event</text>
         <!-- fan-out hub -->
-        <circle cx="700" cy="150" r="7" fill="#0fb9a4" />
-        <text
-          x="700"
-          y="132"
-          text-anchor="middle"
-          font-size="11"
-          font-weight="700"
-          fill="#0fb9a4"
-        >
-          fan-out
-        </text>
+        <circle class="dot-teal" cx="700" cy="150" r="7" />
+        <text class="teal" x="700" y="132" text-anchor="middle" font-size="11" font-weight="700">fan-out</text>
         <!-- consumer queues + services -->
         <g font-size="12.5" font-weight="600">
-          <rect
-            x="760"
-            y="20"
-            width="120"
-            height="44"
-            rx="9"
-            fill="rgba(15,185,164,.10)"
-            stroke="#0fb9a4"
-          />
-          <text x="820" y="40" text-anchor="middle" fill="#0fb9a4">queue</text>
+          <rect class="b-teal" x="760" y="20" width="120" height="44" rx="9" />
+          <text class="teal" x="820" y="40" text-anchor="middle" data-pt="fila" data-en="queue">queue</text>
           <text x="820" y="56" text-anchor="middle">notifications</text>
-          <rect
-            x="760"
-            y="105"
-            width="120"
-            height="44"
-            rx="9"
-            fill="rgba(15,185,164,.10)"
-            stroke="#0fb9a4"
-          />
-          <text x="820" y="125" text-anchor="middle" fill="#0fb9a4">queue</text>
+          <rect class="b-teal" x="760" y="105" width="120" height="44" rx="9" />
+          <text class="teal" x="820" y="125" text-anchor="middle" data-pt="fila" data-en="queue">queue</text>
           <text x="820" y="141" text-anchor="middle">CRM</text>
-          <rect
-            x="760"
-            y="190"
-            width="120"
-            height="44"
-            rx="9"
-            fill="rgba(15,185,164,.10)"
-            stroke="#0fb9a4"
-          />
-          <text x="820" y="210" text-anchor="middle" fill="#0fb9a4">queue</text>
+          <rect class="b-teal" x="760" y="190" width="120" height="44" rx="9" />
+          <text class="teal" x="820" y="210" text-anchor="middle" data-pt="fila" data-en="queue">queue</text>
           <text x="820" y="226" text-anchor="middle">analytics</text>
-          <rect
-            x="760"
-            y="275"
-            width="120"
-            height="44"
-            rx="9"
-            fill="rgba(15,185,164,.10)"
-            stroke="#0fb9a4"
-          />
-          <text x="820" y="295" text-anchor="middle" fill="#0fb9a4">queue</text>
+          <rect class="b-teal" x="760" y="275" width="120" height="44" rx="9" />
+          <text class="teal" x="820" y="295" text-anchor="middle" data-pt="fila" data-en="queue">queue</text>
           <text x="820" y="311" text-anchor="middle">refunds…</text>
         </g>
         <!-- Postgres -->
-        <rect
-          x="440"
-          y="320"
-          width="160"
-          height="70"
-          rx="10"
-          fill="rgba(245,158,11,.10)"
-          stroke="#f59e0b"
-          stroke-width="2"
-        />
-        <text
-          x="520"
-          y="348"
-          text-anchor="middle"
-          font-size="14"
-          font-weight="700"
-          fill="#f59e0b"
-        >
-          Postgres
-        </text>
-        <text
-          x="520"
-          y="368"
-          text-anchor="middle"
-          font-size="11.5"
-          fill="#f59e0b"
-        >
-          package history · audit
-        </text>
+        <rect class="b-amber" x="440" y="320" width="160" height="70" rx="10" />
+        <text class="amber" x="520" y="348" text-anchor="middle" font-size="14" font-weight="700">Postgres</text>
+        <text class="amber" x="520" y="368" text-anchor="middle" font-size="11.5" data-pt="histórico de pacotes · auditoria" data-en="package history · audit">package history · audit</text>
         <!-- readers of the table -->
         <g font-size="12.5" font-weight="600">
-          <rect
-            x="150"
-            y="330"
-            width="170"
-            height="44"
-            rx="9"
-            fill="rgba(245,158,11,.08)"
-            stroke="#f59e0b"
-            stroke-dasharray="5 4"
-          />
-          <text x="235" y="348" text-anchor="middle">support lookup</text>
-          <text
-            x="235"
-            y="364"
-            text-anchor="middle"
-            font-size="11"
-            opacity=".75"
-          >
-            "where has order 123 been?"
-          </text>
+          <rect class="b-amber dash" x="150" y="330" width="170" height="44" rx="9" />
+          <text x="235" y="348" text-anchor="middle" data-pt="consulta do suporte" data-en="support lookup">support lookup</text>
+          <text x="235" y="364" text-anchor="middle" font-size="11" opacity=".75" data-pt="&quot;por onde passou o pedido 123?&quot;" data-en="&quot;where has order 123 been?&quot;">"where has order 123 been?"</text>
         </g>
         <!-- edges -->
-        <g
-          stroke="#6c4bf0"
-          stroke-width="2"
-          fill="none"
-          marker-end="url(#arr2)"
-        >
+        <g class="e-violet" marker-end="url(#arr2)">
           <path d="M160,79  C200,79 200,140 228,145" />
           <path d="M160,149 C195,149 195,150 228,150" />
           <path d="M160,219 C200,219 200,160 228,155" />
           <path d="M360,150 L428,150" />
         </g>
-        <g
-          stroke="#0fb9a4"
-          stroke-width="2.5"
-          fill="none"
-          marker-end="url(#arrT)"
-        >
+        <g class="e-teal" marker-end="url(#arrT)">
           <path d="M610,150 L693,150" />
           <path d="M700,150 C740,150 740,42 758,42" />
           <path d="M700,150 C740,150 740,127 758,127" />
           <path d="M700,150 C740,150 740,212 758,212" />
           <path d="M700,150 C740,150 740,297 758,297" />
         </g>
-        <g
-          stroke="#f59e0b"
-          stroke-width="2"
-          fill="none"
-          stroke-dasharray="6 4"
-          marker-end="url(#arrA)"
-        >
+        <g class="e-amber" marker-end="url(#arrA)">
           <path d="M520,205 L520,318" />
           <path d="M438,355 L322,352" />
         </g>
         <!-- labels on edges -->
-        <text
-          x="655"
-          y="140"
-          text-anchor="middle"
-          font-size="10.5"
-          fill="#0fb9a4"
-          font-weight="700"
-        >
-          PATH A · PUSH
-        </text>
-        <text
-          x="560"
-          y="270"
-          text-anchor="middle"
-          font-size="10.5"
-          fill="#f59e0b"
-          font-weight="700"
-        >
-          PATH B · PULL
-        </text>
+        <text class="teal" x="655" y="140" text-anchor="middle" font-size="10.5" font-weight="700" data-pt="CAMINHO A · PUSH" data-en="PATH A · PUSH">PATH A · PUSH</text>
+        <text class="amber" x="560" y="270" text-anchor="middle" font-size="10.5" font-weight="700" data-pt="CAMINHO B · PULL" data-en="PATH B · PULL">PATH B · PULL</text>
       </svg>
+      </div>
       <div class="grid cols-2">
-        <div class="pathbox" style="border-top: 4px solid #0fb9a4">
-          <span class="tagline" style="color: #0fb9a4"
-            >Path A · the event · push · real-time</span
-          >
-          <h4>"Tell me the moment a package moves."</h4>
+        <div class="pathbox teal">
+          <span class="tagline"><span data-lang="pt">Caminho A · o evento · push · tempo real</span><span data-lang="en">Path A · the event · push · real-time</span></span>
+          <h4><span data-lang="pt">"Me avise no momento em que um pacote se mover."</span><span data-lang="en">"Tell me the moment a package moves."</span></h4>
           <p>
-            The service publishes the normalized event;
-            <strong>each downstream service gets its own copy</strong>,
-            delivered to its own queue, pushed the moment it happens. Nobody
-            polls, nobody touches your database, nobody sees a partner format.
-            This path <em>is</em> the "one source of truth" from your pitch.
+            <span data-lang="pt">
+              O serviço publica o evento normalizado;
+              <strong>cada serviço downstream recebe sua própria cópia</strong>,
+              entregue na sua própria fila, empurrada no momento em que acontece.
+              Ninguém faz polling, ninguém toca no seu banco, ninguém vê um formato de
+              parceiro. Este caminho <em>é</em> a "fonte única da verdade" do seu pitch.
+            </span>
+            <span data-lang="en">
+              The service publishes the normalized event;
+              <strong>each downstream service gets its own copy</strong>,
+              delivered to its own queue, pushed the moment it happens. Nobody
+              polls, nobody touches your database, nobody sees a partner format.
+              This path <em>is</em> the "one source of truth" from your pitch.
+            </span>
           </p>
         </div>
-        <div class="pathbox" style="border-top: 4px solid #f59e0b">
-          <span class="tagline" style="color: #f59e0b"
-            >Path B · the table · pull · queries</span
-          >
-          <h4>"Show me everything that ever happened to order 123."</h4>
+        <div class="pathbox amber">
+          <span class="tagline"><span data-lang="pt">Caminho B · a tabela · pull · consultas</span><span data-lang="en">Path B · the table · pull · queries</span></span>
+          <h4><span data-lang="pt">"Me mostre tudo o que já aconteceu com o pedido 123."</span><span data-lang="en">"Show me everything that ever happened to order 123."</span></h4>
           <p>
-            The service also persists events to Postgres. That table serves
-            <strong>lookups and audit</strong> — support tools, debugging,
-            history. It's yours, behind your service boundary. It is
-            <em>not</em> the company's integration point; it's the memory your
-            service keeps.
+            <span data-lang="pt">
+              O serviço também persiste os eventos no Postgres. Essa tabela atende
+              <strong>consultas e auditoria</strong>: ferramentas de suporte, debugging,
+              histórico. Ela é sua, atrás da fronteira do seu serviço. Ela
+              <em>não</em> é o ponto de integração da empresa; é a memória que o seu
+              serviço guarda.
+            </span>
+            <span data-lang="en">
+              The service also persists events to Postgres. That table serves
+              <strong>lookups and audit</strong>: support tools, debugging,
+              history. It's yours, behind your service boundary. It is
+              <em>not</em> the company's integration point; it's the memory your
+              service keeps.
+            </span>
           </p>
         </div>
       </div>
-      <p class="callout">
-        <strong>Why this shape wins:</strong> push beats poll for latency;
-        per-consumer queues mean one slow consumer backs up only itself (its own
-        DLQ, its own redelivery — the SQS lessons apply to them too); and your
-        table stays a private implementation detail you can reshape anytime.
-      </p>
+      <div class="callout">
+        <p>
+          <span data-lang="pt"><strong>Por que esse formato vence:</strong> push ganha de poll em latência; filas por consumidor significam que um consumidor lento atrasa só a si mesmo (sua própria DLQ, sua própria reentrega: as lições de SQS valem para eles também); e sua tabela continua um detalhe de implementação privado que você pode remodelar quando quiser.</span>
+          <span data-lang="en"><strong>Why this shape wins:</strong> push beats poll for latency; per-consumer queues mean one slow consumer backs up only itself (its own DLQ, its own redelivery: the SQS lessons apply to them too); and your table stays a private implementation detail you can reshape anytime.</span>
+        </p>
+      </div>
+      <blockquote class="keyphrase" data-id="bi-l6-two-paths">
+        <span data-lang="pt">Dois caminhos de saída: o <mark>evento</mark> é empurrado para a fila de cada consumidor; a <mark>tabela</mark> só atende consultas.</span>
+        <span data-lang="en">Two paths out: the <mark>event</mark> is pushed to every consumer's own queue; the <mark>table</mark> only serves queries.</span>
+      </blockquote>
 
       <!-- ============ 3. HOW FAN-OUT WORKS ============ -->
       <h2 class="section">
-        <span class="num">3</span>The follow-up: "fan-out <em>how</em>,
-        exactly?"
+        <span class="num">3</span>
+        <span data-lang="pt">A pergunta seguinte: "fan-out <em>como</em>, exatamente?"</span>
+        <span data-lang="en">The follow-up: "fan-out <em>how</em>, exactly?"</span>
       </h2>
       <p class="kicker">
-        One queue can't fan out — with a single SQS queue, consumers are
-        <em>competing</em> (each message goes to exactly one consumer, which is
-        right for <strong>your</strong> ingest, wrong for broadcasting). The
-        standard AWS pattern for "every consumer gets every message" is
-        <a
-          class="cite"
-          href="https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
-          >SNS → one SQS queue per consumer</a
-        >
-        — the "fan-out" pattern:
+        <span data-lang="pt">
+          Uma fila não faz fan-out: com uma única fila SQS, os consumidores são
+          <em>concorrentes</em> (cada mensagem vai para exatamente um consumidor, o que
+          é certo para a <strong>sua</strong> ingestão e errado para broadcast). O
+          padrão AWS para "todo consumidor recebe toda mensagem" é
+          <a class="cite" href="https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html">SNS → uma fila SQS por consumidor</a>,
+          o padrão "fan-out":
+        </span>
+        <span data-lang="en">
+          One queue can't fan out: with a single SQS queue, consumers are
+          <em>competing</em> (each message goes to exactly one consumer, which is
+          right for <strong>your</strong> ingest, wrong for broadcasting). The
+          standard AWS pattern for "every consumer gets every message" is
+          <a class="cite" href="https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html">SNS → one SQS queue per consumer</a>,
+          the "fan-out" pattern:
+        </span>
       </p>
       <div class="card">
+        <div class="scroll-x">
         <svg
           class="flow"
           viewBox="0 0 760 190"
           role="img"
           aria-label="SNS to SQS fan-out pattern: one topic pushes each message to every subscribed queue"
         >
-          <rect
-            x="20"
-            y="75"
-            width="150"
-            height="50"
-            rx="10"
-            fill="rgba(108,75,240,.12)"
-            stroke="#6c4bf0"
-            stroke-width="2"
-          />
-          <text
-            x="95"
-            y="98"
-            text-anchor="middle"
-            font-size="13.5"
-            font-weight="700"
-            fill="#6c4bf0"
-          >
-            ingest service
-          </text>
-          <text x="95" y="114" text-anchor="middle" font-size="11">
-            publish(event)
-          </text>
-          <rect
-            x="260"
-            y="75"
-            width="150"
-            height="50"
-            rx="25"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-            stroke-width="2"
-          />
-          <text
-            x="335"
-            y="98"
-            text-anchor="middle"
-            font-size="13.5"
-            font-weight="700"
-          >
-            SNS topic
-          </text>
-          <text x="335" y="114" text-anchor="middle" font-size="11">
-            broadcasts to all
-          </text>
+          <rect class="b-violet" x="20" y="75" width="150" height="50" rx="10" />
+          <text class="violet" x="95" y="98" text-anchor="middle" font-size="13.5" font-weight="700">ingest service</text>
+          <text x="95" y="114" text-anchor="middle" font-size="11">publish(event)</text>
+          <rect class="box" x="260" y="75" width="150" height="50" rx="25" style="stroke-width: 2" />
+          <text x="335" y="98" text-anchor="middle" font-size="13.5" font-weight="700">SNS topic</text>
+          <text x="335" y="114" text-anchor="middle" font-size="11" data-pt="transmite para todos" data-en="broadcasts to all">broadcasts to all</text>
           <g font-size="12" font-weight="600">
-            <rect
-              x="520"
-              y="15"
-              width="180"
-              height="40"
-              rx="9"
-              fill="rgba(15,185,164,.10)"
-              stroke="#0fb9a4"
-            />
+            <rect class="b-teal" x="520" y="15" width="180" height="40" rx="9" />
             <text x="610" y="39" text-anchor="middle">notifications queue</text>
-            <rect
-              x="520"
-              y="75"
-              width="180"
-              height="40"
-              rx="9"
-              fill="rgba(15,185,164,.10)"
-              stroke="#0fb9a4"
-            />
+            <rect class="b-teal" x="520" y="75" width="180" height="40" rx="9" />
             <text x="610" y="99" text-anchor="middle">CRM queue</text>
-            <rect
-              x="520"
-              y="135"
-              width="180"
-              height="40"
-              rx="9"
-              fill="rgba(15,185,164,.10)"
-              stroke="#0fb9a4"
-            />
+            <rect class="b-teal" x="520" y="135" width="180" height="40" rx="9" />
             <text x="610" y="159" text-anchor="middle">analytics queue</text>
           </g>
-          <g
-            stroke="#0fb9a4"
-            stroke-width="2"
-            fill="none"
-            marker-end="url(#arrT)"
-          >
+          <g class="e-teal" style="stroke-width: 2" marker-end="url(#arrT)">
             <path d="M410,100 C470,100 470,35 518,35" />
             <path d="M410,100 L518,95" />
             <path d="M410,100 C470,100 470,155 518,155" />
           </g>
-          <path
-            d="M170,100 L258,100"
-            stroke="#6c4bf0"
-            stroke-width="2"
-            fill="none"
-            marker-end="url(#arr2)"
-          />
+          <path class="e-violet" d="M170,100 L258,100" marker-end="url(#arr2)" />
         </svg>
+        </div>
         <p style="margin: 6px 0 0">
-          Each consumer owns its queue: its own visibility timeouts, its own
-          DLQ, its own retry policy. One consumer falling behind is invisible to
-          the others. If Cencosud's actual mechanism differed (e.g.
-          EventBridge), say that name instead — the <em>shape</em> (broadcast →
-          per-consumer buffer) is what matters.
+          <span data-lang="pt">Cada consumidor é dono da sua fila: seus próprios visibility timeouts, sua própria DLQ, sua própria política de retry. Um consumidor ficando para trás é invisível para os outros. Se o mecanismo real da Cencosud era outro (por exemplo, EventBridge), diga esse nome: o que importa é o <em>formato</em> (broadcast → buffer por consumidor).</span>
+          <span data-lang="en">Each consumer owns its queue: its own visibility timeouts, its own DLQ, its own retry policy. One consumer falling behind is invisible to the others. If Cencosud's actual mechanism differed (e.g. EventBridge), say that name instead: the <em>shape</em> (broadcast → per-consumer buffer) is what matters.</span>
         </p>
       </div>
 
+      <details>
+        <summary><span data-lang="pt">Recall: por que uma única fila SQS não faz broadcast, e qual é o padrão AWS?</span><span data-lang="en">Recall: why can't a single SQS queue broadcast, and what's the AWS pattern?</span></summary>
+        <p><span data-lang="pt">Numa fila só, os consumidores competem: cada mensagem vai para exatamente um. O padrão é SNS → uma fila SQS por consumidor, cada uma com sua DLQ e retry.</span><span data-lang="en">On one queue, consumers compete: each message reaches exactly one. The pattern is SNS → one SQS queue per consumer, each with its own DLQ and retry.</span></p>
+      </details>
+
       <!-- ============ 4. DECODE ============ -->
       <h2 class="section">
-        <span class="num">4</span>The model answer, sentence by sentence
+        <span class="num">4</span>
+        <span data-lang="pt">A resposta-modelo, frase por frase</span>
+        <span data-lang="en">The model answer, sentence by sentence</span>
       </h2>
+      <div class="table-wrap">
       <table class="decoded">
         <tr>
           <td>"Two paths."</td>
           <td>
-            The frame. It tells the interviewer you're about to separate
-            real-time consumption from query/audit — before they ask. Framing
-            first is the senior move.
+            <span data-lang="pt">O enquadramento. Diz ao entrevistador que você vai separar consumo em tempo real de consulta/auditoria, antes que ele pergunte. Enquadrar primeiro é o movimento sênior.</span>
+            <span data-lang="en">The frame. It tells the interviewer you're about to separate real-time consumption from query/audit, before they ask. Framing first is the senior move.</span>
           </td>
         </tr>
         <tr>
+          <td>"fanned the normalized event out… each service got its own copy pushed to its own queue"</td>
           <td>
-            "fanned the normalized event out… each service got its own copy
-            pushed to its own queue"
-          </td>
-          <td>
-            <strong>Path A</strong>, concretely: broadcast + per-consumer queue.
-            "Its own copy" and "its own queue" are the two facts that prove it's
-            a real fan-out, not a shared table.
+            <span data-lang="pt"><strong>Caminho A</strong>, concreto: broadcast + fila por consumidor. "Sua própria cópia" e "sua própria fila" são os dois fatos que provam que é um fan-out de verdade, não uma tabela compartilhada.</span>
+            <span data-lang="en"><strong>Path A</strong>, concretely: broadcast + per-consumer queue. "Its own copy" and "its own queue" are the two facts that prove it's a real fan-out, not a shared table.</span>
           </td>
         </tr>
         <tr>
           <td>"nobody polled and nobody touched our database"</td>
           <td>
-            The anti-trap, stated as a property: no polling latency, no shared
-            dependency. You flinched at "one big table" <em>and</em> named what
-            you did instead.
+            <span data-lang="pt">A anti-armadilha, dita como propriedade: sem latência de polling, sem dependência compartilhada. Você recuou diante de "uma tabela grande" <em>e</em> disse o que fez no lugar.</span>
+            <span data-lang="en">The anti-trap, stated as a property: no polling latency, no shared dependency. You flinched at "one big table" <em>and</em> named what you did instead.</span>
           </td>
         </tr>
         <tr>
+          <td>"the Postgres table… served the query side: support lookups, audit, package history"</td>
           <td>
-            "the Postgres table… served the query side — support lookups, audit,
-            package history"
-          </td>
-          <td>
-            <strong>Path B</strong>, bounded. The table exists, has a job, and
-            the job is narrow. Listeners of the job description: lookups, audit,
-            history — all query-shaped.
+            <span data-lang="pt"><strong>Caminho B</strong>, delimitado. A tabela existe, tem um trabalho, e o trabalho é estreito. A descrição desse trabalho: consultas, auditoria, histórico, tudo com cara de query.</span>
+            <span data-lang="en"><strong>Path B</strong>, bounded. The table exists, has a job, and the job is narrow. Listeners of the job description: lookups, audit, history, all query-shaped.</span>
           </td>
         </tr>
         <tr>
+          <td>"the design object… was the internal event schema: one versioned contract"</td>
           <td>
-            "the design object… was the internal event schema: one versioned
-            contract"
-          </td>
-          <td>
-            The schema is the public API; the table is an implementation detail.
-            Swap: "the table was ours to change; the schema was public, so it
-            evolved additively only." That's contract ownership — the org-level
-            skill.
+            <span data-lang="pt">O schema é a API pública; a tabela é detalhe de implementação. Troque por: "a tabela era nossa para mudar; o schema era público, então só evoluía de forma aditiva." Isso é ser dono de contrato, a habilidade de nível organizacional.</span>
+            <span data-lang="en">The schema is the public API; the table is an implementation detail. Swap: "the table was ours to change; the schema was public, so it evolved additively only." That's contract ownership, the org-level skill.</span>
           </td>
         </tr>
         <tr>
           <td>"partner quirks stopped at the normalizer"</td>
           <td>
-            The payoff sentence. From downstream's point of view there is one
-            format, forever. Partner churn is invisible outside the service.
+            <span data-lang="pt">A frase de fechamento. Do ponto de vista downstream existe um formato, para sempre. A rotatividade de parceiros é invisível fora do serviço.</span>
+            <span data-lang="en">The payoff sentence. From downstream's point of view there is one format, forever. Partner churn is invisible outside the service.</span>
           </td>
         </tr>
       </table>
+      </div>
+      <blockquote class="keyphrase" data-id="bi-l6-schema-contract">
+        <span data-lang="pt">O <mark>schema</mark> do evento é o contrato público; a tabela atrás dele é sua para mudar.</span>
+        <span data-lang="en">The event <mark>schema</mark> is the public contract; the table behind it is yours to change.</span>
+      </blockquote>
 
       <!-- ============ 5. SAY IT ============ -->
       <h2 class="section">
-        <span class="num">5</span>30-second interview version
+        <span class="num">5</span>
+        <span data-lang="pt">Versão de 30 segundos para a entrevista</span>
+        <span data-lang="en">30-second interview version</span>
       </h2>
+      <p class="kicker">
+        <span data-lang="pt">Diga em inglês, em voz alta. A tradução está abaixo só para conferir o sentido.</span>
+        <span data-lang="en">Say it out loud, exactly as you would in the interview.</span>
+      </p>
       <div class="card">
-        <blockquote style="margin: 0; font-size: 17px; line-height: 1.6">
+        <p class="say-it">
           "Two paths. Real-time consumers subscribed to the internal tracking
-          event — the service fanned each normalized event out to every
+          event: the service fanned each normalized event out to every
           consumer's own queue, so nobody polled and nobody touched our
           database; one slow consumer backed up only itself. The Postgres table
           we persisted served the query side: support lookups, audit, package
           history. And the design object I actually cared about was the event
-          schema — one versioned contract. The table behind it was ours to
+          schema: one versioned contract. The table behind it was ours to
           change; the schema was public, so it evolved additively only."
-        </blockquote>
-      </div>
-
-      <!-- ============ 6. CHECK ============ -->
-      <h2 class="section"><span class="num">6</span>Check yourself</h2>
-      <div class="quiz" id="quiz">
-        <h3>Retrieve from memory — don't scroll up</h3>
-        <div class="q" data-a="2">
-          <p>
-            <strong
-              >Why is "downstream services query one big table" a trap
-              answer?</strong
-            >
-          </p>
-          <button class="opt">
-            Postgres can't handle more than a few concurrent readers.
-          </button>
-          <button class="opt">
-            It makes your schema and load a shared company dependency, and
-            forces polling.
-          </button>
-          <button class="opt">
-            SQS becomes unnecessary if services read the table directly.
-          </button>
-          <div class="verdict"></div>
-        </div>
-        <div class="q" data-a="1">
-          <p>
-            <strong
-              >What does "each service got its own copy" buy you,
-              concretely?</strong
-            >
-          </p>
-          <button class="opt">
-            Cheaper SQS messages, because copies are compressed per consumer.
-          </button>
-          <button class="opt">
-            A slow or broken consumer backs up only its own queue — isolation.
-          </button>
-          <button class="opt">
-            Exactly-once delivery across all downstream services.
-          </button>
-          <div class="verdict"></div>
-        </div>
-        <div class="q" data-a="0">
-          <p><strong>Who reads the persisted Postgres table?</strong></p>
-          <button class="opt">
-            The query side: support lookups, audit, package history.
-          </button>
-          <button class="opt">
-            Every downstream service, on a 5-second polling loop.
-          </button>
-          <button class="opt">
-            Nobody — the table is write-only and exists for compliance.
-          </button>
-          <div class="verdict"></div>
-        </div>
-        <div class="q" data-a="2">
-          <p><strong>Why can't a single SQS queue do the fan-out?</strong></p>
-          <button class="opt">
-            SQS queues cannot be read by more than one service.
-          </button>
-          <button class="opt">
-            Fan-out requires FIFO, and this queue was standard.
-          </button>
-          <button class="opt">
-            One queue means competing consumers — each message reaches exactly
-            one of them, not all.
-          </button>
-          <div class="verdict"></div>
-        </div>
-      </div>
-
-      <div class="next-card">
-        <h4>Make it yours</h4>
-        <p>
-          Say the 30-second version out loud twice, then go back to
-          <a href="./0005-architecture-grill.html">the Grill</a> and re-rate the
-          "one big table" probe. Anything still fuzzy — ask the agent to drill
-          you live: it plays interviewer, one follow-up at a time.
+        </p>
+        <p data-lang="pt" style="margin: 10px 0 0; color: var(--ink-soft); font-size: 0.9rem">
+          "Dois caminhos. Consumidores em tempo real assinavam o evento interno de
+          rastreio: o serviço fazia fan-out de cada evento normalizado para a fila
+          própria de cada consumidor, então ninguém fazia polling e ninguém tocava no
+          nosso banco; um consumidor lento atrasava só a si mesmo. A tabela Postgres
+          que persistíamos atendia o lado de consulta: suporte, auditoria, histórico
+          de pacotes. E o objeto de design que realmente me importava era o schema do
+          evento: um contrato versionado. A tabela atrás dele era nossa para mudar; o
+          schema era público, então só evoluía de forma aditiva."
         </p>
       </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: nomeie os dois caminhos e quem lê cada um.</span><span data-lang="en">Recall: name the two paths and who reads each one.</span></summary>
+        <p><span data-lang="pt">Caminho A (push): o evento normalizado, em fan-out para a fila de cada serviço downstream (notifications, CRM, analytics, refunds). Caminho B (pull): a tabela Postgres, lida só pelo lado de consulta: suporte, auditoria, histórico de pacotes.</span><span data-lang="en">Path A (push): the normalized event, fanned out to each downstream service's own queue (notifications, CRM, analytics, refunds). Path B (pull): the Postgres table, read only by the query side: support lookups, audit, package history.</span></p>
+      </details>
+
+      <!-- ============ 6. CHECK ============ -->
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Confira você mesmo</span>
+        <span data-lang="en">Check yourself</span>
+      </h2>
+      <div class="ex classify" id="ex-fanout">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Puxe da memória, não role a página para cima.</span><span data-lang="en">Retrieve from memory, don't scroll up.</span></h3>
+          <span class="ex-score"></span>
+        </div>
+
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="O problema não é capacidade do Postgres: é acoplamento. Seu schema e sua carga viram dependência de toda a empresa, e todo mundo precisa fazer polling."
+          data-explain-en="The problem isn't Postgres capacity, it's coupling. Your schema and load become a company-wide dependency, and everyone has to poll.">
+          <div class="ex-stem"><span data-lang="pt">Por que "os serviços downstream consultam uma tabela grande" é uma resposta-armadilha?</span><span data-lang="en">Why is "downstream services query one big table" a trap answer?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O Postgres não aguenta mais que poucos leitores simultâneos.</span><span data-lang="en">Postgres can't handle more than a few concurrent readers.</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Seu schema e sua carga viram dependência de todos, e força polling.</span><span data-lang="en">Your schema and load become everyone's dependency, and it forces polling.</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O SQS fica desnecessário se os serviços leem a tabela direto.</span><span data-lang="en">SQS becomes unnecessary if services read the table directly.</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Fila própria = isolamento. Um consumidor lento ou quebrado acumula só na própria fila (com sua DLQ e retry); os outros nem percebem."
+          data-explain-en="Own queue = isolation. A slow or broken consumer backs up only its own queue (with its own DLQ and retry); the others never notice.">
+          <div class="ex-stem"><span data-lang="pt">O que "cada serviço recebeu sua própria cópia" compra, concretamente?</span><span data-lang="en">What does "each service got its own copy" buy you, concretely?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Mensagens SQS mais baratas, comprimidas por consumidor.</span><span data-lang="en">Cheaper SQS messages, compressed per consumer.</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Entrega exactly-once para todos os serviços downstream.</span><span data-lang="en">Exactly-once delivery to every downstream service.</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Um consumidor lento atrasa só a própria fila: isolamento.</span><span data-lang="en">A slow consumer backs up only its own queue: isolation.</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="A tabela é o Caminho B: memória privada do serviço para consultas de suporte, auditoria e histórico. Os consumidores em tempo real usam o Caminho A."
+          data-explain-en="The table is Path B: the service's private memory for support lookups, audit and history. Real-time consumers use Path A.">
+          <div class="ex-stem"><span data-lang="pt">Quem lê a tabela Postgres persistida?</span><span data-lang="en">Who reads the persisted Postgres table?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O lado de consulta: suporte, auditoria, histórico de pacotes.</span><span data-lang="en">The query side: support lookups, audit, package history.</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Todo serviço downstream, num loop de polling de 5 segundos.</span><span data-lang="en">Every downstream service, on a 5-second polling loop.</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Ninguém: a tabela é só escrita e existe por compliance.</span><span data-lang="en">Nobody: the table is write-only and exists for compliance.</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Numa fila só, os consumidores competem: cada mensagem chega a um deles, não a todos. Broadcast pede SNS → uma fila por consumidor."
+          data-explain-en="On one queue, consumers compete: each message reaches one of them, not all. Broadcast needs SNS → one queue per consumer.">
+          <div class="ex-stem"><span data-lang="pt">Por que uma única fila SQS não consegue fazer o fan-out?</span><span data-lang="en">Why can't a single SQS queue do the fan-out?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Filas SQS não podem ser lidas por mais de um serviço.</span><span data-lang="en">SQS queues cannot be read by more than one service.</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Consumidores competem: cada mensagem chega a só um deles.</span><span data-lang="en">Consumers compete: each message reaches only one of them.</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Fan-out exige FIFO, e esta fila era do tipo standard.</span><span data-lang="en">Fan-out requires FIFO, and this queue was standard.</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <p>
+          <span data-lang="pt"><strong>Torne sua:</strong> diga a versão de 30 segundos em voz alta duas vezes, depois volte ao <a href="./0005-architecture-grill.html">Grill</a> e reavalie a pergunta da "tabela grande". Algo ainda nebuloso? Peça ao agente para te treinar ao vivo: ele faz o papel do entrevistador, uma pergunta de cada vez.</span>
+          <span data-lang="en"><strong>Make it yours:</strong> say the 30-second version out loud twice, then go back to <a href="./0005-architecture-grill.html">the Grill</a> and re-rate the "one big table" probe. Anything still fuzzy? Ask the agent to drill you live: it plays interviewer, one follow-up at a time.</span>
+        </p>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Anterior: <a href="./0005-architecture-grill.html">Architecture Grill</a> · história de origem: <a href="../my-stories.md">my-stories.md</a> (História 1) · <a href="../MISSION.md">missão</a> · <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Previous: <a href="./0005-architecture-grill.html">Architecture Grill</a> · story source: <a href="../my-stories.md">my-stories.md</a> (Story 1) · <a href="../MISSION.md">mission</a> · <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="0007-monitoring-lag-decoded.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 7 — Monitoramento e lag →</span><span data-lang="en">Lesson 7 — Monitoring &amp; lag →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
 
-    <footer class="lesson-foot">
-      <p>
-        Behavioral Interview · Lesson 6 — Fan-out, Decoded · part of the
-        <a href="../../../index.html">Learning Hub</a>
-      </p>
-    </footer>
-
     <script>
-      document.querySelectorAll("#quiz .q").forEach((q) => {
-        const opts = q.querySelectorAll("button.opt");
-        const verdict = q.querySelector(".verdict");
-        opts.forEach(
-          (b, i) =>
-            (b.onclick = () => {
-              opts.forEach((o) => o.classList.remove("correct", "wrong"));
-              const ok = i === +q.dataset.a;
-              b.classList.add(ok ? "correct" : "wrong");
-              verdict.textContent = ok
-                ? "✓ Correct."
-                : "✗ Re-read section " +
-                  (q.dataset.a === "2" && i === 1
-                    ? "2 — two paths."
-                    : i === 0
-                      ? "1 — the trap."
-                      : "2 or 3.");
-              verdict.className = "verdict " + (ok ? "ok" : "no");
-            }),
-        );
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "path", label: { pt: "Caminho", en: "Path" } },
+            { id: "readers", label: { pt: "Leitores do banco", en: "DB readers" } },
+          ],
+          nodes: {
+            partners: { kind: "doc", at: [-6.5, -1], color: "violet", label: { pt: "parceiros (N formatos)", en: "partners (N formats)" } },
+            sqs: { kind: "stack", at: [-3.5, -1], color: "violet", label: { pt: "SQS (entrada)", en: "SQS (in)" } },
+            svc: { kind: "server", at: [-0.5, -1], color: "violet", label: "ingest service" },
+            sns: { kind: "gate", at: [2.5, -1], color: "teal", label: "SNS topic" },
+            qn: { kind: "stack", at: [6, -4.2], color: "teal", label: "notifications" },
+            qc: { kind: "stack", at: [6, -1.4], color: "teal", label: "CRM" },
+            qa: { kind: "stack", at: [6, 1.4], color: "teal", label: "analytics" },
+            pg: { kind: "vault", at: [-0.5, 3.5], color: "amber", label: "Postgres" },
+            support: { kind: "person", at: [-4.5, 3.5], color: "amber", label: { pt: "suporte", en: "support lookup" } },
+          },
+          steps: [
+            { name: { pt: "Armadilha", en: "Trap" }, lit: ["qn", "qc", "qa", "pg"],
+              flows: [{ path: ["qn", "pg"], color: "rose" }, { path: ["qc", "pg"], color: "rose" }, { path: ["qa", "pg"], color: "rose" }],
+              chips: { path: "poll", readers: "5" },
+              title: { pt: "A armadilha: todos leem o seu banco", en: "The trap: everyone reads your database" },
+              body: { pt: "Cada time faz **polling** no seu Postgres. Seu schema vira API pública, sua carga vira a latência deles: um **monólito distribuído**.", en: "Every team **polls** your Postgres. Your schema becomes a public API, your load becomes their latency: a **distributed monolith**." } },
+            { name: { pt: "Ingestão", en: "Ingest" }, lit: ["partners", "sqs", "svc"],
+              flows: [{ path: ["partners", "sqs", "svc"], color: "violet" }],
+              chips: { path: "—", readers: "0" },
+              title: { pt: "O que construímos: a ingestão", en: "What we built: the ingest" },
+              body: { pt: "Parceiros mandam N formatos. O **SQS de entrada absorve picos**, e o ingest service consome no ritmo dele.", en: "Partners send N formats. The **inbound SQS absorbs spikes**, and the ingest service consumes at its own pace." } },
+            { name: { pt: "Normaliza", en: "Normalize" }, lit: ["svc"],
+              title: { pt: "Um formato, um evento", en: "One format, one event" },
+              body: { pt: "O serviço **normaliza** (N formatos → 1), faz upserts idempotentes e publica um **evento interno**. As manias dos parceiros param aqui.", en: "The service **normalizes** (N formats → 1), does idempotent upserts and publishes an **internal event**. Partner quirks stop here." } },
+            { name: { pt: "Caminho A", en: "Path A" }, lit: ["svc", "sns", "qn", "qc", "qa"],
+              flows: [{ path: ["svc", "sns", "qn"], color: "teal" }, { path: ["svc", "sns", "qc"], color: "teal" }, { path: ["svc", "sns", "qa"], color: "teal" }],
+              chips: { path: "A · push" },
+              title: { pt: "Caminho A: fan-out (push)", en: "Path A: fan-out (push)" },
+              body: { pt: "O tópico **SNS** entrega **uma cópia para a fila de cada consumidor**, no momento em que acontece. Ninguém faz polling, ninguém toca no banco.", en: "The **SNS** topic delivers **a copy to each consumer's own queue**, the moment it happens. Nobody polls, nobody touches the database." } },
+            { name: { pt: "Isolamento", en: "Isolation" }, lit: ["sns", "qn", "qc", "qa"],
+              flows: [{ path: ["sns", "qn"], color: "teal" }, { path: ["sns", "qc"], color: "teal" }, { path: ["sns", "qa"], color: "rose" }],
+              title: { pt: "Um consumidor lento atrasa só a si mesmo", en: "One slow consumer backs up only itself" },
+              body: { pt: "Cada fila tem seu **visibility timeout, sua DLQ, seu retry**. Se analytics trava, só a fila dele acumula; os outros nem percebem.", en: "Each queue has its own **visibility timeout, DLQ and retry**. If analytics stalls, only its queue backs up; the others never notice." } },
+            { name: { pt: "Caminho B", en: "Path B" }, lit: ["svc", "pg", "support"],
+              flows: [{ path: ["svc", "pg", "support"], color: "amber" }],
+              chips: { path: "B · pull", readers: "1" },
+              title: { pt: "Caminho B: a tabela (pull)", en: "Path B: the table (pull)" },
+              body: { pt: "O serviço também persiste no **Postgres**. A tabela atende **consultas e auditoria**: suporte, debugging, histórico. É privada, atrás da sua fronteira.", en: "The service also persists to **Postgres**. The table serves **lookups and audit**: support, debugging, history. It's private, behind your boundary." } },
+            { name: { pt: "Mapa", en: "Map" }, lit: [],
+              flows: [{ path: ["partners", "sqs", "svc"], color: "violet" }, { path: ["svc", "sns", "qn"], color: "teal" }, { path: ["svc", "sns", "qc"], color: "teal" }, { path: ["svc", "sns", "qa"], color: "teal" }, { path: ["svc", "pg", "support"], color: "amber" }],
+              chips: { path: "A + B" },
+              title: { pt: "Dois caminhos de saída", en: "Two paths out" },
+              body: { pt: "O evento sai **duas vezes**: push para cada consumidor, pull para consultas. O **schema do evento** é o contrato público; a tabela é sua para mudar.", en: "The event leaves **twice**: push to every consumer, pull for queries. The **event schema** is the public contract; the table is yours to change." },
+              key: { pt: "Push para consumidores, pull para consultas, schema como contrato.", en: "Push for consumers, pull for queries, schema as the contract." } },
+          ],
+        });
       });
     </script>
-  </Fragment>
+	</Fragment>
 </Lesson>

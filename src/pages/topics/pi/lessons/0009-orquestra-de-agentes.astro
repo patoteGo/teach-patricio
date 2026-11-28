@@ -1,18 +1,29 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0009-orquestra-de-agentes.html (URL unchanged: builds to 0009-orquestra-de-agentes.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
-const titlePt = "";
-const titleEn = "";
+const titlePt = "Pi · Lição 9 — Orquestra de agentes";
+const titleEn = "Pi · Lesson 9 — Agent orchestra";
 const titleFallback = "Orquestra de agentes — um gerente, muitos trabalhadores";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lang=\"en\"] {\n        display: none !important;\n      }\n      body.lang-en [data-lang=\"pt\"] {\n        display: none !important;\n      }\n      .langswitch {\n        position: absolute;\n        top: 20px;\n        right: 24px;\n        z-index: 6;\n        display: inline-flex;\n        gap: 2px;\n        padding: 3px;\n        border-radius: 999px;\n        background: rgba(255, 255, 255, 0.16);\n        border: 1px solid rgba(255, 255, 255, 0.3);\n        backdrop-filter: blur(6px);\n      }\n      .langswitch button {\n        cursor: pointer;\n        font:\n          700 0.72rem \"Space Grotesk\",\n          sans-serif;\n        letter-spacing: 0.08em;\n        padding: 5px 12px;\n        border: 0;\n        border-radius: 999px;\n        background: transparent;\n        color: rgba(255, 255, 255, 0.85);\n        transition: all 0.14s;\n      }\n      .langswitch button[aria-pressed=\"true\"] {\n        background: #fff;\n        color: #14132b;\n      }\n      @media (max-width: 520px) {\n        .langswitch {\n          top: 14px;\n          right: 16px;\n        }\n      }\n\n      /* ---- lesson-specific dark components ---- */\n      .panel {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: var(--radius);\n        box-shadow: var(--shadow);\n      }\n\n      .topo {\n        position: relative;\n        margin: 22px 0 8px;\n        padding: 18px;\n        overflow-x: auto;\n      }\n      .topo svg {\n        display: block;\n        min-width: 640px;\n      }\n\n      .patterns {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 14px;\n        margin-top: 18px;\n      }\n      .pattern {\n        --accent: var(--violet);\n        padding: 16px;\n        border: 1px solid var(--line);\n        border-top: 4px solid var(--accent);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .pattern h4 {\n        margin: 0 0 4px;\n        color: var(--accent);\n        font-family: \"Space Grotesk\", sans-serif;\n      }\n      .pattern .when {\n        color: var(--ink);\n        font-weight: 600;\n        font-size: 0.9rem;\n      }\n      .pattern p {\n        margin: 6px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.86rem;\n      }\n      .mini-tl {\n        display: grid;\n        gap: 5px;\n        margin: 12px 0 8px;\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.72rem;\n      }\n      .mini-tl span {\n        padding: 4px 8px;\n        border-radius: 6px;\n        background: rgba(255, 255, 255, 0.04);\n        color: var(--ink-soft);\n        border-left: 3px solid var(--accent);\n      }\n\n      pre.block .a {\n        color: #fbbf24;\n      }\n      pre.block .g {\n        color: #2dd4bf;\n      }\n\n      .sim {\n        padding: 0;\n        overflow: hidden;\n      }\n      .sim-stage {\n        position: relative;\n        height: 360px;\n        background:\n          radial-gradient(\n            60% 50% at 50% 8%,\n            rgba(139, 111, 247, 0.18),\n            transparent 70%\n          ),\n          repeating-linear-gradient(\n            0deg,\n            transparent 0 23px,\n            rgba(255, 255, 255, 0.03) 23px 24px\n          ),\n          repeating-linear-gradient(\n            90deg,\n            transparent 0 23px,\n            rgba(255, 255, 255, 0.03) 23px 24px\n          );\n      }\n      .node {\n        position: absolute;\n        transform: translate(-50%, -50%);\n        display: grid;\n        place-items: center;\n        width: 84px;\n        height: 84px;\n        border-radius: 50%;\n        background: var(--paper-2);\n        border: 2px solid var(--line);\n        color: var(--ink-soft);\n        font:\n          700 0.7rem \"Space Grotesk\",\n          sans-serif;\n        text-align: center;\n        transition:\n          box-shadow 0.3s,\n          border-color 0.3s,\n          color 0.3s,\n          background 0.3s;\n        z-index: 2;\n      }\n      .node small {\n        font:\n          600 0.58rem \"JetBrains Mono\",\n          monospace;\n        opacity: 0.8;\n      }\n      .node.mgr {\n        --accent: var(--violet);\n        top: 16%;\n        left: 50%;\n      }\n      .node.w {\n        top: 78%;\n      }\n      .node.wa {\n        left: 18%;\n      }\n      .node.wb {\n        left: 50%;\n      }\n      .node.wc {\n        left: 82%;\n      }\n      .node.active {\n        border-color: var(--accent);\n        color: var(--accent);\n        background: color-mix(in srgb, var(--accent) 16%, var(--paper-2));\n        box-shadow:\n          0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent),\n          0 0 22px color-mix(in srgb, var(--accent) 55%, transparent);\n      }\n      .node.ask {\n        border-color: var(--amber);\n        color: var(--amber);\n        box-shadow:\n          0 0 0 4px rgba(251, 191, 36, 0.22),\n          0 0 22px rgba(251, 191, 36, 0.5);\n        animation: pulse 0.9s ease-in-out infinite;\n      }\n      .node.busy::after {\n        content: \"···\";\n        position: absolute;\n        bottom: -17px;\n        font:\n          600 0.6rem \"JetBrains Mono\",\n          monospace;\n        color: var(--ink-soft);\n      }\n      @keyframes pulse {\n        50% {\n          transform: translate(-50%, -50%) scale(1.06);\n        }\n      }\n      .bus-line {\n        position: absolute;\n        inset: 0;\n        z-index: 1;\n      }\n      .packet {\n        position: absolute;\n        z-index: 3;\n        transform: translate(-50%, -50%);\n        display: grid;\n        place-items: center;\n        min-width: 20px;\n        height: 20px;\n        padding: 0 5px;\n        border-radius: 999px;\n        background: var(--violet);\n        color: #fff;\n        font:\n          700 0.6rem \"JetBrains Mono\",\n          monospace;\n        transition:\n          left 0.55s ease,\n          top 0.55s ease,\n          opacity 0.25s;\n        opacity: 0;\n        pointer-events: none;\n        box-shadow: 0 0 12px rgba(139, 111, 247, 0.7);\n      }\n      .packet.show {\n        opacity: 1;\n      }\n      .sim-controls {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 8px;\n        padding: 14px 16px;\n        border-top: 1px solid var(--line);\n      }\n      .sim-controls button {\n        cursor: pointer;\n        min-height: 44px;\n        font:\n          600 0.78rem \"Space Grotesk\",\n          sans-serif;\n        padding: 8px 12px;\n        border-radius: 9px;\n        border: 1px solid var(--line);\n        background: var(--paper);\n        color: var(--ink);\n        transition: all 0.14s;\n      }\n      .sim-controls button:hover:not(:disabled) {\n        border-color: var(--violet);\n        color: var(--violet);\n      }\n      .sim-controls button:disabled {\n        opacity: 0.4;\n        cursor: not-allowed;\n      }\n      .sim-log {\n        height: 150px;\n        overflow-y: auto;\n        padding: 12px 16px;\n        border-top: 1px solid var(--line);\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.76rem;\n        line-height: 1.7;\n        background: rgba(0, 0, 0, 0.25);\n      }\n      .sim-log .row {\n        color: var(--ink-soft);\n      }\n      .sim-log .row.in {\n        color: var(--teal);\n      }\n      .sim-log .row.out {\n        color: var(--amber);\n      }\n      .sim-log .row.note {\n        color: var(--blue);\n      }\n\n      .matcher .scene {\n        padding: 14px 16px;\n        border-radius: 10px;\n        background: var(--paper);\n        border: 1px solid var(--line);\n        margin-bottom: 12px;\n      }\n      .matcher .scene .tag {\n        font: 700 0.62rem \"Space Grotesk\";\n        letter-spacing: 0.1em;\n        text-transform: uppercase;\n        color: var(--amber);\n      }\n      .matcher .scene p {\n        margin: 4px 0 0;\n        color: var(--ink);\n      }\n      .matcher .opts {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 8px;\n      }\n      .matcher .opts button {\n        cursor: pointer;\n        text-align: left;\n        font: inherit;\n        padding: 10px 12px;\n        border-radius: 9px;\n        border: 1.5px solid var(--line);\n        background: var(--paper-2);\n        color: var(--ink);\n        transition: all 0.14s;\n      }\n      .matcher .opts button:hover:not(:disabled) {\n        border-color: var(--violet);\n      }\n      .matcher .opts button.right {\n        background: var(--teal-50);\n        border-color: var(--teal);\n        color: var(--teal);\n      }\n      .matcher .opts button.wrong {\n        background: var(--rose-50);\n        border-color: var(--rose);\n        color: var(--rose);\n      }\n      .matcher .opts button:disabled {\n        cursor: default;\n      }\n      .matcher .fb {\n        margin-top: 12px;\n        min-height: 1.2em;\n        font-weight: 600;\n        font-size: 0.9rem;\n      }\n      .matcher .fb.ok {\n        color: var(--teal);\n      }\n      .matcher .score {\n        margin-top: 10px;\n        font: 700 0.8rem \"JetBrains Mono\";\n        color: var(--ink-soft);\n      }\n\n      @media (max-width: 720px) {\n        .patterns {\n          grid-template-columns: 1fr;\n        }\n        .matcher .opts {\n          grid-template-columns: 1fr;\n        }\n      }\n      @media print {\n        .langswitch,\n        .sim-stage,\n        .sim-log,\n        .sim-controls,\n        .matcher .opts {\n          display: none;\n        }\n        .topo {\n          overflow: visible;\n        }\n        .topo svg {\n          min-width: 0;\n        }\n      }";
+const pageStyle = "/* ---- lesson-specific dark components ---- */\n      .panel {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: var(--radius);\n        box-shadow: var(--shadow);\n      }\n\n      .topo {\n        position: relative;\n        margin: 22px 0 8px;\n        padding: 18px;\n        overflow-x: auto;\n      }\n      .topo svg {\n        display: block;\n        min-width: 640px;\n      }\n\n      .patterns {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 14px;\n        margin-top: 18px;\n      }\n      .pattern {\n        --accent: var(--violet);\n        padding: 16px;\n        border: 1px solid var(--line);\n        border-top: 4px solid var(--accent);\n        border-radius: var(--radius);\n        background: var(--paper-2);\n        box-shadow: var(--shadow);\n      }\n      .pattern h4 {\n        margin: 0 0 4px;\n        color: var(--accent);\n        font-family: \"Space Grotesk\", sans-serif;\n      }\n      .pattern .when {\n        color: var(--ink);\n        font-weight: 600;\n        font-size: 0.9rem;\n      }\n      .pattern p {\n        margin: 6px 0 0;\n        color: var(--ink-soft);\n        font-size: 0.86rem;\n      }\n      .mini-tl {\n        display: grid;\n        gap: 5px;\n        margin: 12px 0 8px;\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.72rem;\n      }\n      .mini-tl span {\n        padding: 4px 8px;\n        border-radius: 6px;\n        background: rgba(255, 255, 255, 0.04);\n        color: var(--ink-soft);\n        border-left: 3px solid var(--accent);\n      }\n\n      pre.block .a {\n        color: var(--amber);\n      }\n      pre.block .g {\n        color: var(--teal);\n      }\n\n      .sim {\n        padding: 0;\n        overflow: hidden;\n      }\n      .sim-stage {\n        position: relative;\n        height: 360px;\n        background:\n          radial-gradient(\n            60% 50% at 50% 8%,\n            rgba(139, 111, 247, 0.18),\n            transparent 70%\n          ),\n          repeating-linear-gradient(\n            0deg,\n            transparent 0 23px,\n            rgba(255, 255, 255, 0.03) 23px 24px\n          ),\n          repeating-linear-gradient(\n            90deg,\n            transparent 0 23px,\n            rgba(255, 255, 255, 0.03) 23px 24px\n          );\n      }\n      .node {\n        position: absolute;\n        transform: translate(-50%, -50%);\n        display: grid;\n        place-items: center;\n        width: 84px;\n        height: 84px;\n        border-radius: 50%;\n        background: var(--paper-2);\n        border: 2px solid var(--line);\n        color: var(--ink-soft);\n        font:\n          700 0.7rem \"Space Grotesk\",\n          sans-serif;\n        text-align: center;\n        transition:\n          box-shadow 0.3s,\n          border-color 0.3s,\n          color 0.3s,\n          background 0.3s;\n        z-index: 2;\n      }\n      .node small {\n        font:\n          600 0.58rem \"JetBrains Mono\",\n          monospace;\n        opacity: 0.8;\n      }\n      .node.mgr {\n        --accent: var(--violet);\n        top: 16%;\n        left: 50%;\n      }\n      .node.w {\n        top: 78%;\n      }\n      .node.wa {\n        left: 18%;\n      }\n      .node.wb {\n        left: 50%;\n      }\n      .node.wc {\n        left: 82%;\n      }\n      .node.active {\n        border-color: var(--accent);\n        color: var(--accent);\n        background: color-mix(in srgb, var(--accent) 16%, var(--paper-2));\n        box-shadow:\n          0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent),\n          0 0 22px color-mix(in srgb, var(--accent) 55%, transparent);\n      }\n      .node.ask {\n        border-color: var(--amber);\n        color: var(--amber);\n        box-shadow:\n          0 0 0 4px rgba(251, 191, 36, 0.22),\n          0 0 22px rgba(251, 191, 36, 0.5);\n        animation: pulse 0.9s ease-in-out infinite;\n      }\n      .node.busy::after {\n        content: \"···\";\n        position: absolute;\n        bottom: -17px;\n        font:\n          600 0.6rem \"JetBrains Mono\",\n          monospace;\n        color: var(--ink-soft);\n      }\n      @keyframes pulse {\n        50% {\n          transform: translate(-50%, -50%) scale(1.06);\n        }\n      }\n      .bus-line {\n        position: absolute;\n        inset: 0;\n        z-index: 1;\n      }\n      .packet {\n        position: absolute;\n        z-index: 3;\n        transform: translate(-50%, -50%);\n        display: grid;\n        place-items: center;\n        min-width: 20px;\n        height: 20px;\n        padding: 0 5px;\n        border-radius: 999px;\n        background: var(--violet);\n        color: var(--paper);\n        font:\n          700 0.6rem \"JetBrains Mono\",\n          monospace;\n        transition:\n          left 0.55s ease,\n          top 0.55s ease,\n          opacity 0.25s;\n        opacity: 0;\n        pointer-events: none;\n        box-shadow: 0 0 12px rgba(139, 111, 247, 0.7);\n      }\n      .packet.show {\n        opacity: 1;\n      }\n      .sim-controls {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 8px;\n        padding: 14px 16px;\n        border-top: 1px solid var(--line);\n      }\n      .sim-controls button {\n        cursor: pointer;\n        min-height: 44px;\n        font:\n          600 0.78rem \"Space Grotesk\",\n          sans-serif;\n        padding: 8px 12px;\n        border-radius: 9px;\n        border: 1px solid var(--line);\n        background: var(--paper);\n        color: var(--ink);\n        transition: all 0.14s;\n      }\n      .sim-controls button:hover:not(:disabled) {\n        border-color: var(--violet);\n        color: var(--violet);\n      }\n      .sim-controls button:disabled {\n        opacity: 0.4;\n        cursor: not-allowed;\n      }\n      .sim-log {\n        height: 150px;\n        overflow-y: auto;\n        padding: 12px 16px;\n        border-top: 1px solid var(--line);\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.76rem;\n        line-height: 1.7;\n        background: rgba(0, 0, 0, 0.25);\n      }\n      .sim-log .row {\n        color: var(--ink-soft);\n      }\n      .sim-log .row.in {\n        color: var(--teal);\n      }\n      .sim-log .row.out {\n        color: var(--amber);\n      }\n      .sim-log .row.note {\n        color: var(--blue);\n      }\n\n      .matcher .scene {\n        padding: 14px 16px;\n        border-radius: 10px;\n        background: var(--paper);\n        border: 1px solid var(--line);\n        margin-bottom: 12px;\n      }\n      .matcher .scene .tag {\n        font: 700 0.62rem \"Space Grotesk\";\n        letter-spacing: 0.1em;\n        text-transform: uppercase;\n        color: var(--amber);\n      }\n      .matcher .scene p {\n        margin: 4px 0 0;\n        color: var(--ink);\n      }\n      .matcher .opts {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 8px;\n      }\n      .matcher .opts button {\n        cursor: pointer;\n        text-align: left;\n        font: inherit;\n        padding: 10px 12px;\n        border-radius: 9px;\n        border: 1.5px solid var(--line);\n        background: var(--paper-2);\n        color: var(--ink);\n        transition: all 0.14s;\n      }\n      .matcher .opts button:hover:not(:disabled) {\n        border-color: var(--violet);\n      }\n      .matcher .opts button.right {\n        background: var(--teal-50);\n        border-color: var(--teal);\n        color: var(--teal);\n      }\n      .matcher .opts button.wrong {\n        background: var(--rose-50);\n        border-color: var(--rose);\n        color: var(--rose);\n      }\n      .matcher .opts button:disabled {\n        cursor: default;\n      }\n      .matcher .fb {\n        margin-top: 12px;\n        min-height: 1.2em;\n        font-weight: 600;\n        font-size: 0.9rem;\n      }\n      .matcher .fb.ok {\n        color: var(--teal);\n      }\n      .matcher .score {\n        margin-top: 10px;\n        font: 700 0.8rem \"JetBrains Mono\";\n        color: var(--ink-soft);\n      }\n\n      @media (max-width: 720px) {\n        .patterns {\n          grid-template-columns: 1fr;\n        }\n        .matcher .opts {\n          grid-template-columns: 1fr;\n        }\n      }\n      @media print {\n        .langswitch,\n        .sim-stage,\n        .sim-log,\n        .sim-controls,\n        .matcher .opts {\n          display: none;\n        }\n        .topo {\n          overflow: visible;\n        }\n        .topo svg {\n          min-width: 0;\n        }\n      }";
 
 ---
 <Lesson
@@ -27,13 +38,9 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <div class="langswitch" role="group" aria-label="Language / Idioma">
-          <button type="button" data-go="pt" aria-pressed="true">PT</button>
-          <button type="button" data-go="en" aria-pressed="false">EN</button>
-        </div>
         <span class="eyebrow"
-          ><span data-lang="pt">⬡ Lição 09 · Multi-agente · 🌙 dark</span
-          ><span data-lang="en">⬡ Lesson 09 · Multi-agent · 🌙 dark</span></span
+          ><span data-lang="pt">⬡ Lição 09 · Multi-agente</span
+          ><span data-lang="en">⬡ Lesson 09 · Multi-agent</span></span
         >
         <h1>
           <span data-lang="pt">Orquestra de agentes</span
@@ -54,26 +61,12 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             map.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">anterior</span
-          ><span data-lang="en">prev</span>:
-          <a href="./0008-o-mapa-dos-agentes.html"
-            ><span data-lang="pt">Lição 8 · O mapa</span
-            ><span data-lang="en">Lesson 8 · The map</span></a
-          >
-          · <span data-lang="pt">relacionada</span
-          ><span data-lang="en">related</span>:
-          <a href="./0006-extensions.html"
-            ><span data-lang="pt">Lição 6 · Extensões</span
-            ><span data-lang="en">Lesson 6 · Extensions</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: dois terminais do Pi "se ouvem". Como a mensagem chega de um ao outro?</span><span data-lang="en">Before reading: two Pi terminals "hear" each other. How does a message get from one to the other?</span></summary>
+        <p><span data-lang="pt">Por um <strong>barramento de mensagens</strong> (o intercom) com duas ferramentas: o filho chama <code>contact_supervisor</code>, o pai responde com <code>subagent_supervisor</code>. Seção 3.</span><span data-lang="en">Through a <strong>message bus</strong> (the intercom) with two tools: the child calls <code>contact_supervisor</code>, the parent answers with <code>subagent_supervisor</code>. Section 3.</span></p>
+      </details>
 
       <!-- ============ 1. TOPOLOGY ============ -->
       <h2 class="section">
@@ -126,7 +119,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L6,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--violet)" />
             </marker>
             <marker
               id="up"
@@ -136,7 +129,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L6,3 L0,6 Z" fill="#2dd4bf" />
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--teal)" />
             </marker>
             <marker
               id="ask"
@@ -146,7 +139,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L6,3 L0,6 Z" fill="#fbbf24" />
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--amber)" />
             </marker>
           </defs>
 
@@ -156,8 +149,8 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             width="140"
             height="60"
             rx="16"
-            fill="#221a3d"
-            stroke="#8b6ff7"
+            fill="var(--violet-50)"
+            stroke="var(--violet)"
             stroke-width="2.5"
           />
           <text
@@ -167,7 +160,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             font-family="Space Grotesk"
             font-size="13"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="GERENTE"
             data-en="MANAGER"
           >
@@ -179,7 +172,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="sua sessão Pi"
             data-en="your Pi session"
           >
@@ -192,8 +185,8 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             width="600"
             height="40"
             rx="20"
-            fill="#181a26"
-            stroke="#292d40"
+            fill="var(--paper-2)"
+            stroke="var(--line)"
             stroke-width="1.5"
           />
           <text
@@ -203,7 +196,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             font-family="Space Grotesk"
             font-size="12"
             font-weight="700"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="BARRAMENTO · INTERCOM"
             data-en="BUS · INTERCOM"
           >
@@ -217,15 +210,15 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               width="130"
               height="56"
               rx="14"
-              fill="#0c2a27"
-              stroke="#2dd4bf"
+              fill="var(--teal-50)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
             <text
               x="135"
               y="282"
               text-anchor="middle"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               data-pt="scout"
               data-en="scout"
             >
@@ -237,7 +230,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               text-anchor="middle"
               font-family="JetBrains Mono"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               data-pt="reconhecimento"
               data-en="recon"
             >
@@ -250,15 +243,15 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               width="130"
               height="56"
               rx="14"
-              fill="#0c2a27"
-              stroke="#2dd4bf"
+              fill="var(--teal-50)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
             <text
               x="360"
               y="282"
               text-anchor="middle"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               data-pt="worker"
               data-en="worker"
             >
@@ -270,7 +263,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               text-anchor="middle"
               font-family="JetBrains Mono"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               data-pt="implementa"
               data-en="implements"
             >
@@ -283,15 +276,15 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               width="130"
               height="56"
               rx="14"
-              fill="#0c2a27"
-              stroke="#2dd4bf"
+              fill="var(--teal-50)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
             <text
               x="585"
               y="282"
               text-anchor="middle"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               data-pt="reviewer"
               data-en="reviewer"
             >
@@ -303,7 +296,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               text-anchor="middle"
               font-family="JetBrains Mono"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               data-pt="valida"
               data-en="validates"
             >
@@ -313,21 +306,21 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
 
           <path
             d="M340 82 C 340 120, 135 120, 135 150"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2"
             fill="none"
             marker-end="url(#dn)"
           />
           <path
             d="M360 82 V 150"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2"
             fill="none"
             marker-end="url(#dn)"
           />
           <path
             d="M380 82 C 380 120, 585 120, 585 150"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2"
             fill="none"
             marker-end="url(#dn)"
@@ -338,7 +331,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             font-family="Inter"
             font-size="10"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="despacho"
             data-en="dispatch"
           >
@@ -347,21 +340,21 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
 
           <path
             d="M150 258 C 150 220, 250 215, 300 82"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2"
             fill="none"
             marker-end="url(#up)"
           />
           <path
             d="M375 258 C 375 220, 380 215, 390 82"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2"
             fill="none"
             marker-end="url(#up)"
           />
           <path
             d="M570 258 C 570 220, 470 215, 420 82"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2"
             fill="none"
             marker-end="url(#up)"
@@ -372,7 +365,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             font-family="Inter"
             font-size="10"
             font-weight="700"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             data-pt="resultado"
             data-en="result"
           >
@@ -381,7 +374,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
 
           <path
             d="M425 290 C 540 290, 600 210, 420 82"
-            stroke="#fbbf24"
+            stroke="var(--amber)"
             stroke-width="2"
             stroke-dasharray="5 5"
             fill="none"
@@ -393,7 +386,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             font-family="Inter"
             font-size="10"
             font-weight="700"
-            fill="#fbbf24"
+            fill="var(--amber)"
             data-pt="pergunta ✓?"
             data-en="asks ✓?"
           >
@@ -458,7 +451,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
       </p>
 
       <div class="patterns">
-        <div class="pattern" style="--accent: #8b6ff7">
+        <div class="pattern" style="--accent: var(--violet)">
           <h4>
             <span data-lang="pt">① Cadeia (sequência)</span
             ><span data-lang="en">① Chain (sequence)</span>
@@ -494,7 +487,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
           </p>
         </div>
 
-        <div class="pattern" style="--accent: #2dd4bf">
+        <div class="pattern" style="--accent: var(--teal)">
           <h4>
             <span data-lang="pt">② Paralelo (leque)</span
             ><span data-lang="en">② Parallel (fan-out)</span>
@@ -526,7 +519,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
           </p>
         </div>
 
-        <div class="pattern" style="--accent: #60a5fa">
+        <div class="pattern" style="--accent: var(--blue)">
           <h4>
             <span data-lang="pt">③ Assíncrono (segundo plano)</span
             ><span data-lang="en">③ Async (background)</span>
@@ -547,8 +540,8 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               ><span data-lang="en">manager does other work</span></span
             >
             <span
-              ><span data-lang="pt">🔔 notificação</span
-              ><span data-lang="en">🔔 notification</span></span
+              ><span data-lang="pt"><i class="ph ph-bell"></i> notificação</span
+              ><span data-lang="en"><i class="ph ph-bell"></i> notification</span></span
             >
           </div>
           <p>
@@ -560,7 +553,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
           </p>
         </div>
 
-        <div class="pattern" style="--accent: #fbbf24">
+        <div class="pattern" style="--accent: var(--amber)">
           <h4>
             <span data-lang="pt">④ Conversa (intercom)</span
             ><span data-lang="en">④ Conversation (intercom)</span>
@@ -612,11 +605,18 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
       </div>
 
       <!-- ============ 3. INTERCOM ============ -->
+      <blockquote class="keyphrase" data-id="pi-l9-axes">
+        <span data-lang="pt">Dois eixos: <mark>sequencial × paralelo</mark> e síncrono × assíncrono; o intercom vale em todos.</span>
+        <span data-lang="en">Two axes: <mark>sequential × parallel</mark> and sync × async; the intercom works in all of them.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span
         ><span data-lang="pt">Como eles “se ouvem” de verdade</span
         ><span data-lang="en">How they actually “hear” each other</span>
       </h2>
+
+      <div id="story"></div>
       <p class="kicker">
         <span data-lang="pt"
           >O barramento não é telepatia. São duas ferramentas que se cascam: o
@@ -697,6 +697,11 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
       </div>
 
       <!-- ============ 4. REAL PI CODE ============ -->
+      <blockquote class="keyphrase" data-id="pi-l9-writer">
+        <span data-lang="pt">Leia em paralelo à vontade, mas só <mark>um escritor</mark> por diretório de cada vez.</span>
+        <span data-lang="en">Read in parallel freely, but only <mark>one writer</mark> per directory at a time.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">Exemplos reais no Pi</span
@@ -750,7 +755,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
       <pre
         class="block"
       ><span class="g">subagent</span>({ <span class="a">agent</span>: <span class="s">"worker"</span>, <span class="a">task</span>: <span class="s">"Run the test suite"</span>, <span class="a">async</span>: <span class="k">true</span> });
-<span class="c"><span data-lang="pt">// o gerente segue; Pi avisa (🔔) quando o filho terminar</span><span data-lang="en">// the manager keeps going; Pi notifies (🔔) when the child finishes</span></span></pre>
+<span class="c"><span data-lang="pt">// o gerente segue; Pi avisa (<i class="ph ph-bell"></i>) quando o filho terminar</span><span data-lang="en">// the manager keeps going; Pi notifies (<i class="ph ph-bell"></i>) when the child finishes</span></span></pre>
 
       <h3>
         <span data-lang="pt">④ Conversa — o filho pergunta, o pai responde</span
@@ -862,7 +867,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               y1="16"
               x2="18"
               y2="78"
-              stroke="#292d40"
+              stroke="var(--line)"
               stroke-width="0.4"
             />
             <line
@@ -870,7 +875,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               y1="16"
               x2="50"
               y2="78"
-              stroke="#292d40"
+              stroke="var(--line)"
               stroke-width="0.4"
             />
             <line
@@ -878,7 +883,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               y1="16"
               x2="82"
               y2="78"
-              stroke="#292d40"
+              stroke="var(--line)"
               stroke-width="0.4"
             />
           </svg>
@@ -930,150 +935,51 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
         >
       </p>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1-label">
-        <div class="q" id="q1-label">
-          <span data-lang="pt"
-            >Q1. Quem realmente cria e despacha o agente trabalhador?</span
-          ><span data-lang="en"
-            >Q1. Who actually creates and dispatches the worker agent?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: a sessão-gerente cria filhos via subagent() e os despacha. O barramento: O barramento transporta mensagens; não cria nem decide. A extensão: A extensão registra a ferramenta, mas quem dispara é o gerente. O próprio LLM: O LLM raciocina, mas a orquestração é da sessão-gerente."
+          data-explain-en="Exact: the manager session creates children via subagent() and dispatches them. The bus: The bus carries messages; it doesn’t create or decide. The extension: The extension registers the tool, but the manager fires it. The LLM itself: The LLM reasons, but orchestration belongs to the manager session.">
+          <div class="ex-stem"><span data-lang="pt">Quem realmente cria e despacha o agente trabalhador?</span><span data-lang="en">Who actually creates and dispatches the worker agent?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O próprio LLM</span><span data-lang="en">The LLM itself</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">O gerente</span><span data-lang="en">The manager</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O barramento</span><span data-lang="en">The bus</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">A extensão</span><span data-lang="en">The extension</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: a sessão-gerente cria filhos via subagent() e os despacha."
-            data-fb-en="Exact: the manager session creates children via subagent() and dispatches them."
-          >
-            <span data-lang="pt">O gerente</span
-            ><span data-lang="en">The manager</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="O barramento transporta mensagens; não cria nem decide."
-            data-fb-en="The bus carries messages; it doesn’t create or decide."
-          >
-            <span data-lang="pt">O barramento</span
-            ><span data-lang="en">The bus</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="A extensão registra a ferramenta, mas quem dispara é o gerente."
-            data-fb-en="The extension registers the tool, but the manager fires it."
-          >
-            <span data-lang="pt">A extensão</span
-            ><span data-lang="en">The extension</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="O LLM raciocina, mas a orquestração é da sessão-gerente."
-            data-fb-en="The LLM reasons, but orchestration belongs to the manager session."
-          >
-            <span data-lang="pt">O próprio LLM</span
-            ><span data-lang="en">The LLM itself</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: o filho pergunta via contact_supervisor e espera a resposta. : subagent() despacha um novo filho; não é o canal de pergunta. : steer é o gerente guiando um filho vivo, não o filho pedindo. : worktree isola escrita paralela; não envia perguntas."
+          data-explain-en="Exact: the child asks via contact_supervisor and waits for the reply. : subagent() dispatches a new child; it isn’t the question channel. : steer is the manager guiding a live child, not the child asking. : worktree isolates parallel writes; it doesn’t send questions.">
+          <div class="ex-stem"><span data-lang="pt">Um trabalhador trava pedindo uma decisão. Que ferramenta ele usa?</span><span data-lang="en">A worker halts asking for a decision. Which tool does it use?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt"></span><span data-lang="en"></span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt"></span><span data-lang="en"></span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt"></span><span data-lang="en"></span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt"></span><span data-lang="en"></span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: tarefas independentes simultâneas = paralelo (leque). Cadeia: Cadeia é em turnos; revisores não precisam uns dos outros. Conversa: Conversa é para perguntas; aqui não há dependência de decisão. Assíncrono: Assíncrono é sobre não-bloquear; não sobre simultaneidade."
+          data-explain-en="Exact: independent simultaneous tasks = parallel (fan-out). Chain: Chain is turn-based; reviewers don’t need each other. Conversation: Conversation is for questions; there’s no decision dependency here. Async: Async is about not blocking; not about simultaneity.">
+          <div class="ex-stem"><span data-lang="pt">Três revisores independentes ao mesmo tempo. Qual padrão?</span><span data-lang="en">Three independent reviewers at the same time. Which pattern?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Paralelo</span><span data-lang="en">Parallel</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Cadeia</span><span data-lang="en">Chain</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Conversa</span><span data-lang="en">Conversation</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Assíncrono</span><span data-lang="en">Async</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2-label">
-        <div class="q" id="q2-label">
-          <span data-lang="pt"
-            >Q2. Um trabalhador trava pedindo uma decisão. Que ferramenta ele
-            usa?</span
-          ><span data-lang="en"
-            >Q2. A worker halts asking for a decision. Which tool does it
-            use?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: o filho pergunta via contact_supervisor e espera a resposta."
-            data-fb-en="Exact: the child asks via contact_supervisor and waits for the reply."
-          >
-            contact_supervisor
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="subagent() despacha um novo filho; não é o canal de pergunta."
-            data-fb-en="subagent() dispatches a new child; it isn’t the question channel."
-          >
-            subagent
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="steer é o gerente guiando um filho vivo, não o filho pedindo."
-            data-fb-en="steer is the manager guiding a live child, not the child asking."
-          >
-            steer
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="worktree isola escrita paralela; não envia perguntas."
-            data-fb-en="worktree isolates parallel writes; it doesn’t send questions."
-          >
-            worktree
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3-label">
-        <div class="q" id="q3-label">
-          <span data-lang="pt"
-            >Q3. Três revisores independentes ao mesmo tempo. Qual padrão?</span
-          ><span data-lang="en"
-            >Q3. Three independent reviewers at the same time. Which
-            pattern?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: tarefas independentes simultâneas = paralelo (leque)."
-            data-fb-en="Exact: independent simultaneous tasks = parallel (fan-out)."
-          >
-            <span data-lang="pt">Paralelo</span
-            ><span data-lang="en">Parallel</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Cadeia é em turnos; revisores não precisam uns dos outros."
-            data-fb-en="Chain is turn-based; reviewers don’t need each other."
-          >
-            <span data-lang="pt">Cadeia</span><span data-lang="en">Chain</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Conversa é para perguntas; aqui não há dependência de decisão."
-            data-fb-en="Conversation is for questions; there’s no decision dependency here."
-          >
-            <span data-lang="pt">Conversa</span
-            ><span data-lang="en">Conversation</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Assíncrono é sobre não-bloquear; não sobre simultaneidade."
-            data-fb-en="Async is about not blocking; not about simultaneity."
-          >
-            <span data-lang="pt">Assíncrono</span
-            ><span data-lang="en">Async</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais razões de contact_supervisor bloqueiam o filho?</span><span data-lang="en">Recall: which contact_supervisor reasons block the child?</span></summary>
+        <p><span data-lang="pt"><code>need_decision</code> e <code>interview_request</code> bloqueiam (o filho espera a resposta); <code>progress_update</code> é só um aviso.</span><span data-lang="en"><code>need_decision</code> and <code>interview_request</code> block (the child waits for the answer); <code>progress_update</code> is just a notice.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: como ter escrita paralela de verdade?</span><span data-lang="en">Recall: how do you get real parallel writes?</span></summary>
+        <p><span data-lang="pt">Com <code>worktree: true</code>: cada filho trabalha numa árvore git separada.</span><span data-lang="en">With <code>worktree: true</code>: each child works in its own git worktree.</span></p>
+      </details>
 
       <!-- ============ 8. SOURCES ============ -->
       <h2 class="section">
@@ -1134,7 +1040,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte ao seu professor.</span
             ><span data-lang="en">Ask your teacher.</span></strong
@@ -1151,18 +1057,11 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próximo passo →</span
-            ><span data-lang="en">Next step →</span>
-          </div>
-          <div class="t">
-            <span data-lang="pt">Monte uma orquestra de verdade</span
-            ><span data-lang="en">Build a real orchestra</span>
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+      <div class="callout tip">
+        <p><strong><span data-lang="pt">Próximo passo →</span
+            ><span data-lang="en">Next step →</span></strong> <strong><span data-lang="pt">Monte uma orquestra de verdade</span
+            ><span data-lang="en">Build a real orchestra</span></strong></p>
+        <p><span data-lang="pt"
               >Peça ao Pi:
               <code class="inline"
                 >“spawne um reviewer em paralelo pra revisar meu diff”</code
@@ -1174,16 +1073,21 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
                 >“spawn a reviewer in parallel to review my diff”</code
               >
               and watch the workers appear.</span
-            >
-          </p>
+            ></p>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
         </div>
-        <div style="flex: 0 1 240px">
-          <div class="lbl">
-            <span data-lang="pt">Revisar</span
-            ><span data-lang="en">Review</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="./0001-the-core-loop.html"
+        
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="./0001-the-core-loop.html"
               ><span data-lang="pt">Lição 1 · Core loop</span
               ><span data-lang="en">Lesson 1 · Core loop</span></a
             >
@@ -1197,105 +1101,13 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
               ><span data-lang="pt">Lição 8 · O mapa</span
               ><span data-lang="en">Lesson 8 · The map</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
 
     <script>
-      /* ===== language engine ===== */
-      const TITLE = {
-        pt: "Orquestra de agentes — um gerente, muitos trabalhadores",
-        en: "Agent orchestra — one manager, many workers",
-      };
-      const store = {
-        get: (k) => {
-          try {
-            return localStorage.getItem(k);
-          } catch {
-            return null;
-          }
-        },
-        set: (k, v) => {
-          try {
-            localStorage.setItem(k, v);
-          } catch {}
-        },
-      };
-      let LANG = store.get("pi-lang") || "pt";
-      function L(o) {
-        return o[LANG];
-      }
-      const __navSubs = [];
-      window.PiI18n = {
-        get lang() {
-          return LANG;
-        },
-        on(fn) {
-          __navSubs.push(fn);
-        },
-        L,
-      };
-      function applyLang(lang) {
-        LANG = lang;
-        document.body.classList.remove("lang-pt", "lang-en");
-        document.body.classList.add("lang-" + lang);
-        document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
-        document.title = TITLE[lang];
-        document.querySelectorAll("svg [data-en]").forEach((t) => {
-          t.textContent = lang === "en" ? t.dataset.en : t.dataset.pt;
-        });
-        document.querySelectorAll(".langswitch button").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.dataset.go === lang));
-        });
-        store.set("pi-lang", lang);
-        __navSubs.forEach((f) => {
-          try {
-            f();
-          } catch {}
-        });
-        matcher.render();
-        resetQuizzes();
-        sim.reset();
-      }
-      document.querySelectorAll(".langswitch button").forEach((b) => {
-        b.addEventListener("click", () => applyLang(b.dataset.go));
-      });
-
-      /* ===== quizzes (data-correct, bilingual feedback) ===== */
-      function resetQuizzes() {
-        document.querySelectorAll(".quiz").forEach((quiz) => {
-          quiz.querySelectorAll(".opt").forEach((o) => {
-            o.classList.remove("correct", "wrong");
-            o.setAttribute("aria-pressed", "false");
-          });
-          const v = quiz.querySelector(".verdict");
-          v.textContent = "";
-          v.className = "verdict";
-        });
-      }
-      (function wireQuizzes() {
-        document.querySelectorAll(".quiz").forEach((quiz) => {
-          const verdict = quiz.querySelector(".verdict");
-          quiz.querySelectorAll(".opt").forEach((button) => {
-            button.setAttribute("aria-pressed", "false");
-            button.addEventListener("click", () => {
-              quiz.querySelectorAll(".opt").forEach((o) => {
-                o.classList.remove("correct", "wrong");
-                o.setAttribute("aria-pressed", "false");
-              });
-              const correct = button.dataset.correct === "true";
-              button.classList.add(correct ? "correct" : "wrong");
-              button.setAttribute("aria-pressed", "true");
-              const fb = button.getAttribute(
-                LANG === "en" ? "data-fb-en" : "data-fb-pt",
-              );
-              verdict.textContent = (correct ? "✓ " : "✗ ") + fb;
-              verdict.className = "verdict " + (correct ? "ok" : "no");
-            });
-          });
-        });
-      })();
+      const isEn = () => window.PiI18n?.lang === "en";
+      const L = (o) => o[isEn() ? "en" : "pt"];
 
       /* ===== GAME 1: pattern matcher (bilingual data) ===== */
       const matcher = (function () {
@@ -1375,7 +1187,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
         function render() {
           const s = scenes[i];
           tag.textContent =
-            (LANG === "en" ? "Scenario " : "Cenário ") +
+            (isEn() ? "Scenario " : "Cenário ") +
             (i + 1) +
             " / " +
             scenes.length;
@@ -1392,7 +1204,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             opts.appendChild(b);
           });
           scoreEl.textContent =
-            (LANG === "en" ? "Correct: " : "Acertos: ") +
+            (isEn() ? "Correct: " : "Acertos: ") +
             score +
             " / " +
             answered;
@@ -1412,7 +1224,7 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
           fb.textContent = (ok ? "✓ " : "✗ ") + L(s.why);
           fb.className = "fb " + (ok ? "ok" : "");
           scoreEl.textContent =
-            (LANG === "en" ? "Correct: " : "Acertos: ") +
+            (isEn() ? "Correct: " : "Acertos: ") +
             score +
             " / " +
             answered;
@@ -1422,13 +1234,13 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
           i = (i + 1) % scenes.length;
           if (i === 0 && answered >= scenes.length) {
             scoreEl.textContent =
-              (LANG === "en"
+              (isEn()
                 ? "Round complete! Correct: "
                 : "Rodada completa! Acertos: ") +
               score +
               " / " +
               answered +
-              (LANG === "en" ? " — restarting." : " — reiniciando.");
+              (isEn() ? " — restarting." : " — reiniciando.");
           }
           render();
         });
@@ -1580,8 +1392,8 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
             mgr.classList.remove("busy");
             addRow(
               M({
-                pt: "🔔 notificação: trabalhadores terminaram",
-                en: "🔔 notification: workers finished",
+                pt: "! notificação: trabalhadores terminaram",
+                en: "! notification: workers finished",
               }),
               "note",
             );
@@ -1636,7 +1448,53 @@ const pageStyle = "/* ---- language switch ---- */\n      body.lang-pt [data-lan
       })();
 
       /* ===== init ===== */
-      applyLang(LANG);
+      matcher.render();
+      sim.reset();
+      // i18n.js is deferred: re-render once it has applied the saved language, then on every switch
+      document.addEventListener("DOMContentLoaded", () => {
+        const rerender = () => {
+          matcher.render();
+          sim.reset();
+        };
+        rerender();
+        PiI18n.on(rerender);
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Stage schema: see the header of assets/stage.js.
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "msg", label: { pt: "Mensagem", en: "Message" } }],
+          nodes: {
+            mgr: { kind: "laptop", at: [0, -3], color: "violet", label: { pt: "Gerente", en: "Manager" } },
+            bus: { kind: "platform", at: [0, 0], color: "teal", label: "intercom" },
+            wa: { kind: "server", at: [-4, 3], color: "teal", label: "A" },
+            wb: { kind: "server", at: [0, 3.5], color: "teal", label: "B" },
+            wc: { kind: "server", at: [4, 3], color: "teal", label: "C" },
+          },
+          steps: [
+            { name: { pt: "Despacho", en: "Dispatch" }, lit: ["mgr", "bus", "wb"], flows: [{ path: ["mgr", "bus", "wb"], color: "violet" }], chips: { msg: "subagent()" },
+              title: { pt: "O gerente despacha", en: "The manager dispatches" },
+              body: { pt: "A sessão principal cria um **agente-filho** com uma tarefa via `subagent()`.", en: "The main session creates a **child agent** with a task via `subagent()`." } },
+            { name: { pt: "Trava", en: "Halts" }, lit: ["wb", "bus", "mgr"], flows: [{ path: ["wb", "bus", "mgr"], color: "amber" }], chips: { msg: "need_decision" },
+              title: { pt: "O filho pergunta", en: "The child asks" },
+              body: { pt: "B trava e chama `contact_supervisor` com um motivo. `need_decision` **bloqueia**: B espera.", en: "B halts and calls `contact_supervisor` with a reason. `need_decision` **blocks**: B waits." } },
+            { name: { pt: "Pendentes", en: "Pending" }, lit: ["mgr"], chips: { msg: "action: pending" },
+              title: { pt: "O gerente vê a fila", en: "The manager sees the queue" },
+              body: { pt: "Com `subagent_supervisor({ action: \"pending\" })` o gerente lista as **perguntas pendentes**.", en: "With `subagent_supervisor({ action: \"pending\" })` the manager lists the **pending questions**." } },
+            { name: { pt: "Responde", en: "Reply" }, lit: ["mgr", "bus", "wb"], flows: [{ path: ["mgr", "bus", "wb"], color: "violet" }], chips: { msg: "action: reply" },
+              title: { pt: "O pai responde", en: "The parent replies" },
+              body: { pt: "`action: \"reply\"` manda a decisão de volta. Ele também pode **guiar** um filho vivo com `steer`.", en: "`action: \"reply\"` sends the decision back. It can also **guide** a live child with `steer`." } },
+            { name: { pt: "Retoma", en: "Resume" }, lit: ["wb", "bus", "mgr"], flows: [{ path: ["wb", "bus", "mgr"], color: "teal" }], chips: { msg: "result" },
+              title: { pt: "O filho retoma e devolve", en: "The child resumes and returns" },
+              body: { pt: "B continua com a decisão e devolve o **resultado** ao gerente.", en: "B continues with the decision and returns the **result** to the manager." } },
+            { name: { pt: "Mapa", en: "Map" }, lit: [], flows: [{ path: ["mgr", "bus", "wa"], color: "violet" }, { path: ["mgr", "bus", "wc"], color: "violet" }, { path: ["wb", "bus", "mgr"], color: "teal" }],
+              title: { pt: "Terminais se ouvindo", en: "Terminals hearing each other" },
+              body: { pt: "Despachos descem, resultados e perguntas sobem, tudo num único processo Pi. Leitura em paralelo; **escrita em fila**.", en: "Dispatches go down, results and questions go up, all in one Pi process. Reads in parallel; **writes queued**." },
+              key: { pt: "Não é telepatia: são mensagens num barramento.", en: "It isn't telepathy: it's messages on a bus." } },
+          ],
+        });
+      });
     </script>
   </Fragment>
 </Lesson>

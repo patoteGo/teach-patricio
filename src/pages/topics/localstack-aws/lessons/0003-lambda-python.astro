@@ -4,29 +4,36 @@ import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "LocalStack 3 — Lambda em Python";
 const titleEn = "LocalStack 3 — Lambda in Python";
 const titleFallback = "LocalStack 3 — Lambda em Python";
-const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ LocalStack · Lição 3 · Médio</span>
+        <span class="eyebrow"><span data-lang="pt">⬡ LocalStack · Lição 3 · Médio</span><span data-lang="en">⬡ LocalStack · Lesson 3 · Medium</span></span>
         <h1>
           <span data-lang="pt">Lambda em Python: do zip ao log</span
           ><span data-lang="en">Lambda in Python: from zip to log</span>
@@ -44,6 +51,11 @@ const assets = [
         </p>
       </header>
 
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: sua função Python faz <code>print(...)</code>. Onde essa linha aparece?</span><span data-lang="en">Before reading: your Python function calls <code>print(...)</code>. Where does that line show up?</span></summary>
+        <p><span data-lang="pt">No CloudWatch Logs, no log group <code>/aws/lambda/&lt;nome&gt;</code>. Você lê com <code>awslocal logs tail</code>.</span><span data-lang="en">In CloudWatch Logs, in the <code>/aws/lambda/&lt;name&gt;</code> log group. You read it with <code>awslocal logs tail</code>.</span></p>
+      </details>
+
       <h2 class="section">
         <span class="num">1</span
         ><span data-lang="pt">O modelo: handler, evento e runtime</span
@@ -54,7 +66,7 @@ const assets = [
           >Lambda roda <strong>uma função sua em resposta a um evento</strong>.
           O runtime (Python, Node…) injeta um <code>dict</code>/<code>objeto</code>
           descrevendo o que aconteceu, e lê o que você retorna. Nada de
-          servidor — <strong>you função é a unidade de deploy</strong>.</span
+          servidor — <strong>a função é a unidade de deploy</strong>.</span
         ><span data-lang="en"
           >Lambda runs <strong>your function in response to an event</strong>.
           The runtime (Python, Node…) injects a <code>dict</code>/<code>object</code>
@@ -89,6 +101,8 @@ const assets = [
         ><span data-lang="pt">Deploy em 4 comandos</span
         ><span data-lang="en">Deploy in 4 commands</span>
       </h2>
+      <div id="story"></div>
+
       <pre class="block"><code><span class="c"># 1 — a role de execução (quem a função "é" ao rodar)</span>
 awslocal iam create-role \
   --role-name lambda-python-role \
@@ -126,6 +140,16 @@ awslocal lambda invoke \
           <strong>Add it to your permanent vocabulary.</strong></span
         >
       </div>
+
+      <blockquote class="keyphrase" data-id="ls-l3-cycle">
+        <span data-lang="pt">O ciclo de uma Lambda: <mark>role</mark> → zip → deploy → invoke → logs.</span>
+        <span data-lang="en">A Lambda's cycle: <mark>role</mark> → zip → deploy → invoke → logs.</span>
+      </blockquote>
+
+      <blockquote class="keyphrase" data-id="ls-l3-binary">
+        <span data-lang="pt">Invoke com payload JSON no CLI pede <code>--cli-binary-format</code> <mark>raw-in-base64-out</mark>.</span>
+        <span data-lang="en">A CLI invoke with a JSON payload needs <code>--cli-binary-format</code> <mark>raw-in-base64-out</mark>.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">3</span
@@ -195,27 +219,76 @@ awslocal logs tail /aws/lambda/ola-python --since 5m
 <span class="c"># esperado / expected:</span>
 <span class="s">{"statusCode": 200, "body": "{\"msg\": \"ola de localstack\"}"}</span></code></pre>
 
+      <blockquote class="keyphrase" data-id="ls-l3-update">
+        <span data-lang="pt">Código novo é <mark>update-function-code</mark>; env var nova é update-function-configuration.</span>
+        <span data-lang="en">New code is <mark>update-function-code</mark>; a new env var is update-function-configuration.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">Recupere sem pistas</span
         ><span data-lang="en">Retrieve without clues</span>
       </h2>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Qual comando? Responda antes de rolar até os cartões de recall.</span><span data-lang="en">Which command? Answer before scrolling to the recall cards.</span></h3><span class="ex-score"></span></div>
+        <div class="ex-item" data-correct="code"
+          data-explain-pt="Código novo no zip = update-function-code." data-explain-en="New code in the zip = update-function-code.">
+          <div class="ex-stem"><span data-lang="pt">Você editou o handler e re-zipou.</span><span data-lang="en">You edited the handler and re-zipped.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="create"><span data-lang="pt">create</span><span data-lang="en">create</span></button>
+            <button class="ex-opt" data-pick="code"><span data-lang="pt">update-code</span><span data-lang="en">update-code</span></button>
+            <button class="ex-opt" data-pick="config"><span data-lang="pt">update-config</span><span data-lang="en">update-config</span></button>
+            <button class="ex-opt" data-pick="logs"><span data-lang="pt">logs tail</span><span data-lang="en">logs tail</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="config"
+          data-explain-pt="Env vars são configuração: update-function-configuration." data-explain-en="Env vars are configuration: update-function-configuration.">
+          <div class="ex-stem"><span data-lang="pt">Você quer <code>PLACE=localstack</code> sem tocar no código.</span><span data-lang="en">You want <code>PLACE=localstack</code> without touching the code.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="create"><span data-lang="pt">create</span><span data-lang="en">create</span></button>
+            <button class="ex-opt" data-pick="code"><span data-lang="pt">update-code</span><span data-lang="en">update-code</span></button>
+            <button class="ex-opt" data-pick="config"><span data-lang="pt">update-config</span><span data-lang="en">update-config</span></button>
+            <button class="ex-opt" data-pick="logs"><span data-lang="pt">logs tail</span><span data-lang="en">logs tail</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="create"
+          data-explain-pt="create-function, com runtime, handler, zip e role." data-explain-en="create-function, with runtime, handler, zip and role.">
+          <div class="ex-stem"><span data-lang="pt">A função ainda não existe.</span><span data-lang="en">The function doesn't exist yet.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="create"><span data-lang="pt">create</span><span data-lang="en">create</span></button>
+            <button class="ex-opt" data-pick="code"><span data-lang="pt">update-code</span><span data-lang="en">update-code</span></button>
+            <button class="ex-opt" data-pick="config"><span data-lang="pt">update-config</span><span data-lang="en">update-config</span></button>
+            <button class="ex-opt" data-pick="logs"><span data-lang="pt">logs tail</span><span data-lang="en">logs tail</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="logs"
+          data-explain-pt="logs tail /aws/lambda/&lt;nome&gt; --since 5m." data-explain-en="logs tail /aws/lambda/&lt;name&gt; --since 5m.">
+          <div class="ex-stem"><span data-lang="pt">O invoke devolveu 200 e você quer ver o <code>print</code>.</span><span data-lang="en">The invoke returned 200 and you want to see the <code>print</code>.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="create"><span data-lang="pt">create</span><span data-lang="en">create</span></button>
+            <button class="ex-opt" data-pick="code"><span data-lang="pt">update-code</span><span data-lang="en">update-code</span></button>
+            <button class="ex-opt" data-pick="config"><span data-lang="pt">update-config</span><span data-lang="en">update-config</span></button>
+            <button class="ex-opt" data-pick="logs"><span data-lang="pt">logs tail</span><span data-lang="en">logs tail</span></button>
+          </div>
+        </div>
+      </div>
+
       <div class="grid cols-2">
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">Qual o log group de uma Lambda?</span
             ><span data-lang="en">What is a Lambda's log group?</span>
           </summary>
           <p><code>/aws/lambda/&lt;nome-da-funcao&gt;</code></p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">Atualizar código vs configuração — quais comandos?</span
             ><span data-lang="en">Update code vs config — which commands?</span>
           </summary>
           <p><code>update-function-code</code> · <code>update-function-configuration</code></p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">O que a role de execução representa?</span
             ><span data-lang="en">What does the execution role represent?</span>
@@ -227,7 +300,7 @@ awslocal logs tail /aws/lambda/ola-python --since 5m
             it "is").</span>
           </p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">Como ver logs de 5 minutos atrás?</span
             ><span data-lang="en">How to see the last 5 minutes of logs?</span>
@@ -236,13 +309,15 @@ awslocal logs tail /aws/lambda/ola-python --since 5m
         </details>
       </div>
 
-      <footer class="lesson-foot">
+      <footer class="lesson-foot" id="next">
         <div>
           <span data-lang="pt">Fonte primária:</span
           ><span data-lang="en">Primary source:</span>
           <a href="https://docs.localstack.cloud/aws/services/lambda/"
             >LocalStack · Lambda</a
           >
+        
+          · <a href="../reference/cli-cookbook.html">Cookbook</a> · <a href="../reference/glossary.html"><span data-lang="pt">Glossário</span><span data-lang="en">Glossary</span></a>
         </div>
         <a class="next-card" href="0004-lambda-typescript.html"
           ><span class="lbl"
@@ -265,5 +340,262 @@ awslocal logs tail /aws/lambda/ola-python --since 5m
         </div>
       </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          "chips": [
+            {
+              "id": "status",
+              "label": "Status"
+            },
+            {
+              "id": "place",
+              "label": "PLACE"
+            }
+          ],
+          "nodes": {
+            "you": {
+              "kind": "laptop",
+              "at": [
+                -6,
+                0
+              ],
+              "color": "violet",
+              "label": "awslocal"
+            },
+            "role": {
+              "kind": "gate",
+              "at": [
+                -2,
+                -3.5
+              ],
+              "color": "amber",
+              "label": "IAM ROLE"
+            },
+            "zip": {
+              "kind": "doc",
+              "at": [
+                -2,
+                3.5
+              ],
+              "color": "violet",
+              "label": "function.zip"
+            },
+            "fn": {
+              "kind": "server",
+              "at": [
+                2,
+                0
+              ],
+              "color": "teal",
+              "label": "ola-python"
+            },
+            "logs": {
+              "kind": "stack",
+              "at": [
+                6,
+                0
+              ],
+              "color": "teal",
+              "label": "/aws/lambda/ola-python"
+            }
+          },
+          "steps": [
+            {
+              "name": "Role",
+              "lit": [
+                "you",
+                "role"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "you",
+                    "role"
+                  ],
+                  "color": "amber"
+                }
+              ],
+              "title": {
+                "pt": "Quem a função é ao rodar",
+                "en": "Who the function is at runtime"
+              },
+              "body": {
+                "pt": "`iam create-role` com uma trust policy que deixa `lambda.amazonaws.com` assumir a role. São as **permissões da função** em execução.",
+                "en": "`iam create-role` with a trust policy that lets `lambda.amazonaws.com` assume the role. These are the **function's permissions** at runtime."
+              }
+            },
+            {
+              "name": "Zip",
+              "lit": [
+                "zip"
+              ],
+              "title": {
+                "pt": "Empacote o handler",
+                "en": "Package the handler"
+              },
+              "body": {
+                "pt": "`zip -j function.zip lambda_function.py`. Em Python **não tem build**: o zip leva o `.py` direto.",
+                "en": "`zip -j function.zip lambda_function.py`. In Python **there's no build**: the zip carries the `.py` as is."
+              }
+            },
+            {
+              "name": "Deploy",
+              "lit": [
+                "zip",
+                "role",
+                "fn"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "zip",
+                    "fn"
+                  ],
+                  "color": "violet"
+                },
+                {
+                  "path": [
+                    "role",
+                    "fn"
+                  ],
+                  "color": "amber"
+                }
+              ],
+              "title": {
+                "pt": "create-function junta as peças",
+                "en": "create-function joins the pieces"
+              },
+              "body": {
+                "pt": "Runtime `python3.12`, handler `lambda_function.handler`, o zip e o ARN da role. **A função é a unidade de deploy**.",
+                "en": "Runtime `python3.12`, handler `lambda_function.handler`, the zip and the role ARN. **The function is the deploy unit**."
+              }
+            },
+            {
+              "name": "Invoke",
+              "lit": [
+                "you",
+                "fn"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "you",
+                    "fn"
+                  ],
+                  "color": "teal"
+                }
+              ],
+              "chips": {
+                "status": "200"
+              },
+              "title": {
+                "pt": "Um evento entra, um retorno sai",
+                "en": "An event goes in, a return comes out"
+              },
+              "body": {
+                "pt": "`lambda invoke --payload '{\"name\":\"Patricio\"}'` com `--cli-binary-format raw-in-base64-out`. **Sem essa flag**, o invoke falha de forma críptica.",
+                "en": "`lambda invoke --payload '{\"name\":\"Patricio\"}'` with `--cli-binary-format raw-in-base64-out`. **Without that flag** the invoke fails cryptically."
+              }
+            },
+            {
+              "name": "Logs",
+              "lit": [
+                "fn",
+                "logs"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "fn",
+                    "logs"
+                  ],
+                  "color": "teal"
+                }
+              ],
+              "title": {
+                "pt": "print vira log",
+                "en": "print becomes a log"
+              },
+              "body": {
+                "pt": "Cada `print` vira uma linha no log group `/aws/lambda/ola-python`. `awslocal logs tail ... --since 5m` é o seu **feedback loop**.",
+                "en": "Each `print` becomes a line in the `/aws/lambda/ola-python` log group. `awslocal logs tail ... --since 5m` is your **feedback loop**."
+              }
+            },
+            {
+              "name": "Update",
+              "lit": [
+                "you",
+                "fn"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "you",
+                    "fn"
+                  ],
+                  "color": "amber"
+                }
+              ],
+              "chips": {
+                "place": "localstack"
+              },
+              "title": {
+                "pt": "Atualize, não recrie",
+                "en": "Update, don't recreate"
+              },
+              "body": {
+                "pt": "Código novo: `update-function-code`. Env var nova: `update-function-configuration --environment \"Variables={PLACE=localstack}\"`. **Dois comandos, duas coisas diferentes.**",
+                "en": "New code: `update-function-code`. New env var: `update-function-configuration --environment \"Variables={PLACE=localstack}\"`. **Two commands, two different things.**"
+              }
+            },
+            {
+              "name": {
+                "pt": "O ciclo",
+                "en": "The cycle"
+              },
+              "lit": [],
+              "flows": [
+                {
+                  "path": [
+                    "zip",
+                    "fn",
+                    "logs"
+                  ],
+                  "color": "violet"
+                },
+                {
+                  "path": [
+                    "role",
+                    "fn"
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "path": [
+                    "you",
+                    "fn"
+                  ],
+                  "color": "teal"
+                }
+              ],
+              "title": {
+                "pt": "O ciclo completo",
+                "en": "The full cycle"
+              },
+              "body": {
+                "pt": "Role, zip, deploy, invoke, logs. Depois disso, nenhum tutorial de Lambda é mágica.",
+                "en": "Role, zip, deploy, invoke, logs. After this, no Lambda tutorial is magic."
+              },
+              "key": {
+                "pt": "role → zip → deploy → invoke → logs",
+                "en": "role → zip → deploy → invoke → logs"
+              }
+            }
+          ]
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

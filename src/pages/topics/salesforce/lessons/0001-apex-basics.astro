@@ -7,12 +7,21 @@ const titlePt = "Apex — a linguagem do Salesforce (para devs JavaScript)";
 const titleEn = "Apex — Salesforce's language (for JavaScript devs)";
 const titleFallback = "Apex — a linguagem do Salesforce";
 const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
 	'<link rel="stylesheet" href="../assets/style.css" />',
 	'<link rel="stylesheet" href="../assets/dark.css" />',
 	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
 	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
 	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
 	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
 	'<script src="../assets/reading-ui.js" defer></script>',
 	'<script src="../assets/concepts.js" defer></script>',
 ];
@@ -26,10 +35,10 @@ const assets = [
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow"
-          >⬡ Salesforce · <span data-lang="pt">Lição 1 · fundamentos</span
-          ><span data-lang="en">Lesson 1 · fundamentals</span></span
-        >
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Salesforce · Lição 1 · fundamentos</span>
+          <span data-lang="en">⬡ Salesforce · Lesson 1 · fundamentals</span>
+        </span>
         <h1>
           <span data-lang="pt">Apex, explicado para quem pensa em <strong>JavaScript</strong></span
           ><span data-lang="en">Apex, explained for someone who thinks in <strong>JavaScript</strong></span>
@@ -51,11 +60,10 @@ const assets = [
         </p>
       </header>
 
-      <nav class="concept-nav">
-        <a href="0001-apex-basics.html">Apex</a
-        ><a href="0002-soql-basics.html">SOQL →</a
-        ><a href="../../../index.html">Hub</a>
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Um trigger recebe 200 contas e faz um <code>insert</code> dentro do loop para cada uma. Funciona?</span><span data-lang="en">A trigger receives 200 accounts and runs an <code>insert</code> inside the loop for each one. Does it work?</span></summary>
+        <p><span data-lang="pt">Não. São 200 comandos DML e o limite por transação é 150: o 151º lança uma <code>LimitException</code>, que não pode ser capturada, e a transação inteira volta. A seção 6 mostra o jeito certo: colete numa lista e faça 1 DML.</span><span data-lang="en">No. That's 200 DML statements and the per-transaction cap is 150: the 151st throws a <code>LimitException</code>, which can't be caught, and the whole transaction rolls back. Section 6 shows the right way: collect into a list and do 1 DML.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -564,6 +572,10 @@ insert contacts;  <span data-lang="pt"><span class="c">// 1 comando; as linhas a
           transaction</strong> instead of getting slow.</span
         >
       </p>
+      <blockquote class="keyphrase" data-id="sf-l1-no-dml-in-loops">
+        <span data-lang="pt">Zero SOQL e zero DML dentro de <mark>loops</mark>: colete numa coleção, execute uma vez fora.</span>
+        <span data-lang="en">Zero SOQL and zero DML inside <mark>loops</mark>: collect into a collection, execute once outside.</span>
+      </blockquote>
       <div class="callout key">
         <span data-lang="pt"
           >Regra de ouro do Apex: <strong>zero SOQL e zero DML dentro de
@@ -650,6 +662,14 @@ Database.executeBatch(<span class="k">new</span> MassUpdateAccounts(), 200);</co
           hands out the next chunk without anyone counting ahead.</span
         >
       </div>
+      <blockquote class="keyphrase" data-id="sf-l1-per-transaction">
+        <span data-lang="pt">Governor limits valem por <mark>transação</mark>: o Batch Apex só faz muitas transações, cada uma com limites zerados.</span>
+        <span data-lang="en">Governor limits apply per <mark>transaction</mark>: Batch Apex just makes many transactions, each with fresh limits.</span>
+      </blockquote>
+      <blockquote class="keyphrase" data-id="sf-l1-trigger-chunk">
+        <span data-lang="pt">200 é o <mark>lote</mark> da trigger, não um limite de DML: um comando carrega até 10.000 linhas.</span>
+        <span data-lang="en">200 is the trigger <mark>chunk</mark>, not a DML limit: one statement carries up to 10,000 rows.</span>
+      </blockquote>
       <p class="cite">
         <span data-lang="pt">Fontes:</span
         ><span data-lang="en">Sources:</span>
@@ -666,157 +686,124 @@ Database.executeBatch(<span class="k">new</span> MassUpdateAccounts(), 200);</co
         >
       </p>
 
+      <p>
+        <span data-lang="pt">A seção inteira em movimento: uma importação de 5.000 contas, do lote da plataforma até o banco, e o Batch Apex para quando <strong>a operação é sua</strong>.</span>
+        <span data-lang="en">The whole section in motion: a 5,000-account import, from the platform's chunking to the database, and Batch Apex for when <strong>the operation is yours</strong>.</span>
+      </p>
+      <div id="story"></div>
+
       <h2 class="section">
         <span class="num">7</span
         ><span data-lang="pt">Checagem rápida</span
         ><span data-lang="en">Quick check</span>
       </h2>
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Qual expressão compara o conteúdo de duas strings com
-            diferenciação de maiúsculas?</span
-          ><span data-lang="en"
-            >Which expression compares two Strings' content with case
-            sensitivity?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: String.equals() compara a mesma sequência binária de caracteres, portanto diferencia 'acme' de 'Acme'."
-            data-fb-en="Correct: String.equals() compares the same binary sequence of characters, so it distinguishes 'acme' from 'Acme'."
-          >
-            <code>'acme'.equals('Acme')</code>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Em Apex, == compara conteúdo de String sem diferenciar maiúsculas, segundo o locale do usuário."
-            data-fb-en="In Apex, == compares String content without case, according to the user's locale."
-          >
-            <code>'acme' == 'Acme'</code>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="=== testa identidade exata (a mesma posição na memória), não conteúdo case-sensitive."
-            data-fb-en="=== tests exact identity (the same memory location), not case-sensitive content."
-          >
-            <code>'acme' === 'Acme'</code>
-          </button>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Checagem rápida</span><span data-lang="en">Quick check</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="String.equals() compara a mesma sequência binária de caracteres, portanto diferencia 'acme' de 'Acme'. === testa identidade exata (a mesma posição na memória), não conteúdo case-sensitive. Em Apex, == compara conteúdo de String sem diferenciar maiúsculas, segundo o locale do usuário." data-explain-en="String.equals() compares the same binary sequence of characters, so it distinguishes 'acme' from 'Acme'. === tests exact identity (the same memory location), not case-sensitive content. In Apex, == compares String content without case, according to the user's locale.">
+          <div class="ex-stem"><span data-lang="pt" >Qual expressão compara o conteúdo de duas strings com diferenciação de maiúsculas?</span ><span data-lang="en" >Which expression compares two Strings' content with case sensitivity?</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><code>'acme' === 'Acme'</code></button>
+            <button class="ex-opt" data-pick="b"><code>'acme'.equals('Acme')</code></button>
+            <button class="ex-opt" data-pick="c"><code>'acme' == 'Acme'</code></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="O 151º comando DML excede o limite de 150. A LimitException não pode ser capturada e a transação falha. O cenário já diz que o trigger recebeu um lote: ele percorre 200 registros numa invocação, não uma invocação por registro. 200 linhas cabem no limite de 10.000 linhas DML. O problema é emitir 200 comandos; uma única inserção com uma lista de 200 usa 1 comando." data-explain-en="The 151st DML statement exceeds the limit of 150. LimitException can't be caught, and the transaction fails. The scenario says the trigger received a batch: it loops over 200 records in one invocation, not one invocation per record. 200 rows fit within the 10,000 DML-row limit. The problem is issuing 200 statements; one insert with a 200-record list uses 1 statement.">
+          <div class="ex-stem"><span data-lang="pt" >Suponha que um <em>after insert</em> receba um lote de 200 contas e execute <code>insert new Contact(...)</code> dentro do loop. O que acontece?</span ><span data-lang="en" >Suppose an <em>after insert</em> receives a 200-account batch and executes <code>insert new Contact(...)</code> inside the loop. What happens?</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O trigger roda 200 vezes</span ><span data-lang="en">The trigger runs 200 times</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">200 linhas excedem o máximo</span ><span data-lang="en">200 rows exceed the maximum</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Estoura o limite de DML</span ><span data-lang="en">Blows the DML statement limit</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Multi-tenancy significa recursos compartilhados. Os governors garantem que nenhum inquilino monopolize CPU, banco ou memória dos vizinhos. Não é segurança de dados — é proteção de recursos. Acessos são controlados por perfis, permission sets e sharing rules, outra conversa. Não é cobrança — limites por transação são fixos por licença/edição, não um medidor de faturamento. O propósito é isolar inquilinos." data-explain-en="Multi-tenancy means shared resources. Governors guarantee no tenant monopolizes CPU, database or memory from their neighbors. It's not data security — it's resource protection. Access is controlled by profiles, permission sets and sharing rules, a different conversation. It's not billing — per-transaction caps are fixed per license/edition, not a billing meter. The purpose is tenant isolation.">
+          <div class="ex-stem"><span data-lang="pt" >Qual o propósito principal dos governor limits?</span ><span data-lang="en" >What's the main purpose of governor limits?</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Proteger os vizinhos multi-tenant</span ><span data-lang="en">Protect multi-tenant neighbors</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Impedir acesso indevido a dados</span ><span data-lang="en">Prevent unauthorized data access</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Medir uso para cobrança</span ><span data-lang="en">Meter usage for billing</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Suponha que um <em>after insert</em> receba um lote de 200 contas
-            e execute <code>insert new Contact(...)</code> dentro do loop. O
-            que acontece?</span
-          ><span data-lang="en"
-            >Suppose an <em>after insert</em> receives a 200-account batch and
-            executes <code>insert new Contact(...)</code> inside the loop.
-            What happens?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: o 151º comando DML excede o limite de 150. A LimitException não pode ser capturada e a transação falha."
-            data-fb-en="Exactly: the 151st DML statement exceeds the limit of 150. LimitException can't be caught, and the transaction fails."
-          >
-            <span data-lang="pt">Estoura o limite de DML</span
-            ><span data-lang="en">Blows the DML statement limit</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="O cenário já diz que o trigger recebeu um lote: ele percorre 200 registros numa invocação, não uma invocação por registro."
-            data-fb-en="The scenario says the trigger received a batch: it loops over 200 records in one invocation, not one invocation per record."
-          >
-            <span data-lang="pt">O trigger roda 200 vezes</span
-            ><span data-lang="en">The trigger runs 200 times</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="200 linhas cabem no limite de 10.000 linhas DML. O problema é emitir 200 comandos; uma única inserção com uma lista de 200 usa 1 comando."
-            data-fb-en="200 rows fit within the 10,000 DML-row limit. The problem is issuing 200 statements; one insert with a 200-record list uses 1 statement."
-          >
-            <span data-lang="pt">200 linhas excedem o máximo</span
-            ><span data-lang="en">200 rows exceed the maximum</span>
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais são os três números separados que confundem todo mundo em Apex?</span><span data-lang="en">Recall: what are the three separate numbers that confuse everyone in Apex?</span></summary>
+        <p><span data-lang="pt">Lote da trigger (até 200 registros por invocação), linhas por comando DML (10.000) e comandos/consultas por transação síncrona (150 DML / 100 SOQL).</span><span data-lang="en">The trigger chunk (up to 200 records per invocation), rows per DML statement (10,000), and statements/queries per synchronous transaction (150 DML / 100 SOQL).</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: qual é o equivalente Apex de <code>Object.fromEntries(accs.map(a =&gt; [a.Id, a]))</code>?</span><span data-lang="en">Recall: what's the Apex equivalent of <code>Object.fromEntries(accs.map(a =&gt; [a.Id, a]))</code>?</span></summary>
+        <p><span data-lang="pt">Um <code>Map&lt;Id, Account&gt;</code> preenchido com <code>put(acc.Id, acc)</code> num loop <code>for</code>: Apex não tem <code>.map()</code> nem spread.</span><span data-lang="en">A <code>Map&lt;Id, Account&gt;</code> filled with <code>put(acc.Id, acc)</code> in a <code>for</code> loop: Apex has no <code>.map()</code> or spread.</span></p>
+      </details>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Qual o propósito principal dos governor limits?</span
-          ><span data-lang="en"
-            >What's the main purpose of governor limits?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: multi-tenancy significa recursos compartilhados. Os governors garantem que nenhum inquilino monopolize CPU, banco ou memória dos vizinhos."
-            data-fb-en="Correct: multi-tenancy means shared resources. Governors guarantee no tenant monopolizes CPU, database or memory from their neighbors."
-          >
-            <span data-lang="pt">Proteger os vizinhos multi-tenant</span
-            ><span data-lang="en">Protect multi-tenant neighbors</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Não é segurança de dados — é proteção de recursos. Acessos são controlados por perfis, permission sets e sharing rules, outra conversa."
-            data-fb-en="It's not data security — it's resource protection. Access is controlled by profiles, permission sets and sharing rules, a different conversation."
-          >
-            <span data-lang="pt">Impedir acesso indevido a dados</span
-            ><span data-lang="en">Prevent unauthorized data access</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Não é cobrança — limites por transação são fixos por licença/edição, não um medidor de faturamento. O propósito é isolar inquilinos."
-            data-fb-en="It's not billing — per-transaction caps are fixed per license/edition, not a billing meter. The purpose is tenant isolation."
-          >
-            <span data-lang="pt">Medir uso para cobrança</span
-            ><span data-lang="en">Meter usage for billing</span>
-          </button>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Leituras:</span><span data-lang="en">Reading:</span>
+          <a href="https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_soql">Trailhead — SOQL Queries in Apex</a>
+          · <a href="https://developer.salesforce.com/docs/platform/apex/guide/apex_dev_guide.html">Apex Developer Guide</a>
         </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
-
-      <p class="cite-line">
-        <span data-lang="pt">Próximo:</span
-        ><span data-lang="en">Next:</span>
-        <a href="0002-soql-basics.html"
-          ><span data-lang="pt">SOQL — o SQL especial do Salesforce</span
-          ><span data-lang="en">SOQL — Salesforce's special SQL</span></a
+        <a class="next-card" href="0002-soql-basics.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">SOQL — o SQL especial do Salesforce →</span><span data-lang="en">SOQL — Salesforce's special SQL →</span></div></a
         >
-        ·
-        <a href="https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_soql"
-          >Trailhead — SOQL Queries in Apex</a
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
         >
-        ·
-        <a href="https://developer.salesforce.com/docs/platform/apex/guide/apex_dev_guide.html"
-          >Apex Developer Guide</a
-        >.
-        <span data-lang="pt"
-          >Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e
-          pode destrinchar qualquer seção.</span
-        ><span data-lang="en"
-          >Stuck on any part? Ask the agent — it's your teacher and can break
-          down any section.</span
-        >
-      </p>
+        <div>
+          <span data-lang="pt">Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e pode destrinchar qualquer seção.</span
+          ><span data-lang="en">Stuck on any part? Ask the agent — it's your teacher and can break down any section.</span>
+        </div>
+      </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "chunk", label: { pt: "Lote", en: "Chunk" } },
+            { id: "dml", label: { pt: "Comandos DML", en: "DML statements" } },
+            { id: "rows", label: { pt: "Linhas", en: "Rows" } },
+          ],
+          nodes: {
+            imp: { kind: "person", at: [-6, 0], color: "teal", label: { pt: "Importação", en: "Import" } },
+            plat: { kind: "gate", at: [-3, 0], color: "amber", label: { pt: "Plataforma", en: "Platform" } },
+            trg: { kind: "server", at: [0, 0], color: "violet", label: "Trigger" },
+            list: { kind: "stack", at: [3, -1.6], color: "teal", label: "List<Contact>" },
+            bug: { kind: "bug", at: [3, 1.6], color: "rose", label: "LimitException" },
+            db: { kind: "vault", at: [6, 0], color: "violet", label: { pt: "Banco", en: "Database" } },
+            batch: { kind: "doc", at: [3, -4], color: "amber", label: "Batch Apex" },
+          },
+          steps: [
+            { name: { pt: "Importação", en: "Import" }, lit: ["imp"], chips: { rows: "5,000" },
+              title: { pt: "Chegam 5.000 contas", en: "5,000 accounts arrive" },
+              body: { pt: "Alguém importa 5.000 contas. Seu código **não sabe quantas vêm**, e não precisa saber.", en: "Someone imports 5,000 accounts. Your code **doesn't know how many are coming**, and doesn't need to." } },
+            { name: { pt: "Lotes", en: "Chunks" }, lit: ["imp", "plat"], flows: [{ path: ["imp", "plat"], color: "teal" }], chips: { chunk: "200 × 25" },
+              title: { pt: "A plataforma corta em lotes", en: "The platform chunks it" },
+              body: { pt: "O Salesforce entrega a importação em **25 lotes de até 200**. O chunking é dele, não seu.", en: "Salesforce hands the import over in **25 chunks of up to 200**. The chunking is its job, not yours." } },
+            { name: "Trigger.new", lit: ["plat", "trg"], flows: [{ path: ["plat", "trg"], color: "amber" }],
+              title: { pt: "Cada lote dispara o trigger", en: "Each chunk fires the trigger" },
+              body: { pt: "O trigger roda **uma vez por lote**, com `Trigger.new` = até 200 registros e limites zerados a cada invocação.", en: "The trigger runs **once per chunk**, with `Trigger.new` = up to 200 records and fresh limits on every invocation." } },
+            { name: { pt: "Pecado", en: "Sin" }, lit: ["trg", "bug"], flows: [{ path: ["trg", "bug"], color: "rose" }], chips: { dml: "151 > 150" },
+              title: { pt: "DML dentro do loop", en: "DML inside the loop" },
+              body: { pt: "Um `insert` por conta = 200 comandos. O **151º estoura** o limite de 150 e a `LimitException` não pode ser capturada.", en: "One `insert` per account = 200 statements. The **151st blows** the 150 cap and the `LimitException` can't be caught." } },
+            { name: { pt: "Coletar", en: "Collect" }, lit: ["trg", "list"], flows: [{ path: ["trg", "list"], color: "teal" }], chips: { dml: "0" },
+              title: { pt: "Colete numa lista", en: "Collect into a list" },
+              body: { pt: "O jeito certo: o loop só faz `contacts.add(...)`. **Zero DML** dentro do loop.", en: "The right way: the loop only does `contacts.add(...)`. **Zero DML** inside the loop." } },
+            { name: "insert", lit: ["list", "db"], flows: [{ path: ["list", "db"], color: "violet" }], chips: { dml: "1", rows: "200" },
+              title: { pt: "Um DML, fora do loop", en: "One DML, outside the loop" },
+              body: { pt: "`insert contacts;` = **1 comando**. As linhas ainda contam no limite de 10.000, e o DML é all-or-none por padrão.", en: "`insert contacts;` = **1 statement**. Rows still count toward the 10,000 limit, and DML is all-or-none by default." } },
+            { name: "Batch", lit: ["batch", "db"], flows: [{ path: ["batch", "db"], color: "amber" }], chips: { chunk: "scope", rows: "> 10,000" },
+              title: { pt: "Operação sua, mais de 10.000 linhas", en: "Your own operation, over 10,000 rows" },
+              body: { pt: "Um job de limpeza ou migração usa **Batch Apex**: cada `execute()` é uma transação própria com limites zerados.", en: "A cleanup job or migration uses **Batch Apex**: each `execute()` is its own transaction with fresh limits." } },
+            { name: { pt: "Mapa", en: "Map" }, lit: [], flows: [{ path: ["imp", "plat", "trg", "list", "db"], color: "teal" }, { path: ["batch", "db"], color: "amber" }],
+              title: { pt: "O quadro completo", en: "The whole picture" },
+              body: { pt: "A plataforma corta em lotes, o trigger coleta, **um DML** grava. Muito volume seu? Muitas transações via Batch Apex.", en: "The platform chunks, the trigger collects, **one DML** writes. Lots of your own volume? Many transactions via Batch Apex." },
+              key: { pt: "Pense em bulk: limites são por transação.", en: "Think bulk: limits are per transaction." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>
