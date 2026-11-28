@@ -1,30 +1,35 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0006-cache-hit-rate.html (URL unchanged: builds to 0006-cache-hit-rate.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 6 — course design system (see .claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Cache — a taxa de hit é um dial de carga do banco";
 const titleEn = "Cache — the hit rate is a DB-load dial";
 const titleFallback = "Cache hit rate";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n        padding: 18px;\n        border: 1px solid var(--line);\n        border-radius: 14px;\n        background: var(--paper-2);\n        margin: 20px 0;\n      }\n      .sim-controls {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n        gap: 16px;\n      }\n      .sim-controls label {\n        display: flex;\n        justify-content: space-between;\n        font-weight: 700;\n      }\n      .sim-controls b {\n        color: var(--violet);\n        font-family: \"JetBrains Mono\", monospace;\n      }\n      .sim input[type=\"range\"] {\n        width: 100%;\n        accent-color: var(--violet);\n      }\n      .kpis {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n        gap: 10px;\n        margin-top: 14px;\n      }\n      .kpi {\n        padding: 10px 12px;\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        background: var(--paper);\n        text-align: center;\n      }\n      .kpi .v {\n        display: block;\n        font:\n          700 1.3rem \"JetBrains Mono\",\n          monospace;\n      }\n      .kpi .l {\n        font-size: 0.78rem;\n        color: var(--ink-soft);\n      }\n      .sim .verdict {\n        margin-top: 12px;\n        padding: 10px;\n        border-radius: 10px;\n        text-align: center;\n        font-weight: 700;\n      }\n      .verdict.good {\n        background: var(--teal-50);\n        color: var(--teal);\n        border: 1px solid #bff0e8;\n      }\n      .verdict.bad {\n        background: var(--rose-50);\n        color: var(--rose);\n        border: 1px solid #f7c3d1;\n      }\n      .good {\n        color: var(--teal);\n      }\n      .warn {\n        color: var(--amber);\n      }\n      .bad {\n        color: var(--rose);\n      }\n      .hit-table td,\n      .hit-table th {\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.9rem;\n      }\n      .hit-table tr.active {\n        background: var(--violet-50);\n        outline: 1px solid var(--violet);\n      }\n      .db-cards {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n        gap: 12px;\n        margin: 18px 0;\n      }\n      .db-cards ul {\n        list-style: none;\n        padding: 0;\n        margin: 0;\n        font-size: 0.92rem;\n      }\n      .db-cards li {\n        padding: 3px 0 3px 20px;\n        position: relative;\n      }\n      .db-cards li.pro::before {\n        content: \"+\";\n        position: absolute;\n        left: 2px;\n        color: var(--teal);\n        font-weight: 800;\n      }\n      .db-cards li.con::before {\n        content: \"−\";\n        position: absolute;\n        left: 2px;\n        color: var(--rose);\n        font-weight: 800;\n      }\n      .tag {\n        display: inline-block;\n        font-size: 0.72rem;\n        border: 1px solid var(--line);\n        border-radius: 99px;\n        padding: 1px 8px;\n        margin-left: 6px;\n        color: var(--ink-soft);\n        vertical-align: middle;\n      }\n      svg {\n        display: block;\n        margin: 0 auto;\n        max-width: 100%;\n      }\n      @media print {\n        .sim,\n        svg {\n          display: none;\n        }\n      }";
+const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n        padding: 18px;\n        border: 1px solid var(--line);\n        border-radius: 14px;\n        background: var(--paper-2);\n        margin: 20px 0;\n      }\n      .sim-controls {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n        gap: 16px;\n      }\n      .sim-controls label {\n        display: flex;\n        justify-content: space-between;\n        font-weight: 700;\n      }\n      .sim-controls b {\n        color: var(--violet);\n        font-family: \"JetBrains Mono\", monospace;\n      }\n      .sim input[type=\"range\"] {\n        width: 100%;\n        accent-color: var(--violet);\n      }\n      .kpis {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n        gap: 10px;\n        margin-top: 14px;\n      }\n      .kpi {\n        padding: 10px 12px;\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        background: var(--paper);\n        text-align: center;\n      }\n      .kpi .v {\n        display: block;\n        font:\n          700 1.3rem \"JetBrains Mono\",\n          monospace;\n      }\n      .kpi .l {\n        font-size: 0.78rem;\n        color: var(--ink-soft);\n      }\n      .sim .verdict {\n        margin-top: 12px;\n        padding: 10px;\n        border-radius: 10px;\n        text-align: center;\n        font-weight: 700;\n      }\n      .verdict.good {\n        background: var(--teal-50);\n        color: var(--teal);\n        border: 1px solid var(--teal);\n      }\n      .verdict.bad {\n        background: var(--rose-50);\n        color: var(--rose);\n        border: 1px solid var(--rose);\n      }\n      .good {\n        color: var(--teal);\n      }\n      .warn {\n        color: var(--amber);\n      }\n      .bad {\n        color: var(--rose);\n      }\n      .hit-table td,\n      .hit-table th {\n        font-family: \"JetBrains Mono\", monospace;\n        font-size: 0.9rem;\n      }\n      .hit-table tr.active {\n        background: var(--violet-50);\n        outline: 1px solid var(--violet);\n      }\n      .db-cards {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n        gap: 12px;\n        margin: 18px 0;\n      }\n      .db-cards ul {\n        list-style: none;\n        padding: 0;\n        margin: 0;\n        font-size: 0.92rem;\n      }\n      .db-cards li {\n        padding: 3px 0 3px 20px;\n        position: relative;\n      }\n      .db-cards li.pro::before {\n        content: \"+\";\n        position: absolute;\n        left: 2px;\n        color: var(--teal);\n        font-weight: 800;\n      }\n      .db-cards li.con::before {\n        content: \"−\";\n        position: absolute;\n        left: 2px;\n        color: var(--rose);\n        font-weight: 800;\n      }\n      .tag {\n        display: inline-block;\n        font-size: 0.72rem;\n        border: 1px solid var(--line);\n        border-radius: 99px;\n        padding: 1px 8px;\n        margin-left: 6px;\n        color: var(--ink-soft);\n        vertical-align: middle;\n      }\n      svg {\n        display: block;\n        margin: 0 auto;\n        max-width: 100%;\n      }\n      @media print {\n        .sim,\n        svg {\n          display: none;\n        }\n      }";
 
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 	pageStyle={pageStyle}
@@ -33,8 +38,8 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
     <article class="lesson">
       <header class="hero">
         <span class="eyebrow"
-          >⬡ <span data-lang="pt">Conceitos · cache</span
-          ><span data-lang="en">Concepts · caching</span></span
+          ><span data-lang="pt">⬡ Conceitos · cache · Lição 6</span
+          ><span data-lang="en">⬡ Concepts · caching · Lesson 6</span></span
         >
         <h1>
           <span data-lang="pt"
@@ -57,15 +62,11 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0005-estimation.html"
-          ><span data-lang="pt">← Estimativa</span
-          ><span data-lang="en">← Estimation</span></a
-        ><a href="0003-sql-sandbox.html">SQL</a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha</span><span data-lang="en">Cheat</span></a
-        >
-      </nav>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: se a taxa de hit cai de 95% para 50%, o que fica mais lento, os hits ou os misses?</span><span data-lang="en">Before reading: if the hit rate drops from 95% to 50%, what gets slower, the hits or the misses?</span></summary>
+        <p><span data-lang="pt">Os misses. Um hit custa ~2ms sempre; com mais misses o banco enche, e perto de 100% de carga cada miss espera na fila (300ms+).</span><span data-lang="en">The misses. A hit always costs ~2ms; more misses fill up the DB, and near 100% load every miss waits in a queue (300ms+).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -84,6 +85,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
           chain:</span
         >
       </p>
+      <div id="story"></div>
       <pre><code>hit rate  →  quanto tráfego chega ao banco  →  carga do banco  →  quão rápido é um miss</code></pre>
       <div class="callout key">
         <p>
@@ -99,6 +101,11 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
           >
         </p>
       </div>
+
+      <blockquote class="keyphrase" data-id="sc-l6-dial">
+        <span data-lang="pt">Hits são sempre rápidos; a taxa de hit é um <mark>dial de carga</mark> do banco.</span>
+        <span data-lang="en">Hits are always fast; the hit rate is a DB <mark>load dial</mark>.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">2</span
@@ -196,7 +203,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
             >
           </div>
         </div>
-        <div class="verdict good" id="verdict">✅</div>
+        <div class="verdict good" id="verdict">✓</div>
         <pre><code id="formula"></code></pre>
         <p class="sandbox-hint">
           <span data-lang="pt"
@@ -276,6 +283,10 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
           cross the threshold with headroom is barely better than none.</span
         >
       </p>
+      <details>
+        <summary><span data-lang="pt">Recall: por que 20% de hit falha quase tanto quanto 0%?</span><span data-lang="en">Recall: why does a 20% hit rate fail almost as badly as 0%?</span></summary>
+        <p><span data-lang="pt">Porque 80% do pico ainda cai no banco: 960 de 1.200 QPS num banco de ~1.000 = ~96% de carga, já na parte íngreme do taco de hockey. O cache só ajuda quando cruza o limiar com folga.</span><span data-lang="en">Because 80% of the peak still hits the DB: 960 of 1,200 QPS on a ~1,000 DB = ~96% load, already on the steep part of the hockey stick. A cache only helps once it crosses the threshold with headroom.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">5</span
@@ -487,7 +498,125 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
           >
         </p>
       </div>
+      <blockquote class="keyphrase" data-id="sc-l6-formula">
+        <span data-lang="pt">Taxa necessária = 1 − (carga permitida ÷ <mark>pico</mark> de QPS): derive, não decore.</span>
+        <span data-lang="en">Needed rate = 1 − (allowed load ÷ <mark>peak</mark> QPS): derive it, don't memorize.</span>
+      </blockquote>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Cache como dial de carga: uma carta por cenário.</span><span data-lang="en">Cache as a load dial: one card per scenario.</span></h3></div>
+        <div class="ex-item" data-correct="same"
+          data-explain-pt="Um hit custa ~2ms sempre. O que muda é quantos misses chegam ao banco e quão carregado ele está." data-explain-en="A hit always costs ~2ms. What changes is how many misses reach the DB and how loaded it is.">
+          <div class="ex-stem"><span data-lang="pt">A taxa de hit sobe de 50% para 95%. O que acontece com a latência de um <em>hit</em>?</span><span data-lang="en">The hit rate goes from 50% to 95%. What happens to a <em>hit's</em> latency?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="same"><span data-lang="pt">Continua ~2ms</span><span data-lang="en">Stays ~2ms</span></button>
+            <button class="ex-opt" data-pick="faster"><span data-lang="pt">Cai para ~1ms</span><span data-lang="en">Drops to ~1ms</span></button>
+            <button class="ex-opt" data-pick="slower"><span data-lang="pt">Sobe para ~15ms</span><span data-lang="en">Rises to ~15ms</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="melt"
+          data-explain-pt="1.200 misses/s = 120% de carga. Perto de 100% de utilização as filas explodem e até os misses levam 300ms+." data-explain-en="1,200 misses/s = 120% load. Near 100% utilization queues explode and even misses take 300ms+.">
+          <div class="ex-stem"><span data-lang="pt">Pico de 1.200 QPS, banco de ~1.000 QPS, sem cache. O que acontece?</span><span data-lang="en">Peak 1,200 QPS, ~1,000 QPS database, no cache. What happens?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="fine"><span data-lang="pt">Tudo certo, só fica apertado</span><span data-lang="en">All good, just a bit tight</span></button>
+            <button class="ex-opt" data-pick="melt"><span data-lang="pt">Banco sobrecarregado, misses lentos</span><span data-lang="en">DB overloaded, misses crawl</span></button>
+            <button class="ex-opt" data-pick="hits"><span data-lang="pt">Só os hits ficam mais lentos</span><span data-lang="en">Only the hits get slower</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="59"
+          data-explain-pt="1 − (500 / 1.200) ≈ 0,59. Derive da fórmula: taxa = 1 − carga_permitida / pico_QPS." data-explain-en="1 − (500 / 1,200) ≈ 0.59. Derive it: rate = 1 − allowed_load / peak_QPS.">
+          <div class="ex-stem"><span data-lang="pt">Carga permitida no banco = 500 QPS, pico = 1.200 QPS. Que taxa de hit você precisa?</span><span data-lang="en">Allowed DB load = 500 QPS, peak = 1,200 QPS. What hit rate do you need?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="42">~42%</button>
+            <button class="ex-opt" data-pick="83">~83%</button>
+            <button class="ex-opt" data-pick="59">~59%</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="skew"
+          data-explain-pt="A taxa alcançável vem da skew do tráfego (power law) + do working set (~1,5GB) caber na RAM." data-explain-en="The achievable rate comes from traffic skew (power law) + the working set (~1.5GB) fitting in RAM.">
+          <div class="ex-stem"><span data-lang="pt">O que torna 95–99% de hit alcançável no URL shortener?</span><span data-lang="en">What makes a 95–99% hit rate achievable for the URL shortener?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="skew"><span data-lang="pt">Power law + working set na RAM</span><span data-lang="en">Power law + working set in RAM</span></button>
+            <button class="ex-opt" data-pick="bigger"><span data-lang="pt">Um nó de banco maior</span><span data-lang="en">A bigger database node</span></button>
+            <button class="ex-opt" data-pick="nosql"><span data-lang="pt">Trocar SQL por NoSQL</span><span data-lang="en">Swapping SQL for NoSQL</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="fleet"
+          data-explain-pt="Quando o pico de leitura superar uma frota SQL replicada + cache (problemas de 10M–100M DAU). O cache compra 2–3 ordens de grandeza de folga antes." data-explain-en="When peak reads outgrow a replicated SQL fleet + cache (10M–100M DAU problems). The cache buys 2–3 orders of magnitude of headroom first.">
+          <div class="ex-stem"><span data-lang="pt">Quando migrar para NoSQL?</span><span data-lang="en">When should you move to NoSQL?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="1k"><span data-lang="pt">Assim que passar de 1.000 QPS</span><span data-lang="en">As soon as reads pass 1,000 QPS</span></button>
+            <button class="ex-opt" data-pick="kv"><span data-lang="pt">Sempre que o acesso for chave-valor</span><span data-lang="en">Whenever access is key-value</span></button>
+            <button class="ex-opt" data-pick="fleet"><span data-lang="pt">Quando superar SQL replicado + cache</span><span data-lang="en">When it outgrows replicated SQL + cache</span></button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="https://redis.io/docs/latest/develop/use/client-side-caching/">Redis docs</a>; modelo de latência é aproximação didática.</span>
+          <span data-lang="en">Sources: <a href="https://redis.io/docs/latest/develop/use/client-side-caching/">Redis docs</a>; the latency model is a teaching approximation.</span>
+        </div>
+        <a class="next-card" href="0007-aws-sqs.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 7 — AWS SQS →</span><span data-lang="en">Lesson 7 — AWS SQS →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <a class="next-card" href="../reference/software-concepts-cheatsheet.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Folha rápida →</span><span data-lang="en">Cheat sheet →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "hit", label: { pt: "Taxa de hit", en: "Hit rate" } },
+            { id: "misses", label: { pt: "Misses/s no banco", en: "Misses/s at DB" } },
+            { id: "util", label: { pt: "Carga do banco", en: "DB load" } },
+            { id: "lat", label: { pt: "Latência do miss", en: "Miss latency" } },
+          ],
+          nodes: {
+            users: { kind: "person", at: [-6, 0], color: "violet", label: { pt: "1.200 QPS (pico)", en: "1,200 QPS (peak)" } },
+            app: { kind: "server", at: [-2, 0], color: "violet", label: "APP" },
+            cache: { kind: "stack", at: [2.5, -3], color: "teal", label: { pt: "CACHE · ~2ms", en: "CACHE · ~2ms" } },
+            db: { kind: "vault", at: [3, 3], color: "amber", label: { pt: "BANCO · ~1.000 QPS", en: "DB · ~1,000 QPS" } },
+          },
+          steps: [
+            { name: { pt: "Pedido", en: "Request" }, lit: ["users", "app"], flows: [{ path: ["users", "app"], color: "violet" }],
+              title: { pt: "Um redirect chega", en: "A redirect arrives" },
+              body: { pt: "URL shortener a 100k DAU: pico de leitura de **1.200 QPS** contra um banco que aguenta ~1.000 QPS.", en: "URL shortener at 100k DAU: peak read of **1,200 QPS** against a database that handles ~1,000 QPS." } },
+            { name: "Hit", lit: ["app", "cache"], flows: [{ path: ["app", "cache", "app"], color: "teal" }],
+              title: { pt: "Hit: servido do cache em ~2ms", en: "Hit: served from cache in ~2ms" },
+              body: { pt: "O mapeamento está no cache. Um hit custa ~2ms e **nunca é o problema**, qualquer que seja a taxa.", en: "The mapping is cached. A hit costs ~2ms and **is never the problem**, whatever the rate." } },
+            { name: "Miss", lit: ["app", "cache", "db"], flows: [{ path: ["app", "cache"], color: "teal" }, { path: ["app", "db", "app"], color: "amber" }],
+              title: { pt: "Miss: cai para o banco", en: "Miss: falls through to the DB" },
+              body: { pt: "Sem o dado no cache, a requisição vai ao banco. A pergunta real: quantos misses chegam, e com que carga o banco está.", en: "Without the data cached, the request goes to the DB. The real question: how many misses arrive, and how loaded the DB is." } },
+            { name: { pt: "Sem cache", en: "No cache" }, lit: ["users", "app", "db"], flows: [{ path: ["users", "app", "db"], color: "rose" }], chips: { hit: "0%", misses: "1.200", util: "120%", lat: "≥2s" },
+              title: { pt: "Taxa 0%: o banco afoga", en: "0% rate: the DB drowns" },
+              body: { pt: "1.200 misses/s num banco de ~1.000: **120% de carga**. Pela teoria de filas, até os misses engasgam.", en: "1,200 misses/s on a ~1,000 DB: **120% load**. By queueing theory, even misses crawl." },
+              key: { pt: "Um cache fraco não ajuda pouco: ele atrapalha.", en: "A weak cache doesn't just help less: it hurts." } },
+            { name: "50%", lit: ["app", "cache", "db"], flows: [{ path: ["app", "cache"], color: "teal" }, { path: ["app", "db"], color: "amber" }], chips: { hit: "50%", misses: "600", util: "60%", lat: "~25ms" },
+              title: { pt: "Taxa 50%: no limite da curva", en: "50% rate: at the knee of the curve" },
+              body: { pt: "600 misses/s, banco a 60%. A latência ainda está baixa, mas passou do ponto plano (~50–60%) do taco de hockey.", en: "600 misses/s, DB at 60%. Latency is still low, but past the flat part (~50–60%) of the hockey stick." } },
+            { name: "95%", lit: ["app", "cache", "db"], flows: [{ path: ["app", "cache"], color: "teal" }], chips: { hit: "95%", misses: "60", util: "6%", lat: "~10ms" },
+              title: { pt: "Taxa 95%: banco quase ocioso", en: "95% rate: DB nearly idle" },
+              body: { pt: "Só 60 misses/s chegam ao banco, a 6% de carga. Realista aqui: tráfego power-law + working set de ~1,5GB cabe na RAM.", en: "Only 60 misses/s reach the DB, at 6% load. Realistic here: power-law traffic + a ~1.5GB working set fits in RAM." } },
+            { name: { pt: "O dial", en: "The dial" }, lit: [], flows: [{ path: ["users", "app", "cache"], color: "teal" }, { path: ["app", "db"], color: "amber" }],
+              title: { pt: "A taxa é um dial de carga", en: "The rate is a load dial" },
+              body: { pt: "Taxa necessária = `1 − (carga_permitida / pico_QPS)`. Com carga permitida de 500: `1 − 500/1.200` ≈ **59%**. Derive, não decore.", en: "Needed rate = `1 − (allowed_load / peak_QPS)`. With an allowed load of 500: `1 − 500/1,200` ≈ **59%**. Derive it, don't memorize." },
+              key: { pt: "Hits são sempre rápidos. A taxa protege os misses.", en: "Hits are always fast. The hit rate protects the misses." } },
+          ],
+        });
+      });
+    </script>
 
     <script>
       // ponytail: latency model is a teaching approximation, not a benchmark — tune constants for realism
@@ -513,20 +642,20 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
             return {
               cls: "good",
               txt: pt(
-                "✅ Abaixo de 50ms — banco a " +
+                "✓ Abaixo de 50ms — banco a " +
                   Math.round(util * 100) +
                   "% de carga",
-                "✅ Under 50ms — DB at " + Math.round(util * 100) + "% load",
+                "✓ Under 50ms — DB at " + Math.round(util * 100) + "% load",
               ),
             };
           if (util >= 1)
             return {
               cls: "bad",
               txt: pt(
-                "💀 Banco sobrecarregado (" +
+                "✗ Banco sobrecarregado (" +
                   Math.round(util * 100) +
                   "%) — até os misses engasgam",
-                "💀 DB overloaded (" +
+                "✗ DB overloaded (" +
                   Math.round(util * 100) +
                   "%) — even misses crawl",
               ),
@@ -534,10 +663,10 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
           return {
             cls: "bad",
             txt: pt(
-              "❌ Acima de 50ms — banco a " +
+              "✗ Acima de 50ms — banco a " +
                 Math.round(util * 100) +
                 "%, misses lentos",
-              "❌ Over 50ms — DB at " +
+              "✗ Over 50ms — DB at " +
                 Math.round(util * 100) +
                 "%, misses slow",
             ),
@@ -564,12 +693,12 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
             "v " + (util > 0.9 ? "bad" : util > 0.7 ? "warn" : "good");
           const kla = $("kLat");
           kla.textContent =
-            lat >= 1000 ? "≥2s 💀" : "~" + Math.round(lat) + "ms";
+            lat >= 1000 ? "≥2s" : "~" + Math.round(lat) + "ms";
           kla.className =
             "v " + (lat < 50 ? "good" : lat < 100 ? "warn" : "bad");
           const kav = $("kAvg");
           kav.textContent =
-            avg >= 1000 ? "≥1s 💀" : "~" + Math.round(avg) + "ms";
+            avg >= 1000 ? "≥1s" : "~" + Math.round(avg) + "ms";
           kav.className =
             "v " + (avg < 50 ? "good" : avg < 100 ? "warn" : "bad");
 
@@ -610,12 +739,12 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
               lat = missLatency(util);
             const ok =
               util >= 1
-                ? { c: "bad", t: "💀" }
+                ? { c: "bad", t: "✗✗" }
                 : util > 0.9
-                  ? { c: "bad", t: "❌" }
+                  ? { c: "bad", t: "✗" }
                   : util > 0.7
-                    ? { c: "warn", t: pt("⚠️ limítrofe", "⚠️ borderline") }
-                    : { c: "good", t: "✅" };
+                    ? { c: "warn", t: pt("! limítrofe", "! borderline") }
+                    : { c: "good", t: "✓" };
             const tr = document.createElement("tr");
             if (Math.round(hr * 100) === p) tr.className = "active";
             [
@@ -700,7 +829,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
               y1: mt,
               x2: u2x(u),
               y2: mt + ih,
-              stroke: "#e7e5f0",
+              stroke: "var(--line)",
               "stroke-dasharray": "3 3",
             });
             el(
@@ -708,7 +837,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
               {
                 x: u2x(u),
                 y: H - 14,
-                fill: "#4a4866",
+                fill: "var(--ink-soft)",
                 "font-size": 11,
                 "text-anchor": "middle",
               },
@@ -721,7 +850,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
               y1: l2y(l),
               x2: W - mr,
               y2: l2y(l),
-              stroke: "#e7e5f0",
+              stroke: "var(--line)",
               opacity: 0.5,
             });
             el(
@@ -729,7 +858,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
               {
                 x: ml - 6,
                 y: l2y(l) + 3,
-                fill: "#4a4866",
+                fill: "var(--ink-soft)",
                 "font-size": 11,
                 "text-anchor": "end",
               },
@@ -741,7 +870,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
             y1: l2y(50),
             x2: W - mr,
             y2: l2y(50),
-            stroke: "#3b82f6",
+            stroke: "var(--teal)",
             "stroke-dasharray": "6 4",
           });
           el(
@@ -749,7 +878,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
             {
               x: W - mr - 4,
               y: l2y(50) - 5,
-              fill: "#3b82f6",
+              fill: "var(--teal)",
               "font-size": 11,
               "text-anchor": "end",
             },
@@ -758,20 +887,20 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
           el("path", {
             d: pts,
             fill: "none",
-            stroke: "#6c4bf0",
+            stroke: "var(--violet)",
             "stroke-width": 2.5,
           });
           el("circle", {
             cx: u2x(Math.min(util, 1)),
             cy: mt + ih - dotY * ih,
             r: 7,
-            fill: "#ef476f",
-            stroke: "#fbfbf8",
+            fill: "var(--rose)",
+            stroke: "var(--paper)",
             "stroke-width": 2,
           });
           el(
             "text",
-            { x: ml, y: mt + ih + 26, fill: "#4a4866", "font-size": 12 },
+            { x: ml, y: mt + ih + 26, fill: "var(--ink-soft)", "font-size": 12 },
             pt("utilização do banco →", "DB utilization →"),
           );
           el(
@@ -779,7 +908,7 @@ const pageStyle = "/* Lesson-specific: cache simulator */\n      .sim {\n       
             {
               x: 14,
               y: mt + 60,
-              fill: "#4a4866",
+              fill: "var(--ink-soft)",
               "font-size": 12,
               transform: "rotate(-90 14 " + (mt + 60) + ")",
             },

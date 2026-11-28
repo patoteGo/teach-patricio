@@ -1,29 +1,34 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0008-aws-s3.html (URL unchanged: builds to 0008-aws-s3.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 8 — course design system (scaffold: _template/lessons/0001-start-here.astro).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "AWS S3 — o mapa chave → bytes";
 const titleEn = "AWS S3 — the key → bytes map";
 const titleFallback = "AWS S3";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -57,19 +62,10 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0007-aws-sqs.html"
-          ><span data-lang="pt">← SQS</span><span data-lang="en">← SQS</span></a
-        ><a href="0005-estimation.html"
-          ><span data-lang="pt">Estimativa</span
-          ><span data-lang="en">Estimation</span></a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha</span><span data-lang="en">Cheat</span></a
-        ><a href="0009-apache-kafka.html"
-          ><span data-lang="pt">Kafka →</span
-          ><span data-lang="en">Kafka →</span></a
-        >
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: você quer “renomear a pasta” <code>fotos/</code> para <code>imagens/</code> num bucket com 1 milhão de objetos. Quanto trabalho é isso?</span><span data-lang="en">Before you read: you want to “rename the folder” <code>photos/</code> to <code>images/</code> in a bucket with 1 million objects. How much work is that?</span></summary>
+        <p><span data-lang="pt">Muito: no S3 não existe pasta. <code>fotos/2024/ana.jpg</code> é a chave inteira, uma string só, e não há rename. “Mover” é copiar + apagar, objeto por objeto: 1 milhão de cópias e 1 milhão de deletes.</span><span data-lang="en">A lot: S3 has no folders. <code>photos/2024/ana.jpg</code> is the whole key, one plain string, and there's no rename. “Moving” is copy + delete, object by object: 1 million copies and 1 million deletes.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -115,6 +111,11 @@ const assets = [
           >
         </p>
       </div>
+
+      <blockquote class="keyphrase" data-id="sc-l8-keymap">
+        <span data-lang="pt">O S3 é um mapa <mark>chave</mark> → bytes: busca pela chave exata é instantânea; listar, buscar e filtrar é trabalho de outro serviço.</span>
+        <span data-lang="en">S3 is a <mark>key</mark> → bytes map: lookup by exact key is instant; listing, searching and filtering are another service's job.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">2</span
@@ -261,6 +262,16 @@ const assets = [
           >
         </p>
       </div>
+
+      <blockquote class="keyphrase" data-id="sc-l8-consistency">
+        <span data-lang="pt">Desde dezembro de 2020 o S3 tem consistência <mark>forte</mark>: o GET logo após o PUT devolve o objeto novo.</span>
+        <span data-lang="en">Since December 2020 S3 has <mark>strong</mark> consistency: a GET right after a PUT returns the new object.</span>
+      </blockquote>
+
+      <blockquote class="keyphrase" data-id="sc-l8-durability">
+        <span data-lang="pt"><mark>Durabilidade</mark> não é disponibilidade: o objeto continua existindo mesmo quando o serviço está fora do ar.</span>
+        <span data-lang="en"><mark>Durability</mark> isn't availability: the object still exists even while the service is down.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">4</span
@@ -436,20 +447,20 @@ const assets = [
         ><span data-lang="en">The interview move (30 seconds)</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8">// bucket + objeto: a chave é o caminho todo</span>
+        <pre><code><span data-lang="pt"><span style="color:var(--ink-soft)">// bucket + objeto: a chave é o caminho todo</span>
 aws s3 cp foto.jpg s3://acme-fotos/2024/ana.jpg
 
-<span style="color:#8b88b8">// download privado sem vazar credenciais</span>
+<span style="color:var(--ink-soft)">// download privado sem vazar credenciais</span>
 aws s3 presign s3://acme-fotos/2024/ana.jpg --expires-in 300
 
-<span style="color:#8b88b8">// site estático: o S3 serve, o CloudFront acelera</span>
-aws s3 website s3://acme-site --index-document index.html</span><span data-lang="en"><span style="color:#8b88b8">// bucket + object: the key is the whole path</span>
+<span style="color:var(--ink-soft)">// site estático: o S3 serve, o CloudFront acelera</span>
+aws s3 website s3://acme-site --index-document index.html</span><span data-lang="en"><span style="color:var(--ink-soft)">// bucket + object: the key is the whole path</span>
 aws s3 cp photo.jpg s3://acme-photos/2024/ana.jpg
 
-<span style="color:#8b88b8">// private download without leaking credentials</span>
+<span style="color:var(--ink-soft)">// private download without leaking credentials</span>
 aws s3 presign s3://acme-photos/2024/ana.jpg --expires-in 300
 
-<span style="color:#8b88b8">// static site: S3 serves, CloudFront accelerates</span>
+<span style="color:var(--ink-soft)">// static site: S3 serves, CloudFront accelerates</span>
 aws s3 website s3://acme-site --index-document index.html</span></code></pre>
       </div>
       <div class="callout key">
@@ -470,104 +481,69 @@ aws s3 website s3://acme-site --index-document index.html</span></code></pre>
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Seu app fez PUT do objeto e, milissegundos depois, um GET da mesma
-            chave. O que o GET retorna?</span
-          ><span data-lang="en"
-            >Your app PUT an object and, milliseconds later, GETs the same key.
-            What does the GET return?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Essa era a resposta até 2020. O S3 hoje é fortemente consistente em PUTs e DELETEs — responder 'eventual' data a resposta."
-            data-fb-en="That was the answer until 2020. S3 today is strongly consistent for PUTs and DELETEs — answering 'eventual' dates you."
-          >
-            <span data-lang="pt"
-              >Pode dar 404 — o S3 é eventualmente consistente</span
-            ><span data-lang="en">Might 404 — S3 is eventually consistent</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: strong read-after-write consistency desde dezembro de 2020. PUT → GET imediato devolve o objeto novo, sem exceção documentada."
-            data-fb-en="Exactly: strong read-after-write consistency since December 2020. PUT → immediate GET returns the new object, no documented exception."
-          >
-            <span data-lang="pt"
-              >O objeto recém-escrito — consistência forte</span
-            ><span data-lang="en"
-              >The freshly written object — strong consistency</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="A consistência forte vale em todas as regiões desde o anúncio de 2020. Não é um recurso regional."
-            data-fb-en="Strong consistency applies in all regions since the 2020 announcement. It's not a regional feature."
-          >
-            <span data-lang="pt"
-              >Depende da região em que o bucket foi criado</span
-            ><span data-lang="en">Depends on the bucket's region</span>
-          </button>
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Treino</span>
+        <span data-lang="en">Drill</span>
+      </h2>
+
+      <div class="ex classify">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Responda cada cenário antes de reler as seções 3 e 4.</span><span data-lang="en">Answer each scenario before rereading sections 3 and 4.</span></h3>
+          <span class="ex-score"></span>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="strong"
+          data-explain-pt="Consistência forte de leitura após escrita desde dezembro de 2020, em todas as regiões: PUT → GET imediato devolve o objeto novo. Responder “eventual” data a sua resposta."
+          data-explain-en="Strong read-after-write consistency since December 2020, in every region: PUT → immediate GET returns the new object. Answering “eventual” dates you.">
+          <div class="ex-stem"><span data-lang="pt">Seu app fez PUT do objeto e, milissegundos depois, um GET da mesma chave. O que o GET retorna?</span><span data-lang="en">Your app PUT an object and, milliseconds later, GETs the same key. What does the GET return?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="eventual"><span data-lang="pt">Talvez 404: consistência eventual</span><span data-lang="en">Maybe a 404: eventual consistency</span></button>
+            <button class="ex-opt" data-pick="strong"><span data-lang="pt">O objeto novo: consistência forte</span><span data-lang="en">The new object: strong consistency</span></button>
+            <button class="ex-opt" data-pick="region"><span data-lang="pt">Depende da região do bucket</span><span data-lang="en">Depends on the bucket's region</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="db"
+          data-explain-pt="LIST pagina em blocos de até 1000 chaves: centenas de chamadas por página. Mais buckets ou prefixos não consertam uma varredura no hot path. Guarde os metadados num banco, gere a chave exata e faça GET."
+          data-explain-en="LIST paginates in blocks of up to 1000 keys: hundreds of calls per page. More buckets or prefixes don&#x27;t fix a scan on the hot path. Keep metadata in a database, produce the exact key, and GET.">
+          <div class="ex-stem"><span data-lang="pt">O time usa o S3 como “banco de fotos”: cada página lista o prefixo <code>fotos/2024/</code>, com 1 milhão de objetos. O que acontece?</span><span data-lang="en">The team uses S3 as a “photo database”: every page lists the prefix <code>photos/2024/</code>, with 1 million objects. What happens?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="wait"><span data-lang="pt">Nada: o S3 escala, é só esperar</span><span data-lang="en">Nothing: S3 scales, just wait</span></button>
+            <button class="ex-opt" data-pick="split"><span data-lang="pt">Basta dividir em buckets menores</span><span data-lang="en">Just split into smaller buckets</span></button>
+            <button class="ex-opt" data-pick="db"><span data-lang="pt">Centenas de LISTs: metadados no banco</span><span data-lang="en">Hundreds of LISTs: metadata in a DB</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="deep"
+          data-explain-pt="Retenção longa com acesso menor que anual é o caso do Glacier Deep Archive: menor custo de storage, mínimo de 180 dias, restore de ~12 h (Bulk ~48 h)."
+          data-explain-en="Long retention with less-than-annual access is Glacier Deep Archive&#x27;s case: lowest storage cost, 180-day minimum, ~12 h restore (Bulk ~48 h).">
+          <div class="ex-stem"><span data-lang="pt">Backup de compliance, guardado 7 anos, lido menos de uma vez por ano. Qual classe?</span><span data-lang="en">A compliance backup, kept 7 years, read less than once a year. Which class?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="deep"><span data-lang="pt">Glacier Deep Archive</span><span data-lang="en">Glacier Deep Archive</span></button>
+            <button class="ex-opt" data-pick="ia"><span data-lang="pt">Standard-IA</span><span data-lang="en">Standard-IA</span></button>
+            <button class="ex-opt" data-pick="gir"><span data-lang="pt">Glacier Instant Retrieval</span><span data-lang="en">Glacier Instant Retrieval</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="presign"
+          data-explain-pt="Uma presigned URL dá acesso temporário (ex.: --expires-in 300) sem vazar credenciais, e os bytes vão direto do S3: seu app não vira gargalo de bytes."
+          data-explain-en="A presigned URL gives temporary access (e.g. --expires-in 300) without leaking credentials, and the bytes go straight from S3: your app never becomes the byte bottleneck.">
+          <div class="ex-stem"><span data-lang="pt">Um usuário precisa baixar um arquivo privado. Você não quer expor credenciais nem passar os bytes pelo seu servidor.</span><span data-lang="en">A user needs to download a private file. You don't want to expose credentials or pass the bytes through your server.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="public"><span data-lang="pt">Deixar o bucket público</span><span data-lang="en">Make the bucket public</span></button>
+            <button class="ex-opt" data-pick="presign"><span data-lang="pt">Gerar uma presigned URL</span><span data-lang="en">Generate a presigned URL</span></button>
+            <button class="ex-opt" data-pick="proxy"><span data-lang="pt">Fazer proxy pelo seu app</span><span data-lang="en">Proxy it through your app</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >O time usa o S3 como “banco de fotos”: cada página lista o prefixo
-            <code>fotos/2024/</code> — 1 milhão de objetos. O que
-            acontece?</span
-          ><span data-lang="en"
-            >The team uses S3 as a “photo database”: every page lists the prefix
-            <code>photos/2024/</code> — 1 million objects. What happens?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="O S3 escala para leitura por chave, não para varredura. Mais prefixos não conserta uma LIST no hot path."
-            data-fb-en="S3 scales for reads by key, not for scans. More prefixes don't fix a LIST on the hot path."
-          >
-            <span data-lang="pt">Nada — o S3 escala infinito, é só esperar</span
-            ><span data-lang="en"
-              >Nothing — S3 scales infinitely, just wait</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: LIST pagina em blocos de até 1000 chaves — centenas de chamadas por página. Guarde os metadados no banco, gere a chave exata, e faça GET."
-            data-fb-en="Correct: LIST paginates in blocks of up to 1000 keys — hundreds of calls per page. Keep metadata in a database, produce the exact key, and GET."
-          >
-            <span data-lang="pt"
-              >Cada página vira centenas de LISTs — metadados vão para um
-              banco</span
-            ><span data-lang="en"
-              >Each page becomes hundreds of LISTs — metadata belongs in a
-              database</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Buckets não resolvem: o gargalo é varrer chaves, não o número de contêineres."
-            data-fb-en="Buckets don't help: the bottleneck is scanning keys, not the number of containers."
-          >
-            <span data-lang="pt">Basta dividir em mais buckets menores</span
-            ><span data-lang="en">Just split into more, smaller buckets</span>
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: qual a diferença entre durabilidade e disponibilidade no S3, com os números?</span><span data-lang="en">Recall: what's the difference between durability and availability in S3, with the numbers?</span></summary>
+        <p><span data-lang="pt">Durabilidade = o objeto não se perde: 11 noves (99,999999999%), guarde 10 milhões de objetos e espere perder 1 a cada 10 mil anos. Disponibilidade = o serviço responde: 99,99%, ~53 min/ano fora do ar. O objeto existe mesmo quando o serviço está indisponível.</span><span data-lang="en">Durability = the object isn't lost: 11 nines (99.999999999%), store 10 million objects and expect to lose 1 every 10,000 years. Availability = the service answers: 99.99%, ~53 min/year down. The object exists even while the service is unavailable.</span></p>
+      </details>
 
-      <p class="cite-line">
+      <p class="cite">
         <span data-lang="pt">Revisão:</span><span data-lang="en">Review:</span>
         <a href="0007-aws-sqs.html"
           ><span data-lang="pt">SQS (mensagens curtas vs. bytes grandes)</span
@@ -584,6 +560,14 @@ aws s3 website s3://acme-site --index-document index.html</span></code></pre>
           >strong consistency announcement</a
         >.
       </p>
+      <footer class="lesson-foot" id="next">
+        <div><span data-lang="pt">Relacionadas: <a href="0007-aws-sqs.html">← SQS</a> · <a href="0005-estimation.html">Estimativa</a> · <a href="../reference/software-concepts-cheatsheet.html">Folha</a>.</span><span data-lang="en">Related: <a href="0007-aws-sqs.html">← SQS</a> · <a href="0005-estimation.html">Estimation</a> · <a href="../reference/software-concepts-cheatsheet.html">Cheat sheet</a>.</span></div>
+        <a class="next-card" href="0009-apache-kafka.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 9 — Apache Kafka →</span><span data-lang="en">Lesson 9 — Apache Kafka →</span></div></a
+        >
+        <div><span data-lang="pt">Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e pode destrinchar qualquer seção.</span><span data-lang="en">Stuck on any part? Ask the agent — it's your teacher and can break down any section.</span></div>
+      </footer>
     </article>
-  </Fragment>
+	</Fragment>
 </Lesson>

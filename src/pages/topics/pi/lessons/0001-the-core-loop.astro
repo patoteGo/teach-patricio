@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0001-the-core-loop.html (URL unchanged: builds to 0001-the-core-loop.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Pi · Lição 1 — O Core Loop";
 const titleEn = "Pi · Lesson 1 — The Core Loop";
@@ -8,11 +7,21 @@ const titleFallback = "Pi · Lição 1 — O Core Loop";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -49,17 +58,12 @@ const assets = [
             done.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">Parte do curso</span
-          ><span data-lang="en">Part of the</span>
-          <a href="../MISSION.md">Pi Power-User</a> ·
-          <span data-lang="pt">próxima</span><span data-lang="en">next</span>:
-          <a href="./0002-driving-the-tui.html"
-            ><span data-lang="pt">Dirigindo o TUI</span
-            ><span data-lang="en">Driving the TUI</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: quando o modelo "roda" npm test, quem de fato executa o comando?</span><span data-lang="en">Before reading: when the model "runs" npm test, who actually executes the command?</span></summary>
+        <p><span data-lang="pt">O harness (o Pi). O modelo só <strong>pede</strong> a chamada de ferramenta; o Pi a executa e devolve o resultado ao contexto. É a seção 3.</span><span data-lang="en">The harness (Pi). The model only <strong>asks</strong> for the tool call; Pi runs it and feeds the result back into context. That's section 3.</span></p>
+      </details>
 
       <!-- ===================== 1. WHAT PI IS ===================== -->
       <h2 class="section">
@@ -99,8 +103,8 @@ const assets = [
           </title>
           <defs>
             <linearGradient id="gPi" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#6c4bf0" />
-              <stop offset="1" stop-color="#0fb9a4" />
+              <stop offset="0" stop-color="var(--violet)" />
+              <stop offset="1" stop-color="var(--teal)" />
             </linearGradient>
             <marker
               id="arrow"
@@ -110,7 +114,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L6,3 L0,6 Z" fill="#6c4bf0" />
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--violet)" />
             </marker>
           </defs>
           <!-- harness shell -->
@@ -120,8 +124,8 @@ const assets = [
             width="792"
             height="210"
             rx="22"
-            fill="#211d33"
-            stroke="#6c4bf0"
+            fill="var(--violet-50)"
+            stroke="var(--violet)"
             stroke-width="2"
           />
           <text
@@ -130,7 +134,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="15"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             letter-spacing="1.5"
             data-pt="PI · O HARNESS"
             data-en="PI · THE HARNESS"
@@ -146,7 +150,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="15"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
           >
             LLM
           </text>
@@ -170,11 +174,11 @@ const assets = [
               width="92"
               height="40"
               rx="10"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
-            <text x="346" y="117" text-anchor="middle" fill="#2dd4bf">
+            <text x="346" y="117" text-anchor="middle" fill="var(--teal)">
               read
             </text>
             <rect
@@ -183,11 +187,11 @@ const assets = [
               width="92"
               height="40"
               rx="10"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
-            <text x="346" y="163" text-anchor="middle" fill="#2dd4bf">
+            <text x="346" y="163" text-anchor="middle" fill="var(--teal)">
               write
             </text>
             <rect
@@ -196,11 +200,11 @@ const assets = [
               width="92"
               height="40"
               rx="10"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
-            <text x="448" y="117" text-anchor="middle" fill="#2dd4bf">
+            <text x="448" y="117" text-anchor="middle" fill="var(--teal)">
               edit
             </text>
             <rect
@@ -209,11 +213,11 @@ const assets = [
               width="92"
               height="40"
               rx="10"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
-            <text x="448" y="163" text-anchor="middle" fill="#2dd4bf">
+            <text x="448" y="163" text-anchor="middle" fill="var(--teal)">
               bash
             </text>
           </g>
@@ -224,7 +228,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="12"
             font-weight="600"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="4 FERRAMENTAS (as mãos)"
             data-en="4 TOOLS (the hands)"
           >
@@ -237,8 +241,8 @@ const assets = [
             width="150"
             height="92"
             rx="14"
-            fill="#181a26"
-            stroke="#f59e0b"
+            fill="var(--paper-2)"
+            stroke="var(--amber)"
             stroke-width="2"
           />
           <text
@@ -248,7 +252,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="12.5"
             font-weight="700"
-            fill="#fbbf24"
+            fill="var(--amber)"
             data-pt="SESSÃO"
             data-en="SESSION"
           >
@@ -260,7 +264,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="ramificação"
             data-en="branching"
           >
@@ -272,7 +276,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="log JSONL"
             data-en="JSONL log"
           >
@@ -284,7 +288,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="(a memória)"
             data-en="(the memory)"
           >
@@ -293,21 +297,21 @@ const assets = [
           <!-- arrows -->
           <path
             d="M204 135 C 250 135, 255 135, 296 135"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2.5"
             fill="none"
             marker-end="url(#arrow)"
           />
           <path
             d="M498 135 C 540 135, 545 135, 556 134"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2.5"
             fill="none"
             marker-end="url(#arrow)"
           />
           <path
             d="M635 88 C 635 40, 300 40, 150 81"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2.5"
             stroke-dasharray="5 5"
             fill="none"
@@ -356,6 +360,11 @@ const assets = [
       </div>
 
       <!-- ===================== 2. THE FOUR TOOLS ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l1-host">
+        <span data-lang="pt">O Pi é o <mark>harness</mark>: o modelo é o cérebro, as ferramentas são as mãos, o JSONL é a memória.</span>
+        <span data-lang="en">Pi is the <mark>harness</mark>: the model is the brain, the tools are its hands, the JSONL is its memory.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">As quatro ferramentas padrão</span
@@ -378,7 +387,7 @@ const assets = [
 
       <div class="grid cols-4" style="margin-top: 18px">
         <div class="card">
-          <div class="badge" style="background: #2dd4bf">R</div>
+          <div class="badge" style="background: var(--teal); color: var(--paper)">R</div>
           <h4>read</h4>
           <p>
             <span data-lang="pt"
@@ -392,7 +401,7 @@ const assets = [
           <div class="sig">read(path)</div>
         </div>
         <div class="card">
-          <div class="badge" style="background: #8b6ff7">W</div>
+          <div class="badge" style="background: var(--violet); color: var(--paper)">W</div>
           <h4>write</h4>
           <p>
             <span data-lang="pt"
@@ -406,7 +415,7 @@ const assets = [
           <div class="sig">write(path, content)</div>
         </div>
         <div class="card">
-          <div class="badge" style="background: #fbbf24">E</div>
+          <div class="badge" style="background: var(--amber); color: var(--paper)">E</div>
           <h4>edit</h4>
           <p>
             <span data-lang="pt"
@@ -420,7 +429,7 @@ const assets = [
           <div class="sig">edit(path, edits[])</div>
         </div>
         <div class="card">
-          <div class="badge" style="background: #fb7185">$</div>
+          <div class="badge" style="background: var(--rose); color: var(--paper)">$</div>
           <h4>bash</h4>
           <p>
             <span data-lang="pt"
@@ -459,6 +468,8 @@ const assets = [
         <span class="num">3</span><span data-lang="pt">O loop de turno</span
         ><span data-lang="en">The turn loop</span>
       </h2>
+
+      <div id="story"></div>
       <p class="kicker">
         <span data-lang="pt"
           >Esta é a figura mais importante de todo o curso. Um <em>turno</em> é
@@ -498,14 +509,14 @@ const assets = [
                 orient="auto"
                 markerUnits="userSpaceOnUse"
               >
-                <path d="M0,0 L8,4 L0,8 Z" fill="#8b6ff7" />
+                <path d="M0,0 L8,4 L0,8 Z" fill="var(--violet)" />
               </marker>
             </defs>
 
             <!-- Step 1 happens once, then feeds the repeated 2–5 cycle. -->
             <g
               fill="none"
-              stroke="#8b6ff7"
+              stroke="var(--violet)"
               stroke-width="3"
               stroke-linecap="round"
             >
@@ -538,7 +549,7 @@ const assets = [
               font-family="Space Grotesk"
               font-size="13"
               font-weight="700"
-              fill="#8b6ff7"
+              fill="var(--violet)"
               data-pt="REPETE"
               data-en="REPEAT"
             >
@@ -551,21 +562,21 @@ const assets = [
               font-family="JetBrains Mono"
               font-size="12"
               font-weight="700"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
             >
               2 → 3 → 4 → 5 → 2
             </text>
 
-            <g font-family="Space Grotesk" font-weight="700" fill="#fff">
-              <circle cx="200" cy="45" r="30" fill="#6c4bf0" />
+            <g font-family="Space Grotesk" font-weight="700" fill="var(--paper)">
+              <circle cx="200" cy="45" r="30" fill="var(--violet)" />
               <text x="200" y="51" text-anchor="middle" font-size="17">1</text>
-              <circle cx="320" cy="130" r="30" fill="#6c4bf0" />
+              <circle cx="320" cy="130" r="30" fill="var(--violet)" />
               <text x="320" y="136" text-anchor="middle" font-size="17">2</text>
-              <circle cx="275" cy="295" r="30" fill="#0fb9a4" />
+              <circle cx="275" cy="295" r="30" fill="var(--teal)" />
               <text x="275" y="301" text-anchor="middle" font-size="17">3</text>
-              <circle cx="125" cy="295" r="30" fill="#f59e0b" />
+              <circle cx="125" cy="295" r="30" fill="var(--amber)" />
               <text x="125" y="301" text-anchor="middle" font-size="17">4</text>
-              <circle cx="80" cy="130" r="30" fill="#0fb9a4" />
+              <circle cx="80" cy="130" r="30" fill="var(--teal)" />
               <text x="80" y="136" text-anchor="middle" font-size="17">5</text>
             </g>
           </svg>
@@ -595,7 +606,7 @@ const assets = [
                 <em>calls</em>.</span
               >
             </li>
-            <li style="margin-bottom: 10px; color: #2dd4bf">
+            <li style="margin-bottom: 10px; color: var(--teal)">
               <span data-lang="pt"
                 ><strong>Ele chama ferramentas.</strong> p.ex.
                 <code class="inline">read</code> em três arquivos, depois
@@ -609,7 +620,7 @@ const assets = [
                 >→ <code class="inline">tool_call</code></span
               >
             </li>
-            <li style="margin-bottom: 10px; color: #fbbf24">
+            <li style="margin-bottom: 10px; color: var(--amber)">
               <span data-lang="pt"
                 ><strong>O Pi as executa.</strong> O harness roda cada chamada e
                 devolve os resultados — não o runtime do modelo, o do
@@ -620,7 +631,7 @@ const assets = [
                 <em>Pi's</em>.</span
               >
             </li>
-            <li style="color: #2dd4bf">
+            <li style="color: var(--teal)">
               <span data-lang="pt"
                 ><strong>Os resultados voltam.</strong> O loop salta ao passo 2
                 com novo contexto. Repita até o modelo responder em texto
@@ -680,6 +691,11 @@ const assets = [
       </p>
 
       <!-- ===================== 4. ANATOMY ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l1-turn">
+        <span data-lang="pt">Um turno se repete até o modelo parar de chamar <mark>ferramentas</mark> e responder em texto puro.</span>
+        <span data-lang="en">A turn repeats until the model stops calling <mark>tools</mark> and replies in plain text.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">Anatomia de um turno</span
@@ -701,29 +717,29 @@ const assets = [
 &gt; <span class="s">"Add a health check endpoint and make sure tests pass"</span>
 
 <span class="c"><span data-lang="pt"># 2 ── turno 1: modelo raciocina, chama ferramentas ────────</span><span data-lang="en"># 2 ── turn 1: model reasons, calls tools ──────────────────</span></span>
-🧠 <span class="c"><span data-lang="pt">thinking: (recolhível) vou olhar as rotas existentes…</span><span data-lang="en">thinking: (collapsible) I'll look at the existing routes…</span></span>
-🔧 <span class="k">read</span>  src/server.ts
-🔧 <span class="k">read</span>  src/routes.ts
-🔧 <span class="k">bash</span>  <span class="s">npm test 2&gt;&amp;1 | tail -20</span>
+<i class="ph ph-brain"></i> <span class="c"><span data-lang="pt">thinking: (recolhível) vou olhar as rotas existentes…</span><span data-lang="en">thinking: (collapsible) I'll look at the existing routes…</span></span>
+<i class="ph ph-wrench"></i> <span class="k">read</span>  src/server.ts
+<i class="ph ph-wrench"></i> <span class="k">read</span>  src/routes.ts
+<i class="ph ph-wrench"></i> <span class="k">bash</span>  <span class="s">npm test 2&gt;&amp;1 | tail -20</span>
 
 <span class="c"><span data-lang="pt"># 4/5 ── o Pi as executa, resultados voltam ao contexto ────</span><span data-lang="en"># 4/5 ── Pi runs them, results flow back into context ─────</span></span>
 ✓ server.ts: 142 lines · routes.ts: 88 lines
 ✓ <span class="s"><span data-lang="pt">testes: 47 passed</span><span data-lang="en">tests: 47 passed</span></span>
 
 <span class="c"><span data-lang="pt"># 2 ── turno 2: modelo raciocina de novo com esse contexto ─</span><span data-lang="en"># 2 ── turn 2: model reasons again with that new context ──</span></span>
-🧠 <span class="c"><span data-lang="pt">thinking: adicionar GET /health, retornar 200…</span><span data-lang="en">thinking: add GET /health, return 200…</span></span>
-🔧 <span class="k">edit</span>  src/routes.ts   <span class="c"><span data-lang="pt">(inserir handler)</span><span data-lang="en">(insert handler)</span></span>
-🔧 <span class="k">bash</span>  <span class="s">npm test</span>
+<i class="ph ph-brain"></i> <span class="c"><span data-lang="pt">thinking: adicionar GET /health, retornar 200…</span><span data-lang="en">thinking: add GET /health, return 200…</span></span>
+<i class="ph ph-wrench"></i> <span class="k">edit</span>  src/routes.ts   <span class="c"><span data-lang="pt">(inserir handler)</span><span data-lang="en">(insert handler)</span></span>
+<i class="ph ph-wrench"></i> <span class="k">bash</span>  <span class="s">npm test</span>
 ✓ <span class="s"><span data-lang="pt">testes: 48 passed</span><span data-lang="en">tests: 48 passed</span></span>
 
 <span class="c"><span data-lang="pt"># fim do loop ── modelo responde em texto puro ────────────</span><span data-lang="en"># loop ends ── model replies in plain text ───────────────</span></span>
-💬 <span data-lang="pt">Pronto. Adicionei <span class="k">GET /health</span> → <span class="s">200 OK</span>; suite verde (48/48).</span><span data-lang="en">Done. Added <span class="k">GET /health</span> → <span class="s">200 OK</span>; suite is green (48/48).</span></pre>
+<i class="ph ph-chat-circle-dots"></i> <span data-lang="pt">Pronto. Adicionei <span class="k">GET /health</span> → <span class="s">200 OK</span>; suite verde (48/48).</span><span data-lang="en">Done. Added <span class="k">GET /health</span> → <span class="s">200 OK</span>; suite is green (48/48).</span></pre>
 
       <div class="callout warn">
         <p>
           <span data-lang="pt"
             ><strong>O número que importa:</strong> cada
-            <span class="kbd">🔧</span> é uma viagem de ida e volta que consome
+            <span class="kbd"><i class="ph ph-wrench"></i></span> é uma viagem de ida e volta que consome
             contexto + tokens. Sessões longas enchem a janela — é exatamente o
             que a <em>compaction</em> (uma lição posterior) existe para
             gerenciar. O loop inteiro é registrado num arquivo JSONL ramificado
@@ -731,7 +747,7 @@ const assets = [
             <code class="inline">/tree</code>.</span
           ><span data-lang="en"
             ><strong>The number that matters:</strong> each
-            <span class="kbd">🔧</span> is a round-trip that consumes context +
+            <span class="kbd"><i class="ph ph-wrench"></i></span> is a round-trip that consumes context +
             tokens. Long sessions fill the window — that's exactly what
             <em>compaction</em> (a later lesson) exists to manage. The whole
             loop is logged to one branching JSONL file you can rewind anytime
@@ -759,10 +775,10 @@ const assets = [
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">🚫 Sem servidores MCP</span
-            ><span data-lang="en">🚫 No MCP servers</span>
+            <span data-lang="pt"><i class="ph ph-prohibit"></i> Sem servidores MCP</span
+            ><span data-lang="en"><i class="ph ph-prohibit"></i> No MCP servers</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -774,10 +790,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">🚫 Sem sub-agentes</span
-            ><span data-lang="en">🚫 No sub-agents</span>
+            <span data-lang="pt"><i class="ph ph-prohibit"></i> Sem sub-agentes</span
+            ><span data-lang="en"><i class="ph ph-prohibit"></i> No sub-agents</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -789,10 +805,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">🚫 Sem popups de permissão</span
-            ><span data-lang="en">🚫 No permission popups</span>
+            <span data-lang="pt"><i class="ph ph-prohibit"></i> Sem popups de permissão</span
+            ><span data-lang="en"><i class="ph ph-prohibit"></i> No permission popups</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -804,10 +820,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">🚫 Sem plan mode · sem to-dos</span
-            ><span data-lang="en">🚫 No plan mode · no to-dos</span>
+            <span data-lang="pt"><i class="ph ph-prohibit"></i> Sem plan mode · sem to-dos</span
+            ><span data-lang="en"><i class="ph ph-prohibit"></i> No plan mode · no to-dos</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -818,10 +834,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">🚫 Sem bash em segundo plano</span
-            ><span data-lang="en">🚫 No background bash</span>
+            <span data-lang="pt"><i class="ph ph-prohibit"></i> Sem bash em segundo plano</span
+            ><span data-lang="en"><i class="ph ph-prohibit"></i> No background bash</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -832,10 +848,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">✅ Em vez disso, quatro primitivos</span
-            ><span data-lang="en">✅ Instead, four primitives</span>
+            <span data-lang="pt"><i class="ph ph-check-circle"></i> Em vez disso, quatro primitivos</span
+            ><span data-lang="en"><i class="ph ph-check-circle"></i> Instead, four primitives</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -874,6 +890,11 @@ const assets = [
       </p>
 
       <!-- ===================== QUIZ ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l1-extend">
+        <span data-lang="pt">O que falta no Pi é escolha, não esquecimento: <mark>estenda</mark>, não bifurque.</span>
+        <span data-lang="en">What Pi lacks is a choice, not an oversight: <mark>extend</mark>, don't fork.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">6</span><span data-lang="pt">Confira seu modelo</span
         ><span data-lang="en">Check your model</span>
@@ -890,145 +911,51 @@ const assets = [
         >
       </p>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Qual é a filosofia central de design do Pi?</span
-          ><span data-lang="en">Q1. What is Pi's core design philosophy?</span>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: estenda, não bifurque. Baterias inclusas: o Pi é minimalista de propósito. Muitos nativos: poucos recursos nativos. Sempre confirmar: ele roda em YOLO por padrão."
+          data-explain-en="Exact: extend, don't fork. Batteries included: Pi is minimal by design. Many built-ins: few built-ins. Always confirm: it runs YOLO by default.">
+          <div class="ex-stem"><span data-lang="pt">Qual é a filosofia central de design do Pi?</span><span data-lang="en">What is Pi's core design philosophy?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Sempre confirmar</span><span data-lang="en">Always confirm</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Estender não bifurcar</span><span data-lang="en">Extend not fork</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Baterias inclusas</span><span data-lang="en">Batteries included</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Muitos nativos</span><span data-lang="en">Many built-ins</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: estenda, não bifurque."
-            data-fb-en="Exact: extend, don't fork."
-          >
-            <span data-lang="pt">Estender não bifurcar</span
-            ><span data-lang="en">Extend not fork</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o Pi é minimalista de propósito."
-            data-fb-en="No — Pi is minimal by design."
-          >
-            <span data-lang="pt">Baterias inclusas</span
-            ><span data-lang="en">Batteries included</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — poucos recursos nativos."
-            data-fb-en="No — few built-ins."
-          >
-            <span data-lang="pt">Muitos nativos</span
-            ><span data-lang="en">Many built-ins</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — ele roda em YOLO por padrão."
-            data-fb-en="No — it runs YOLO by default."
-          >
-            <span data-lang="pt">Sempre confirmar</span
-            ><span data-lang="en">Always confirm</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: o harness executa; o modelo apenas pede. O modelo: o modelo propõe; não tem shell próprio. Servidor MCP: MCP não está no núcleo do Pi. Daemon na nuvem: não há daemon na nuvem."
+          data-explain-en="Exact: the harness runs it; the model only asks. The model: the model proposes; it has no shell. MCP server: MCP isn't in Pi's core. Cloud daemon: there's no cloud daemon.">
+          <div class="ex-stem"><span data-lang="pt">Quem realmente executa uma chamada de ferramenta?</span><span data-lang="en">Who actually executes a tool call?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">O modelo</span><span data-lang="en">The model</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Servidor MCP</span><span data-lang="en">MCP server</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Daemon na nuvem</span><span data-lang="en">Cloud daemon</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">O harness do Pi</span><span data-lang="en">Pi harness</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: não há popups de permissão. Execução de ferramenta: executar ferramentas é padrão. Armazenar sessão: sessões são padrão. Edição de arquivo: editar arquivos é padrão."
+          data-explain-en="Exact: no permission popups. Tool execution: tool execution is default. Session storage: sessions are default. File editing: file editing is default.">
+          <div class="ex-stem"><span data-lang="pt">O que NÃO faz parte do Pi por padrão?</span><span data-lang="en">Which is NOT part of Pi by default?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Popups de permissão</span><span data-lang="en">Permission popups</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Execução de ferramenta</span><span data-lang="en">Tool execution</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Armazenar sessão</span><span data-lang="en">Session storage</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Edição de arquivo</span><span data-lang="en">File editing</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. Quem realmente executa uma chamada de ferramenta?</span
-          ><span data-lang="en">Q2. Who actually executes a tool call?</span>
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: o harness executa; o modelo apenas pede."
-            data-fb-en="Exact: the harness runs it; the model only asks."
-          >
-            <span data-lang="pt">O harness do Pi</span
-            ><span data-lang="en">Pi harness</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o modelo propõe; não tem shell próprio."
-            data-fb-en="No — the model proposes; it has no shell."
-          >
-            <span data-lang="pt">O modelo</span
-            ><span data-lang="en">The model</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — MCP não está no núcleo do Pi."
-            data-fb-en="No — MCP isn't in Pi's core."
-          >
-            <span data-lang="pt">Servidor MCP</span
-            ><span data-lang="en">MCP server</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — não há daemon na nuvem."
-            data-fb-en="No — there's no cloud daemon."
-          >
-            <span data-lang="pt">Daemon na nuvem</span
-            ><span data-lang="en">Cloud daemon</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt">Q3. O que NÃO faz parte do Pi por padrão?</span
-          ><span data-lang="en">Q3. Which is NOT part of Pi by default?</span>
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: não há popups de permissão."
-            data-fb-en="Exact: no permission popups."
-          >
-            <span data-lang="pt">Popups de permissão</span
-            ><span data-lang="en">Permission popups</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — executar ferramentas é padrão."
-            data-fb-en="No — tool execution is default."
-          >
-            <span data-lang="pt">Execução de ferramenta</span
-            ><span data-lang="en">Tool execution</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — sessões são padrão."
-            data-fb-en="No — sessions are default."
-          >
-            <span data-lang="pt">Armazenar sessão</span
-            ><span data-lang="en">Session storage</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — editar arquivos é padrão."
-            data-fb-en="No — file editing is default."
-          >
-            <span data-lang="pt">Edição de arquivo</span
-            ><span data-lang="en">File editing</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais são as quatro ferramentas ativas por padrão, e quais três você liga?</span><span data-lang="en">Recall: which four tools are on by default, and which three do you opt into?</span></summary>
+        <p><span data-lang="pt">Padrão: <code>read</code>, <code>write</code>, <code>edit</code>, <code>bash</code>. Opcionais: <code>grep</code>, <code>find</code>, <code>ls</code> (via <code>--tools</code>).</span><span data-lang="en">Default: <code>read</code>, <code>write</code>, <code>edit</code>, <code>bash</code>. Opt-in: <code>grep</code>, <code>find</code>, <code>ls</code> (via <code>--tools</code>).</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: por que cada chamada de ferramenta custa caro numa sessão longa?</span><span data-lang="en">Recall: why does every tool call cost you in a long session?</span></summary>
+        <p><span data-lang="pt">Cada uma é uma ida e volta que consome contexto e tokens. A janela enche, e é para isso que a compaction existe.</span><span data-lang="en">Each is a round-trip that consumes context and tokens. The window fills up, which is what compaction exists for.</span></p>
+      </details>
 
       <!-- ===================== PRIMARY SOURCE + FOOTER ===================== -->
       <h2 class="section">
@@ -1053,7 +980,7 @@ const assets = [
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte-me qualquer coisa.</span
             ><span data-lang="en">Ask me anything.</span></strong
@@ -1076,37 +1003,32 @@ const assets = [
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <a href="./0002-driving-the-tui.html"
-              ><span data-lang="pt"
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="./0002-driving-the-tui.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span
+            ><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt"
                 >Dirigindo o TUI: teclas, comandos e steering</span
               ><span data-lang="en"
                 >Driving the TUI: keys, commands & steering</span
-              ></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+              ></div>
+          <p style="margin: 8px 0 0; font-size: 0.85rem"><span data-lang="pt"
               >A visão da cabine: teclas, comandos, e dirigir um loop
               vivo.</span
             ><span data-lang="en"
               >The cockpit view: keys, commands, and steering a live loop.</span
-            >
-          </p>
-        </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/pi-glossary.html"
+            ></p></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário do Pi</span
               ><span data-lang="en">Pi glossary</span></a
             >
@@ -1115,58 +1037,47 @@ const assets = [
               ><span data-lang="pt">Missão</span
               ><span data-lang="en">Mission</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
     <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
+      document.addEventListener("DOMContentLoaded", () => {
+        // Stage schema: see the header of assets/stage.js.
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "turn", label: { pt: "Turno", en: "Turn" } },
+            { id: "calls", label: { pt: "Chamadas", en: "Tool calls" } },
+          ],
+          nodes: {
+            you: { kind: "person", at: [-5, 0], color: "amber", label: { pt: "Você", en: "You" } },
+            pi: { kind: "server", at: [-1, 0], color: "violet", label: { pt: "Pi (harness)", en: "Pi (harness)" } },
+            llm: { kind: "eye", at: [3, -2], color: "teal", label: "LLM" },
+            tools: { kind: "stack", at: [3, 2], color: "teal", label: "read · edit · bash" },
+            log: { kind: "doc", at: [-1, 3.5], color: "violet", label: "session.jsonl" },
+          },
+          steps: [
+            { name: { pt: "Prompt", en: "Prompt" }, lit: ["you", "pi"], flows: [{ path: ["you", "pi"], color: "amber" }], chips: { turn: "0", calls: "0" },
+              title: { pt: "Você envia o prompt", en: "You send the prompt" },
+              body: { pt: "Um pedido + referências **@file** opcionais. O Pi dispara `before_agent_start`.", en: "A request + optional **@file** references. Pi fires `before_agent_start`." } },
+            { name: { pt: "Raciocina", en: "Reasons" }, lit: ["pi", "llm"], flows: [{ path: ["pi", "llm"], color: "violet" }], chips: { turn: "1" },
+              title: { pt: "O modelo raciocina", en: "The model reasons" },
+              body: { pt: "Ele pensa (o bloco de thinking) e emite uma resposta: **texto ou chamadas de ferramenta**.", en: "It thinks (the thinking block) and emits a reply: **text or tool calls**." } },
+            { name: { pt: "Pede", en: "Asks" }, lit: ["llm", "pi"], flows: [{ path: ["llm", "pi"], color: "teal" }], chips: { calls: "3" },
+              title: { pt: "Ele pede ferramentas", en: "It asks for tools" },
+              body: { pt: "Ex.: `read` em dois arquivos, depois `bash npm test`. O modelo **só pede**: não tem shell próprio.", en: "E.g. `read` on two files, then `bash npm test`. The model **only asks**: it has no shell of its own." } },
+            { name: { pt: "Executa", en: "Runs" }, lit: ["pi", "tools"], flows: [{ path: ["pi", "tools"], color: "violet" }],
+              title: { pt: "O Pi as executa", en: "Pi runs them" },
+              body: { pt: "O **harness** roda cada chamada (`tool_call`), não o runtime do modelo.", en: "The **harness** runs each call (`tool_call`), not the model's runtime." } },
+            { name: { pt: "Volta", en: "Back" }, lit: ["tools", "pi", "llm", "log"], flows: [{ path: ["tools", "pi", "llm"], color: "teal" }], chips: { turn: "2", calls: "5" },
+              title: { pt: "Os resultados voltam", en: "Results flow back" },
+              body: { pt: "Os resultados entram no contexto e o loop **salta ao passo 2**. Tudo fica registrado no JSONL.", en: "Results enter the context and the loop **jumps back to step 2**. Everything is logged to the JSONL." } },
+            { name: { pt: "Mapa", en: "Map" }, lit: [], flows: [{ path: ["you", "pi", "llm", "pi", "tools", "pi", "you"], color: "violet" }],
+              title: { pt: "O loop inteiro", en: "The whole loop" },
+              body: { pt: "Quando o modelo para de chamar ferramentas, ele responde em **texto puro** e o loop termina (`agent_settled`).", en: "When the model stops calling tools, it replies in **plain text** and the loop ends (`agent_settled`)." },
+              key: { pt: "Pi é um loop, não um chat.", en: "Pi is a loop, not a chat box." } },
+          ],
         });
       });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
     </script>
   </Fragment>
 </Lesson>

@@ -7,12 +7,21 @@ const titlePt = "SOQL — o SQL especial do Salesforce";
 const titleEn = "SOQL — Salesforce's special SQL";
 const titleFallback = "SOQL — o SQL especial do Salesforce";
 const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
 	'<link rel="stylesheet" href="../assets/style.css" />',
 	'<link rel="stylesheet" href="../assets/dark.css" />',
 	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
 	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
 	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
 	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
 	'<script src="../assets/reading-ui.js" defer></script>',
 	'<script src="../assets/concepts.js" defer></script>',
 ];
@@ -26,10 +35,10 @@ const assets = [
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow"
-          >⬡ Salesforce · <span data-lang="pt">Lição 2 · dados</span
-          ><span data-lang="en">Lesson 2 · data</span></span
-        >
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Salesforce · Lição 2 · dados</span>
+          <span data-lang="en">⬡ Salesforce · Lesson 2 · data</span>
+        </span>
         <h1>
           <span data-lang="pt">SOQL: SQL com <strong>um objeto raiz</strong></span
           ><span data-lang="en">SOQL: SQL with <strong>one root object</strong></span>
@@ -50,11 +59,10 @@ const assets = [
         </p>
       </header>
 
-      <nav class="concept-nav">
-        <a href="0001-apex-basics.html">Apex</a
-        ><a href="0002-soql-basics.html">SOQL →</a
-        ><a href="../../../index.html">Hub</a>
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Você quer cada conta com seus contatos. Em SQL, faria um <code>JOIN</code>. Em SOQL, qual o caminho?</span><span data-lang="en">You want each account with its contacts. In SQL you'd write a <code>JOIN</code>. In SOQL, what's the path?</span></summary>
+        <p><span data-lang="pt">Não existe <code>JOIN</code> livre: o <code>FROM</code> tem um objeto raiz. Para descer de Account para Contact, use uma subquery no <code>SELECT</code> (<code>SELECT Name, (SELECT LastName FROM Contacts) FROM Account</code>); para subir, use ponto (<code>Account.Name</code>).</span><span data-lang="en">There's no free <code>JOIN</code>: <code>FROM</code> has one root object. To go down from Account to Contact, use a subquery in <code>SELECT</code> (<code>SELECT Name, (SELECT LastName FROM Contacts) FROM Account</code>); to go up, use a dot (<code>Account.Name</code>).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -80,7 +88,7 @@ const assets = [
       </p>
       <div class="grid cols-2">
         <div class="card">
-          <h3>Só lê</h3>
+          <h3><span data-lang="pt">Só lê</span><span data-lang="en">Read-only</span></h3>
           <p>
             <span data-lang="pt"
               ><strong>Não existe</strong> INSERT/UPDATE/DELETE em SOQL.
@@ -92,7 +100,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>Um objeto raiz</h3>
+          <h3><span data-lang="pt">Um objeto raiz</span><span data-lang="en">One root object</span></h3>
           <p>
             <span data-lang="pt"
               >O <code>FROM</code> externo tem <strong>um objeto raiz</strong>.
@@ -242,7 +250,7 @@ const assets = [
       </h2>
       <div class="grid cols-2">
         <div class="card">
-          <h3>1 · Sem <code>SELECT *</code></h3>
+          <h3><span data-lang="pt">1 · Sem <code>SELECT *</code></span><span data-lang="en">1 · No <code>SELECT *</code></span></h3>
           <p>
             <span data-lang="pt"
               >Liste os campos. <code>FIELDS(ALL)</code> existe em contextos
@@ -260,7 +268,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>2 · Sem <code>JOIN</code> arbitrário</h3>
+          <h3><span data-lang="pt">2 · Sem <code>JOIN</code> arbitrário</span><span data-lang="en">2 · No arbitrary <code>JOIN</code></span></h3>
           <p>
             <span data-lang="pt"
               >SOQL não tem a cláusula JOIN livre do SQL. Use relacionamentos
@@ -274,7 +282,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>3 · <code>=</code> ignora maiúsculas</h3>
+          <h3><span data-lang="pt">3 · <code>=</code> ignora maiúsculas</span><span data-lang="en">3 · <code>=</code> ignores case</span></h3>
           <p>
             <span data-lang="pt"
               ><code>WHERE Name = 'acme'</code> encontra <code>Acme</code> e
@@ -304,7 +312,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>5 · Sem <code>UNION</code></h3>
+          <h3><span data-lang="pt">5 · Sem <code>UNION</code></span><span data-lang="en">5 · No <code>UNION</code></span></h3>
           <p>
             <span data-lang="pt"
               >SOQL não combina result sets com <code>UNION</code>. Faça
@@ -318,7 +326,7 @@ const assets = [
           </p>
         </div>
         <div class="card">
-          <h3>6 · Sufixos <code>__c</code> / <code>__r</code></h3>
+          <h3><span data-lang="pt">6 · Sufixos <code>__c</code> / <code>__r</code></span><span data-lang="en">6 · <code>__c</code> / <code>__r</code> suffixes</span></h3>
           <p>
             <span data-lang="pt"
               >Objetos e campos customizados: <code>Book__c</code>; o
@@ -365,6 +373,10 @@ const assets = [
         ><span data-lang="en">Custom: Book__c looks up to Author__c via Author__r</span>
       </p>
       <pre class="block"><code><span class="k">SELECT</span> Title__c, Author__r.Name <span class="k">FROM</span> Book__c</code></pre>
+      <blockquote class="keyphrase" data-id="sf-l2-dot-up-subquery-down">
+        <span data-lang="pt">Ponto <mark>sobe</mark> para o pai; subquery desce para os filhos.</span>
+        <span data-lang="en">A dot goes <mark>up</mark> to the parent; a subquery goes down to the children.</span>
+      </blockquote>
       <div class="callout key">
         <span data-lang="pt"
           >No SOQL com <code>FROM Contact</code>, ponto sobe como
@@ -581,115 +593,83 @@ List&lt;Account&gt; accs = [<span class="k">SELECT</span> Name <span class="k">F
         ><span data-lang="pt">Checagem rápida</span
         ><span data-lang="en">Quick check</span>
       </h2>
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Você quer, numa query só, cada conta e seus contatos. O que
-            usar?</span
-          ><span data-lang="en"
-            >You want, in one query, each account and its contacts. What do
-            you use?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: subquery pai → filho: SELECT Name, (SELECT LastName FROM Contacts) FROM Account. Contas e contatos numa resposta só, sem JOIN."
-            data-fb-en="Exactly: parent → child subquery: SELECT Name, (SELECT LastName FROM Contacts) FROM Account. Accounts and contacts in one result, no JOIN."
-          >
-            <span data-lang="pt">Subquery dentro do SELECT</span
-            ><span data-lang="en">A subquery inside SELECT</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Não existe JOIN em SOQL. A junção de tabelas do SQL vira navegação de relacionamento: ponto para subir, subquery para descer."
-            data-fb-en="There is no JOIN in SOQL. SQL's table joining becomes relationship navigation: dot to go up, subquery to go down."
-          >
-            <span data-lang="pt">Um JOIN com Accounts</span
-            ><span data-lang="en">A JOIN with Accounts</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="O FROM externo tem um objeto raiz — não dá para listar Account e Contact como raízes lado a lado. Para descer de Account até Contacts, use a subquery."
-            data-fb-en="The outer FROM has one root object — you can't list Account and Contact as side-by-side roots. To go down from Account to Contacts, use the subquery."
-          >
-            <span data-lang="pt">FROM Account, Contact</span
-            ><span data-lang="en">FROM Account, Contact</span>
-          </button>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Checagem rápida</span><span data-lang="en">Quick check</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Subquery pai → filho: SELECT Name, (SELECT LastName FROM Contacts) FROM Account. Contas e contatos numa resposta só, sem JOIN. O FROM externo tem um objeto raiz — não dá para listar Account e Contact como raízes lado a lado. Para descer de Account até Contacts, use a subquery. Não existe JOIN em SOQL. A junção de tabelas do SQL vira navegação de relacionamento: ponto para subir, subquery para descer." data-explain-en="Parent → child subquery: SELECT Name, (SELECT LastName FROM Contacts) FROM Account. Accounts and contacts in one result, no JOIN. The outer FROM has one root object — you can't list Account and Contact as side-by-side roots. To go down from Account to Contacts, use the subquery. There is no JOIN in SOQL. SQL's table joining becomes relationship navigation: dot to go up, subquery to go down.">
+          <div class="ex-stem"><span data-lang="pt" >Você quer, numa query só, cada conta e seus contatos. O que usar?</span ><span data-lang="en" >You want, in one query, each account and its contacts. What do you use?</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">FROM Account, Contact</span ><span data-lang="en">FROM Account, Contact</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Subquery dentro do SELECT</span ><span data-lang="en">A subquery inside SELECT</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Um JOIN com Accounts</span ><span data-lang="en">A JOIN with Accounts</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Account.Name é um campo de texto comum, então 'acme' encontra Acme e ACME. Campos únicos case-sensitive são a exceção. Para Account.Name, = ignora maiúsculas. SOQL não tem um comparador case-sensitive universal; a exceção são campos únicos configurados como case-sensitive. SOQL não reescreve nem normaliza seus dados — ele apenas compara sem diferenciar maiúsculas de minúsculas. O dado gravado continua 'Acme'." data-explain-en="Account.Name is an ordinary text field, so 'acme' matches Acme and ACME. Case-sensitive unique fields are the exception. For Account.Name, = ignores case. SOQL has no universal case-sensitive comparator; the exception is unique fields configured as case-sensitive. SOQL neither rewrites nor normalizes your data — it just compares without distinguishing upper from lower case. The stored data stays 'Acme'.">
+          <div class="ex-stem"><span data-lang="pt" >O que acontece com <code>SELECT Name FROM Account WHERE Name = 'acme'</code> quando o registro gravado é <code>Acme</code>?</span ><span data-lang="en" >What happens with <code>SELECT Name FROM Account WHERE Name = 'acme'</code> when the stored record is <code>Acme</code>?</span ></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Retorna zero registros</span ><span data-lang="en">Returns zero records</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Erro de sintaxe na query</span ><span data-lang="en">Query syntax error</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Encontra — ignora maiúsculas</span ><span data-lang="en">Finds it — case is ignored</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Campos customizados recebem o sufixo __c; o relacionamento customizado usa __r." data-explain-en="Custom fields get the __c suffix; a custom relationship uses __r.">
+          <div class="ex-stem"><span data-lang="pt">Você criou um campo customizado <code>Score</code>. Como ele se chama no SOQL?</span><span data-lang="en">You created a custom field <code>Score</code>. What is it called in SOQL?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><code>Score__c</code></button>
+            <button class="ex-opt" data-pick="b"><code>Score__r</code></button>
+            <button class="ex-opt" data-pick="c"><code>Custom.Score</code></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="SOQL não tem UNION: rode consultas separadas e, quando necessário, una resultados compatíveis no Apex." data-explain-en="SOQL has no UNION: run separate queries and, when needed, merge compatible results in Apex.">
+          <div class="ex-stem"><span data-lang="pt">Você precisa de contas e leads numa lista só. Como faz?</span><span data-lang="en">You need accounts and leads in a single list. How?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">UNION entre as duas queries</span><span data-lang="en">UNION the two queries</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Duas queries, una no Apex</span><span data-lang="en">Two queries, merge in Apex</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">JOIN entre Account e Lead</span><span data-lang="en">JOIN Account with Lead</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >O que acontece com <code>SELECT Name FROM Account WHERE Name =
-            'acme'</code> quando o registro gravado é <code>Acme</code>?</span
-          ><span data-lang="en"
-            >What happens with <code>SELECT Name FROM Account WHERE Name =
-            'acme'</code> when the stored record is <code>Acme</code>?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: Account.Name é um campo de texto comum, então 'acme' encontra Acme e ACME. Campos únicos case-sensitive são a exceção."
-            data-fb-en="Correct: Account.Name is an ordinary text field, so 'acme' matches Acme and ACME. Case-sensitive unique fields are the exception."
-          >
-            <span data-lang="pt">Encontra — ignora maiúsculas</span
-            ><span data-lang="en">Finds it — case is ignored</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Para Account.Name, = ignora maiúsculas. SOQL não tem um comparador case-sensitive universal; a exceção são campos únicos configurados como case-sensitive."
-            data-fb-en="For Account.Name, = ignores case. SOQL has no universal case-sensitive comparator; the exception is unique fields configured as case-sensitive."
-          >
-            <span data-lang="pt">Retorna zero registros</span
-            ><span data-lang="en">Returns zero records</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="SOQL não reescreve nem normaliza seus dados — ele apenas compara sem diferenciar maiúsculas de minúsculas. O dado gravado continua 'Acme'."
-            data-fb-en="SOQL neither rewrites nor normalizes your data — it just compares without distinguishing upper from lower case. The stored data stays 'Acme'."
-          >
-            <span data-lang="pt">Erro de sintaxe na query</span
-            ><span data-lang="en">Query syntax error</span>
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <blockquote class="keyphrase" data-id="sf-l2-one-root">
+        <span data-lang="pt">SOQL só lê, e o <code>FROM</code> tem um objeto <mark>raiz</mark>.</span>
+        <span data-lang="en">SOQL only reads, and <code>FROM</code> has one <mark>root</mark> object.</span>
+      </blockquote>
+      <blockquote class="keyphrase" data-id="sf-l2-case-insensitive">
+        <span data-lang="pt">Em SOQL, <code>=</code> em texto ignora <mark>maiúsculas</mark>.</span>
+        <span data-lang="en">In SOQL, <code>=</code> on text ignores <mark>case</mark>.</span>
+      </blockquote>
 
-      <p class="cite-line">
-        <span data-lang="pt">Revisão:</span
-        ><span data-lang="en">Review:</span>
-        <a href="0001-apex-basics.html"
-          ><span data-lang="pt">Apex (onde a query roda)</span
-          ><span data-lang="en">Apex (where the query runs)</span></a
+      <details>
+        <summary><span data-lang="pt">Recall: cite de memória pelo menos 4 das 6 diferenças entre SOQL e SQL.</span><span data-lang="en">Recall: name from memory at least 4 of the 6 differences between SOQL and SQL.</span></summary>
+        <p><span data-lang="pt">Sem <code>SELECT *</code> (liste campos; <code>FIELDS(ALL)</code> exige limite de 200), sem <code>JOIN</code> arbitrário, <code>=</code> ignora maiúsculas, <code>OFFSET</code> até 2000, sem <code>UNION</code>, sufixos <code>__c</code>/<code>__r</code> em customizados.</span><span data-lang="en">No <code>SELECT *</code> (list fields; <code>FIELDS(ALL)</code> needs a 200 bound), no arbitrary <code>JOIN</code>, <code>=</code> ignores case, <code>OFFSET</code> up to 2000, no <code>UNION</code>, <code>__c</code>/<code>__r</code> suffixes on custom items.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: o que uma query com <code>GROUP BY</code> devolve no Apex?</span><span data-lang="en">Recall: what does a <code>GROUP BY</code> query return in Apex?</span></summary>
+        <p><span data-lang="pt">Uma <code>List&lt;AggregateResult&gt;</code>; cada valor é lido com <code>get('alias')</code> e convertido para o tipo certo.</span><span data-lang="en">A <code>List&lt;AggregateResult&gt;</code>; each value is read with <code>get('alias')</code> and cast to the right type.</span></p>
+      </details>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Leituras:</span><span data-lang="en">Reading:</span>
+          <a href="https://trailhead.salesforce.com/content/learn/modules/soql-for-admins">Trailhead — SOQL for Admins</a>
+          · <a href="https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_soql_sosl.pdf">SOQL &amp; SOSL Reference (PDF)</a>
+        </div>
+        <a class="next-card" href="0001-apex-basics.html"
+          ><span class="lbl"><span data-lang="pt">Revisão</span><span data-lang="en">Review</span></span>
+          <div class="t"><span data-lang="pt">Apex (onde a query roda) →</span><span data-lang="en">Apex (where the query runs) →</span></div></a
         >
-        ·
-        <a href="https://trailhead.salesforce.com/content/learn/modules/soql-for-admins"
-          >Trailhead — SOQL for Admins</a
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
         >
-        ·
-        <a href="https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_soql_sosl.pdf"
-          >SOQL &amp; SOSL Reference (PDF)</a
-        >.
-        <span data-lang="pt"
-          >Termine os 9 exercícios e volte amanhã para reescrever os que
-          precisou de pista — repetição espaçada é o que gruda. Dúvida em
-          qualquer parte? Pergunte ao agente — ele é seu professor.</span
-        ><span data-lang="en"
-          >Finish all 9 exercises and come back tomorrow to rewrite the ones
-          you needed hints for — spaced repetition is what sticks. Stuck on
-          any part? Ask the agent — it's your teacher.</span
-        >
-      </p>
+        <div>
+          <span data-lang="pt">Termine os 9 exercícios e volte amanhã para reescrever os que precisou de pista — repetição espaçada é o que gruda. Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor.</span
+          ><span data-lang="en">Finish all 9 exercises and come back tomorrow to rewrite the ones you needed hints for — spaced repetition is what sticks. Stuck on any part? Ask the agent — it's your teacher.</span>
+        </div>
+      </footer>
     </article>
   </Fragment>
 </Lesson>

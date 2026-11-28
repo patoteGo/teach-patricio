@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0003-sessions-branching-compaction.html (URL unchanged: builds to 0003-sessions-branching-compaction.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Pi · Lição 3 — Sessões, Ramificação e Compaction";
 const titleEn = "Pi · Lesson 3 — Sessions, Branching & Compaction";
@@ -8,11 +7,21 @@ const titleFallback = "Pi · Lição 3 — Sessões, Ramificação e Compaction"
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -53,24 +62,12 @@ const assets = [
             ever deleting your work.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <span data-lang="pt"
-            ><a href="../MISSION.md">Missão</a> · anterior:</span
-          ><span data-lang="en"
-            ><a href="../MISSION.md">Mission</a> · prev:</span
-          >
-          <a href="./0002-driving-the-tui.html"
-            ><span data-lang="pt">Lição 2 · Dirigindo o TUI</span
-            ><span data-lang="en">Lesson 2 · Driving the TUI</span></a
-          >
-          · <span data-lang="pt">ref:</span><span data-lang="en">ref:</span>
-          <a href="../reference/pi-glossary.html"
-            ><span data-lang="pt">Glossário</span
-            ><span data-lang="en">Glossary</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: você volta 10 mensagens no /tree e tenta outro caminho. O caminho antigo é apagado?</span><span data-lang="en">Before reading: you jump back 10 messages in /tree and try another path. Is the old path deleted?</span></summary>
+        <p><span data-lang="pt">Não. A sessão é uma <strong>árvore</strong> num único JSONL: voltar faz crescer um novo ramo, e o antigo fica no arquivo para sempre.</span><span data-lang="en">No. The session is a <strong>tree</strong> in one JSONL file: going back grows a new branch, and the old one stays in the file forever.</span></p>
+      </details>
 
       <!-- ===================== 1. THE REFRAME ===================== -->
       <h2 class="section">
@@ -111,18 +108,18 @@ const assets = [
           </title>
           <!-- connectors -->
           <g fill="none" stroke-width="3">
-            <path d="M120 170 C 160 170, 165 170, 200 170" stroke="#8b6ff7" />
-            <path d="M300 160 C 330 130, 335 110, 360 100" stroke="#2dd4bf" />
-            <path d="M460 96  C 490 96, 495 96, 530 96" stroke="#2dd4bf" />
-            <path d="M630 96  C 660 96, 665 96, 700 96" stroke="#2dd4bf" />
+            <path d="M120 170 C 160 170, 165 170, 200 170" stroke="var(--violet)" />
+            <path d="M300 160 C 330 130, 335 110, 360 100" stroke="var(--teal)" />
+            <path d="M460 96  C 490 96, 495 96, 530 96" stroke="var(--teal)" />
+            <path d="M630 96  C 660 96, 665 96, 700 96" stroke="var(--teal)" />
             <path
               d="M300 180 C 330 215, 335 245, 360 252"
-              stroke="#3a3f55"
+              stroke="var(--line)"
               stroke-dasharray="5 5"
             />
             <path
               d="M460 256 C 490 256, 495 256, 530 256"
-              stroke="#3a3f55"
+              stroke="var(--line)"
               stroke-dasharray="5 5"
             />
           </g>
@@ -130,12 +127,12 @@ const assets = [
           <!-- nodes -->
           <g font-family="JetBrains Mono" font-size="11" font-weight="700">
             <!-- A root -->
-            <rect x="60" y="150" width="60" height="40" rx="9" fill="#8b6ff7" />
+            <rect x="60" y="150" width="60" height="40" rx="9" fill="var(--violet)" />
             <text
               x="90"
               y="174"
               text-anchor="middle"
-              fill="#fff"
+              fill="var(--paper)"
               data-pt="A·usr"
               data-en="A·usr"
             >
@@ -148,13 +145,13 @@ const assets = [
               width="100"
               height="40"
               rx="9"
-              fill="#8b6ff7"
+              fill="var(--violet)"
             />
             <text
               x="250"
               y="174"
               text-anchor="middle"
-              fill="#fff"
+              fill="var(--paper)"
               data-pt="B·assistente"
               data-en="B·assistant"
             >
@@ -167,13 +164,13 @@ const assets = [
               width="100"
               height="40"
               rx="9"
-              fill="#2dd4bf"
+              fill="var(--teal)"
             />
             <text
               x="410"
               y="100"
               text-anchor="middle"
-              fill="#fff"
+              fill="var(--paper)"
               data-pt='C·"plano A"'
               data-en='C·"plan A"'
             >
@@ -185,13 +182,13 @@ const assets = [
               width="100"
               height="40"
               rx="9"
-              fill="#2dd4bf"
+              fill="var(--teal)"
             />
             <text
               x="580"
               y="100"
               text-anchor="middle"
-              fill="#fff"
+              fill="var(--paper)"
               data-pt="D·assistente"
               data-en="D·assistant"
             >
@@ -203,15 +200,15 @@ const assets = [
               width="104"
               height="52"
               rx="9"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
               stroke-width="3"
             />
             <text
               x="752"
               y="94"
               text-anchor="middle"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               data-pt='E·"funcionou!"'
               data-en='E·"worked!"'
             >
@@ -222,7 +219,7 @@ const assets = [
               y="110"
               text-anchor="middle"
               font-size="9"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               data-pt="★ ATIVO"
               data-en="★ ACTIVE"
             >
@@ -235,15 +232,15 @@ const assets = [
               width="100"
               height="40"
               rx="9"
-              fill="#181a26"
-              stroke="#3a3f55"
+              fill="var(--paper-2)"
+              stroke="var(--line)"
               stroke-width="2"
             />
             <text
               x="410"
               y="256"
               text-anchor="middle"
-              fill="#a0a3b5"
+              fill="var(--ink-soft)"
               data-pt='F·"plano B"'
               data-en='F·"plan B"'
             >
@@ -255,15 +252,15 @@ const assets = [
               width="100"
               height="40"
               rx="9"
-              fill="#181a26"
-              stroke="#3a3f55"
+              fill="var(--paper-2)"
+              stroke="var(--line)"
               stroke-width="2"
             />
             <text
               x="580"
               y="256"
               text-anchor="middle"
-              fill="#a0a3b5"
+              fill="var(--ink-soft)"
               data-pt="G·assistente"
               data-en="G·assistant"
             >
@@ -278,7 +275,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="11"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             font-weight="600"
             data-pt="você está aqui"
             data-en="you are here"
@@ -291,7 +288,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="11"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="ramo abandonado — ainda no arquivo"
             data-en="abandoned branch — still in the file"
           >
@@ -303,7 +300,7 @@ const assets = [
             text-anchor="middle"
             font-family="Space Grotesk"
             font-size="11"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             font-weight="700"
             data-pt="CAMINHO ATIVO (no contexto)"
             data-en="ACTIVE PATH (in context)"
@@ -347,6 +344,11 @@ const assets = [
       </p>
 
       <!-- ===================== 2. /tree ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l3-tree">
+        <span data-lang="pt">Não existe desfazer, só <mark>navegar</mark>: cada ramo fica no mesmo JSONL.</span>
+        <span data-lang="en">There is no undo, only <mark>navigation</mark>: every branch stays in the same JSONL.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span><code>/tree</code>
         <span data-lang="pt">— navegue no lugar</span
@@ -367,7 +369,7 @@ const assets = [
       </p>
 
       <div class="grid cols-3" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #2dd4bf">
+        <div class="card" style="border-top: 4px solid var(--teal)">
           <h4>
             <span data-lang="pt">Selecione uma msg de <em>user</em></span
             ><span data-lang="en">Select a <em>user</em> msg</span>
@@ -384,7 +386,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #8b6ff7">
+        <div class="card" style="border-top: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt"
               >Selecione uma msg de <em>assistant/tool</em></span
@@ -400,7 +402,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fbbf24">
+        <div class="card" style="border-top: 4px solid var(--amber)">
           <h4>
             <span data-lang="pt">Selecione a <em>raiz</em></span
             ><span data-lang="en">Select the <em>root</em></span>
@@ -513,10 +515,10 @@ const assets = [
       <div class="grid cols-3" style="margin-top: 18px">
         <div
           class="card"
-          style="text-align: center; border-top: 4px solid #2dd4bf"
+          style="text-align: center; border-top: 4px solid var(--teal)"
         >
-          <div class="badge" style="background: #2dd4bf; margin: 0 auto 10px">
-            🌳
+          <div class="badge" style="background: var(--teal); margin: 0 auto 10px">
+            <i class="ph ph-tree"></i>
           </div>
           <h4 style="text-align: center">/tree</h4>
           <p style="text-align: center; font-size: 0.85rem">
@@ -544,9 +546,9 @@ const assets = [
         </div>
         <div
           class="card"
-          style="text-align: center; border-top: 4px solid #8b6ff7"
+          style="text-align: center; border-top: 4px solid var(--violet)"
         >
-          <div class="badge" style="background: #8b6ff7; margin: 0 auto 10px">
+          <div class="badge" style="background: var(--violet); margin: 0 auto 10px">
             ⑂
           </div>
           <h4 style="text-align: center">/fork</h4>
@@ -575,9 +577,9 @@ const assets = [
         </div>
         <div
           class="card"
-          style="text-align: center; border-top: 4px solid #fbbf24"
+          style="text-align: center; border-top: 4px solid var(--amber)"
         >
-          <div class="badge" style="background: #fbbf24; margin: 0 auto 10px">
+          <div class="badge" style="background: var(--amber); margin: 0 auto 10px">
             ⧉
           </div>
           <h4 style="text-align: center">/clone</h4>
@@ -627,6 +629,11 @@ const assets = [
       </div>
 
       <!-- ===================== 4. CLI session control ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l3-clone">
+        <span data-lang="pt"><mark>/tree</mark> mantém alternativas no mesmo arquivo; /fork e /clone criam um arquivo novo.</span>
+        <span data-lang="en"><mark>/tree</mark> keeps alternatives in the same file; /fork and /clone make a new file.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">Controle de sessão pelo shell</span
@@ -749,8 +756,8 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             width="540"
             height="50"
             rx="12"
-            fill="#2b2110"
-            stroke="#fbbf24"
+            fill="var(--amber-50)"
+            stroke="var(--amber)"
           />
           <!-- ponytail: formula is 100% code identifiers + math operators (per spec,
                "leave code identifiers unchanged"); kept as one text with colored tspans,
@@ -762,12 +769,12 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="15"
-            fill="#eceef6"
+            fill="var(--ink)"
           >
             contextTokens
-            <tspan fill="#fb7185" font-weight="700">&gt;</tspan>
+            <tspan fill="var(--rose)" font-weight="700">&gt;</tspan>
             contextWindow
-            <tspan fill="#fb7185" font-weight="700">−</tspan>
+            <tspan fill="var(--rose)" font-weight="700">−</tspan>
             reserveTokens
           </text>
         </svg>
@@ -811,23 +818,23 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             font-family="Space Grotesk"
             font-size="13"
             font-weight="700"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="ANTES — sessão completa no arquivo"
             data-en="BEFORE — full session in file"
           >
             ANTES — sessão completa no arquivo
           </text>
           <!-- before bar -->
-          <rect x="20" y="44" width="780" height="34" rx="8" fill="#211d33" />
-          <rect x="20" y="44" width="430" height="34" rx="8" fill="#3a3f55" />
-          <rect x="450" y="44" width="350" height="34" rx="8" fill="#2dd4bf" />
+          <rect x="20" y="44" width="780" height="34" rx="8" fill="var(--violet-50)" />
+          <rect x="20" y="44" width="430" height="34" rx="8" fill="var(--line)" />
+          <rect x="450" y="44" width="350" height="34" rx="8" fill="var(--teal)" />
           <text
             x="235"
             y="66"
             text-anchor="middle"
             font-family="Inter"
             font-size="12"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             font-weight="600"
             data-pt="turnos antigos → resumidos"
             data-en="older turns → summarized"
@@ -840,7 +847,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             text-anchor="middle"
             font-family="Inter"
             font-size="12"
-            fill="#fff"
+            fill="var(--paper)"
             font-weight="600"
             data-pt="manter recentes (20k)"
             data-en="keep recent (20k)"
@@ -854,25 +861,25 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#fb7185"
-            data-pt="✂ corte = firstKeptEntryId"
-            data-en="✂ cut = firstKeptEntryId"
+            fill="var(--rose)"
+            data-pt="• corte = firstKeptEntryId"
+            data-en="• cut = firstKeptEntryId"
           >
-            ✂ corte = firstKeptEntryId
+            • corte = firstKeptEntryId
           </text>
           <line
             x1="450"
             y1="78"
             x2="450"
             y2="92"
-            stroke="#fb7185"
+            stroke="var(--rose)"
             stroke-width="2"
           />
 
           <!-- arrow -->
           <path
             d="M410 120 L410 150"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="3"
             fill="none"
             marker-end="url(#a3)"
@@ -886,7 +893,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
               refY="5"
               orient="auto"
             >
-              <path d="M0,0 L10,5 L0,10 Z" fill="#8b6ff7" />
+              <path d="M0,0 L10,5 L0,10 Z" fill="var(--violet)" />
             </marker>
           </defs>
           <text
@@ -894,7 +901,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             y="140"
             font-family="Inter"
             font-size="11"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             font-weight="600"
             data-pt="/compact"
             data-en="/compact"
@@ -909,7 +916,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             font-family="Space Grotesk"
             font-size="13"
             font-weight="700"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="DEPOIS — o que o LLM vê"
             data-en="AFTER — what the LLM sees"
           >
@@ -922,13 +929,13 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
               width="110"
               height="34"
               rx="8"
-              fill="#181a26"
+              fill="var(--paper-2)"
             />
             <text
               x="75"
               y="208"
               text-anchor="middle"
-              fill="#eceef6"
+              fill="var(--ink)"
               data-pt="system"
               data-en="system"
             >
@@ -940,13 +947,13 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
               width="120"
               height="34"
               rx="8"
-              fill="#8b6ff7"
+              fill="var(--violet)"
             />
             <text
               x="200"
               y="202"
               text-anchor="middle"
-              fill="#fff"
+              fill="var(--paper)"
               data-pt="★ resumo"
               data-en="★ summary"
             >
@@ -957,7 +964,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
               y="215"
               text-anchor="middle"
               font-size="8.5"
-              fill="#fff"
+              fill="var(--paper)"
               font-weight="400"
               data-pt="objetivo·progresso·arquivos"
               data-en="goal·progress·files"
@@ -970,13 +977,13 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
               width="530"
               height="34"
               rx="8"
-              fill="#2dd4bf"
+              fill="var(--teal)"
             />
             <text
               x="535"
               y="208"
               text-anchor="middle"
-              fill="#fff"
+              fill="var(--paper)"
               data-pt="mensagens recentes mantidas…"
               data-en="kept recent messages…"
             >
@@ -991,8 +998,8 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             width="780"
             height="44"
             rx="10"
-            fill="#0c2a27"
-            stroke="#2dd4bf"
+            fill="var(--teal-50)"
+            stroke="var(--teal)"
           />
           <text
             x="410"
@@ -1000,7 +1007,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             text-anchor="middle"
             font-family="Inter"
             font-size="12"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             font-weight="600"
             data-pt="✓ A parte resumida NÃO é apagada"
             data-en="✓ The summarized part is NOT deleted"
@@ -1013,7 +1020,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
             text-anchor="middle"
             font-family="Inter"
             font-size="11"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             data-pt="ela fica no JSONL — revisite quando quiser com /tree"
             data-en="it stays in the JSONL — revisit any time with /tree"
           >
@@ -1072,6 +1079,11 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
       </p>
 
       <!-- ===================== 6. BRANCH SUMMARIES + SETTINGS ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l3-compact">
+        <span data-lang="pt">A <mark>compaction</mark> resume o antigo e mantém o recente, mas o histórico completo segue no JSONL.</span>
+        <span data-lang="en"><mark>Compaction</mark> summarizes the old and keeps the recent, but the full history stays in the JSONL.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">6</span
         ><span data-lang="pt">Resumos de ramo &amp; os botões</span
@@ -1136,153 +1148,51 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
         ><span data-lang="en">Same-length options, instant feedback.</span>
       </p>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Você quer duas abordagens mantidas em UM arquivo de sessão.
-            Qual?</span
-          ><span data-lang="en"
-            >Q1. You want two approaches kept in ONE session file. Which?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: /tree mantém as duas no mesmo arquivo. Rode /fork: /fork cria um arquivo novo. Rode /clone: /clone duplica num arquivo novo. Faça /new: /new começa uma sessão vazia."
+          data-explain-en="Exact: /tree keeps both in one file. Run /fork: /fork makes a new file. Run /clone: /clone duplicates into a new file. Make /new: /new starts a blank session.">
+          <div class="ex-stem"><span data-lang="pt">Você quer duas abordagens mantidas em UM arquivo de sessão. Qual?</span><span data-lang="en">You want two approaches kept in ONE session file. Which?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Faça /new</span><span data-lang="en">Make /new</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Só /tree</span><span data-lang="en">Just /tree</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Rode /fork</span><span data-lang="en">Run /fork</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Rode /clone</span><span data-lang="en">Run /clone</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: /tree mantém as duas no mesmo arquivo."
-            data-fb-en="Exact: /tree keeps both in one file."
-          >
-            <span data-lang="pt">Só /tree</span
-            ><span data-lang="en">Just /tree</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — /fork cria um arquivo novo."
-            data-fb-en="No — /fork makes a new file."
-          >
-            <span data-lang="pt">Rode /fork</span
-            ><span data-lang="en">Run /fork</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — /clone duplica num arquivo novo."
-            data-fb-en="No — /clone duplicates into a new file."
-          >
-            <span data-lang="pt">Rode /clone</span
-            ><span data-lang="en">Run /clone</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — /new começa uma sessão vazia."
-            data-fb-en="No — /new starts a blank session."
-          >
-            <span data-lang="pt">Faça /new</span
-            ><span data-lang="en">Make /new</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: o histórico fica no JSONL, só sai do contexto. Turnos antigos: turnos antigos são resumidos, não apagados. Saída de ferramenta: saídas ficam coladas às suas chamadas. O resumo: o resumo é injetado no contexto."
+          data-explain-en="Exact: history stays in the JSONL, only leaves context. Old turns: old turns are summarized, not deleted. Tool output: outputs stay glued to their calls. The summary: the summary is injected into context.">
+          <div class="ex-stem"><span data-lang="pt">Após a compaction, algo é permanentemente apagado?</span><span data-lang="en">After compaction, is anything permanently deleted?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Turnos antigos</span><span data-lang="en">Old turns</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Saída de ferramenta</span><span data-lang="en">Tool output</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O resumo</span><span data-lang="en">The summary</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Nada perdido</span><span data-lang="en">Nothing lost</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt=" Janela mais reserva: a reserva é subtraída, não somada. Só a reserva: é relativo à janela de contexto. Vinte mil tokens: 20k é keepRecentTokens, não o gatilho."
+          data-explain-en=" Window plus reserve: reserve is subtracted, not added. The reserve alone: it's relative to the context window. Twenty thousand tokens: 20k is keepRecentTokens, not the trigger.">
+          <div class="ex-stem"><span data-lang="pt">A compaction automática dispara quando os tokens excedem…</span><span data-lang="en">Auto-compaction triggers when tokens exceed…</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Janela menos reserva</span><span data-lang="en">Window minus reserve</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Janela mais reserva</span><span data-lang="en">Window plus reserve</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Só a reserva</span><span data-lang="en">The reserve alone</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Vinte mil tokens</span><span data-lang="en">Twenty thousand tokens</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. Após a compaction, algo é permanentemente apagado?</span
-          ><span data-lang="en"
-            >Q2. After compaction, is anything permanently deleted?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: o histórico fica no JSONL, só sai do contexto."
-            data-fb-en="Exact: history stays in the JSONL, only leaves context."
-          >
-            <span data-lang="pt">Nada perdido</span
-            ><span data-lang="en">Nothing lost</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — turnos antigos são resumidos, não apagados."
-            data-fb-en="No — old turns are summarized, not deleted."
-          >
-            <span data-lang="pt">Turnos antigos</span
-            ><span data-lang="en">Old turns</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — saídas ficam coladas às suas chamadas."
-            data-fb-en="No — outputs stay glued to their calls."
-          >
-            <span data-lang="pt">Saída de ferramenta</span
-            ><span data-lang="en">Tool output</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o resumo é injetado no contexto."
-            data-fb-en="No — the summary is injected into context."
-          >
-            <span data-lang="pt">O resumo</span
-            ><span data-lang="en">The summary</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. A compaction automática dispara quando os tokens excedem…</span
-          ><span data-lang="en"
-            >Q3. Auto-compaction triggers when tokens exceed…</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: contextTokens > contextWindow − reserveTokens."
-            data-fb-en="Exact: contextTokens > contextWindow − reserveTokens."
-          >
-            <span data-lang="pt">Janela menos reserva</span
-            ><span data-lang="en">Window minus reserve</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — a reserva é subtraída, não somada."
-            data-fb-en="No — reserve is subtracted, not added."
-          >
-            <span data-lang="pt">Janela mais reserva</span
-            ><span data-lang="en">Window plus reserve</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — é relativo à janela de contexto."
-            data-fb-en="No — it's relative to the context window."
-          >
-            <span data-lang="pt">Só a reserva</span
-            ><span data-lang="en">The reserve alone</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — 20k é keepRecentTokens, não o gatilho."
-            data-fb-en="No — 20k is keepRecentTokens, not the trigger."
-          >
-            <span data-lang="pt">Vinte mil tokens</span
-            ><span data-lang="en">Twenty thousand tokens</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quando usar /clone em vez de /tree?</span><span data-lang="en">Recall: when do you use /clone instead of /tree?</span></summary>
+        <p><span data-lang="pt">Como um ponto de salvamento barato antes de algo arriscado ou destrutivo: duplica o ramo ativo num arquivo novo.</span><span data-lang="en">As a cheap save point before something risky or destructive: it duplicates the active branch into a new file.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: quanto a compaction reserva e quanto mantém, por padrão?</span><span data-lang="en">Recall: what does compaction reserve and keep by default?</span></summary>
+        <p><span data-lang="pt">Reserva 16.384 tokens para a resposta e mantém 20.000 tokens recentes (<code>keepRecentTokens</code>); resume o resto. Nunca corta um resultado de ferramenta da sua chamada.</span><span data-lang="en">It reserves 16,384 tokens for the reply and keeps 20,000 recent tokens (<code>keepRecentTokens</code>); it summarizes the rest. It never cuts a tool result from its call.</span></p>
+      </details>
 
       <!-- ===================== PRIMARY SOURCE + FOOTER ===================== -->
       <h2 class="section">
@@ -1342,7 +1252,7 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte-me qualquer coisa.</span
             ><span data-lang="en">Ask me anything.</span></strong
@@ -1364,36 +1274,31 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <a href="./0004-context-files.html"
-              ><span data-lang="pt"
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="./0004-context-files.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span
+            ><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt"
                 >Arquivos de contexto: fazendo o Pi se comportar</span
-              ><span data-lang="en">Context files: making Pi behave</span></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+              ><span data-lang="en">Context files: making Pi behave</span></div>
+          <p style="margin: 8px 0 0; font-size: 0.85rem"><span data-lang="pt"
               ><code>AGENTS.md</code>, system prompts e configurações de projeto
               — como tornar o Pi consistente num codebase inteiro.</span
             ><span data-lang="en"
               ><code>AGENTS.md</code>, system prompts, and project settings —
               how to make Pi consistent across a whole codebase.</span
-            >
-          </p>
-        </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/pi-glossary.html"
+            ></p></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário do Pi</span
               ><span data-lang="en">Pi glossary</span></a
             >
@@ -1402,58 +1307,8 @@ pi --no-session            <span class="c"><span data-lang="pt"># efêmera: não
               ><span data-lang="pt">Missão</span
               ><span data-lang="en">Mission</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
-    <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
-    </script>
   </Fragment>
 </Lesson>

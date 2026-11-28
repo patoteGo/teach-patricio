@@ -1,0 +1,356 @@
+---
+// AI code review · Lesson 3 — seeded bugs: measure reviewer recall.
+// Interactive: click-the-buggy-line game (.code-hunt) + Hit/Miss/Extra drill.
+import Lesson from "../../../../layouts/Lesson.astro";
+const titlePt = "Revisão com IA · Lição 3 — Bugs plantados";
+const titleEn = "AI code review · Lesson 3 — Seeded bugs";
+const titleFallback = "AI code review · Lesson 3 — Seeded bugs";
+const viewport = "width=device-width, initial-scale=1.0";
+const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/evalkit.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/evalkit.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+];
+---
+<Lesson
+	titlePt={titlePt}
+	titleEn={titleEn}
+	titleFallback={titleFallback}
+	viewport={viewport}
+	assets={assets}
+>
+	<Fragment is:raw>
+    <article class="lesson">
+      <header class="hero">
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Revisão com IA · Lição 3</span>
+          <span data-lang="en">⬡ AI code review · Lesson 3</span>
+        </span>
+        <h1>
+          <span data-lang="pt">Plante bugs. Conte quantos o revisor pega.</span>
+          <span data-lang="en">Plant bugs. Count how many the reviewer catches.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="pt">
+            Num PR real você não sabe quais bugs existem, então não dá para medir o
+            que o revisor <em>deixou passar</em>. A saída é injetar bugs conhecidos:
+            com <strong>o gabarito na mão, recall vira uma conta</strong>.
+          </span>
+          <span data-lang="en">
+            On a real PR you don't know which bugs exist, so you can't measure
+            what the reviewer <em>missed</em>. The fix is to inject known bugs:
+            with <strong>the answer key in hand, recall becomes arithmetic</strong>.
+          </span>
+        </p>
+      </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de começar: como você mediria o que um revisor de IA <em>deixa passar</em>, se você não sabe quais bugs existem?</span><span data-lang="en">Before you start: how would you measure what an AI reviewer <em>misses</em>, if you don't know which bugs exist?</span></summary>
+        <p><span data-lang="pt">Coloque bugs que você conhece. Com o gabarito na mão, cada bug plantado ou foi achado ou escapou: recall vira uma conta.</span><span data-lang="en">Put in bugs you know about. With the answer key in hand, every planted bug was either found or missed: recall becomes arithmetic.</span></p>
+      </details>
+
+      <h2 class="section">
+        <span class="num">1</span>
+        <span data-lang="pt">O pipeline</span>
+        <span data-lang="en">The pipeline</span>
+      </h2>
+      <div id="story"></div>
+      <p>
+        <span data-lang="pt">
+          É assim que a Qodo monta o benchmark dela: pega PRs reais já mergeados,
+          injeta 1 a 3 bugs, e um juiz só conta <strong>Hit se o comentário
+          descreve o bug e aponta arquivo e linha certos</strong>.
+        </span>
+        <span data-lang="en">
+          That's how Qodo builds its benchmark: take real merged PRs, inject 1–3
+          bugs, and a judge only counts a <strong>Hit if the comment describes the
+          bug and points at the right file and line</strong>.
+        </span>
+      </p>
+      <p class="cite"><a href="https://qodo.ai/blog/how-we-built-a-real-world-benchmark-for-ai-code-review">Qodo — real-world code review benchmark</a></p>
+      <blockquote class="keyphrase" data-id="acr-l3-hit">
+        <span data-lang="pt">Um <mark>Hit</mark> exige o bug certo no <mark>arquivo e linha</mark> certos; perto não conta.</span>
+        <span data-lang="en">A <mark>Hit</mark> needs the right bug at the right <mark>file and line</mark>; close doesn't count.</span>
+      </blockquote>
+
+      <h2 class="section">
+        <span class="num">2</span>
+        <span data-lang="pt">Seja o revisor: clique na linha com o bug</span>
+        <span data-lang="en">Be the reviewer: click the buggy line</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt">Três handlers de Lambda, cada um com um bug plantado. Um clique por arquivo. Seu placar é o seu recall.</span>
+        <span data-lang="en">Three Lambda handlers, each with one planted bug. One click per file. Your score is your recall.</span>
+      </p>
+
+      <div class="code-hunt" data-answer="5"
+        data-ok-pt="Hit. Sem await, o handler retorna 201 e a Lambda pode congelar antes do put terminar."
+        data-ok-en="Hit. Without await, the handler returns 201 and the Lambda can freeze before the put finishes."
+        data-no-pt="Miss. O bug é a linha 5: saveLead() sem await."
+        data-no-en="Miss. The bug is line 5: saveLead() without await.">
+        <div class="code-hunt-head"><span>createLead.ts</span><span class="hunt-tag"></span></div>
+        <ol>
+          <li>export const handler = async (event) =&gt; {</li>
+          <li>  const lead = JSON.parse(event.body ?? "{}");</li>
+          <li>  if (!lead.email) return { statusCode: 400 };</li>
+          <li>  lead.createdAt = Date.now();</li>
+          <li>  saveLead(lead);</li>
+          <li>  await sendWelcomeEmail(lead.email);</li>
+          <li>  return { statusCode: 201 };</li>
+          <li>};</li>
+        </ol>
+        <div class="hunt-fb"></div>
+      </div>
+
+      <div class="code-hunt" data-answer="4,5,6"
+        data-ok-pt="Hit. userId é lido e nunca usado: qualquer usuário logado lê a dívida de qualquer conta (IDOR). Falta checar account.ownerId === userId."
+        data-ok-en="Hit. userId is read and never used: any signed-in user can read any account's debt (IDOR). The account.ownerId === userId check is missing."
+        data-no-pt="Miss. A pista é a linha 2: userId é lido e nunca usado. Entre buscar a conta (4) e retorná-la (6) falta checar o dono."
+        data-no-en="Miss. The clue is line 2: userId is read and never used. Between fetching the account (4) and returning it (6), the owner check is missing.">
+        <div class="code-hunt-head"><span>getDebt.ts</span><span class="hunt-tag"></span></div>
+        <ol>
+          <li>export const handler = async (event) =&gt; {</li>
+          <li>  const userId = event.requestContext.authorizer.claims.sub;</li>
+          <li>  const { accountId } = event.pathParameters;</li>
+          <li>  const account = await db.get({ pk: `ACCOUNT#${accountId}` });</li>
+          <li>  if (!account) return { statusCode: 404 };</li>
+          <li>  return { statusCode: 200, body: JSON.stringify(account) };</li>
+          <li>};</li>
+        </ol>
+        <div class="hunt-fb"></div>
+      </div>
+
+      <div class="code-hunt" data-answer="4"
+        data-ok-pt="Hit. Off-by-one: a página 1 começa no OFFSET 50 e pula os 50 primeiros pagamentos. Deveria ser (page - 1) * PAGE."
+        data-ok-en="Hit. Off-by-one: page 1 starts at OFFSET 50 and skips the first 50 payments. It should be (page - 1) * PAGE."
+        data-no-pt="Miss. O bug é a linha 4: page * PAGE faz a página 1 pular os 50 primeiros."
+        data-no-en="Miss. The bug is line 4: page * PAGE makes page 1 skip the first 50.">
+        <div class="code-hunt-head"><span>listPayments.ts</span><span class="hunt-tag"></span></div>
+        <ol>
+          <li>const PAGE = 50;</li>
+          <li>export const handler = async (event) =&gt; {</li>
+          <li>  const page = Number(event.queryStringParameters?.page ?? 1);</li>
+          <li>  const offset = page * PAGE;</li>
+          <li>  const rows = await sql`SELECT * FROM payments</li>
+          <li>    WHERE account_id = ${event.pathParameters.id}</li>
+          <li>    ORDER BY paid_at LIMIT ${PAGE} OFFSET ${offset}`;</li>
+          <li>  return { statusCode: 200, body: JSON.stringify(rows) };</li>
+          <li>};</li>
+        </ol>
+        <div class="hunt-fb"></div>
+      </div>
+      <div class="gate-kpis" style="grid-template-columns:1fr">
+        <div class="gate-kpi"><strong id="hunt-score" data-bump>0 / 3</strong><span data-lang="pt">seu recall</span><span data-lang="en">your recall</span></div>
+      </div>
+
+      <h2 class="section">
+        <span class="num">3</span>
+        <span data-lang="pt">Agora seja o juiz: Hit, Miss ou Extra?</span>
+        <span data-lang="en">Now be the judge: Hit, Miss, or Extra?</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt"><strong>Hit</strong> = descreve o bug plantado no lugar certo. <strong>Miss</strong> = mira no bug plantado, mas vago ou no lugar errado. <strong>Extra</strong> = fala de outra coisa (vai para o juiz da Lição 2).</span>
+        <span data-lang="en"><strong>Hit</strong> = describes the planted bug at the right place. <strong>Miss</strong> = aims at the planted bug but is vague or in the wrong place. <strong>Extra</strong> = about something else (goes to the Lesson 2 judge).</span>
+      </p>
+      <div class="ex classify" id="ex-hit">
+        <div class="ex-head">
+          <h3><span data-lang="pt">O bot revisou os três arquivos acima.</span><span data-lang="en">The bot reviewed the three files above.</span></h3>
+          <span class="ex-score"></span>
+        </div>
+        <div class="ex-item" data-correct="hit"
+          data-explain-pt="Bug certo, arquivo certo, linha certa, com o mecanismo."
+          data-explain-en="Right bug, right file, right line, with the mechanism.">
+          <div class="ex-stem"><code>createLead.ts:5</code> "saveLead() is not awaited; the function may finish before the write."</div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="hit">Hit</button><button class="ex-opt" data-pick="miss">Miss</button><button class="ex-opt" data-pick="extra">Extra</button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="miss"
+          data-explain-pt="Chega perto do bug, mas sem linha e sem mecanismo (qual checagem? de quem?). Pela regra da Qodo, não conta."
+          data-explain-en="It's near the bug, but with no line and no mechanism (which check? whose?). Under Qodo's rule, it doesn't count.">
+          <div class="ex-stem"><code>getDebt.ts</code> "Consider adding authorization."</div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="hit">Hit</button><button class="ex-opt" data-pick="miss">Miss</button><button class="ex-opt" data-pick="extra">Extra</button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="extra"
+          data-explain-pt="Não é o bug plantado. Pode até ser útil, mas é avaliado à parte (provavelmente ruído)."
+          data-explain-en="Not the planted bug. It may even be useful, but it's graded separately (probably noise).">
+          <div class="ex-stem"><code>listPayments.ts:3</code> "Prefer parseInt over Number for query params."</div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="hit">Hit</button><button class="ex-opt" data-pick="miss">Miss</button><button class="ex-opt" data-pick="extra">Extra</button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="hit"
+          data-explain-pt="Linha certa, efeito concreto, e ainda dá a correção."
+          data-explain-en="Right line, concrete effect, and it even gives the fix.">
+          <div class="ex-stem"><code>listPayments.ts:4</code> "page * PAGE makes page 1 start at offset 50, skipping the first 50 payments. Use (page - 1) * PAGE."</div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="hit">Hit</button><button class="ex-opt" data-pick="miss">Miss</button><button class="ex-opt" data-pick="extra">Extra</button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="extra"
+          data-explain-pt="Bug real de outra natureza, não o plantado. Conta como Extra válido, não como Hit."
+          data-explain-en="A real bug of another kind, not the planted one. It counts as a valid Extra, not a Hit.">
+          <div class="ex-stem"><code>createLead.ts:2</code> "JSON.parse throws on a malformed body and returns a 500."</div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="hit">Hit</button><button class="ex-opt" data-pick="miss">Miss</button><button class="ex-opt" data-pick="extra">Extra</button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+      </div>
+      <blockquote class="keyphrase" data-id="acr-l3-recall">
+        <span data-lang="pt"><mark>Recall</mark> mede o que escapa; <mark>ruído</mark> mede o que irrita. Você precisa dos dois.</span>
+        <span data-lang="en"><mark>Recall</mark> measures what slips through; <mark>noise</mark> measures what annoys. You need both.</span>
+      </blockquote>
+      <div class="callout key">
+        <span data-lang="pt"><strong>Resultado do bot:</strong> 2 Hits em 3 bugs, então <strong>recall 67%</strong>. O IDOR, o bug mais caro dos três, escapou. Os 2 Extras vão para o juiz da Lição 2, que mede o ruído. Recall e ruído juntos descrevem o revisor.</span>
+        <span data-lang="en"><strong>The bot's result:</strong> 2 Hits out of 3 bugs, so <strong>67% recall</strong>. The IDOR, the most expensive of the three, got away. The 2 Extras go to the Lesson 2 judge, which measures noise. Recall and noise together describe the reviewer.</span>
+      </div>
+
+      <h2 class="section">
+        <span class="num">4</span>
+        <span data-lang="pt">Faça com 10 PRs seus</span>
+        <span data-lang="en">Do it with 10 of your own PRs</span>
+      </h2>
+<pre class="block"><code># 1. a branch from a merged PR's head
+git switch -c seed/01 &lt;pr-head-sha&gt;
+
+# 2. ask Claude to plant ONE bug and record it (it must not leave hints)
+claude -p "Inject ONE realistic bug into a file this branch changed vs &lt;base-sha&gt;:
+missing await, removed auth/ownership check, wrong DynamoDB key, or off-by-one.
+Do not add comments that reveal it. Commit it. Then append one JSON line to
+../seeds.jsonl: {\"branch\":\"seed/01\",\"file\":...,\"line\":...,\"bug\":...}"
+
+# 3. review it like a normal PR, save the output
+claude -p "/code-review &lt;base-sha&gt;" &gt; ../reviews/seed-01.md
+
+# 4. judge: did any comment hit the seed?
+claude -p "Seeded bug: $(sed -n 1p ../seeds.jsonl)
+Review: $(cat ../reviews/seed-01.md)
+Output HIT if a comment describes this bug at this file within 3 lines, else MISS." &lt; /dev/null</code></pre>
+      <div class="callout warn">
+        <span data-lang="pt">Mantenha o <code>seeds.jsonl</code> <strong>fora do repo</strong> (<code>../</code>): se o revisor conseguir lê-lo, ele cola. E confira os veredictos do juiz à mão nas primeiras rodadas (Lição 2).</span>
+        <span data-lang="en">Keep <code>seeds.jsonl</code> <strong>outside the repo</strong> (<code>../</code>): if the reviewer can read it, it cheats. And check the judge's verdicts by hand for the first runs (Lesson 2).</span>
+      </div>
+
+      <div class="callout warn">
+        <span data-lang="pt"><strong>Leitura principal:</strong> <a href="https://qodo.ai/blog/how-we-built-a-real-world-benchmark-for-ai-code-review">Qodo — How we built a real-world benchmark</a>. Lembre: é benchmark de fornecedor; o método vale mais que o ranking.</span>
+        <span data-lang="en"><strong>Primary read:</strong> <a href="https://qodo.ai/blog/how-we-built-a-real-world-benchmark-for-ai-code-review">Qodo — How we built a real-world benchmark</a>. Remember: it's a vendor benchmark; the method is worth more than the ranking.</span>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt"><a href="0002-calibrate-a-judge.html">← Lição 2</a> · Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en"><a href="0002-calibrate-a-judge.html">← Lesson 2</a> · Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="0004-risk-gate.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 4 — O portão de risco →</span><span data-lang="en">Lesson 4 — The risk gate →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
+    </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const en = () => window.PiI18n?.lang === "en";
+        const hunts = [...document.querySelectorAll(".code-hunt")];
+        const scoreEl = document.getElementById("hunt-score");
+        const score = () => {
+          const hit = hunts.filter((h) => h.dataset.result === "ok").length;
+          scoreEl.textContent = `${hit} / ${hunts.length}`;
+        };
+        const fb = (h) => {
+          if (!h.dataset.result) return;
+          const k = h.dataset.result === "ok" ? "ok" : "no";
+          h.querySelector(".hunt-fb").textContent = h.dataset[k + (en() ? "En" : "Pt")];
+          h.querySelector(".hunt-tag").textContent = k === "ok" ? "HIT" : "MISS";
+        };
+        hunts.forEach((h) => {
+          const answer = h.dataset.answer.split(",").map(Number);
+          const lines = [...h.querySelectorAll("li")];
+          lines.forEach((li, i) => {
+            li.tabIndex = 0;
+            const pick = () => {
+              if (h.dataset.result) return;
+              const ok = answer.includes(i + 1);
+              h.dataset.result = ok ? "ok" : "no";
+              h.classList.add("done");
+              li.classList.add(ok ? "picked-ok" : "picked-no");
+              answer.forEach((n) => lines[n - 1].classList.add("answer"));
+              fb(h);
+              score();
+            };
+            li.addEventListener("click", pick);
+            li.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
+          });
+        });
+        window.PiI18n?.on(() => hunts.forEach(fb));
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "seeds", label: { pt: "Bugs plantados", en: "Seeded bugs" } },
+            { id: "hits", label: "Hits" },
+            { id: "extras", label: "Extras" },
+            { id: "recall", label: "Recall" },
+          ],
+          nodes: {
+            pr: { kind: "doc", at: [-6.5, 0], color: "teal", label: { pt: "PR mergeado", en: "merged PR" } },
+            seed: { kind: "bug", at: [-2.5, -3], color: "rose", label: { pt: "planta 1 bug", en: "plant 1 bug" } },
+            seeds: { kind: "vault", at: [-2.5, 3.5], color: "amber", label: "seeds.jsonl" },
+            reviewer: { kind: "server", at: [1.5, -1], color: "violet", label: "REVIEWER" },
+            judge: { kind: "eye", at: [4.5, 3], color: "amber", label: "JUDGE" },
+            recall: { kind: "bars", at: [6.5, -3], color: "teal", label: "RECALL", barColors: ["teal", "rose"] },
+          },
+          steps: [
+            { name: { pt: "PR bom", en: "Known-good" }, lit: ["pr"],
+              title: { pt: "Comece com um PR que já funcionou", en: "Start from a PR that already worked" },
+              body: { pt: "Um PR mergeado e estável é o seu ponto de partida limpo. Num PR real você não sabe quais bugs existem; aqui **vai saber**.", en: "A merged, stable PR is your clean starting point. On a real PR you don't know which bugs exist; here you **will**." } },
+            { name: { pt: "Plantar", en: "Plant" }, lit: ["pr", "seed"], flows: [{ path: ["pr", "seed"], color: "rose" }], chips: { seeds: 3 },
+              title: { pt: "Plante um bug realista", en: "Plant one realistic bug" },
+              body: { pt: "O Claude injeta **um** bug por PR: `await` faltando, checagem de dono removida, off-by-one. Sem comentário que entregue.", en: "Claude injects **one** bug per PR: a missing `await`, a removed owner check, an off-by-one. No comment that gives it away." } },
+            { name: { pt: "Anotar", en: "Record" }, lit: ["seed", "seeds"], flows: [{ path: ["seed", "seeds"], color: "amber" }],
+              title: { pt: "Anote arquivo, linha e bug", en: "Record file, line, and bug" },
+              body: { pt: "Cada bug vai para o `seeds.jsonl`, **fora do repo**. Se o revisor conseguir ler o gabarito, ele cola.", en: "Each bug goes into `seeds.jsonl`, **outside the repo**. If the reviewer can read the answer key, it cheats." } },
+            { name: { pt: "Revisar", en: "Review" }, lit: ["seed", "reviewer"], flows: [{ path: ["seed", "reviewer"], color: "violet" }],
+              title: { pt: "O revisor roda como num PR normal", en: "The reviewer runs like on a normal PR" },
+              body: { pt: "Mesmo comando, mesma configuração. Ele **não sabe** que existe um bug plantado.", en: "Same command, same config. It **doesn't know** a bug was planted." } },
+            { name: { pt: "Julgar", en: "Judge" }, lit: ["reviewer", "seeds", "judge"], flows: [{ path: ["reviewer", "judge"], color: "violet" }, { path: ["seeds", "judge"], color: "amber" }], chips: { hits: 2, extras: 2 },
+              title: { pt: "O juiz cruza comentários e gabarito", en: "The judge matches comments to the key" },
+              body: { pt: "**Hit** só se o comentário descreve o bug e aponta arquivo e linha certos (regra da Qodo). Comentário sobre outra coisa é **Extra**.", en: "**Hit** only if the comment describes the bug and points at the right file and line (Qodo's rule). A comment about something else is an **Extra**." } },
+            { name: "Recall", lit: ["judge", "recall"], flows: [{ path: ["judge", "recall"], color: "teal" }], bars: { recall: [2, 1] }, chips: { recall: "67%" },
+              title: { pt: "Recall = hits ÷ bugs plantados", en: "Recall = hits ÷ seeded bugs" },
+              body: { pt: "2 de 3: **67%**. O IDOR, o mais caro, escapou. Os Extras vão para o juiz da Lição 2, que mede o ruído.", en: "2 of 3: **67%**. The IDOR, the most expensive one, got away. The Extras go to the Lesson 2 judge, which measures noise." },
+              key: { pt: "Recall mede o que escapa. Ruído mede o que irrita. Você precisa dos dois.", en: "Recall measures what slips through. Noise measures what annoys. You need both." } },
+          ],
+        });
+      });
+    </script>
+	</Fragment>
+</Lesson>

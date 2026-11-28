@@ -8,11 +8,21 @@ const titleFallback = "EP Software · Lição 1 — Antes do código, a pessoa";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -73,18 +83,12 @@ const assets = [
             ></span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">Parte da missão</span
-          ><span data-lang="en">Part of the mission</span>
-          <a href="../MISSION.md">EP Software</a>
-          · <span data-lang="pt">fontes</span
-          ><span data-lang="en">sources</span>:
-          <a href="../RESOURCES.md"
-            ><span data-lang="pt">Recursos oficiais</span
-            ><span data-lang="en">Official resources</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Sua cunhada padeira ainda não tem clientes. Construir um "painel de pedidos" pra ela é um bom primeiro software?</span><span data-lang="en">Your sister-in-law the baker has no customers yet. Is an "order dashboard" a good first piece of software for her?</span></summary>
+        <p><span data-lang="pt">Não: é slop, software pra uma necessidade imaginada. Com zero pedidos, o bloqueio real quase sempre está antes: ser achada, receber a primeira mensagem, cotar com firmeza, fechar. Primeiro descubra onde ela está.</span><span data-lang="en">No: that's slop, software for an imagined need. With zero orders, the real blocker is almost always earlier: being found, getting the first message, quoting with confidence, closing. First find out where she is.</span></p>
+      </details>
 
       <!-- ===================== 1. TENTAÇÃO ===================== -->
       <h2 class="section">
@@ -139,8 +143,8 @@ const assets = [
       <div class="grid cols-2" style="margin-top: 12px">
         <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">❌ Futuro = mentira educada</span
-            ><span data-lang="en">❌ Future = polite lies</span>
+            <span data-lang="pt"><i class="ph ph-x-circle"></i> Futuro = mentira educada</span
+            ><span data-lang="en"><i class="ph ph-x-circle"></i> Future = polite lies</span>
           </h4>
           <p class="mono" style="font-size: 0.88rem; color: var(--ink)">
             <span data-lang="pt"
@@ -158,7 +162,7 @@ const assets = [
         </div>
         <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">✓ Passado = verdade</span
+            <span data-lang="pt"><i class="ph ph-check-circle"></i> Passado = verdade</span
             ><span data-lang="en">✓ Past = truth</span>
           </h4>
           <p class="mono" style="font-size: 0.88rem; color: var(--ink)">
@@ -544,120 +548,94 @@ const assets = [
         <span class="num">7</span><span data-lang="pt">Fixe na memória</span
         ><span data-lang="en">Lock it in</span>
       </h2>
-      <div class="quiz">
-        <h3>
-          <span data-lang="pt"
-            >Na entrevista de descoberta, qual pergunta dá a verdade?</span
-          ><span data-lang="en"
-            >In a discovery interview, which question gets the truth?</span
-          >
-        </h3>
-        <div class="q"></div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="1"
-            data-fb-pt="Exato: uma pergunta sobre um episódio real recupera comportamento e fatos, não uma previsão educada."
-            data-fb-en="Exactly: asking about a real episode retrieves behavior and facts, not a polite prediction."
-          >
-            <span data-lang="pt"
-              >"A última vez que você fez um bolo pra alguém…"</span
-            ><span data-lang="en">"The last time you baked for someone…"</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="0"
-            data-fb-pt="Perguntar se usaria descreve um futuro hipotético; a pessoa pode querer agradar sem revelar comportamento real."
-            data-fb-en="Asking whether they would use it describes a hypothetical future; they may try to please you without revealing real behavior."
-          >
-            <span data-lang="pt">"Você usaria um app que fizesse X?"</span
-            ><span data-lang="en">"Would you use an app that did X?"</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="0"
-            data-fb-pt="Uma intenção de compra hipotética não custa nada; procure compras, tentativas ou compromissos passados."
-            data-fb-en="A hypothetical purchase intention costs nothing; look for past purchases, attempts, or commitments."
-          >
-            <span data-lang="pt">"Você pagaria R$ 30 por isso?"</span
-            ><span data-lang="en">"Would you pay R$30 for this?"</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="0"
-            data-fb-pt="É uma pergunta óbvia e enviesada: quase todos dirão sim, mas a resposta não revela prioridade, esforço nem bloqueio."
-            data-fb-en="It is an obvious leading question: almost everyone says yes, but the answer reveals no priority, effort, or blocker."
-          >
-            <span data-lang="pt">"Você gostaria de ter mais clientes?"</span
-            ><span data-lang="en"
-              >"Would you like to have more customers?"</span
-            >
-          </button>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Faça ou evite na entrevista de descoberta?</span><span data-lang="en">Do or avoid in a discovery interview?</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Uma pergunta sobre um episódio real recupera comportamento e fatos, não uma previsão educada. Perguntar se usaria descreve um futuro hipotético; a pessoa pode querer agradar sem revelar comportamento real. Uma intenção de compra hipotética não custa nada; procure compras, tentativas ou compromissos passados. &quot;Mais clientes?&quot; é óbvia e enviesada: quase todos dirão sim, mas a resposta não revela prioridade, esforço nem bloqueio." data-explain-en="Asking about a real episode retrieves behavior and facts, not a polite prediction. Asking whether they would use it describes a hypothetical future; they may try to please you without revealing real behavior. A hypothetical purchase intention costs nothing; look for past purchases, attempts, or commitments. &quot;More customers?&quot; is an obvious leading question: almost everyone says yes, but the answer reveals no priority, effort, or blocker.">
+          <div class="ex-stem"><span data-lang="pt">Na entrevista de descoberta, qual pergunta dá a verdade?</span><span data-lang="en">In a discovery interview, which question gets the truth?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">"Você gostaria de ter mais clientes?"</span><span data-lang="en">"Would you like to have more customers?"</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">"A última vez que você fez um bolo pra alguém…"</span><span data-lang="en">"The last time you baked for someone…"</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">"Você usaria um app que fizesse X?"</span><span data-lang="en">"Would you use an app that did X?"</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">"Você pagaria R$ 30 por isso?"</span><span data-lang="en">"Would you pay R$30 for this?"</span></button>
+          </div>
         </div>
-        <div class="verdict"></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Não apresente sua ideia: sem mencionar software, app ou funcionalidade. Você está lá pra aprender o processo dela, não vender o seu." data-explain-en="Don't pitch your idea: no mention of software, app or features. You're there to learn her process, not sell yours.">
+          <div class="ex-stem"><span data-lang="pt">Abrir a conversa mostrando a ideia do seu app.</span><span data-lang="en">Open the conversation by showing your app idea.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Faça</span><span data-lang="en">Do</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Evite</span><span data-lang="en">Avoid</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="É passado: uma mensagem que já chegou é comportamento real, mesmo sem fechar." data-explain-en="It's the past: a message that already came in is real behavior, even if it didn't close.">
+          <div class="ex-stem"><span data-lang="pt">"Já chegou alguma mensagem perguntando preço ou encomenda, mesmo sem fechar?"</span><span data-lang="en">"Has any message asking for a price or order come in yet, even one that didn't close?"</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Faça</span><span data-lang="en">Do</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Evite</span><span data-lang="en">Avoid</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Sem clientes, o gargalo quase nunca é gerenciar pedidos: é ser achada, receber a primeira mensagem, cotar com firmeza e fechar." data-explain-en="With no customers, the bottleneck is almost never managing orders: it's being found, getting the first message, quoting with confidence and closing.">
+          <div class="ex-stem"><span data-lang="pt">Sem clientes, onde o gargalo quase sempre está?</span><span data-lang="en">With no customers, where is the bottleneck almost always?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Gerenciar os pedidos</span><span data-lang="en">Managing the orders</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Controlar o estoque</span><span data-lang="en">Tracking the stock</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O lado da demanda</span><span data-lang="en">The demand side</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Deixe-a falar mais que você. O guia lista &quot;preencher o silêncio&quot; entre os nãos, ao lado de falar do app e &quot;você usaria/pagaria?&quot;." data-explain-en="Let her talk more than you. The guide lists &quot;fill the silence&quot; among the don'ts, next to talking about the app and &quot;would you use/pay?&quot;.">
+          <div class="ex-stem"><span data-lang="pt">Ela demora pra responder; você preenche o silêncio com sugestões.</span><span data-lang="en">She takes a while to answer; you fill the silence with suggestions.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Faça</span><span data-lang="en">Do</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Evite</span><span data-lang="en">Avoid</span></button>
+          </div>
+        </div>
       </div>
 
-      <p class="cite">
-        <span data-lang="pt">📖 Fonte principal desta lição:</span
-        ><span data-lang="en">📖 Primary source for this lesson:</span>
-        <a href="https://www.momtestbook.com/" target="_blank" rel="noopener"
-          ><em>The Mom Test</em> — Rob Fitzpatrick</a
-        >
-      </p>
+      <blockquote class="keyphrase" data-id="swc-l1-past-never-future">
+        <span data-lang="pt">Pergunte sobre o <mark>passado</mark>, nunca sobre o futuro.</span>
+        <span data-lang="en">Ask about the <mark>past</mark>, never the future.</span>
+      </blockquote>
+      <blockquote class="keyphrase" data-id="swc-l1-demand-side">
+        <span data-lang="pt">Sem clientes, o gargalo quase sempre é do lado da <mark>demanda</mark>.</span>
+        <span data-lang="en">With no customers, the bottleneck is almost always on the <mark>demand</mark> side.</span>
+      </blockquote>
 
-      <!-- ===================== FOOTER ===================== -->
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <span class="lbl"
-            ><span data-lang="pt">✦ Você desbloqueou</span
-            ><span data-lang="en">✦ You unlocked</span></span
-          >
-          <div class="t">
-            <span data-lang="pt"
-              >A habilidade que evita slop — mesmo sem clientes pra observar. E
-              o #1 bloqueio real da padeira.</span
-            ><span data-lang="en"
-              >The skill that prevents slop — even with no customers to observe.
-              Plus the baker's real #1 blocker.</span
-            >
-          </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais são as quatro coisas com que você sai da entrevista?</span><span data-lang="en">Recall: what are the four things you leave the interview with?</span></summary>
+        <p><span data-lang="pt">1. Onde ela está no fluxo (e onde parou); 2. o bloqueio #1, em uma frase; 3. pele no jogo (já fez, investiu, recebeu mensagem?); 4. a hipótese que vira a semente da Lição 2.</span><span data-lang="en">1. Where she is in the flow (and where she stalled); 2. the #1 blocker, in one sentence; 3. skin in the game (has she done, invested, received a message?); 4. the hypothesis that seeds Lesson 2.</span></p>
+      </details>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt"><i class="ph ph-book-open"></i> Fonte principal desta lição:</span
+          ><span data-lang="en"><i class="ph ph-book-open"></i> Primary source for this lesson:</span>
+          <a href="https://www.momtestbook.com/" target="_blank" rel="noopener"><em>The Mom Test</em> — Rob Fitzpatrick</a>
+          · <span data-lang="pt">Parte da missão</span><span data-lang="en">Part of the mission</span>
+          <a href="../MISSION.md">EP Software</a>
+          · <a href="../RESOURCES.md"><span data-lang="pt">Recursos oficiais</span><span data-lang="en">Official resources</span></a>
         </div>
-        <div style="flex: 1 1 260px">
-          <span class="lbl"
-            ><span data-lang="pt">Dúvida?</span
-            ><span data-lang="en">Stuck?</span></span
-          >
-          <div class="t">
-            <span data-lang="pt"
-              >Pergunte ao agente. Depois da entrevista, conte o que ela disse —
-              eu monto a Lição 2 em cima do bloqueio real dela.</span
-            ><span data-lang="en"
-              >Ask the agent. After the interview, tell me what she said — I'll
-              build Lesson 2 on her real blocker.</span
-            >
-          </div>
+        <div>
+          <span data-lang="pt"><strong>Você desbloqueou:</strong> a habilidade que evita slop — mesmo sem clientes pra observar. E o #1 bloqueio real da padeira.</span
+          ><span data-lang="en"><strong>You unlocked:</strong> the skill that prevents slop — even with no customers to observe. Plus the baker's real #1 blocker.</span>
+        </div>
+        <a class="next-card" href="../reference/fluxo-de-uma-requisicao.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Fluxo de uma requisição →</span><span data-lang="en">Request flow →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Dúvida? Pergunte ao agente. Depois da entrevista, conte o que ela disse — eu monto a Lição 2 em cima do bloqueio real dela.</span
+          ><span data-lang="en">Stuck? Ask the agent. After the interview, tell me what she said — I'll build Lesson 2 on her real blocker.</span>
         </div>
       </footer>
     </article>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        document.querySelectorAll(".quiz").forEach((q) => {
-          const opts = q.querySelectorAll("button.opt");
-          const verdict = q.querySelector(".verdict");
-          opts.forEach((opt) => {
-            opt.addEventListener("click", () => {
-              opts.forEach((o) => o.classList.remove("correct", "wrong"));
-              const ok = opt.dataset.correct === "1";
-              opt.classList.add(ok ? "correct" : "wrong");
-              const lang = (window.PiI18n && PiI18n.lang) || "pt";
-              const explanation = opt.getAttribute(`data-fb-${lang}`);
-              verdict.textContent = `${ok ? "✓" : "✗"} ${explanation}`;
-              verdict.className = "verdict " + (ok ? "ok" : "no");
-            });
-          });
-        });
-      });
-    </script>
   </Fragment>
 </Lesson>

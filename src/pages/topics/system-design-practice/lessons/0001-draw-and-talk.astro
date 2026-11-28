@@ -8,13 +8,21 @@ const titleFallback = "System Design Dojo · Desenhe e fale";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -48,12 +56,12 @@ const assets = [
             tradeoffs as the drawing evolves.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <a href="../MISSION.md">System Design Dojo</a> ·
-          <span data-lang="pt">primeira prática</span
-          ><span data-lang="en">first practice</span>
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: numa entrevista de system design, o que pesa mais, um diagrama completo e bonito ou a fala enquanto você desenha? Por quê?</span><span data-lang="en">Before reading: in a system design interview, what counts more, a complete pretty diagram or the talk while you draw? Why?</span></summary>
+        <p><span data-lang="pt">A fala. O entrevistador avalia se você <strong>pensa em voz alta</strong>, escolhe o próximo corte e explica tradeoffs; isso deixa o raciocínio observável e corrigível a tempo.</span><span data-lang="en">The talk. The interviewer grades whether you <strong>think aloud</strong>, pick the next cut, and explain tradeoffs; that makes your reasoning observable and correctable in time.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -69,7 +77,7 @@ const assets = [
           rhythm: every stroke answers one question.</span
         >
       </p>
-      <div class="scroll-x" style="margin: 20px 0">
+      <div class="scroll-x" style="margin: 20px auto; max-width: 860px">
         <svg
           viewBox="0 0 760 190"
           width="100%"
@@ -93,12 +101,12 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L0,6 L7,3 z" fill="#8b6ff7" />
+              <path d="M0,0 L0,6 L7,3 z" fill="var(--violet)" />
             </marker>
           </defs>
           <path
             d="M145 82 H220 M335 82 H410 M525 82 H600"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="3"
             marker-end="url(#arrow)"
           />
@@ -110,13 +118,13 @@ const assets = [
                 width="120"
                 height="74"
                 rx="16"
-                fill="#211d33"
-                stroke="#2dd4bf"
+                fill="var(--violet-50)"
+                stroke="var(--teal)"
               />
               <text
                 x="85"
                 y="73"
-                fill="#2dd4bf"
+                fill="var(--teal)"
                 font-size="13"
                 font-weight="700"
                 data-pt="PERGUNTE"
@@ -127,7 +135,7 @@ const assets = [
               <text
                 x="85"
                 y="96"
-                fill="#eceef6"
+                fill="var(--ink)"
                 font-size="11"
                 data-pt="requisitos"
                 data-en="requirements"
@@ -142,13 +150,13 @@ const assets = [
                 width="115"
                 height="74"
                 rx="16"
-                fill="#211d33"
-                stroke="#8b6ff7"
+                fill="var(--violet-50)"
+                stroke="var(--violet)"
               />
               <text
                 x="277"
                 y="73"
-                fill="#a995ff"
+                fill="var(--violet)"
                 font-size="13"
                 font-weight="700"
                 data-pt="DESENHE"
@@ -159,7 +167,7 @@ const assets = [
               <text
                 x="277"
                 y="96"
-                fill="#eceef6"
+                fill="var(--ink)"
                 font-size="11"
                 data-pt="caixas + setas"
                 data-en="boxes + arrows"
@@ -174,13 +182,13 @@ const assets = [
                 width="115"
                 height="74"
                 rx="16"
-                fill="#211d33"
-                stroke="#f59e0b"
+                fill="var(--violet-50)"
+                stroke="var(--amber)"
               />
               <text
                 x="467"
                 y="73"
-                fill="#fbbf24"
+                fill="var(--amber)"
                 font-size="13"
                 font-weight="700"
                 data-pt="NARRE"
@@ -191,7 +199,7 @@ const assets = [
               <text
                 x="467"
                 y="96"
-                fill="#eceef6"
+                fill="var(--ink)"
                 font-size="11"
                 data-pt="request path"
                 data-en="request path"
@@ -206,13 +214,13 @@ const assets = [
                 width="135"
                 height="74"
                 rx="16"
-                fill="#211d33"
-                stroke="#ef476f"
+                fill="var(--violet-50)"
+                stroke="var(--rose)"
               />
               <text
                 x="667"
                 y="73"
-                fill="#fb7185"
+                fill="var(--rose)"
                 font-size="13"
                 font-weight="700"
                 data-pt="VERIFIQUE"
@@ -223,7 +231,7 @@ const assets = [
               <text
                 x="667"
                 y="96"
-                fill="#eceef6"
+                fill="var(--ink)"
                 font-size="11"
                 data-pt="falha + tradeoff"
                 data-en="failure + tradeoff"
@@ -247,6 +255,11 @@ const assets = [
           deep-dive.”</span
         >
       </div>
+
+      <blockquote class="keyphrase" data-id="sdp-l1-loop">
+        <span data-lang="pt">O ritmo fixo: <mark>pergunte</mark>, desenhe, <mark>narre</mark>, verifique. Cada traço responde a uma pergunta.</span>
+        <span data-lang="en">The fixed rhythm: <mark>ask</mark>, draw, <mark>narrate</mark>, check. Every stroke answers one question.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">2</span
@@ -325,6 +338,13 @@ const assets = [
 <span data-lang="pt">fala: “Escreve no DB; leituras quentes podem evitar o DB via cache.”</span><span data-lang="en">say: “Writes go to the DB; hot reads can bypass it through cache.”</span></code></pre>
       </div>
 
+      <div id="story"></div>
+
+      <blockquote class="keyphrase" data-id="sdp-l1-five">
+        <span data-lang="pt">Nos primeiros cinco minutos, no máximo <mark>cinco</mark> elementos: complexidade precoce é <mark>silêncio</mark> disfarçado.</span>
+        <span data-lang="en">In the first five minutes, at most <mark>five</mark> elements: premature complexity is <mark>silence</mark> in disguise.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span
         ><span data-lang="pt">A fala que acompanha o traço</span
@@ -378,6 +398,11 @@ const assets = [
           assumption before you spend ten minutes on the wrong branch.</span
         >
       </p>
+
+      <blockquote class="keyphrase" data-id="sdp-l1-narrate">
+        <span data-lang="pt">Cada traço vem com a fala: desenho → <mark>intenção</mark> → <mark>limite</mark>.</span>
+        <span data-lang="en">Every stroke comes with the talk: draw → <mark>intent</mark> → <mark>boundary</mark>.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">4</span
@@ -469,40 +494,43 @@ const assets = [
               >Qual comportamento treina melhor a habilidade?</span
             ><span data-lang="en">Which behavior best trains the skill?</span>
           </h3>
-          <div class="ex-score"></div>
         </div>
-        <div
-          class="ex-item"
-          data-correct="b"
+        <div class="ex-item" data-correct="b"
           data-explain-pt="Prática gera a habilidade: tentar, observar sua própria execução e corrigir um ponto cria um ciclo de feedback. Ler mais adia a recuperação; polir o desenho treina aparência, não raciocínio sob tempo."
-          data-explain-en="Practice creates the skill: attempting, observing your own performance, and correcting one point creates a feedback loop. More reading delays retrieval; polishing the drawing trains appearance, not timed reasoning."
-        >
-          <p>
-            <span data-lang="pt">Você deve...</span
-            ><span data-lang="en">You should...</span>
-          </p>
-          <button class="ex-opt" data-pick="a">
-            <span data-lang="pt"
-              >estudar mais dez soluções antes de desenhar.</span
-            ><span data-lang="en"
-              >study ten more solutions before drawing.</span
-            ></button
-          ><button class="ex-opt" data-pick="b">
-            <span data-lang="pt"
-              >tentar primeiro, gravar a fala e revisar um único ponto.</span
-            ><span data-lang="en"
-              >attempt first, record yourself, and review one point.</span
-            ></button
-          ><button class="ex-opt" data-pick="c">
-            <span data-lang="pt"
-              >polir o diagrama até ele parecer de produção.</span
-            ><span data-lang="en"
-              >polish the diagram until it looks production-ready.</span
-            >
-          </button>
-          <div class="ex-fb"></div>
+          data-explain-en="Practice creates the skill: attempting, observing your own performance, and correcting one point creates a feedback loop. More reading delays retrieval; polishing the drawing trains appearance, not timed reasoning.">
+          <div class="ex-stem"><span data-lang="pt">Você deve...</span><span data-lang="en">You should...</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">estudar mais dez soluções antes de desenhar.</span><span data-lang="en">study ten more solutions before drawing.</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">tentar primeiro, gravar a fala e revisar um único ponto.</span><span data-lang="en">attempt first, record yourself, and review one point.</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">polir o diagrama até ele parecer de produção.</span><span data-lang="en">polish the diagram until it looks production-ready.</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="O desenho mínimo viável tem no máximo cinco elementos (cliente, entrada, compute, estado). Uma frota de microsserviços nos primeiros minutos é complexidade precoce: silêncio disfarçado."
+          data-explain-en="The minimum viable drawing has at most five elements (client, entry, compute, state). A fleet of microservices in the first minutes is premature complexity: silence in disguise.">
+          <div class="ex-stem"><span data-lang="pt">Minuto 4 do treino. O que vai no quadro?</span><span data-lang="en">Minute 4 of the drill. What goes on the board?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">cliente, entrada, um serviço e o estado que o fluxo usa.</span><span data-lang="en">client, entry, one service, and the state the path uses.</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">oito microsserviços, Kafka e três bancos replicados.</span><span data-lang="en">eight microservices, Kafka, and three replicated databases.</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">só o esquema do banco, com todas as colunas e índices.</span><span data-lang="en">only the DB schema, with every column and index.</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Desenho → intenção → limite: diga por que o cache existe (latência de leitura) e o que ele custa (invalidação, consistência eventual). Isso torna o raciocínio observável."
+          data-explain-en="Draw → intent → boundary: say why the cache exists (read latency) and what it costs (invalidation, eventual consistency). That makes the reasoning observable.">
+          <div class="ex-stem"><span data-lang="pt">Você desenha um cache. Qual fala acompanha o traço?</span><span data-lang="en">You draw a cache. Which line goes with the stroke?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">“Todo sistema grande tem cache, então coloquei um.”</span><span data-lang="en">“Every big system has a cache, so I added one.”</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Nenhuma: o desenho fala por si, siga desenhando.</span><span data-lang="en">None: the drawing speaks for itself, keep drawing.</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">“Reduz latência de leitura; o custo é invalidação.”</span><span data-lang="en">“It cuts read latency; the cost is invalidation.”</span></button>
+          </div>
         </div>
       </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: quais são as cinco fases do treino de 25 minutos e a regra de cada uma?</span><span data-lang="en">Recall: what are the five phases of the 25-minute drill and the rule for each?</span></summary>
+        <p><span data-lang="pt">0–3 clarifique (3 perguntas + 2 hipóteses) · 3–8 desenhe o caminho (máx. 5 caixas) · 8–15 estime e aprofunde (um gargalo) · 15–20 falhe o sistema (um fallback + idempotência) · 20–25 feche (2 tradeoffs + próximo passo).</span><span data-lang="en">0–3 clarify (3 questions + 2 assumptions) · 3–8 draw the path (5 boxes max) · 8–15 estimate and deep-dive (one bottleneck) · 15–20 break the system (one fallback + idempotency) · 20–25 wrap up (2 tradeoffs + next step).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">5</span><span data-lang="pt">Próximo prompt</span
@@ -540,15 +568,59 @@ const assets = [
           <a href="../reference/review-rubric.md">review-rubric.md</a>.</span
         >
       </div>
-      <footer class="lesson-foot">
-        <span data-lang="pt"
-          >Base: <a href="../RESOURCES.md">recursos do dojo</a> · método:
-          tentativa antes da solução.</span
-        ><span data-lang="en"
-          >Basis: <a href="../RESOURCES.md">dojo resources</a> · method: attempt
-          before solution.</span
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Base: <a href="../RESOURCES.md">recursos do dojo</a> · <a href="../MISSION.md">missão</a> · método: tentativa antes da solução.</span>
+          <span data-lang="en">Basis: <a href="../RESOURCES.md">dojo resources</a> · <a href="../MISSION.md">mission</a> · method: attempt before solution.</span>
+        </div>
+        <a class="next-card" href="0002-the-difficulty-ladder.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">A escada de dificuldade →</span><span data-lang="en">The difficulty ladder →</span></div></a
         >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
       </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "boxes", label: { pt: "Caixas", en: "Boxes" } }, { id: "min", label: { pt: "Minuto", en: "Minute" } }],
+          nodes: {
+            client: { kind: "laptop", at: [-6, 0], color: "violet", label: { pt: "① Cliente", en: "① Client" } },
+            entry: { kind: "gate", at: [-2.5, 0], color: "teal", label: { pt: "② Entrada", en: "② Entry" } },
+            svc: { kind: "server", at: [1, 0], color: "violet", label: { pt: "③ URL service", en: "③ URL service" } },
+            db: { kind: "vault", at: [5, 1.8], color: "teal", label: "④ DB" },
+            cache: { kind: "stack", at: [4, -3], color: "amber", label: "cache" },
+          },
+          steps: [
+            { name: { pt: "Pergunte", en: "Ask" }, lit: ["client"], chips: { boxes: "1", min: "0–3" },
+              title: { pt: "Quem inicia?", en: "Who initiates?" },
+              body: { pt: "Antes de qualquer caixa: **3 perguntas + 2 hipóteses**. Web, mobile ou outro serviço?", en: "Before any box: **3 questions + 2 assumptions**. Web, mobile, or another service?" } },
+            { name: { pt: "Entrada", en: "Entry" }, lit: ["client", "entry"], flows: [{ path: ["client", "entry"], color: "violet" }], chips: { boxes: "2", min: "3–8" },
+              title: { pt: "Por onde entra", en: "Where it comes in" },
+              body: { pt: "DNS, CDN, load balancer ou API gateway. Uma caixa, uma frase.", en: "DNS, CDN, load balancer, or API gateway. One box, one sentence." } },
+            { name: { pt: "Compute", en: "Compute" }, lit: ["client", "entry", "svc"], flows: [{ path: ["client", "entry", "svc"], color: "violet" }], chips: { boxes: "3" },
+              title: { pt: "Um serviço", en: "One service" },
+              body: { pt: "**Um** serviço, não uma frota de microsserviços. Complexidade precoce é silêncio disfarçado.", en: "**One** service, not a fleet of microservices. Premature complexity is silence in disguise." } },
+            { name: { pt: "Escrita", en: "Write" }, lit: ["client", "entry", "svc", "db"], flows: [{ path: ["client", "entry", "svc", "db"], color: "teal" }], chips: { boxes: "4" },
+              title: { pt: "Escreve no DB", en: "Writes go to the DB" },
+              body: { pt: "Estado: só o que o fluxo usa. Fala: “Escreve no DB.”", en: "State: only what the path uses. Say: “Writes go to the DB.”" } },
+            { name: { pt: "Cache", en: "Cache" }, lit: ["svc", "cache"], flows: [{ path: ["client", "entry", "svc", "cache"], color: "amber" }], chips: { boxes: "5", min: "8–15" },
+              title: { pt: "Desenho → intenção → limite", en: "Draw → intent → boundary" },
+              body: { pt: "“Adiciono um cache para reduzir latência de leitura. O custo é **invalidação**; aceito consistência eventual.”", en: "“I'm adding a cache to reduce read latency. The cost is **invalidation**; I accept eventual consistency.”" } },
+            { name: { pt: "Falha", en: "Failure" }, lit: ["svc", "db", "cache"], flows: [{ path: ["svc", "db"], color: "rose" }], chips: { min: "15–20" },
+              title: { pt: "E se o cache cair?", en: "What if the cache fails?" },
+              body: { pt: "“A leitura volta ao DB: **mais lenta, mas funcional**.” Um fallback, dito em voz alta.", en: "“Reads fall back to the DB: **slower, but functional**.” One fallback, said out loud." } },
+            { name: { pt: "Quadro", en: "Board" }, lit: [], flows: [{ path: ["client", "entry", "svc", "cache"], color: "amber" }, { path: ["svc", "db"], color: "teal" }], chips: { min: "20–25" },
+              title: { pt: "O desenho mínimo viável", en: "The minimum viable drawing" },
+              body: { pt: "Cinco elementos, cada um com sua fala. Feche com 2 tradeoffs + próximo passo.", en: "Five elements, each with its sentence. Wrap up with 2 tradeoffs + next step." },
+              key: { pt: "Desenhe o caminho principal primeiro; depois escolha um gargalo.", en: "Draw the happy path first; then pick one bottleneck." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

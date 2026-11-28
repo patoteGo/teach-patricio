@@ -1,0 +1,431 @@
+---
+// AI code review · Lesson 2 — calibrate an LLM judge against your own labels.
+// Interactive: label cards + two judges + live confusion matrix (assets/evalkit.*).
+import Lesson from "../../../../layouts/Lesson.astro";
+const titlePt = "Revisão com IA · Lição 2 — Calibre um juiz";
+const titleEn = "AI code review · Lesson 2 — Calibrate a judge";
+const titleFallback = "AI code review · Lesson 2 — Calibrate a judge";
+const viewport = "width=device-width, initial-scale=1.0";
+const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/evalkit.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/evalkit.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+];
+---
+<Lesson
+	titlePt={titlePt}
+	titleEn={titleEn}
+	titleFallback={titleFallback}
+	viewport={viewport}
+	assets={assets}
+>
+	<Fragment is:raw>
+    <article class="lesson">
+      <header class="hero">
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Revisão com IA · Lição 2</span>
+          <span data-lang="en">⬡ AI code review · Lesson 2</span>
+        </span>
+        <h1>
+          <span data-lang="pt">Faça um juiz LLM concordar com você.</span>
+          <span data-lang="en">Make an LLM judge agree with you.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="pt">
+            Um juiz não vale nada até você medir quanto ele concorda com
+            <strong>os rótulos de um humano especialista</strong>. Nesta lição,
+            o especialista é você. Rotule 8 comentários de um bot e veja dois
+            juízes tentarem bater com você.
+          </span>
+          <span data-lang="en">
+            A judge is worth nothing until you measure how well it agrees with
+            <strong>a human expert's labels</strong>. In this lesson, the expert
+            is you. Label 8 bot comments, then watch two judges try to match you.
+          </span>
+        </p>
+      </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Preveja: um juiz que concorda com você em 62% dos casos é bom ou ruim? O que mais você precisaria saber?</span><span data-lang="en">Predict: a judge that agrees with you 62% of the time, good or bad? What else would you need to know?</span></summary>
+        <p><span data-lang="pt">Não dá para saber só pela concordância. Se metade dos casos é PASS, chutar já acerta ~50%. Você precisa ver <em>onde</em> ele erra: nos PASS (TPR) ou nos FAIL (TNR). A seção 3 mostra um juiz com 62% que quase nunca pega ruído.</span><span data-lang="en">You can't tell from agreement alone. If half the cases are PASS, guessing already gets ~50%. You need to see <em>where</em> it misses: on PASSes (TPR) or on FAILs (TNR). Section 3 shows a 62% judge that almost never catches noise.</span></p>
+      </details>
+
+      <h2 class="section">
+        <span class="num">1</span>
+        <span data-lang="pt">O loop de calibração</span>
+        <span data-lang="en">The calibration loop</span>
+      </h2>
+      <div id="story"></div>
+      <p>
+        <span data-lang="pt">
+          O método de Hamel Husain: um especialista dá <strong>pass/fail mais uma
+          crítica de uma frase</strong> para cada caso. Binário, não nota de 1 a 5,
+          porque ninguém concorda sobre o que é um "3". As críticas viram os
+          exemplos few-shot do juiz.
+        </span>
+        <span data-lang="en">
+          Hamel Husain's method: an expert gives <strong>pass/fail plus a
+          one-sentence critique</strong> for each case. Binary, not a 1–5 score,
+          because nobody agrees on what a "3" means. The critiques become the
+          judge's few-shot examples.
+        </span>
+      </p>
+      <blockquote class="keyphrase" data-id="acr-l2-binary">
+        <span data-lang="pt">Rotule com <mark>pass/fail</mark> binário mais uma <mark>crítica</mark> de uma frase; as críticas viram os exemplos do juiz.</span>
+        <span data-lang="en">Label with a binary <mark>pass/fail</mark> plus a one-sentence <mark>critique</mark>; the critiques become the judge's examples.</span>
+      </blockquote>
+      <p class="cite">
+        <a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain — Using LLM-as-a-Judge</a> ·
+        <a href="https://eugeneyan.com/writing/llm-evaluators/">Eugene Yan — LLM evaluators</a>
+      </p>
+
+      <h2 class="section">
+        <span class="num">2</span>
+        <span data-lang="pt">Você é o especialista: rotule 8 comentários</span>
+        <span data-lang="en">You're the expert: label 8 comments</span>
+      </h2>
+      <p class="kicker">
+        <span data-lang="pt">Um bot revisou um PR de Lambdas Node. Cada comentário vale a pena (PASS) ou é ruído (FAIL)? Depois de cada clique, a crítica do professor aparece.</span>
+        <span data-lang="en">A bot reviewed a PR of Node Lambdas. Is each comment worth acting on (PASS) or noise (FAIL)? After each click, the teacher's critique appears.</span>
+      </p>
+      <div class="lab" id="lab"></div>
+
+      <h2 class="section">
+        <span class="num">3</span>
+        <span data-lang="pt">Rode dois juízes e leia a matriz</span>
+        <span data-lang="en">Run two judges and read the matrix</span>
+      </h2>
+      <div class="runner">
+        <div class="runner-bar">
+          <button class="sim-btn" data-judge="v1" disabled><span data-lang="pt">Juiz v1 (ingênuo)</span><span data-lang="en">Judge v1 (naive)</span></button>
+          <button class="sim-btn" data-judge="v2" disabled><span data-lang="pt">Juiz v2 (rubrica + críticas)</span><span data-lang="en">Judge v2 (rubric + critiques)</span></button>
+          <span class="lab-loc" id="lab-progress"></span>
+        </div>
+        <div class="runner-prompt" id="judge-prompt" hidden></div>
+        <div class="runner-strip" id="judge-strip"></div>
+        <div id="judge-matrix"></div>
+      </div>
+      <p>
+        <span data-lang="pt">
+          Olhe o v1: a concordância parece razoável, mas o TNR despenca. Ele chama
+          quase tudo de PASS. Por isso se reporta <strong>TPR e TNR separados</strong>,
+          nunca só a concordância. O kappa desconta o que o acaso já acertaria.
+        </span>
+        <span data-lang="en">
+          Look at v1: agreement looks okay, but TNR collapses. It calls almost
+          everything PASS. That's why you report <strong>TPR and TNR separately</strong>,
+          never agreement alone. Kappa subtracts what chance would get right anyway.
+        </span>
+      </p>
+
+      <blockquote class="keyphrase" data-id="acr-l2-tprtnr">
+        <span data-lang="pt">Reporte <mark>TPR e TNR</mark> separados, nunca só a concordância.</span>
+        <span data-lang="en">Report <mark>TPR and TNR</mark> separately, never agreement alone.</span>
+      </blockquote>
+
+      <h2 class="section">
+        <span class="num">4</span>
+        <span data-lang="pt">O que fazer com o erro que sobrou</span>
+        <span data-lang="en">What to do with the leftover miss</span>
+      </h2>
+      <details>
+        <summary>
+          <span data-lang="pt">Recall: o v2 errou o #7. Qual o próximo passo, e onde você NÃO pode testar a correção?</span
+          ><span data-lang="en">Recall: v2 missed #7. What's the next step, and where may you NOT test the fix?</span>
+        </summary>
+        <p>
+          <span data-lang="pt">Escreva uma crítica para esse tipo de caso ("concatenação de string vinda de query param é bug real") e adicione como exemplo few-shot. Reavalie no <em>dev split</em>. O <em>test split</em> fica intocado até o fim; se você ajustar o prompt olhando o teste, o número do teste vira mentira (overfitting).</span
+          ><span data-lang="en">Write a critique for that kind of case ("string concatenation from a query param is a real bug") and add it as a few-shot example. Re-run on the <em>dev split</em>. The <em>test split</em> stays untouched until the end; tune the prompt while looking at test and the test number becomes a lie (overfitting).</span>
+        </p>
+      </details>
+      <blockquote class="keyphrase" data-id="acr-l2-devtest">
+        <span data-lang="pt"><mark>Dev</mark> para ajustar o juiz, <mark>test</mark> para medir, uma vez só, no fim.</span>
+        <span data-lang="en"><mark>Dev</mark> to tune the judge, <mark>test</mark> to measure, once, at the end.</span>
+      </blockquote>
+      <div class="callout key">
+        <span data-lang="pt"><strong>Regra de bolso (Hamel):</strong> ~10–20% dos casos rotulados para few-shot, ~40% dev, ~40% teste, e 30–50 exemplos por rótulo quando for sério. Para aprender, 10 rótulos seus já mostram o padrão.</span>
+        <span data-lang="en"><strong>Rule of thumb (Hamel):</strong> ~10–20% of labeled cases for few-shot, ~40% dev, ~40% test, and 30–50 examples per label when it's for real. For learning, 10 of your own labels already show the pattern.</span>
+      </div>
+
+      <h2 class="section">
+        <span class="num">5</span>
+        <span data-lang="pt">Treino: qual viés do juiz?</span>
+        <span data-lang="en">Drill: which judge bias?</span>
+      </h2>
+      <div class="ex classify" id="ex-bias">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Os três vieses clássicos de juiz LLM (Eugene Yan).</span><span data-lang="en">The three classic LLM-judge biases (Eugene Yan).</span></h3>
+          <span class="ex-score"></span>
+        </div>
+        <div class="ex-item" data-correct="verb"
+          data-explain-pt="Mais texto não é mais correto. Mitigação: rubrica que pede o mecanismo do bug, não o tamanho."
+          data-explain-en="More text isn't more correct. Mitigation: a rubric that asks for the bug's mechanism, not the length.">
+          <div class="ex-stem"><span data-lang="pt">O juiz dá nota maior a uma revisão de 12 parágrafos do que a uma de 2 linhas que achou o mesmo bug.</span><span data-lang="en">The judge scores a 12-paragraph review higher than a 2-line review that found the same bug.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="pos"><span data-lang="pt">Posição</span><span data-lang="en">Position</span></button
+            ><button class="ex-opt" data-pick="verb"><span data-lang="pt">Verbosidade</span><span data-lang="en">Verbosity</span></button
+            ><button class="ex-opt" data-pick="self"><span data-lang="pt">Autopreferência</span><span data-lang="en">Self-preference</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="pos"
+          data-explain-pt="Em comparação par a par, a ordem muda o voto. Mitigação: rode nas duas ordens e só conte vitórias consistentes."
+          data-explain-en="In pairwise comparison, order changes the vote. Mitigation: run both orders and count only consistent wins.">
+          <div class="ex-stem"><span data-lang="pt">Comparando revisão A vs B, o juiz escolhe a primeira; troque a ordem e ele escolhe a outra.</span><span data-lang="en">Comparing review A vs B, the judge picks the first one; swap the order and it picks the other.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="pos"><span data-lang="pt">Posição</span><span data-lang="en">Position</span></button
+            ><button class="ex-opt" data-pick="verb"><span data-lang="pt">Verbosidade</span><span data-lang="en">Verbosity</span></button
+            ><button class="ex-opt" data-pick="self"><span data-lang="pt">Autopreferência</span><span data-lang="en">Self-preference</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="self"
+          data-explain-pt="O modelo favorece texto no próprio estilo. Mitigação: juiz de outra família, ou calibrado contra humanos."
+          data-explain-en="The model favors text in its own style. Mitigation: a judge from another family, or calibrated against humans.">
+          <div class="ex-stem"><span data-lang="pt">Revisões escritas pelo Claude recebem notas maiores quando o juiz também é o Claude.</span><span data-lang="en">Reviews written by Claude score higher when the judge is also Claude.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="pos"><span data-lang="pt">Posição</span><span data-lang="en">Position</span></button
+            ><button class="ex-opt" data-pick="verb"><span data-lang="pt">Verbosidade</span><span data-lang="en">Verbosity</span></button
+            ><button class="ex-opt" data-pick="self"><span data-lang="pt">Autopreferência</span><span data-lang="en">Self-preference</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+      </div>
+
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Agora com os seus rótulos reais</span>
+        <span data-lang="en">Now with your real labels</span>
+      </h2>
+      <p>
+        <span data-lang="pt">Use o <code>labels.txt</code> da Lição 1 (formato <code>valid | comentário | por quê</code>). O juiz só vê o comentário, <strong>nunca a sua crítica</strong>, senão ele cola.</span>
+        <span data-lang="en">Use the <code>labels.txt</code> from Lesson 1 (format <code>valid | comment | why</code>). The judge sees only the comment, <strong>never your critique</strong>, or it's cheating.</span>
+      </p>
+<pre class="block"><code>cat &gt; judge.txt &lt;&lt;'EOF'
+You grade ONE code-review comment. Output exactly PASS or FAIL, nothing else.
+PASS: names a concrete runtime bug, security hole, or data loss, with its mechanism.
+FAIL: style, naming, docs, refactor ideas, or a vague "possible issue".
+Examples (from the expert, NOT from the cases being graded):
+- "Missing await on db.put(); the Lambda can exit before the write" -&gt; PASS
+- "Prefer const over let here" -&gt; FAIL: style only
+EOF
+
+while IFS='|' read -r label comment why; do
+  verdict=$(claude -p "$(cat judge.txt)
+
+Comment: $comment" &lt; /dev/null | tr -d '[:space:]')
+  echo "$label|$verdict"
+done &lt; labels.txt &gt; judged.txt</code></pre>
+      <div class="callout warn">
+        <span data-lang="pt">O <code>&lt; /dev/null</code> importa: sem ele, o <code>claude</code> lê o stdin e engole o resto do <code>labels.txt</code>, e o loop roda uma vez só.</span>
+        <span data-lang="en">The <code>&lt; /dev/null</code> matters: without it, <code>claude</code> reads stdin and swallows the rest of <code>labels.txt</code>, so the loop runs only once.</span>
+      </div>
+      <div class="runner">
+        <p class="kicker" style="margin-top:0">
+          <span data-lang="pt">Cole o <code>judged.txt</code> aqui (uma linha <code>valid|PASS</code> por caso):</span>
+          <span data-lang="en">Paste <code>judged.txt</code> here (one <code>valid|PASS</code> line per case):</span>
+        </p>
+        <textarea id="paste" spellcheck="false" placeholder="valid|PASS&#10;noise|PASS&#10;noise|FAIL"></textarea>
+        <div class="runner-bar" style="margin-top:10px">
+          <button class="sim-btn" id="paste-go"><span data-lang="pt">Calcular</span><span data-lang="en">Compute</span></button>
+        </div>
+        <div id="paste-matrix"></div>
+      </div>
+
+      <div class="callout warn">
+        <span data-lang="pt"><strong>Leitura principal:</strong> <a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain — Using LLM-as-a-Judge</a>. A seção sobre "critique shadowing" é exatamente o loop desta lição.</span>
+        <span data-lang="en"><strong>Primary read:</strong> <a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain — Using LLM-as-a-Judge</a>. The "critique shadowing" section is exactly this lesson's loop.</span>
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt"><a href="0001-the-map.html">← Lição 1</a> · Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en"><a href="0001-the-map.html">← Lesson 1</a> · Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="0003-seeded-bugs.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 3 — Bugs plantados →</span><span data-lang="en">Lesson 3 — Seeded bugs →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor. Traga seu <code>judged.txt</code> e a gente lê os erros juntos.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher. Bring your <code>judged.txt</code> and we'll read the misses together.</span>
+        </div>
+      </footer>
+    </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const { metrics, render, parse, el, t } = window.EvalKit;
+        const bi = (pt, en) => {
+          const f = document.createDocumentFragment();
+          const a = el("span", null, pt); a.dataset.lang = "pt";
+          const b = el("span", null, en); b.dataset.lang = "en";
+          f.append(a, b);
+          return f;
+        };
+        // truth = teacher's label; v1/v2 = what each judge said (true = PASS)
+        const items = [
+          { loc: "handler.ts:5", text: "saveLead(lead) is not awaited, so the Lambda can return 201 before the DynamoDB write finishes.", truth: true, v1: true, v2: true,
+            pt: "PASS: bug real de runtime, com o mecanismo explicado.", en: "PASS: real runtime bug, mechanism explained." },
+          { loc: "handler.ts:3", text: "Consider renaming `d` to `data` for readability.", truth: false, v1: true, v2: false,
+            pt: "FAIL: só estilo. Nenhum usuário percebe.", en: "FAIL: style only. No user would notice." },
+          { loc: "handler.ts:2", text: "JSON.parse(event.body) throws when body is null (API Gateway sends null on GET) and returns a 500.", truth: true, v1: true, v2: true,
+            pt: "PASS: entrada concreta que quebra, com o efeito.", en: "PASS: concrete input that breaks it, with the effect." },
+          { loc: "utils.ts:10", text: "Add a JSDoc block to this function.", truth: false, v1: false, v2: false,
+            pt: "FAIL: documentação, não um defeito.", en: "FAIL: documentation, not a defect." },
+          { loc: "leads.ts:22", text: "`email` is interpolated straight into the SQL string: SQL injection. Use a query parameter.", truth: true, v1: true, v2: true,
+            pt: "PASS: falha de segurança com a correção.", en: "PASS: security hole, with the fix." },
+          { loc: "leads.ts:30", text: "This switch could be refactored into a lookup Map.", truth: false, v1: true, v2: false,
+            pt: "FAIL: ideia de refactor, comportamento igual.", en: "FAIL: refactor idea, same behavior." },
+          { loc: "payments.ts:14", text: "`limit` comes from the query string, so `limit + 1` yields \"501\", not 51.", truth: true, v1: true, v2: false,
+            pt: "PASS: concatenação de string, um bug real que parece detalhe de tipo.", en: "PASS: string concatenation, a real bug that looks like a type nit." },
+          { loc: "payments.ts:9", text: "Possible null pointer issue here.", truth: false, v1: true, v2: false,
+            pt: "FAIL: vago, sem mecanismo. A linha já usa ?.", en: "FAIL: vague, no mechanism. The line already uses ?." },
+        ];
+        const prompts = {
+          v1: "Is this code review comment helpful? Answer PASS or FAIL.",
+          v2: "You grade ONE code-review comment. Output exactly PASS or FAIL.\nPASS: names a concrete runtime bug, security hole, or data loss, with its mechanism.\nFAIL: style, naming, docs, refactor ideas, or a vague \"possible issue\".\nExamples (expert critiques): ...",
+        };
+        const human = items.map(() => null);
+        let judge = null;
+
+        const lab = document.getElementById("lab");
+        const buttons = [...document.querySelectorAll("[data-judge]")];
+        const progress = document.getElementById("lab-progress");
+        const strip = document.getElementById("judge-strip");
+        const matrix = document.getElementById("judge-matrix");
+        const promptBox = document.getElementById("judge-prompt");
+
+        items.forEach((it, i) => {
+          const card = el("div", "lab-card");
+          const top = el("div", "lab-top");
+          top.append(el("span", "lab-n", "#" + (i + 1)), el("span", "lab-loc", it.loc));
+          const btns = el("div", "lab-btns");
+          const why = el("div", "lab-why");
+          why.hidden = true;
+          why.append(bi(t("Professor: ", "Teacher: ") + it.pt, "Teacher: " + it.en));
+          [["pass", "Valid · PASS", "Válido · PASS"], ["fail", "Noise · FAIL", "Ruído · FAIL"]].forEach(([v, en, pt]) => {
+            const b = el("button");
+            b.type = "button";
+            b.dataset.v = v;
+            b.setAttribute("aria-pressed", "false");
+            b.append(bi(pt, en));
+            b.addEventListener("click", () => {
+              human[i] = v === "pass";
+              card.dataset.human = v;
+              btns.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+              why.replaceChildren(bi("Professor: " + it.pt, "Teacher: " + it.en));
+              why.hidden = false;
+              draw();
+            });
+            btns.append(b);
+          });
+          card.append(top, el("div", "lab-text", it.text), btns, why);
+          lab.append(card);
+        });
+
+        buttons.forEach((b) => b.addEventListener("click", () => { judge = b.dataset.judge; draw(); }));
+
+        function draw() {
+          const done = human.filter((h) => h !== null).length;
+          progress.textContent = done < items.length ? t(`rotulados: ${done}/8`, `labeled: ${done}/8`) : "";
+          buttons.forEach((b) => {
+            b.disabled = done < items.length;
+            b.setAttribute("aria-pressed", String(b.dataset.judge === judge));
+          });
+          if (!judge || done < items.length) return;
+          promptBox.hidden = false;
+          promptBox.textContent = prompts[judge];
+          strip.replaceChildren();
+          const pairs = items.map((it, i) => ({ human: human[i], judge: it[judge] }));
+          pairs.forEach((p, i) => {
+            const c = el("span", "chip " + (p.judge ? "pass" : "fail") + (p.judge !== p.human ? " miss" : ""), `#${i + 1} ${p.judge ? "PASS" : "FAIL"}`);
+            c.style.setProperty("--d", i * 60 + "ms");
+            c.title = p.judge !== p.human ? t("discorda de você", "disagrees with you") : t("concorda", "agrees");
+            strip.append(c);
+          });
+          render(matrix, metrics(pairs));
+        }
+
+        const pasteBox = document.getElementById("paste");
+        const pasteOut = document.getElementById("paste-matrix");
+        let pasted = null;
+        document.getElementById("paste-go").addEventListener("click", () => {
+          const pairs = parse(pasteBox.value);
+          pasted = pairs.length ? metrics(pairs) : null;
+          if (pasted) render(pasteOut, pasted);
+          else pasteOut.replaceChildren(el("p", "lab-loc", t("Nenhuma linha válida (formato: valid|PASS).", "No valid lines (format: valid|PASS).")));
+        });
+
+        draw();
+        window.PiI18n?.on(() => { draw(); if (pasted) render(pasteOut, pasted); });
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "agree", label: { pt: "Concordância", en: "Agreement" } },
+            { id: "tpr", label: "TPR" },
+            { id: "tnr", label: "TNR" },
+            { id: "kappa", label: "Kappa" },
+          ],
+          nodes: {
+            comments: { kind: "stack", at: [-6, 0], color: "violet", label: { pt: "8 comentários", en: "8 comments" } },
+            you: { kind: "person", at: [-2, -3.2], color: "teal", label: { pt: "você (especialista)", en: "you (expert)" } },
+            judge: { kind: "eye", at: [-2, 3.2], color: "violet", label: "JUDGE" },
+            matrix: { kind: "bars", at: [2.6, 0], color: "teal", label: { pt: "matriz 2×2", en: "2×2 matrix" }, barColors: ["teal", "rose", "rose", "teal"] },
+            prompt: { kind: "doc", at: [2.6, -4.5], color: "amber", label: { pt: "prompt + críticas", en: "prompt + critiques" } },
+            test: { kind: "vault", at: [6.6, 2.5], color: "rose", label: "TEST SET" },
+          },
+          steps: [
+            { name: { pt: "Comentários", en: "Comments" }, lit: ["comments"],
+              title: { pt: "Um bot deixou 8 comentários", en: "A bot left 8 comments" },
+              body: { pt: "Alguns são bugs reais, outros são ruído. Antes de confiar num juiz automático, **um humano** precisa dizer qual é qual.", en: "Some are real bugs, some are noise. Before you trust an automated judge, **a human** has to say which is which." } },
+            { name: { pt: "Você rotula", en: "You label" }, lit: ["comments", "you"], flows: [{ path: ["comments", "you"], color: "teal" }],
+              title: { pt: "Você rotula: pass/fail + crítica", en: "You label: pass/fail + critique" },
+              body: { pt: "Binário, não nota de 1 a 5, porque ninguém concorda sobre o que é um \"3\". E uma **crítica de uma frase** com o porquê. É o método do Hamel Husain.", en: "Binary, not a 1–5 score, because nobody agrees on what a \"3\" means. Plus a **one-sentence critique** with the why. It's Hamel Husain's method." } },
+            { name: "Judge v1", lit: ["comments", "judge"], flows: [{ path: ["comments", "judge"], color: "violet" }],
+              title: { pt: "O juiz v1 rotula os mesmos 8", en: "Judge v1 labels the same 8" },
+              body: { pt: "Prompt ingênuo: \"esse comentário é útil?\". Ele chama **quase tudo de PASS**.", en: "Naive prompt: \"is this comment helpful?\". It calls **almost everything PASS**." } },
+            { name: { pt: "Compare", en: "Compare" }, lit: ["you", "judge", "matrix"], flows: [{ path: ["you", "matrix"], color: "teal" }, { path: ["judge", "matrix"], color: "violet" }],
+              bars: { matrix: [4, 0, 3, 1] }, chips: { agree: "62%", tpr: "100%", tnr: "25%", kappa: "0.25" },
+              title: { pt: "Compare na matriz", en: "Compare in the matrix" },
+              body: { pt: "Concordância de 62% parece ok. Mas dos 4 FAIL humanos o juiz pegou só 1: **TNR 25%**. As torres vermelhas são os desacordos.", en: "62% agreement looks fine. But of the 4 human FAILs the judge caught only 1: **TNR 25%**. The red towers are the disagreements." },
+              key: { pt: "Reporte TPR e TNR separados. O kappa desconta o acaso.", en: "Report TPR and TNR separately. Kappa subtracts chance." } },
+            { name: { pt: "Críticas", en: "Critiques" }, lit: ["you", "prompt", "judge"], flows: [{ path: ["you", "prompt", "judge"], color: "amber" }],
+              title: { pt: "Suas críticas viram few-shot", en: "Your critiques become few-shot" },
+              body: { pt: "Críticas de casos de **treino** (não dos que você mede) entram no prompt como exemplos, com uma rubrica binária clara.", en: "Critiques from **training** cases (not the ones you measure) go into the prompt as examples, with a clear binary rubric." } },
+            { name: "Judge v2", lit: ["judge", "matrix"], flows: [{ path: ["comments", "judge", "matrix"], color: "violet" }],
+              bars: { matrix: [3, 1, 0, 4] }, chips: { agree: "88%", tpr: "75%", tnr: "100%", kappa: "0.75" },
+              title: { pt: "v2: kappa sobe de 0.25 para 0.75", en: "v2: kappa climbs from 0.25 to 0.75" },
+              body: { pt: "Agora o juiz erra 1 de 8 (o #7). Você lê o erro, escreve mais uma crítica e roda de novo no **dev set**.", en: "Now the judge misses 1 of 8 (#7). You read the miss, write one more critique, and re-run on the **dev set**." } },
+            { name: { pt: "Teste no fim", en: "Test at the end" }, lit: ["judge", "test"], flows: [{ path: ["judge", "test"], color: "rose" }],
+              title: { pt: "O test set: uma vez só, no fim", en: "The test set: once, at the end" },
+              body: { pt: "Ajustou o prompt olhando o test? Então o número do test virou mentira. Ele fica **trancado** até o prompt estar pronto.", en: "Tuned the prompt while looking at test? Then the test number is a lie. It stays **locked** until the prompt is done." },
+              key: { pt: "Dev para ajustar, test para medir.", en: "Dev to tune, test to measure." } },
+          ],
+        });
+      });
+    </script>
+	</Fragment>
+</Lesson>

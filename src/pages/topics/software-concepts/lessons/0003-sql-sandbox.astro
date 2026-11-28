@@ -1,20 +1,28 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0003-sql-sandbox.html (URL unchanged: builds to 0003-sql-sandbox.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 3 — course design system (see .claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Sandbox SQL — pratique escrevendo";
 const titleEn = "SQL sandbox — learn by writing";
 const titleFallback = "SQL sandbox";
-const bodyClass = "lang-pt";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
 ];
 
 ---
@@ -22,15 +30,15 @@ const assets = [
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
+	viewport={viewport}
 	assets={assets}
 >
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
         <span class="eyebrow"
-          >⬡ SQL · <span data-lang="pt">prática deliberada</span
-          ><span data-lang="en">deliberate practice</span></span
+          ><span data-lang="pt">⬡ SQL · prática deliberada · Lição 3</span
+          ><span data-lang="en">⬡ SQL · deliberate practice · Lesson 3</span></span
         >
         <h1>
           <span data-lang="pt">Escreva. Verifique. Repita.</span
@@ -46,14 +54,11 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0001-sql-foundations.html">← SQL</a
-        ><a href="0002-oauth-flow.html">OAuth</a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha rápida</span
-          ><span data-lang="en">Cheat sheet</span></a
-        ><a href="../../../index.html">Hub</a>
-      </nav>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de praticar: para listar todo cliente, inclusive quem nunca comprou, um <code>JOIN</code> comum basta?</span><span data-lang="en">Before practicing: to list every customer, including those who never bought, is a plain <code>JOIN</code> enough?</span></summary>
+        <p><span data-lang="pt">Não. O <code>JOIN</code> comum só mantém pares com correspondência; quem não tem pedido some. Use <code>LEFT JOIN</code> (exercício J4).</span><span data-lang="en">No. A plain <code>JOIN</code> keeps only matching pairs; customers with no orders disappear. Use <code>LEFT JOIN</code> (exercise J4).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span><span data-lang="pt">Seu pequeno banco</span
@@ -71,6 +76,10 @@ const assets = [
           >.</span
         >
       </p>
+      <blockquote class="keyphrase" data-id="sc-l3-result-first">
+        <span data-lang="pt">Leia primeiro o <mark>resultado</mark> pedido, depois escolha as cláusulas.</span>
+        <span data-lang="en">Read the requested <mark>result</mark> first, then choose the clauses.</span>
+      </blockquote>
       <div class="schema">
         <div class="db-table">
           <b>customers</b>
@@ -471,6 +480,61 @@ const assets = [
         </script>
       </div>
 
+      <h2 class="section">
+        <span class="num">5</span><span data-lang="pt">Treino rápido</span
+        ><span data-lang="en">Quick drill</span>
+      </h2>
+      <blockquote class="keyphrase" data-id="sc-l3-left-join">
+        <span data-lang="pt"><code>LEFT JOIN</code> mantém a tabela da <mark>esquerda</mark> completa; sem par, as colunas da direita viram NULL.</span>
+        <span data-lang="en"><code>LEFT JOIN</code> keeps the <mark>left</mark> table complete; with no match, the right columns become NULL.</span>
+      </blockquote>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Qual peça a consulta precisa? Responda antes de abrir o sandbox de novo.</span><span data-lang="en">Which piece does the query need? Answer before reopening the sandbox.</span></h3></div>
+        <div class="ex-item" data-correct="left"
+          data-explain-pt="LEFT JOIN mantém a tabela da esquerda completa; sem par, o total vira NULL." data-explain-en="LEFT JOIN keeps the left table complete; with no match, total becomes NULL.">
+          <div class="ex-stem"><span data-lang="pt">Liste todo cliente, inclusive quem não tem pedido.</span><span data-lang="en">List every customer, including those with no orders.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="join">JOIN</button>
+            <button class="ex-opt" data-pick="left">LEFT JOIN</button>
+            <button class="ex-opt" data-pick="distinct">DISTINCT</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="distinct"
+          data-explain-pt="O JOIN repete o nome por pedido; DISTINCT remove as duplicatas." data-explain-en="The JOIN repeats the name per order; DISTINCT drops the duplicates.">
+          <div class="ex-stem"><span data-lang="pt">Nome de cada cliente com ao menos um pedido pago, sem repetir.</span><span data-lang="en">Each customer name with at least one paid order, no repeats.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="join">JOIN</button>
+            <button class="ex-opt" data-pick="left">LEFT JOIN</button>
+            <button class="ex-opt" data-pick="distinct">DISTINCT</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="having"
+          data-explain-pt="Filtrar um grupo pela soma, depois de agregar, é HAVING." data-explain-en="Filtering a group by its sum, after aggregation, is HAVING.">
+          <div class="ex-stem"><span data-lang="pt">Os status cuja soma de totais passa de 100.</span><span data-lang="en">The statuses whose sum of totals exceeds 100.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="join">JOIN</button>
+            <button class="ex-opt" data-pick="left">LEFT JOIN</button>
+            <button class="ex-opt" data-pick="distinct">DISTINCT</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="join"
+          data-explain-pt="Só pares com correspondência: um JOIN comum (INNER) com ON o.customer_id = c.id." data-explain-en="Only matching pairs: a plain (INNER) JOIN with ON o.customer_id = c.id.">
+          <div class="ex-stem"><span data-lang="pt">O nome do cliente ao lado do total de cada pedido.</span><span data-lang="en">The customer name next to each order total.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="join">JOIN</button>
+            <button class="ex-opt" data-pick="left">LEFT JOIN</button>
+            <button class="ex-opt" data-pick="distinct">DISTINCT</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: de memória, em que ordem as cláusulas aparecem numa consulta com JOIN, WHERE, GROUP BY, HAVING e ORDER BY?</span><span data-lang="en">Recall: from memory, in what order do the clauses appear in a query with JOIN, WHERE, GROUP BY, HAVING, and ORDER BY?</span></summary>
+        <p><span data-lang="pt"><code>SELECT … FROM … JOIN … ON … WHERE … GROUP BY … HAVING … ORDER BY …</code>. Lembre do pipeline: linhas, filtro, grupos, filtro de grupos, apresentação.</span><span data-lang="en"><code>SELECT … FROM … JOIN … ON … WHERE … GROUP BY … HAVING … ORDER BY …</code>. Recall the pipeline: rows, filter, groups, group filter, presentation.</span></p>
+      </details>
       <div class="callout key">
         <p>
           <span data-lang="pt"
@@ -513,6 +577,29 @@ const assets = [
           >PostgreSQL tutorial</a
         >.
       </p>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="https://www.postgresql.org/docs/current/tutorial.html">tutorial do PostgreSQL</a>.</span>
+          <span data-lang="en">Sources: <a href="https://www.postgresql.org/docs/current/tutorial.html">PostgreSQL tutorial</a>.</span>
+        </div>
+        <a class="next-card" href="0004-relational-keys.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 4 — Chaves PK/FK →</span><span data-lang="en">Lesson 4 — PK/FK keys →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <a class="next-card" href="../reference/software-concepts-cheatsheet.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Folha rápida →</span><span data-lang="en">Cheat sheet →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
   </Fragment>
 </Lesson>

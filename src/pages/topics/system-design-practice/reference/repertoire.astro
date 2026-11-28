@@ -7,6 +7,13 @@ import T from "../../../../components/T.astro";
   titleEn="System Design Dojo · Repertoire — 15 ready-made blueprints"
   titleFallback="Repertoire"
 >
+  <Fragment set:html={`<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+<!-- design system, injected in the slot (Reference.astro is shared and already loads @phosphor-icons/web, style/dark/i18n.css, i18n.js, nav.js) -->
+<link rel="stylesheet" href="../assets/motion.css" />
+<link rel="stylesheet" href="../assets/course.css" />
+<script src="../assets/motion.js" defer></script>
+<script src="../assets/glossary-data.js" defer></script>
+<script src="../assets/course.js" defer></script>`} />
 
   <Fragment set:html={`<header class="hero">
   <span class="eyebrow"

@@ -1,0 +1,55 @@
+---
+// Glossary page — renders assets/glossary-data.js (cards + search).
+import Lesson from "../../../../layouts/Lesson.astro";
+const titlePt = "ClearOne — glossário";
+const titleEn = "ClearOne — glossary";
+const titleFallback = titleEn;
+const viewport = "width=device-width, initial-scale=1.0";
+const assets = [
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+];
+---
+<Lesson
+	titlePt={titlePt}
+	titleEn={titleEn}
+	titleFallback={titleFallback}
+	viewport={viewport}
+	assets={assets}
+>
+	<Fragment is:raw>
+    <article class="lesson">
+      <header class="hero">
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ ClearOne · Referência</span>
+          <span data-lang="en">⬡ ClearOne · Reference</span>
+        </span>
+        <h1>
+          <span data-lang="pt">Glossário</span>
+          <span data-lang="en">Glossary</span>
+        </h1>
+      </header>
+
+      <p class="kicker">
+        <span data-lang="pt">Passe o mouse num termo sublinhado em qualquer lição para ver a definição. Aqui estão todos, com busca.</span>
+        <span data-lang="en">Hover any dotted term in a lesson to see its definition. Here they all are, searchable.</span>
+      </p>
+      <div id="gl-root"></div>
+
+      <footer class="lesson-foot">
+        <span data-lang="pt"><a href="../lessons/0001-clearone-playbook.html">Lição 1</a> · <a href="my-stories.html">minhas histórias</a> · <a href="../RESOURCES.md">recursos</a></span>
+        <span data-lang="en"><a href="../lessons/0001-clearone-playbook.html">Lesson 1</a> · <a href="my-stories.html">my stories</a> · <a href="../RESOURCES.md">resources</a></span>
+      </footer>
+    </article>
+	</Fragment>
+</Lesson>

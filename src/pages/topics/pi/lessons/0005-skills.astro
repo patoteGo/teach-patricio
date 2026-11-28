@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0005-skills.html (URL unchanged: builds to 0005-skills.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Pi · Lição 5 — Skills";
 const titleEn = "Pi · Lesson 5 — Skills";
@@ -8,11 +7,21 @@ const titleFallback = "Pi · Lição 5 — Skills";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -50,18 +59,12 @@ const assets = [
             Codex too. This is where the tool becomes yours.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          <span data-lang="pt"
-            >↑ <a href="../MISSION.md">Missão</a> · anterior:
-            <a href="./0004-context-files.html">Lição 4 · Context files</a> ·
-            ref: <a href="../reference/pi-glossary.html">Glossário</a></span
-          ><span data-lang="en"
-            >↑ <a href="../MISSION.md">Mission</a> · prev:
-            <a href="./0004-context-files.html">Lesson 4 · Context files</a> ·
-            ref: <a href="../reference/pi-glossary.html">Glossary</a></span
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: se você instalar 40 skills, o contexto do modelo enche com 40 manuais?</span><span data-lang="en">Before reading: if you install 40 skills, does the model's context fill up with 40 manuals?</span></summary>
+        <p><span data-lang="pt">Não. Só o <strong>nome + descrição</strong> de cada skill fica sempre no contexto; o SKILL.md completo carrega sob demanda (revelação progressiva).</span><span data-lang="en">No. Only each skill's <strong>name + description</strong> is always in context; the full SKILL.md loads on demand (progressive disclosure).</span></p>
+      </details>
 
       <!-- ===================== 1. PROGRESSIVE DISCLOSURE ===================== -->
       <h2 class="section">
@@ -109,18 +112,18 @@ const assets = [
               width="150"
               height="34"
               rx="8"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
             />
             <text
               x="28"
               y="41"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               font-weight="700"
-              data-pt="📁 commit"
-              data-en="📁 commit"
+              data-pt="• commit"
+              data-en="• commit"
             >
-              📁 commit
+              • commit
             </text>
             <rect
               x="16"
@@ -128,18 +131,18 @@ const assets = [
               width="150"
               height="34"
               rx="8"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
             />
             <text
               x="28"
               y="81"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               font-weight="700"
-              data-pt="📁 pdf-tools"
-              data-en="📁 pdf-tools"
+              data-pt="• pdf-tools"
+              data-en="• pdf-tools"
             >
-              📁 pdf-tools
+              • pdf-tools
             </text>
             <rect
               x="16"
@@ -147,18 +150,18 @@ const assets = [
               width="150"
               height="34"
               rx="8"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
             />
             <text
               x="28"
               y="121"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               font-weight="700"
-              data-pt="📁 db-snap"
-              data-en="📁 db-snap"
+              data-pt="• db-snap"
+              data-en="• db-snap"
             >
-              📁 db-snap
+              • db-snap
             </text>
             <rect
               x="16"
@@ -166,18 +169,18 @@ const assets = [
               width="150"
               height="34"
               rx="8"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
             />
             <text
               x="28"
               y="161"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               font-weight="700"
-              data-pt="📁 deploy"
-              data-en="📁 deploy"
+              data-pt="• deploy"
+              data-en="• deploy"
             >
-              📁 deploy
+              • deploy
             </text>
             <rect
               x="16"
@@ -185,18 +188,18 @@ const assets = [
               width="150"
               height="34"
               rx="8"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
             />
             <text
               x="28"
               y="201"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               font-weight="700"
-              data-pt="📁 transcribe"
-              data-en="📁 transcribe"
+              data-pt="• transcribe"
+              data-en="• transcribe"
             >
-              📁 transcribe
+              • transcribe
             </text>
           </g>
           <text
@@ -206,7 +209,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="11"
             font-weight="700"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="~25 skills instaladas"
             data-en="~25 skills installed"
           >
@@ -214,7 +217,7 @@ const assets = [
           </text>
 
           <!-- arrows to context -->
-          <g fill="none" stroke="#8b6ff7" stroke-width="2">
+          <g fill="none" stroke="var(--violet)" stroke-width="2">
             <path d="M170 37 C 220 37, 235 80, 270 96" marker-end="url(#s1)" />
             <path
               d="M170 115 C 220 115, 235 110, 270 110"
@@ -234,7 +237,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--violet)" />
             </marker>
           </defs>
 
@@ -245,8 +248,8 @@ const assets = [
             width="240"
             height="92"
             rx="12"
-            fill="#211d33"
-            stroke="#6c4bf0"
+            fill="var(--violet-50)"
+            stroke="var(--violet)"
           />
           <text
             x="405"
@@ -255,7 +258,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="11.5"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="SEMPRE NO CONTEXTO"
             data-en="ALWAYS IN CONTEXT"
           >
@@ -266,7 +269,7 @@ const assets = [
             y="112"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt='commit — "rascunha um Conventional…"'
             data-en='commit — "draft a Conventional…"'
           >
@@ -277,7 +280,7 @@ const assets = [
             y="128"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt='pdf-tools — "extrai texto &amp; tabelas…"'
             data-en='pdf-tools — "extract text &amp; tables…"'
           >
@@ -288,7 +291,7 @@ const assets = [
             y="144"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="… uma linha cada. barato."
             data-en="… one line each. cheap."
           >
@@ -299,7 +302,7 @@ const assets = [
           <path
             d="M528 116 C 570 116, 580 116, 612 116"
             fill="none"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="3"
             marker-end="url(#s2)"
           />
@@ -312,7 +315,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#2dd4bf" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--teal)" />
             </marker>
           </defs>
           <text
@@ -321,7 +324,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             font-weight="700"
             data-pt="ao corresponder"
             data-en="on match"
@@ -330,7 +333,7 @@ const assets = [
           </text>
 
           <!-- loaded box -->
-          <rect x="624" y="70" width="180" height="92" rx="12" fill="#2dd4bf" />
+          <rect x="624" y="70" width="180" height="92" rx="12" fill="var(--teal)" />
           <text
             x="714"
             y="96"
@@ -338,7 +341,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="11.5"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="CARREGA SOB DEMANDA"
             data-en="LOADS ON DEMAND"
           >
@@ -350,7 +353,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="SKILL.md completo"
             data-en="full SKILL.md"
           >
@@ -362,7 +365,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="+ scripts via bash"
             data-en="+ scripts via bash"
           >
@@ -374,7 +377,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="+ references/"
             data-en="+ references/"
           >
@@ -433,6 +436,11 @@ const assets = [
       </p>
 
       <!-- ===================== 2. ANATOMY ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l5-disclosure">
+        <span data-lang="pt">Revelação <mark>progressiva</mark>: nome + descrição sempre; o SKILL.md completo só quando a tarefa pede.</span>
+        <span data-lang="en"><mark>Progressive</mark> disclosure: name + description always; the full SKILL.md only when the task calls for it.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">Anatomia de uma skill</span
@@ -502,10 +510,10 @@ const assets = [
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">✅ Boa descrição</span
-            ><span data-lang="en">✅ Good description</span>
+            <span data-lang="pt"><i class="ph ph-check-circle"></i> Boa descrição</span
+            ><span data-lang="en"><i class="ph ph-check-circle"></i> Good description</span>
           </h4>
           <p class="mono" style="font-size: 0.85rem; color: var(--ink)">
             <span data-lang="pt"
@@ -522,10 +530,10 @@ const assets = [
             ><span data-lang="en">Specific triggers → reliable auto-load.</span>
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">❌ Descrição fraca</span
-            ><span data-lang="en">❌ Poor description</span>
+            <span data-lang="pt"><i class="ph ph-x-circle"></i> Descrição fraca</span
+            ><span data-lang="en"><i class="ph ph-x-circle"></i> Poor description</span>
           </h4>
           <p class="mono" style="font-size: 0.85rem; color: var(--ink)">
             <span data-lang="pt">"Ajuda com PDFs."</span
@@ -548,7 +556,7 @@ const assets = [
         <div class="card">
           <span class="sig"
             >name
-            <span style="color: #fb7185"
+            <span style="color: var(--rose)"
               ><span data-lang="pt">·obrigatório</span
               ><span data-lang="en">·required</span></span
             ></span
@@ -569,7 +577,7 @@ const assets = [
         <div class="card">
           <span class="sig"
             >description
-            <span style="color: #fb7185"
+            <span style="color: var(--rose)"
               ><span data-lang="pt">·obrigatório</span
               ><span data-lang="en">·required</span></span
             ></span
@@ -625,6 +633,11 @@ const assets = [
       </p>
 
       <!-- ===================== 4. WHERE THEY LIVE ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l5-description">
+        <span data-lang="pt">A <mark>description</mark> é a chave de roteamento: diga o que a skill faz e quando usar.</span>
+        <span data-lang="en">The <mark>description</mark> is the routing key: say what the skill does and when to use it.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span><span data-lang="pt">Onde elas moram</span
         ><span data-lang="en">Where they live</span>
@@ -642,10 +655,10 @@ const assets = [
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #8b6ff7">
+        <div class="card" style="border-top: 4px solid var(--violet)">
           <h4>
-            <span data-lang="pt">🌍 Global (todo projeto)</span
-            ><span data-lang="en">🌍 Global (every project)</span>
+            <span data-lang="pt"><i class="ph ph-globe"></i> Global (todo projeto)</span
+            ><span data-lang="en"><i class="ph ph-globe"></i> Global (every project)</span>
           </h4>
           <p>
             <code class="inline">~/.pi/agent/skills/</code><br /><code
@@ -661,10 +674,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fbbf24">
+        <div class="card" style="border-top: 4px solid var(--amber)">
           <h4>
-            <span data-lang="pt">📦 Projeto (por repositório)</span
-            ><span data-lang="en">📦 Project (per-repo)</span>
+            <span data-lang="pt"><i class="ph ph-package"></i> Projeto (por repositório)</span
+            ><span data-lang="en"><i class="ph ph-package"></i> Project (per-repo)</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -687,10 +700,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #2dd4bf">
+        <div class="card" style="border-top: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">🔧 Outras fontes</span
-            ><span data-lang="en">🔧 Other sources</span>
+            <span data-lang="pt"><i class="ph ph-wrench"></i> Outras fontes</span
+            ><span data-lang="en"><i class="ph ph-wrench"></i> Other sources</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -708,10 +721,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #60a5fa">
+        <div class="card" style="border-top: 4px solid var(--blue)">
           <h4>
-            <span data-lang="pt">🔀 Outros harnesses</span
-            ><span data-lang="en">🔀 Other harnesses</span>
+            <span data-lang="pt"><i class="ph ph-shuffle"></i> Outros harnesses</span
+            ><span data-lang="en"><i class="ph ph-shuffle"></i> Other harnesses</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -763,7 +776,7 @@ const assets = [
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
             <span data-lang="pt">Automática</span
             ><span data-lang="en">Automatic</span>
@@ -781,7 +794,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #8b6ff7">
+        <div class="card" style="border-left: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt"
               >Forçada — <code class="inline">/skill:name</code></span
@@ -909,151 +922,51 @@ git diff --cached --stat</pre>
         ><span data-lang="en">Check your skills</span>
       </h2>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Na inicialização, o quê de cada skill fica no contexto do
-            modelo?</span
-          ><span data-lang="en"
-            >Q1. At startup, what from each skill sits in the model's
-            context?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: só o nome + a descrição ficam no contexto. O SKILL.md completo: o SKILL.md completo carrega só sob demanda. Todos os scripts empacotados: scripts só rodam quando invocados. Nome mais corpo: o corpo (SKILL.md) vem só sob demanda."
+          data-explain-en="Exact: only the name + description sit in context. The full SKILL.md: the full SKILL.md loads only on demand. All bundled scripts: scripts only run when invoked. Name plus body: the body (SKILL.md) comes only on demand.">
+          <div class="ex-stem"><span data-lang="pt">Na inicialização, o quê de cada skill fica no contexto do modelo?</span><span data-lang="en">At startup, what from each skill sits in the model's context?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Nome mais corpo</span><span data-lang="en">Name plus body</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Nome mais descrição</span><span data-lang="en">Name plus description</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O SKILL.md completo</span><span data-lang="en">The full SKILL.md</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Todos os scripts empacotados</span><span data-lang="en">All bundled scripts</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: só o nome + a descrição ficam no contexto."
-            data-fb-en="Exact: only the name + description sit in context."
-          >
-            <span data-lang="pt">Nome mais descrição</span
-            ><span data-lang="en">Name plus description</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o SKILL.md completo carrega só sob demanda."
-            data-fb-en="No — the full SKILL.md loads only on demand."
-          >
-            <span data-lang="pt">O SKILL.md completo</span
-            ><span data-lang="en">The full SKILL.md</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — scripts só rodam quando invocados."
-            data-fb-en="No — scripts only run when invoked."
-          >
-            <span data-lang="pt">Todos os scripts empacotados</span
-            ><span data-lang="en">All bundled scripts</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o corpo (SKILL.md) vem só sob demanda."
-            data-fb-en="No — the body (SKILL.md) comes only on demand."
-          >
-            <span data-lang="pt">Nome mais corpo</span
-            ><span data-lang="en">Name plus body</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: a description é o sinal de roteamento. metadata: metadata é opcional, não roteia. license: license é só legal, não funcional. compatibility: compatibility declara suporte, não roteia."
+          data-explain-en="Exact: the description is the routing signal. metadata: metadata is optional, doesn't route. license: license is just legal, not functional. compatibility: compatibility declares support, doesn't route.">
+          <div class="ex-stem"><span data-lang="pt">Qual campo decide QUANDO o agente auto-carrega uma skill?</span><span data-lang="en">Which field decides WHEN the agent auto-loads a skill?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">metadata</span><span data-lang="en">metadata</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">license</span><span data-lang="en">license</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">compatibility</span><span data-lang="en">compatibility</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">description</span><span data-lang="en">description</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: maiúsculas não são permitidas (só a-z minúsculas). Nome válido: maiúsculas quebram a regra. Quase válido: é simplesmente inválido. Estilo preferido: é inválido, não uma questão de estilo."
+          data-explain-en="Exact: uppercase isn't allowed (lowercase a-z only). Valid name: uppercase breaks the rule. Almost valid: it's simply invalid. Preferable style: it's invalid, not a style question.">
+          <div class="ex-stem"><span data-lang="pt">O nome de skill "PDF-Processing" é…</span><span data-lang="en">The skill name "PDF-Processing" is…</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Nome inválido</span><span data-lang="en">Invalid name</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Nome válido</span><span data-lang="en">Valid name</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Quase válido</span><span data-lang="en">Almost valid</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Estilo preferido</span><span data-lang="en">Preferable style</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. Qual campo decide QUANDO o agente auto-carrega uma skill?</span
-          ><span data-lang="en"
-            >Q2. Which field decides WHEN the agent auto-loads a skill?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: a description é o sinal de roteamento."
-            data-fb-en="Exact: the description is the routing signal."
-          >
-            <span data-lang="pt">description</span
-            ><span data-lang="en">description</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — metadata é opcional, não roteia."
-            data-fb-en="No — metadata is optional, doesn't route."
-          >
-            <span data-lang="pt">metadata</span
-            ><span data-lang="en">metadata</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — license é só legal, não funcional."
-            data-fb-en="No — license is just legal, not functional."
-          >
-            <span data-lang="pt">license</span
-            ><span data-lang="en">license</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — compatibility declara suporte, não roteia."
-            data-fb-en="No — compatibility declares support, doesn't route."
-          >
-            <span data-lang="pt">compatibility</span
-            ><span data-lang="en">compatibility</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt">Q3. O nome de skill "PDF-Processing" é…</span
-          ><span data-lang="en">Q3. The skill name "PDF-Processing" is…</span>
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: maiúsculas não são permitidas (só a-z minúsculas)."
-            data-fb-en="Exact: uppercase isn't allowed (lowercase a-z only)."
-          >
-            <span data-lang="pt">Nome inválido</span
-            ><span data-lang="en">Invalid name</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — maiúsculas quebram a regra."
-            data-fb-en="No — uppercase breaks the rule."
-          >
-            <span data-lang="pt">Nome válido</span
-            ><span data-lang="en">Valid name</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — é simplesmente inválido."
-            data-fb-en="No — it's simply invalid."
-          >
-            <span data-lang="pt">Quase válido</span
-            ><span data-lang="en">Almost valid</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — é inválido, não uma questão de estilo."
-            data-fb-en="No — it's invalid, not a style question."
-          >
-            <span data-lang="pt">Estilo preferido</span
-            ><span data-lang="en">Preferable style</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: o que acontece com uma skill sem description?</span><span data-lang="en">Recall: what happens to a skill with no description?</span></summary>
+        <p><span data-lang="pt">Ela é descartada em silêncio. A validação é branda com o resto (nomes ruins só avisam), mas sem description a skill não carrega.</span><span data-lang="en">It is silently dropped. Validation is lenient otherwise (bad names only warn), but without a description the skill doesn't load.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: onde moram as skills globais e as de projeto?</span><span data-lang="en">Recall: where do global and project skills live?</span></summary>
+        <p><span data-lang="pt">Global: <code>~/.pi/agent/skills/</code> ou <code>~/.agents/skills/</code>. Projeto: <code>.pi/skills/</code> ou <code>.agents/skills/</code>, carregadas só depois que o projeto é marcado como confiável.</span><span data-lang="en">Global: <code>~/.pi/agent/skills/</code> or <code>~/.agents/skills/</code>. Project: <code>.pi/skills/</code> or <code>.agents/skills/</code>, loaded only once the project is trusted.</span></p>
+      </details>
 
       <!-- ===================== PRIMARY SOURCE + FOOTER ===================== -->
       <h2 class="section">
@@ -1112,7 +1025,7 @@ git diff --cached --stat</pre>
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte-me qualquer coisa.</span
             ><span data-lang="en">Ask me anything.</span></strong
@@ -1132,35 +1045,30 @@ git diff --cached --stat</pre>
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <a href="./0006-extensions.html"
-              ><span data-lang="pt">Extensions: programando o Pi</span
-              ><span data-lang="en">Extensions: programming Pi</span></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="./0006-extensions.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span
+            ><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt">Extensions: programando o Pi</span
+              ><span data-lang="en">Extensions: programming Pi</span></div>
+          <p style="margin: 8px 0 0; font-size: 0.85rem"><span data-lang="pt"
               >Quando instruções não bastam — TypeScript que adiciona
               ferramentas, comandos, eventos e UI.</span
             ><span data-lang="en"
               >When instructions aren't enough — TypeScript that adds tools,
               commands, events, and UI.</span
-            >
-          </p>
-        </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/pi-glossary.html"
+            ></p></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário do Pi</span
               ><span data-lang="en">Pi glossary</span></a
             >
@@ -1169,58 +1077,8 @@ git diff --cached --stat</pre>
               ><span data-lang="pt">Missão</span
               ><span data-lang="en">Mission</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
-    <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
-    </script>
   </Fragment>
 </Lesson>

@@ -1,29 +1,34 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0012-load-balancer.html (URL unchanged: builds to 0012-load-balancer.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 12 — course design system (scaffold: _template/lessons/0001-start-here.astro).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Load balancer — o porteiro que divide a fila";
 const titleEn = "Load balancer — the doorman who splits the line";
 const titleFallback = "Load balancer";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -57,22 +62,10 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0011-postgres-vs-mysql.html"
-          ><span data-lang="pt">← Postgres vs MySQL</span
-          ><span data-lang="en">← Postgres vs MySQL</span></a
-        ><a href="0005-estimation.html"
-          ><span data-lang="pt">Estimativa</span
-          ><span data-lang="en">Estimation</span></a
-        ><a href="0007-aws-sqs.html"
-          ><span data-lang="pt">SQS</span><span data-lang="en">SQS</span></a
-        ><a href="0008-aws-s3.html"
-          ><span data-lang="pt">S3</span><span data-lang="en">S3</span></a
-        ><a href="0013-aws-lambda.html"
-          ><span data-lang="pt">Lambda →</span
-          ><span data-lang="en">Lambda →</span></a
-        >
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: você tem 3 servidores atrás de um load balancer e guarda a sessão do usuário na RAM de cada servidor. O que dá errado?</span><span data-lang="en">Before you read: you have 3 servers behind a load balancer and keep the user's session in each server's RAM. What goes wrong?</span></summary>
+        <p><span data-lang="pt">O próximo pedido pode cair em outro servidor, que não conhece a sessão: o usuário é deslogado. O balancer só distribui bem se os servidores forem intercambiáveis; a sessão vai para o Redis ou o banco.</span><span data-lang="en">The next request may land on another server that doesn't know the session: the user gets logged out. The balancer only spreads well when servers are interchangeable; the session goes to Redis or the database.</span></p>
+      </details>
       <h2 class="section">
         <span class="num">1</span
         ><span data-lang="pt">O modelo mental (3 cartões)</span
@@ -138,12 +131,19 @@ const assets = [
         </div>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l12-stateless">
+        <span data-lang="pt">O balancer só distribui bem se os servidores forem <mark>intercambiáveis</mark>: a sessão vai para o Redis ou o banco.</span>
+        <span data-lang="en">The balancer only spreads well when servers are <mark>interchangeable</mark>: sessions go to Redis or the database.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt"
           >A viagem de um pedido (e a morte de um servidor)</span
         ><span data-lang="en">One request's trip (and one server's death)</span>
       </h2>
+
+      <div id="story"></div>
       <div class="flow-board" data-flow>
         <div class="flow-row">
           <span class="step">1</span>
@@ -236,6 +236,11 @@ const assets = [
           <span class="flow-status" data-flow-status></span>
         </div>
       </div>
+
+      <blockquote class="keyphrase" data-id="sc-l12-health">
+        <span data-lang="pt">O <mark>health check</mark> tira o servidor morto da rotação em segundos, sem humano.</span>
+        <span data-lang="en">The <mark>health check</mark> pulls a dead server out of rotation in seconds, no human involved.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">3</span
@@ -417,13 +422,18 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l12-l4l7">
+        <span data-lang="pt"><mark>L4</mark> quando só falta dividir; L7 quando a decisão depende do conteúdo.</span>
+        <span data-lang="en"><mark>L4</mark> when you only need to split; L7 when the decision depends on content.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">A jogada de entrevista (30 segundos)</span
         ><span data-lang="en">The interview move (30 seconds)</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8"># nginx: L7 por trás, health check ativo</span>
+        <pre><code><span data-lang="pt"><span style="color:var(--ink-soft)"># nginx: L7 por trás, health check ativo</span>
 upstream api {
     server 10.0.1.10:3000;
     server 10.0.1.11:3000;
@@ -437,8 +447,8 @@ server {
     location /health { return 200; }
 }
 
-<span style="color:#8b88b8"># as máquinas são intercambiáveis — sessão fora delas</span>
-GET /api/session   →  Redis (ver lição 09), não a RAM do servidor</span><span data-lang="en"><span style="color:#8b88b8"># nginx: an L7 in front, active health checks</span>
+<span style="color:var(--ink-soft)"># as máquinas são intercambiáveis — sessão fora delas</span>
+GET /api/session   →  Redis (ver lição 09), não a RAM do servidor</span><span data-lang="en"><span style="color:var(--ink-soft)"># nginx: an L7 in front, active health checks</span>
 upstream api {
     server 10.0.1.10:3000;
     server 10.0.1.11:3000;
@@ -452,7 +462,7 @@ server {
     location /health { return 200; }
 }
 
-<span style="color:#8b88b8"># machines are interchangeable — sessions live outside them</span>
+<span style="color:var(--ink-soft)"># machines are interchangeable — sessions live outside them</span>
 GET /api/session   →  Redis (see lesson 09), not server RAM</span></code></pre>
       </div>
       <div class="callout key">
@@ -478,100 +488,69 @@ GET /api/session   →  Redis (see lesson 09), not server RAM</span></code></pre
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >O servidor 2 travou mas o health check continua passando. O que os
-            usuários veem?</span
-          ><span data-lang="en"
-            >Server 2 hung but the health check keeps passing. What do users
-            see?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: check superficial (200 OK da home) não prova que o serviço funciona — o servidor pode estar 'vivo' e inútil. Health check honesto testa as dependências: banco, fila, disco."
-            data-fb-en="Correct: a shallow check (200 OK from the home page) doesn't prove the service works — the server can be 'alive' and useless. An honest health check tests dependencies: database, queue, disk."
-          >
-            <span data-lang="pt"
-              >Erros intermitentes: 1 em cada N pedidos falha</span
-            ><span data-lang="en"
-              >Intermittent errors: 1 in every N requests fails</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Se o check passa, o balancer não sabe do problema — o servidor continua na rotação recebendo tráfego. O usuário sente o erro, não o silêncio."
-            data-fb-en="If the check passes, the balancer knows nothing — the server stays in rotation receiving traffic. Users feel the errors, not silence."
-          >
-            <span data-lang="pt">Nada: o balancer tira ele da rotação</span
-            ><span data-lang="en"
-              >Nothing: the balancer pulls it from rotation</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="O load balancer não reescreve respostas de erro em sucesso — ele repassa o que recebe. Um 500 chega como 500."
-            data-fb-en="A load balancer doesn't rewrite error responses into successes — it forwards what it receives. A 500 arrives as a 500."
-          >
-            <span data-lang="pt"
-              >Página 404 customizada do próprio balancer</span
-            ><span data-lang="en"
-              >A custom 404 page from the balancer itself</span
-            >
-          </button>
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Treino</span>
+        <span data-lang="en">Drill</span>
+      </h2>
+
+      <div class="ex classify">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Responda cada cenário antes de reler as seções 3 e 4.</span><span data-lang="en">Answer each scenario before rereading sections 3 and 4.</span></h3>
+          <span class="ex-score"></span>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="errors"
+          data-explain-pt="Check superficial (200 OK da home) não prova que o serviço funciona: o servidor fica na rotação, “vivo” e inútil, e o balancer repassa os erros como recebe. Health check honesto testa as dependências: banco, fila, disco."
+          data-explain-en="A shallow check (200 OK from the home page) doesn&#x27;t prove the service works: the server stays in rotation, “alive” and useless, and the balancer forwards errors as it gets them. An honest health check tests dependencies: database, queue, disk.">
+          <div class="ex-stem"><span data-lang="pt">O servidor 2 travou, mas o health check continua passando. O que os usuários veem?</span><span data-lang="en">Server 2 hung, but the health check keeps passing. What do users see?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="errors"><span data-lang="pt">Erros intermitentes: 1 em cada N</span><span data-lang="en">Intermittent errors: 1 in every N</span></button>
+            <button class="ex-opt" data-pick="nothing"><span data-lang="pt">Nada: o balancer tira ele da rotação</span><span data-lang="en">Nothing: the balancer pulls it out</span></button>
+            <button class="ex-opt" data-pick="custom"><span data-lang="pt">Uma página 404 do próprio balancer</span><span data-lang="en">A 404 page from the balancer itself</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="least"
+          data-explain-pt="Least connections manda cada pedido novo para o servidor menos ocupado. Round-robin iguala a CONTAGEM, não o TRABALHO; hash do cliente prende um cliente pesado num servidor. Afinidade ≠ balanceamento."
+          data-explain-en="Least connections sends each new request to the least-busy server. Round-robin equalizes COUNT, not WORK; client hash pins a heavy client to one server. Affinity ≠ balancing.">
+          <div class="ex-stem"><span data-lang="pt">Alguns pedidos respondem em 5 ms, outros processam vídeo por 30 s. Qual regra de distribuição?</span><span data-lang="en">Some requests answer in 5 ms, others process video for 30 s. Which distribution rule?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="rr"><span data-lang="pt">Round-robin</span><span data-lang="en">Round-robin</span></button>
+            <button class="ex-opt" data-pick="least"><span data-lang="pt">Least connections</span><span data-lang="en">Least connections</span></button>
+            <button class="ex-opt" data-pick="hash"><span data-lang="pt">Hash do cliente</span><span data-lang="en">Client hash</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="l7"
+          data-explain-pt="Rotear por path exige ler a requisição HTTP: isso é L7. O L4 só vê IP e porta; DNS só devolve endereços."
+          data-explain-en="Routing by path requires reading the HTTP request: that&#x27;s L7. L4 only sees IP and port; DNS only returns addresses.">
+          <div class="ex-stem"><span data-lang="pt">Você quer mandar <code>/api</code> para os servidores de API e <code>/img</code> para o CDN.</span><span data-lang="en">You want to send <code>/api</code> to the API servers and <code>/img</code> to the CDN.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="l4"><span data-lang="pt">Balancer L4 (IP e porta)</span><span data-lang="en">L4 balancer (IP and port)</span></button>
+            <button class="ex-opt" data-pick="dns"><span data-lang="pt">DNS com vários IPs</span><span data-lang="en">DNS with several IPs</span></button>
+            <button class="ex-opt" data-pick="l7"><span data-lang="pt">Balancer L7 (lê o HTTP)</span><span data-lang="en">L7 balancer (reads HTTP)</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="vrrp"
+          data-explain-pt="Um balancer sozinho é ponto único de falha. Dois balancers com IP virtual (VRRP), um ativo e um à espera, trocam em segundos. Health check e regra de distribuição não ajudam se o próprio balancer cai."
+          data-explain-en="A lone balancer is a single point of failure. Two balancers with a virtual IP (VRRP), one active and one on standby, switch in seconds. Health checks and distribution rules don&#x27;t help if the balancer itself dies.">
+          <div class="ex-stem"><span data-lang="pt">Seu único load balancer cai às 3 da manhã. O que teria evitado a queda total?</span><span data-lang="en">Your only load balancer dies at 3am. What would have prevented the total outage?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="vrrp"><span data-lang="pt">Um par com IP virtual (VRRP)</span><span data-lang="en">A pair with a virtual IP (VRRP)</span></button>
+            <button class="ex-opt" data-pick="check"><span data-lang="pt">Health check mais frequente</span><span data-lang="en">A more frequent health check</span></button>
+            <button class="ex-opt" data-pick="least"><span data-lang="pt">Trocar para least connections</span><span data-lang="en">Switching to least connections</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Seus pedidos têm custos muito diferentes — alguns respondem em 5
-            ms, outros processam vídeo por 30 s. Qual regra de
-            distribuição?</span
-          ><span data-lang="en"
-            >Your requests have wildly different costs — some answer in 5 ms,
-            others process video for 30 s. Which distribution rule?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: least connections manda cada pedido novo pro servidor menos ocupado. Round-robin entregaria o mesmo número de pedidos a todos — mas os pesados acumulariam num só."
-            data-fb-en="Exactly: least connections sends each new request to the least-busy server. Round-robin would deliver equal counts to all — but the heavy ones would pile up on one."
-          >
-            <span data-lang="pt">Least connections</span
-            ><span data-lang="en">Least connections</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Round-robin iguala a CONTAGEM de pedidos, não o TRABALHO. Com custos heterogêneos, quem pegar os pesados afunda enquanto os outros ociosam."
-            data-fb-en="Round-robin equalizes request COUNT, not WORK. With heterogeneous costs, whoever gets the heavy ones drowns while the others idle."
-          >
-            <span data-lang="pt">Round-robin</span
-            ><span data-lang="en">Round-robin</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Hash do cliente garante afinidade (mesmo cliente → mesmo servidor), que é justamente o risco aqui: um cliente pesado prende um servidor. Affinidade ≠ balanceamento."
-            data-fb-en="Client hash guarantees affinity (same client → same server), which is exactly the risk here: one heavy client pins one server. Affinity ≠ balancing."
-          >
-            <span data-lang="pt">Hash do cliente (sticky)</span
-            ><span data-lang="en">Client hash (sticky)</span>
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: por que um health check <code>GET /</code> pode mentir, e o que ele deveria testar?</span><span data-lang="en">Recall: why can a <code>GET /</code> health check lie, and what should it test?</span></summary>
+        <p><span data-lang="pt">Se o banco do servidor caiu, a página inicial ainda pode responder 200, e o balancer segue mandando tráfego para um servidor que falha em tudo. O check tem que testar o que importa, dependências inclusas: banco, fila, disco.</span><span data-lang="en">If the server's database died, the home page can still return 200, and the balancer keeps sending traffic to a server that fails everything. The check must test what matters, dependencies included: database, queue, disk.</span></p>
+      </details>
 
-      <p class="cite-line">
+      <p class="cite">
         <span data-lang="pt">Revisão:</span><span data-lang="en">Review:</span>
         <a href="0005-estimation.html"
           ><span data-lang="pt">Estimativa (o pico que ele divide)</span
@@ -592,14 +571,65 @@ GET /api/session   →  Redis (see lesson 09), not server RAM</span></code></pre
           href="https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/"
           >nginx — HTTP Load Balancing (docs.nginx.com)</a
         >.
-        <span data-lang="pt"
-          >Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e
-          pode destrinchar qualquer seção.</span
-        ><span data-lang="en"
-          >Stuck on any part? Ask the agent — it's your teacher and can break
-          down any section.</span
-        >
       </p>
+      <footer class="lesson-foot" id="next">
+        <div><span data-lang="pt">Relacionadas: <a href="0011-postgres-vs-mysql.html">← Postgres vs MySQL</a> · <a href="0005-estimation.html">Estimativa</a> · <a href="0007-aws-sqs.html">SQS</a> · <a href="0008-aws-s3.html">S3</a>.</span><span data-lang="en">Related: <a href="0011-postgres-vs-mysql.html">← Postgres vs MySQL</a> · <a href="0005-estimation.html">Estimation</a> · <a href="0007-aws-sqs.html">SQS</a> · <a href="0008-aws-s3.html">S3</a>.</span></div>
+        <a class="next-card" href="0013-aws-lambda.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 13 — AWS Lambda →</span><span data-lang="en">Lesson 13 — AWS Lambda →</span></div></a
+        >
+        <div><span data-lang="pt">Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e pode destrinchar qualquer seção.</span><span data-lang="en">Stuck on any part? Ask the agent — it's your teacher and can break down any section.</span></div>
+      </footer>
     </article>
-  </Fragment>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "healthy", label: { pt: "Saudáveis", en: "Healthy" } },
+            { id: "rule", label: { pt: "Regra", en: "Rule" } },
+            { id: "vip", label: { pt: "IP virtual", en: "Virtual IP" } },
+          ],
+          nodes: {
+            client: { kind: "person", at: [-6.5, 0], color: "violet", label: { pt: "CLIENTE", en: "CLIENT" } },
+            lb: { kind: "gate", at: [-2.5, 0], color: "teal", label: "LOAD BALANCER" },
+            lb2: { kind: "gate", at: [-2.5, 4], color: "amber", label: { pt: "LB reserva", en: "LB standby" } },
+            s1: { kind: "server", at: [2, -3.5], color: "violet", label: { pt: "SERVIDOR 1", en: "SERVER 1" } },
+            s2: { kind: "server", at: [2, 0], color: "violet", label: { pt: "SERVIDOR 2", en: "SERVER 2" } },
+            s3: { kind: "server", at: [2, 3.5], color: "rose", label: { pt: "SERVIDOR 3", en: "SERVER 3" } },
+            redis: { kind: "vault", at: [6, 0], color: "amber", label: { pt: "REDIS · sessões", en: "REDIS · sessions" } },
+          },
+          steps: [
+            { name: { pt: "Um endereço", en: "One address" }, lit: ["client", "lb"], flows: [{ path: ["client", "lb"], color: "violet" }],
+              title: { pt: "O cliente conhece um IP só", en: "The client knows one IP only" },
+              body: { pt: "O DNS resolve `api` para o IP **do balancer**. O cliente acha que ele é o servidor e nunca sabe quantos existem atrás.", en: "DNS resolves `api` to the **balancer's** IP. The client thinks that is the server and never learns how many exist behind it." } },
+            { name: { pt: "Distribui", en: "Spread" }, lit: ["lb", "s1", "s2", "s3"], flows: [{ path: ["lb", "s1"], color: "teal" }, { path: ["lb", "s2"], color: "teal" }, { path: ["lb", "s3"], color: "teal" }], chips: { healthy: "3/3", rule: "round-robin" },
+              title: { pt: "Uma regra divide a fila", en: "A rule splits the line" },
+              body: { pt: "**Round-robin** (1, 2, 3, 1, 2, 3…) quando os pedidos custam o mesmo; least connections quando os custos variam; hash do cliente para afinidade.", en: "**Round-robin** (1, 2, 3, 1, 2, 3…) when requests cost the same; least connections when costs vary; client hash for affinity." } },
+            { name: { pt: "Health check", en: "Health check" }, lit: ["lb", "s3"], chips: { healthy: "2/3" },
+              title: { pt: "O servidor 3 falha o /health", en: "Server 3 fails /health" },
+              body: { pt: "O balancer pergunta `GET /health` de N em N segundos. O 3 falhou duas vezes seguidas e **sai da rotação**, sem humano.", en: "The balancer asks `GET /health` every few seconds. Server 3 failed twice in a row and **leaves the rotation**, no human involved." },
+              key: { pt: "Um servidor cai. Ninguém percebe.", en: "One server dies. Nobody notices." } },
+            { name: { pt: "Repassa", en: "Forward" }, lit: ["client", "lb", "s1", "s2"], flows: [{ path: ["client", "lb", "s1"], color: "violet" }, { path: ["lb", "s2"], color: "teal" }],
+              title: { pt: "Só os vivos recebem pedidos", en: "Only the living get requests" },
+              body: { pt: "Entre os vivos, a regra escolhe um; a resposta volta pelo mesmo caminho. O cliente nunca soube da festa.", en: "Among the living, the rule picks one; the response returns the same way. The client never knew there was a party." } },
+            { name: { pt: "Sem estado", en: "Stateless" }, lit: ["s1", "s2", "redis"], flows: [{ path: ["s1", "redis"], color: "amber" }, { path: ["s2", "redis"], color: "amber" }],
+              title: { pt: "A sessão mora fora dos servidores", en: "Sessions live outside the servers" },
+              body: { pt: "Qualquer servidor atende qualquer pedido porque a sessão está no **Redis** ou no banco, não na RAM do servidor. Servidores intercambiáveis.", en: "Any server can serve any request because the session lives in **Redis** or the database, not in server RAM. Interchangeable servers." } },
+            { name: { pt: "Volta", en: "Rejoin" }, lit: ["lb", "s1", "s2", "s3"], flows: [{ path: ["lb", "s1"], color: "teal" }, { path: ["lb", "s2"], color: "teal" }, { path: ["lb", "s3"], color: "teal" }], chips: { healthy: "3/3" },
+              title: { pt: "O 3 reinicia e volta sozinho", en: "Server 3 reboots and rejoins on its own" },
+              body: { pt: "Passou no health check de novo: volta à rotação. Escalar é igual: **adicione um servidor**, nenhum cliente é reconfigurado.", en: "It passes the health check again: back in rotation. Scaling is the same: **add a server**, no client gets reconfigured." } },
+            { name: { pt: "Quem balanceia?", en: "Who balances?" }, lit: ["lb", "lb2"], flows: [{ path: ["client", "lb2"], color: "amber" }], chips: { vip: "VRRP" },
+              title: { pt: "Quem balanceia o balancer?", en: "Who balances the balancer?" },
+              body: { pt: "Sozinho, ele é ponto único de falha. Dois balancers com **IP virtual (VRRP)**: um ativo, um à espera que assume em segundos. Ou DNS com vários IPs.", en: "Alone, it's a single point of failure. Two balancers with a **virtual IP (VRRP)**: one active, one on standby that takes over in seconds. Or DNS with multiple IPs." } },
+            { name: { pt: "O quadro", en: "The picture" }, lit: [],
+              flows: [{ path: ["client", "lb", "s1", "redis"], color: "violet" }, { path: ["lb", "s2"], color: "teal" }, { path: ["lb", "s3"], color: "teal" }],
+              title: { pt: "Um porteiro, N servidores", en: "One doorman, N servers" },
+              body: { pt: "Um IP público, N servidores intercambiáveis, health checks tirando os mortos, estado fora das máquinas e o balancer em par.", en: "One public IP, N interchangeable servers, health checks removing the dead, state outside the machines, and the balancer in a pair." },
+              key: { pt: "O balancer é o que faz o pico caber.", en: "The balancer is what makes the peak fit." } },
+          ],
+        });
+      });
+    </script>
+	</Fragment>
 </Lesson>

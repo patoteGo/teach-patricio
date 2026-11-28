@@ -1,21 +1,28 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0005-estimation.html (URL unchanged: builds to 0005-estimation.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 5 — course design system (see .claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Estimativa — DAU, QPS e por que um número basta";
 const titleEn = "Estimation — DAU, QPS and why one number is enough";
 const titleFallback = "Estimation";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
 ];
 
 ---
@@ -23,7 +30,6 @@ const assets = [
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -31,8 +37,8 @@ const assets = [
     <article class="lesson">
       <header class="hero">
         <span class="eyebrow"
-          >⬡ <span data-lang="pt">Conceitos · estimativa</span
-          ><span data-lang="en">Concepts · estimation</span></span
+          ><span data-lang="pt">⬡ Conceitos · estimativa · Lição 5</span
+          ><span data-lang="en">⬡ Concepts · estimation · Lesson 5</span></span
         >
         <h1>
           <span data-lang="pt">Um número justifica um componente.</span
@@ -52,13 +58,11 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0004-relational-keys.html">← Chaves</a
-        ><a href="0001-sql-foundations.html">SQL</a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha</span><span data-lang="en">Cheat</span></a
-        >
-      </nav>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: 100k usuários por dia, 10 escritas cada. Quantas escritas por segundo, em média: ~12, ~120 ou ~1 200?</span><span data-lang="en">Before reading: 100k users a day, 10 writes each. How many writes per second on average: ~12, ~120, or ~1,200?</span></summary>
+        <p><span data-lang="pt">~12. São 1 000 000 escritas/dia ÷ 86 400 segundos. Mesmo no pico (~10×) são ~120/s, e um Postgres leva ~1 000/s.</span><span data-lang="en">~12. That's 1,000,000 writes/day ÷ 86,400 seconds. Even at peak (~10×) it's ~120/s, and one Postgres takes ~1,000/s.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -167,29 +171,34 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l5-formula">
+        <span data-lang="pt">DAU × ações ÷ <mark>86 400</mark> = escritas por segundo, em média.</span>
+        <span data-lang="en">DAU × actions ÷ <mark>86,400</mark> = writes per second, on average.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">A fórmula de 4 passos</span
         ><span data-lang="en">The 4-step formula</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8">// Exemplo: app de tarefas</span>
+        <pre><code><span data-lang="pt"><span class="c">// Exemplo: app de tarefas</span>
 DAU          = 100 000
-ações/usuário = 10 <span style="color:#8b88b8">escritas/dia</span>
-leitura/escr = 10×   <span style="color:#8b88b8">(cada escrita gera ~10 leituras)</span>
+ações/usuário = 10 <span class="c">escritas/dia</span>
+leitura/escr = 10×   <span class="c">(cada escrita gera ~10 leituras)</span>
 
 escritas/dia  = DAU × ações        = 1 000 000
-escritas/s    = 1 000 000 ÷ 86 400 = <span style="color:#5eead4">~12</span>
-leituras/s    = 12 × 10            = <span style="color:#5eead4">~120</span>
-pico (~10×)   = <span style="color:#fbbf24">~120 escritas/s</span></span><span data-lang="en"><span style="color:#8b88b8">// Example: to-do app</span>
+escritas/s    = 1 000 000 ÷ 86 400 = <span class="s">~12</span>
+leituras/s    = 12 × 10            = <span class="s">~120</span>
+pico (~10×)   = <span class="n">~120 escritas/s</span></span><span data-lang="en"><span class="c">// Example: to-do app</span>
 DAU          = 100 000
-actions/user = 10 <span style="color:#8b88b8">writes/day</span>
-read/write   = 10×   <span style="color:#8b88b8">(each write generates ~10 reads)</span>
+actions/user = 10 <span class="c">writes/day</span>
+read/write   = 10×   <span class="c">(each write generates ~10 reads)</span>
 
 writes/day   = DAU × actions      = 1 000 000
-writes/s     = 1 000 000 ÷ 86 400 = <span style="color:#5eead4">~12</span>
-reads/s      = 12 × 10            = <span style="color:#5eead4">~120</span>
-peak (~10×)  = <span style="color:#fbbf24">~120 writes/s</span></span></code></pre>
+writes/s     = 1 000 000 ÷ 86 400 = <span class="s">~12</span>
+reads/s      = 12 × 10            = <span class="s">~120</span>
+peak (~10×)  = <span class="n">~120 writes/s</span></span></code></pre>
       </div>
       <p>
         <span data-lang="pt"
@@ -402,52 +411,14 @@ peak (~10×)  = <span style="color:#fbbf24">~120 writes/s</span></span></code></
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Por que estimar NA entrevista, se você não sabe o número
-            exato?</span
-          ><span data-lang="en"
-            >Why estimate IN the interview, if you don't know the exact
-            number?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Ninguém espera exatidão. Esperam a decisão que sai da ordem de grandeza."
-            data-fb-en="Nobody expects exactness. They expect the decision that comes from the order of magnitude."
-          >
-            <span data-lang="pt">Porque querem o número exato</span
-            ><span data-lang="en">Because they want the exact number</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: a estimativa justifica suas escolhas (sem cache, sem shard). É defesa, não exibição."
-            data-fb-en="Correct: the estimate justifies your choices (no cache, no shard). It's defense, not showing off."
-          >
-            <span data-lang="pt"
-              >Porque ela justifica cada componente do design</span
-            ><span data-lang="en"
-              >Because it justifies each part of the design</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Errar o cálculo não elimina ninguém. Não estimar e não defender o design, sim."
-            data-fb-en="Getting the math wrong doesn't eliminate anyone. Not estimating and not defending the design does."
-          >
-            <span data-lang="pt">Porque errar elimina o candidato</span
-            ><span data-lang="en"
-              >Because getting it wrong eliminates the candidate</span
-            >
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <blockquote class="keyphrase" data-id="sc-l5-earns-right">
+        <span data-lang="pt">A estimativa <mark>compra o direito</mark> de manter o design simples.</span>
+        <span data-lang="en">The estimate <mark>earns you the right</mark> to keep the design simple.</span>
+      </blockquote>
+      <details>
+        <summary><span data-lang="pt">Recall: por que estimar NA entrevista, se você não sabe o número exato?</span><span data-lang="en">Recall: why estimate IN the interview, if you don't know the exact number?</span></summary>
+        <p><span data-lang="pt">Porque ela justifica cada componente do design (sem cache, sem shard). É defesa, não exibição. Ninguém espera exatidão, e errar o cálculo não elimina ninguém; não estimar e não defender o design, sim.</span><span data-lang="en">Because it justifies each part of the design (no cache, no shard). It's defense, not showing off. Nobody expects exactness, and getting the math wrong eliminates no one; not estimating and not defending the design does.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">6</span
@@ -479,239 +450,57 @@ peak (~10×)  = <span style="color:#fbbf24">~120 writes/s</span></span></code></
         >
       </p>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            ><strong
-              >1 · App de tarefas — 100k DAU, 10 escritas/usuário/dia, 10×
-              leituras.</strong
-            >
-            Qual o design honesto?</span
-          ><span data-lang="en"
-            ><strong
-              >1 · To-do app — 100k DAU, 10 writes/user/day, 10× reads.</strong
-            >
-            What's the honest design?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="✓ ~12 escritas/s (pico ~120). Um Postgres leva ~1 000/s — folga de 8×. Sem cache, sem shard. Mantenha simples."
-            data-fb-en="✓ ~12 writes/s (peak ~120). One Postgres takes ~1,000/s — 8× headroom. No cache, no shard. Keep it simple."
-          >
-            <span data-lang="pt">Um Postgres, sem cache, sem shard</span
-            ><span data-lang="en">One Postgres, no cache, no shard</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Leituras são só ~120/s — trivial para o Postgres. Cache aqui só adiciona complexidade sem ganho."
-            data-fb-en="Reads are only ~120/s — trivial for Postgres. A cache here just adds complexity for no gain."
-          >
-            <span data-lang="pt">Adicionar Redis para as leituras</span
-            ><span data-lang="en">Add Redis for the reads</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="São ~12 escritas/s. Shard é para milhares por segundo — exagero gigante."
-            data-fb-en="That's ~12 writes/s. Sharding is for thousands per second — massive overkill."
-          >
-            <span data-lang="pt">Fila + shard das escritas</span
-            ><span data-lang="en">Queue + shard the writes</span>
-          </button>
+      <blockquote class="keyphrase" data-id="sc-l5-peak">
+        <span data-lang="pt">Projete para o <mark>pico</mark> (~10× a média): a média esconde a rajada que derruba o banco.</span>
+        <span data-lang="en">Design for the <mark>peak</mark> (~10× the average): the average hides the burst that takes the DB down.</span>
+      </blockquote>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a decisão de design certa, não o número exato.</span><span data-lang="en">Pick the right design decision, not the exact number.</span></h3></div>
+        <div class="ex-item" data-correct="one"
+          data-explain-pt="~12 escritas/s (pico ~120). Um Postgres leva ~1 000/s: folga de 8×. Leituras ~120/s são triviais. Sem cache, sem shard." data-explain-en="~12 writes/s (peak ~120). One Postgres takes ~1,000/s: 8× headroom. Reads at ~120/s are trivial. No cache, no shard.">
+          <div class="ex-stem"><span data-lang="pt"><strong>1 · App de tarefas — 100k DAU, 10 escritas/usuário/dia, 10× leituras.</strong> Qual o design honesto?</span><span data-lang="en"><strong>1 · To-do app — 100k DAU, 10 writes/user/day, 10× reads.</strong> What's the honest design?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="redis"><span data-lang="pt">Adicionar Redis para as leituras</span><span data-lang="en">Add Redis for the reads</span></button>
+            <button class="ex-opt" data-pick="one"><span data-lang="pt">Um Postgres, sem cache, sem shard</span><span data-lang="en">One Postgres, no cache, no shard</span></button>
+            <button class="ex-opt" data-pick="shard"><span data-lang="pt">Fila + shard das escritas</span><span data-lang="en">Queue + shard the writes</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
-
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            ><strong
-              >2 · Feed social — 10M DAU, 5 escritas/usuário/dia, 100×
-              leituras.</strong
-            >
-            Onde está o limite?</span
-          ><span data-lang="en"
-            ><strong
-              >2 · Social feed — 10M DAU, 5 writes/user/day, 100× reads.</strong
-            >
-            Where's the limit?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="✓ Escritas ~579/s (ok), mas leituras ~58 000/s de média esmagam o banco. Cache de leituras resolve o gargalo real."
-            data-fb-en="✓ Writes ~579/s (fine), but reads ~58,000/s average crush the DB. A read cache solves the real bottleneck."
-          >
-            <span data-lang="pt">Cache de leituras com Redis</span
-            ><span data-lang="en">Cache the reads with Redis</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Escritas até passam (~579/s), mas ~58 000 leituras/s não. Sem cache o banco vira o gargalo."
-            data-fb-en="Writes are fine (~579/s), but ~58,000 reads/s aren't. Without a cache the DB becomes the bottleneck."
-          >
-            <span data-lang="pt">Um Postgres leva tudo</span
-            ><span data-lang="en">One Postgres handles it all</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Escritas ~579/s estão abaixo do limite de um nó (~1 000/s). Um cache de leitura resolve antes de partir o banco."
-            data-fb-en="Writes ~579/s are below one node's limit (~1,000/s). A read cache fixes it before sharding the DB."
-          >
-            <span data-lang="pt">Shard o banco já</span
-            ><span data-lang="en">Shard the database now</span>
-          </button>
+        <div class="ex-item" data-correct="cache"
+          data-explain-pt="Escritas ~579/s (ok, abaixo de ~1 000/s), mas leituras ~58 000/s de média esmagam o banco. Cache de leituras resolve o gargalo real antes de partir o banco." data-explain-en="Writes ~579/s (fine, below ~1,000/s), but reads ~58,000/s average crush the DB. A read cache fixes the real bottleneck before sharding.">
+          <div class="ex-stem"><span data-lang="pt"><strong>2 · Feed social — 10M DAU, 5 escritas/usuário/dia, 100× leituras.</strong> Onde está o limite?</span><span data-lang="en"><strong>2 · Social feed — 10M DAU, 5 writes/user/day, 100× reads.</strong> Where's the limit?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="one"><span data-lang="pt">Um Postgres leva tudo</span><span data-lang="en">One Postgres handles it all</span></button>
+            <button class="ex-opt" data-pick="shard"><span data-lang="pt">Shard o banco já</span><span data-lang="en">Shard the database now</span></button>
+            <button class="ex-opt" data-pick="cache"><span data-lang="pt">Cache de leituras com Redis</span><span data-lang="en">Cache the reads with Redis</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
-
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            ><strong
-              >3 · Mensageiro (tipo WhatsApp) — 100M DAU, 50
-              mensagens/usuário/dia.</strong
-            >
-            Qual a jogada?</span
-          ><span data-lang="en"
-            ><strong
-              >3 · Messenger (WhatsApp-like) — 100M DAU, 50
-              messages/user/day.</strong
-            >
-            What's the move?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="✓ ~58 000 escritas/s — 50× o limite de um nó. Fila absorve os picos, shard reparte a carga. Sem os dois, cai."
-            data-fb-en="✓ ~58,000 writes/s — 50× one node's limit. A queue absorbs spikes, sharding splits the load. Without both, it falls over."
-          >
-            <span data-lang="pt">Fila assíncrona + shard das escritas</span
-            ><span data-lang="en">Async queue + shard the writes</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Cache ajuda leituras, não uma enchente de 58 000 escritas/s. O gargalo aqui é escrita."
-            data-fb-en="A cache helps reads, not a 58,000 writes/s flood. The bottleneck here is writes."
-          >
-            <span data-lang="pt">Basta um Redis cache</span
-            ><span data-lang="en">Just a Redis cache</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Escalar verticalmente não chega a ~58 000 escritas/s. Precisa repartir (shard) a carga."
-            data-fb-en="Vertical scaling won't reach ~58,000 writes/s. You have to partition (shard) the load."
-          >
-            <span data-lang="pt">Um Postgres maior</span
-            ><span data-lang="en">One bigger Postgres</span>
-          </button>
+        <div class="ex-item" data-correct="queue"
+          data-explain-pt="~58 000 escritas/s: 50× o limite de um nó. Cache não ajuda escrita e escalar vertical não chega lá. Fila absorve os picos, shard reparte a carga." data-explain-en="~58,000 writes/s: 50× one node's limit. A cache doesn't help writes and vertical scaling won't reach it. A queue absorbs spikes, sharding splits the load.">
+          <div class="ex-stem"><span data-lang="pt"><strong>3 · Mensageiro (tipo WhatsApp) — 100M DAU, 50 mensagens/usuário/dia.</strong> Qual a jogada?</span><span data-lang="en"><strong>3 · Messenger (WhatsApp-like) — 100M DAU, 50 messages/user/day.</strong> What's the move?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="queue"><span data-lang="pt">Fila assíncrona + shard das escritas</span><span data-lang="en">Async queue + shard the writes</span></button>
+            <button class="ex-opt" data-pick="redis"><span data-lang="pt">Basta um Redis cache</span><span data-lang="en">Just a Redis cache</span></button>
+            <button class="ex-opt" data-pick="bigger"><span data-lang="pt">Um Postgres maior</span><span data-lang="en">One bigger Postgres</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
-
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            ><strong
-              >4 · App de logs — 1M DAU, 100 eventos/dia, 1 KB cada.</strong
-            >
-            Quanto armazenamento por dia?</span
-          ><span data-lang="en"
-            ><strong
-              >4 · Logging app — 1M DAU, 100 events/day, 1 KB each.</strong
-            >
-            How much storage per day?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="✓ 1M × 100 = 100M eventos × 1 KB = 100 GB/dia (~36 TB/ano). Logs antigos podem ir para armazenamento frio."
-            data-fb-en="✓ 1M × 100 = 100M events × 1 KB = 100 GB/day (~36 TB/year). Old logs can move to cold storage."
-          >
-            <span data-lang="pt">~100 GB/dia (~36 TB/ano)</span
-            ><span data-lang="en">~100 GB/day (~36 TB/year)</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Faltam dois zeros: 100M × 1 KB, não 1M × 1 KB. Recalcule."
-            data-fb-en="You're missing two zeros: 100M × 1 KB, not 1M × 1 KB. Recalculate."
-          >
-            <span data-lang="pt">~1 GB/dia</span
-            ><span data-lang="en">~1 GB/day</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Isso é ~100× demais. 100M eventos × 1 KB = 100 GB, não 10 TB."
-            data-fb-en="That's ~100× too much. 100M events × 1 KB = 100 GB, not 10 TB."
-          >
-            <span data-lang="pt">~10 TB/dia</span
-            ><span data-lang="en">~10 TB/day</span>
-          </button>
+        <div class="ex-item" data-correct="100gb"
+          data-explain-pt="1M × 100 = 100M eventos × 1 KB = 100 GB/dia (~36 TB/ano). Logs antigos podem ir para armazenamento frio." data-explain-en="1M × 100 = 100M events × 1 KB = 100 GB/day (~36 TB/year). Old logs can move to cold storage.">
+          <div class="ex-stem"><span data-lang="pt"><strong>4 · App de logs — 1M DAU, 100 eventos/dia, 1 KB cada.</strong> Quanto armazenamento por dia?</span><span data-lang="en"><strong>4 · Logging app — 1M DAU, 100 events/day, 1 KB each.</strong> How much storage per day?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="1gb"><span data-lang="pt">~1 GB/dia</span><span data-lang="en">~1 GB/day</span></button>
+            <button class="ex-opt" data-pick="10tb"><span data-lang="pt">~10 TB/dia</span><span data-lang="en">~10 TB/day</span></button>
+            <button class="ex-opt" data-pick="100gb"><span data-lang="pt">~100 GB/dia (~36 TB/ano)</span><span data-lang="en">~100 GB/day (~36 TB/year)</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
-
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >5 · Por que projetar para o <strong>pico (~10×)</strong> e não para
-            a média diária?</span
-          ><span data-lang="en"
-            >5 · Why design for <strong>peak (~10×)</strong> and not the daily
-            average?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="✓ O tráfego se concentra em rajadas curtas (horário comercial, lançamento). A média esconde os picos que derrubam o banco."
-            data-fb-en="✓ Traffic clusters in short bursts (business hours, launches). The average hides the spikes that take the DB down."
-          >
-            <span data-lang="pt"
-              >Rajadas curtas sobrecarregam; a média esconde o pico que
-              derruba</span
-            ><span data-lang="en"
-              >Short bursts overload; the average hides the spike that takes it
-              down</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="A média é a parte fácil de calcular. O problema é que ela mente sobre a capacidade."
-            data-fb-en="The average is the easy part to compute. The problem is it lies about capacity."
-          >
-            <span data-lang="pt">A média é difícil de calcular</span
-            ><span data-lang="en">The average is hard to compute</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Armazenamento cresce com o total (soma), não com o pico. Pico importa para CPU, conexões e taxa de requisição."
-            data-fb-en="Storage grows with the total (sum), not the peak. Peak matters for CPU, connections, and request rate."
-          >
-            <span data-lang="pt">Pico só importa para armazenamento</span
-            ><span data-lang="en">Peak only matters for storage</span>
-          </button>
+        <div class="ex-item" data-correct="burst"
+          data-explain-pt="O tráfego se concentra em rajadas curtas (horário comercial, lançamento). A média esconde os picos que derrubam o banco. Armazenamento cresce com o total, não com o pico." data-explain-en="Traffic clusters in short bursts (business hours, launches). The average hides the spikes that take the DB down. Storage grows with the total, not the peak.">
+          <div class="ex-stem"><span data-lang="pt">5 · Por que projetar para o <strong>pico (~10×)</strong> e não para a média diária?</span><span data-lang="en">5 · Why design for <strong>peak (~10×)</strong> and not the daily average?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="hard"><span data-lang="pt">A média é difícil de calcular</span><span data-lang="en">The average is hard to compute</span></button>
+            <button class="ex-opt" data-pick="burst"><span data-lang="pt">Rajadas curtas derrubam; a média esconde</span><span data-lang="en">Short bursts overload; the average hides them</span></button>
+            <button class="ex-opt" data-pick="storage"><span data-lang="pt">Pico só importa para armazenamento</span><span data-lang="en">Peak only matters for storage</span></button>
+          </div>
         </div>
-        <div class="mcq-fb" data-fb></div>
       </div>
       <p class="cite-line">
         <span data-lang="pt">Voltar para o</span
@@ -727,6 +516,29 @@ peak (~10×)  = <span style="color:#fbbf24">~120 writes/s</span></span></code></
           ><span data-lang="en">← Keys</span></a
         >
       </p>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="https://www.postgresql.org/docs/current/">PostgreSQL docs</a>; números são ordem de grandeza.</span>
+          <span data-lang="en">Sources: <a href="https://www.postgresql.org/docs/current/">PostgreSQL docs</a>; figures are order of magnitude.</span>
+        </div>
+        <a class="next-card" href="0006-cache-hit-rate.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 6 — Cache e taxa de hit →</span><span data-lang="en">Lesson 6 — Cache hit rate →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <a class="next-card" href="../reference/software-concepts-cheatsheet.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Folha rápida →</span><span data-lang="en">Cheat sheet →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
   </Fragment>
 </Lesson>

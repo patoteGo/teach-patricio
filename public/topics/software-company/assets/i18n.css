@@ -30,7 +30,9 @@ body.lang-en [data-lang="pt"] {
 }
 .langswitch button {
 	cursor: pointer;
-	font: 700 0.72rem "Space Grotesk", sans-serif;
+	font:
+		700 0.72rem "Space Grotesk",
+		sans-serif;
 	letter-spacing: 0.08em;
 	padding: 5px 12px;
 	border: 0;

@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0004-context-files.html (URL unchanged: builds to 0004-context-files.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Pi · Lição 4 — Arquivos de Contexto";
 const titleEn = "Pi · Lesson 4 — Context Files";
@@ -8,11 +7,21 @@ const titleFallback = "Pi · Lição 4 — Arquivos de Contexto";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -49,25 +58,12 @@ const assets = [
             Markdown, change behavior.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">anterior</span
-          ><span data-lang="en">prev</span>:
-          <a href="./0003-sessions-branching-compaction.html"
-            ><span data-lang="pt">Lição 3 · Sessões</span
-            ><span data-lang="en">Lesson 3 · Sessions</span></a
-          >
-          · <span data-lang="pt">ref</span><span data-lang="en">ref</span>:
-          <a href="../reference/pi-glossary.html"
-            ><span data-lang="pt">Glossário</span
-            ><span data-lang="en">Glossary</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: você tem um AGENTS.md global e outro na raiz do repo. Qual deles vale?</span><span data-lang="en">Before reading: you have a global AGENTS.md and another at the repo root. Which one wins?</span></summary>
+        <p><span data-lang="pt">Os dois. AGENTS.md se <strong>concatena</strong> (global → pais → atual). Quem sobrescreve é o settings.json, onde o projeto vence o global.</span><span data-lang="en">Both. AGENTS.md files <strong>concatenate</strong> (global → parents → current). It's settings.json that overrides, where project beats global.</span></p>
+      </details>
 
       <!-- ===================== 1. THREE LEVERS ===================== -->
       <h2 class="section">
@@ -85,8 +81,8 @@ const assets = [
       </p>
 
       <div class="grid cols-3" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #2dd4bf">
-          <div class="badge" style="background: #2dd4bf">📄</div>
+        <div class="card" style="border-top: 4px solid var(--teal)">
+          <div class="badge" style="background: var(--teal); color: var(--paper)"><i class="ph ph-file-text"></i></div>
           <h4>AGENTS.md</h4>
           <p>
             <span data-lang="pt"
@@ -103,8 +99,8 @@ const assets = [
             ><span data-lang="en">most-used lever</span>
           </div>
         </div>
-        <div class="card" style="border-top: 4px solid #8b6ff7">
-          <div class="badge" style="background: #8b6ff7">🧠</div>
+        <div class="card" style="border-top: 4px solid var(--violet)">
+          <div class="badge" style="background: var(--violet); color: var(--paper)"><i class="ph ph-brain"></i></div>
           <h4>SYSTEM.md</h4>
           <p>
             <span data-lang="pt"
@@ -124,8 +120,8 @@ const assets = [
             ><span data-lang="en">rarely needed</span>
           </div>
         </div>
-        <div class="card" style="border-top: 4px solid #fbbf24">
-          <div class="badge" style="background: #fbbf24">⚙️</div>
+        <div class="card" style="border-top: 4px solid var(--amber)">
+          <div class="badge" style="background: var(--amber); color: var(--paper)"><i class="ph ph-gear"></i></div>
           <h4>settings.json</h4>
           <p>
             <span data-lang="pt"
@@ -163,6 +159,11 @@ const assets = [
       </div>
 
       <!-- ===================== 2. AGENTS.md ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l4-agents">
+        <span data-lang="pt">90% do valor está no <mark>AGENTS.md</mark>: um parágrafo de contexto antes de uma skill ou extensão.</span>
+        <span data-lang="en">90% of the value is in <mark>AGENTS.md</mark>: one paragraph of context before a skill or extension.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">AGENTS.md — a alavanca primária</span
@@ -206,7 +207,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--violet)" />
             </marker>
           </defs>
           <!-- three source files -->
@@ -217,17 +218,17 @@ const assets = [
               width="250"
               height="44"
               rx="10"
-              fill="#181a26"
-              stroke="#2dd4bf"
+              fill="var(--paper-2)"
+              stroke="var(--teal)"
               stroke-width="2"
             />
-            <text x="34" y="44" fill="#2dd4bf" font-weight="700">
+            <text x="34" y="44" fill="var(--teal)" font-weight="700">
               ~/.pi/agent/AGENTS.md
             </text>
             <text
               x="34"
               y="60"
-              fill="#a0a3b5"
+              fill="var(--ink-soft)"
               font-size="9.5"
               data-pt="global — seu estilo entre projetos"
               data-en="global — your cross-project style"
@@ -240,17 +241,17 @@ const assets = [
               width="250"
               height="44"
               rx="10"
-              fill="#181a26"
-              stroke="#8b6ff7"
+              fill="var(--paper-2)"
+              stroke="var(--violet)"
               stroke-width="2"
             />
-            <text x="34" y="112" fill="#8b6ff7" font-weight="700">
+            <text x="34" y="112" fill="var(--violet)" font-weight="700">
               …/parent/AGENTS.md
             </text>
             <text
               x="34"
               y="128"
-              fill="#a0a3b5"
+              fill="var(--ink-soft)"
               font-size="9.5"
               data-pt="subido a partir do cwd → raiz do repo"
               data-en="walked up from cwd → repo root"
@@ -263,17 +264,17 @@ const assets = [
               width="250"
               height="44"
               rx="10"
-              fill="#181a26"
-              stroke="#fbbf24"
+              fill="var(--paper-2)"
+              stroke="var(--amber)"
               stroke-width="2"
             />
-            <text x="34" y="180" fill="#fbbf24" font-weight="700">
+            <text x="34" y="180" fill="var(--amber)" font-weight="700">
               ./AGENTS.md
             </text>
             <text
               x="34"
               y="196"
-              fill="#a0a3b5"
+              fill="var(--ink-soft)"
               font-size="9.5"
               data-pt="diretório atual — específico do projeto"
               data-en="current dir — project-specific"
@@ -282,7 +283,7 @@ const assets = [
             </text>
           </g>
           <!-- concat arrows -->
-          <g fill="none" stroke="#8b6ff7" stroke-width="2.5">
+          <g fill="none" stroke="var(--violet)" stroke-width="2.5">
             <path d="M275 46 C 340 46, 360 70, 410 100" marker-end="url(#b1)" />
             <path
               d="M275 114 C 340 114, 360 116, 410 116"
@@ -298,7 +299,7 @@ const assets = [
             y="40"
             font-family="Inter"
             font-size="11"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             font-weight="600"
             data-pt="concatena"
             data-en="concatenate"
@@ -312,8 +313,8 @@ const assets = [
             width="370"
             height="92"
             rx="14"
-            fill="#181a26"
-            stroke="#3a3f55"
+            fill="var(--paper-2)"
+            stroke="var(--line)"
             stroke-width="1.5"
           />
           <text
@@ -323,7 +324,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="13"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="PROMPT DE SISTEMA"
             data-en="SYSTEM PROMPT"
           >
@@ -335,7 +336,7 @@ const assets = [
             width="330"
             height="18"
             rx="5"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             opacity=".85"
           />
           <text
@@ -343,7 +344,7 @@ const assets = [
             y="121"
             font-family="JetBrains Mono"
             font-size="9"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="contexto global…"
             data-en="global context…"
           >
@@ -355,7 +356,7 @@ const assets = [
             width="330"
             height="18"
             rx="5"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             opacity=".85"
           />
           <text
@@ -363,7 +364,7 @@ const assets = [
             y="141"
             font-family="JetBrains Mono"
             font-size="9"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="+ contexto do pai…"
             data-en="+ parent context…"
           >
@@ -428,6 +429,11 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
       </p>
 
       <!-- ===================== 3. SYSTEM PROMPT ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l4-concat">
+        <span data-lang="pt">Arquivos AGENTS.md se <mark>concatenam</mark>; as settings se sobrescrevem.</span>
+        <span data-lang="en">AGENTS.md files <mark>concatenate</mark>; settings override.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span
         ><span data-lang="pt"
@@ -446,10 +452,10 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-left: 4px solid #fb7185">
+        <div class="card" style="border-left: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">🔴 SYSTEM.md — substituir</span
-            ><span data-lang="en">🔴 SYSTEM.md — replace</span>
+            <span data-lang="pt"><i class="ph-fill ph-circle" style="color: var(--rose)"></i> SYSTEM.md — substituir</span
+            ><span data-lang="en"><i class="ph-fill ph-circle" style="color: var(--rose)"></i> SYSTEM.md — replace</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -474,10 +480,10 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">🟢 APPEND_SYSTEM.md — estender</span
-            ><span data-lang="en">🟢 APPEND_SYSTEM.md — extend</span>
+            <span data-lang="pt"><i class="ph-fill ph-circle" style="color: var(--teal)"></i> APPEND_SYSTEM.md — estender</span
+            ><span data-lang="en"><i class="ph-fill ph-circle" style="color: var(--teal)"></i> APPEND_SYSTEM.md — extend</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -523,6 +529,11 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
       </div>
 
       <!-- ===================== 4. SETTINGS ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l4-append">
+        <span data-lang="pt">Padrão: <mark>adicionar</mark> com APPEND_SYSTEM.md; substituir o prompt com SYSTEM.md só com motivo.</span>
+        <span data-lang="en">Default: <mark>append</mark> with APPEND_SYSTEM.md; replace the prompt with SYSTEM.md only for a reason.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">settings.json — projeto sobrescreve global</span
@@ -564,7 +575,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--violet)" />
             </marker>
           </defs>
           <g font-family="JetBrains Mono" font-size="10.5">
@@ -574,25 +585,25 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
               width="250"
               height="90"
               rx="12"
-              fill="#181a26"
-              stroke="#3a3f55"
+              fill="var(--paper-2)"
+              stroke="var(--line)"
               stroke-width="2"
             />
-            <text x="34" y="50" fill="#eceef6" font-weight="700">
+            <text x="34" y="50" fill="var(--ink)" font-weight="700">
               ~/.pi/agent/settings.json
             </text>
             <text
               x="34"
               y="70"
-              fill="#a0a3b5"
+              fill="var(--ink-soft)"
               font-size="9"
               data-pt="global · todos os projetos"
               data-en="global · all projects"
             >
               global · todos os projetos
             </text>
-            <text x="34" y="92" fill="#9ea2b8">theme: dark</text>
-            <text x="34" y="108" fill="#9ea2b8">compaction.reserve: 16384</text>
+            <text x="34" y="92" fill="var(--ink-soft)">theme: dark</text>
+            <text x="34" y="108" fill="var(--ink-soft)">compaction.reserve: 16384</text>
 
             <rect
               x="300"
@@ -600,25 +611,25 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
               width="250"
               height="90"
               rx="12"
-              fill="#181a26"
-              stroke="#fbbf24"
+              fill="var(--paper-2)"
+              stroke="var(--amber)"
               stroke-width="2"
             />
-            <text x="314" y="50" fill="#eceef6" font-weight="700">
+            <text x="314" y="50" fill="var(--ink)" font-weight="700">
               .pi/settings.json
             </text>
             <text
               x="314"
               y="70"
-              fill="#a0a3b5"
+              fill="var(--ink-soft)"
               font-size="9"
               data-pt="projeto · este repo"
               data-en="project · this repo"
             >
               projeto · este repo
             </text>
-            <text x="314" y="92" fill="#fbbf24">compaction.reserve: 8192</text>
-            <text x="314" y="108" fill="#fbbf24">
+            <text x="314" y="92" fill="var(--amber)">compaction.reserve: 8192</text>
+            <text x="314" y="108" fill="var(--amber)">
               treeFilterMode: labeled-only
             </text>
           </g>
@@ -629,7 +640,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             text-anchor="middle"
             font-family="Inter"
             font-size="20"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             font-weight="700"
           >
             +
@@ -638,7 +649,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
           <!-- merged -->
           <path
             d="M555 75 L585 75"
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2.5"
             fill="none"
             marker-end="url(#b2)"
@@ -649,8 +660,8 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             width="205"
             height="90"
             rx="12"
-            fill="#181a26"
-            stroke="#3a3f55"
+            fill="var(--paper-2)"
+            stroke="var(--line)"
             stroke-width="1.5"
           />
           <text
@@ -660,7 +671,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             font-family="Space Grotesk"
             font-size="11"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="MESCLADO"
             data-en="MERGED"
           >
@@ -671,7 +682,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             y="74"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#eceef6"
+            fill="var(--ink)"
           >
             theme: dark
           </text>
@@ -680,7 +691,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             y="90"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#2dd4bf"
+            fill="var(--teal)"
           >
             reserve: 8192 ✓
           </text>
@@ -689,7 +700,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             y="106"
             font-family="JetBrains Mono"
             font-size="9.5"
-            fill="#2dd4bf"
+            fill="var(--teal)"
           >
             filter: labeled-only ✓
           </text>
@@ -820,7 +831,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #8b6ff7">
+        <div class="card" style="border-top: 4px solid var(--violet)">
           <h4>
             <span data-lang="pt">Interativo</span
             ><span data-lang="en">Interactive</span>
@@ -843,7 +854,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fbbf24">
+        <div class="card" style="border-top: 4px solid var(--amber)">
           <h4>
             <span data-lang="pt">Não-interativo</span
             ><span data-lang="en">Non-interactive</span>
@@ -953,156 +964,51 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
         ><span data-lang="en">Check your config instincts</span>
       </h2>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Você tem um AGENTS.md global E um de projeto. O que
-            acontece?</span
-          ><span data-lang="en"
-            >Q1. You have a global AND a project AGENTS.md. What happens?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: eles se concatenam. Projeto vence: eles se empilham, não conflitam. Global vence: múltiplos arquivos se empilham. Eles conflitam: eles compõem, não conflitam."
+          data-explain-en="Exact: they concatenate. Project wins: they stack, they don't conflict. Global wins: multiple files stack. They conflict: they compose, they don't conflict.">
+          <div class="ex-stem"><span data-lang="pt">Você tem um AGENTS.md global E um de projeto. O que acontece?</span><span data-lang="en">You have a global AND a project AGENTS.md. What happens?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Eles conflitam</span><span data-lang="en">They conflict</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Ambos se concatenam</span><span data-lang="en">Both concatenate</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Projeto vence</span><span data-lang="en">Project wins</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Global vence</span><span data-lang="en">Global wins</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: eles se concatenam."
-            data-fb-en="Exact: they concatenate."
-          >
-            <span data-lang="pt">Ambos se concatenam</span
-            ><span data-lang="en">Both concatenate</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — eles se empilham, não conflitam."
-            data-fb-en="No — they stack, they don't conflict."
-          >
-            <span data-lang="pt">Projeto vence</span
-            ><span data-lang="en">Project wins</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — múltiplos arquivos se empilham."
-            data-fb-en="No — multiple files stack."
-          >
-            <span data-lang="pt">Global vence</span
-            ><span data-lang="en">Global wins</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — eles compõem, não conflitam."
-            data-fb-en="No — they compose, they don't conflict."
-          >
-            <span data-lang="pt">Eles conflitam</span
-            ><span data-lang="en">They conflict</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: ele estende sem substituir. SYSTEM.md: SYSTEM.md substitui o prompt base. AGENTS.md: AGENTS.md é contexto, não prompt. settings.json: settings.json é comportamento."
+          data-explain-en="Exact: it extends without replacing. SYSTEM.md: SYSTEM.md replaces the base prompt. AGENTS.md: AGENTS.md is context, not prompt. settings.json: settings.json is behavior.">
+          <div class="ex-stem"><span data-lang="pt">Qual arquivo ADICIONA ao prompt de sistema em vez de substituí-lo?</span><span data-lang="en">Which file APPENDS to the system prompt instead of replacing it?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">SYSTEM.md</span><span data-lang="en">SYSTEM.md</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">AGENTS.md</span><span data-lang="en">AGENTS.md</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">settings.json</span><span data-lang="en">settings.json</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">APPEND_SYSTEM.md</span><span data-lang="en">APPEND_SYSTEM.md</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: a decisão de confiança do projeto. Git remote: o git remote não protege a execução. API key: uma API key autentica o modelo, não extensões. Auto compact: compaction gerencia contexto, não permissões."
+          data-explain-en="Exact: the project trust decision. Git remote: the git remote doesn't gate execution. API key: an API key authenticates the model, not extensions. Auto compact: compaction manages context, not permissions.">
+          <div class="ex-stem"><span data-lang="pt">As .pi/extensions de um projeto podem rodar código. O que as protege?</span><span data-lang="en">A project's .pi/extensions can run code. What gates them?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Confiança de projeto</span><span data-lang="en">Project trust</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Git remote</span><span data-lang="en">Git remote</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">API key</span><span data-lang="en">API key</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Auto compact</span><span data-lang="en">Auto compact</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. Qual arquivo ADICIONA ao prompt de sistema em vez de
-            substituí-lo?</span
-          ><span data-lang="en"
-            >Q2. Which file APPENDS to the system prompt instead of replacing
-            it?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: ele estende sem substituir."
-            data-fb-en="Exact: it extends without replacing."
-          >
-            <span data-lang="pt">APPEND_SYSTEM.md</span
-            ><span data-lang="en">APPEND_SYSTEM.md</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — SYSTEM.md substitui o prompt base."
-            data-fb-en="No — SYSTEM.md replaces the base prompt."
-          >
-            <span data-lang="pt">SYSTEM.md</span
-            ><span data-lang="en">SYSTEM.md</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — AGENTS.md é contexto, não prompt."
-            data-fb-en="No — AGENTS.md is context, not prompt."
-          >
-            <span data-lang="pt">AGENTS.md</span
-            ><span data-lang="en">AGENTS.md</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — settings.json é comportamento."
-            data-fb-en="No — settings.json is behavior."
-          >
-            <span data-lang="pt">settings.json</span
-            ><span data-lang="en">settings.json</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. As .pi/extensions de um projeto podem rodar código. O que as
-            protege?</span
-          ><span data-lang="en"
-            >Q3. A project's .pi/extensions can run code. What gates them?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: a decisão de confiança do projeto."
-            data-fb-en="Exact: the project trust decision."
-          >
-            <span data-lang="pt">Confiança de projeto</span
-            ><span data-lang="en">Project trust</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — o git remote não protege a execução."
-            data-fb-en="No — the git remote doesn't gate execution."
-          >
-            <span data-lang="pt">Git remote</span
-            ><span data-lang="en">Git remote</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — uma API key autentica o modelo, não extensões."
-            data-fb-en="No — an API key authenticates the model, not extensions."
-          >
-            <span data-lang="pt">API key</span
-            ><span data-lang="en">API key</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — compaction gerencia contexto, não permissões."
-            data-fb-en="No — compaction manages context, not permissions."
-          >
-            <span data-lang="pt">Auto compact</span
-            ><span data-lang="en">Auto compact</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais são as três alavancas e o que cada uma molda?</span><span data-lang="en">Recall: what are the three levers and what does each shape?</span></summary>
+        <p><span data-lang="pt">AGENTS.md = contexto para o modelo; SYSTEM.md / APPEND_SYSTEM.md = o prompt de sistema; settings.json = o comportamento do Pi.</span><span data-lang="en">AGENTS.md = context for the model; SYSTEM.md / APPEND_SYSTEM.md = the system prompt; settings.json = Pi's behavior.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: como desligar todos os arquivos de contexto numa execução?</span><span data-lang="en">Recall: how do you turn off every context file for one run?</span></summary>
+        <p><span data-lang="pt"><code>--no-context-files</code> (ou <code>-nc</code>).</span><span data-lang="en"><code>--no-context-files</code> (or <code>-nc</code>).</span></p>
+      </details>
 
       <!-- ===================== PRIMARY SOURCE + FOOTER ===================== -->
       <h2 class="section">
@@ -1154,7 +1060,7 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte-me qualquer coisa.</span
             ><span data-lang="en">Ask me anything.</span></strong
@@ -1175,35 +1081,30 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <a href="./0005-skills.html"
-              ><span data-lang="pt">Skills: empacotando capacidade</span
-              ><span data-lang="en">Skills: packaging capability</span></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="./0005-skills.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span
+            ><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt">Skills: empacotando capacidade</span
+              ><span data-lang="en">Skills: packaging capability</span></div>
+          <p style="margin: 8px 0 0; font-size: 0.85rem"><span data-lang="pt"
               >De configurar o Pi com Markdown para <em>programá-lo</em> — o
               sistema de capacidade sob demanda.</span
             ><span data-lang="en"
               >From configuring Pi with Markdown to <em>programming</em> it —
               the on-demand capability system.</span
-            >
-          </p>
-        </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/pi-glossary.html"
+            ></p></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário do Pi</span
               ><span data-lang="en">Pi glossary</span></a
             >
@@ -1212,58 +1113,8 @@ TypeScript · Node 20 · Hono · Postgres (Drizzle ORM)
               ><span data-lang="pt">Missão</span
               ><span data-lang="en">Mission</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
-    <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
-    </script>
   </Fragment>
 </Lesson>

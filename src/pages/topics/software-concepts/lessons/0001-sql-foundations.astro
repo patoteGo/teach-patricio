@@ -1,20 +1,27 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0001-sql-foundations.html (URL unchanged: builds to 0001-sql-foundations.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 1 — course design system (see .claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "SQL básico — selecionar, combinar e resumir";
 const titleEn = "Basic SQL — select, join, and aggregate";
 const titleFallback = "Basic SQL";
-const bodyClass = "lang-pt";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -22,15 +29,15 @@ const assets = [
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
+	viewport={viewport}
 	assets={assets}
 >
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
         <span class="eyebrow"
-          >⬡ SQL · <span data-lang="pt">fundamentos</span
-          ><span data-lang="en">foundations</span></span
+          ><span data-lang="pt">⬡ SQL · fundamentos · Lição 1</span
+          ><span data-lang="en">⬡ SQL · foundations · Lesson 1</span></span
         >
         <h1>
           <span data-lang="pt">Pergunte aos dados.</span
@@ -46,15 +53,11 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0001-sql-foundations.html">SQL</a
-        ><a href="0002-oauth-flow.html">OAuth →</a
-        ><a href="0003-sql-sandbox.html">⌨ Sandbox</a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha rápida</span
-          ><span data-lang="en">Cheat sheet</span></a
-        ><a href="../../../index.html">Hub</a>
-      </nav>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: numa consulta com <code>WHERE</code> e <code>GROUP BY</code>, o banco filtra as linhas antes ou depois de agrupar?</span><span data-lang="en">Before reading: in a query with <code>WHERE</code> and <code>GROUP BY</code>, does the database filter rows before or after grouping?</span></summary>
+        <p><span data-lang="pt">Antes. <code>WHERE</code> descarta linhas, depois <code>GROUP BY</code> cria os baldes. Para filtrar <em>grupos</em> existe outra cláusula, o <code>HAVING</code> (seção 4).</span><span data-lang="en">Before. <code>WHERE</code> drops rows, then <code>GROUP BY</code> makes the buckets. To filter <em>groups</em> there is a different clause, <code>HAVING</code> (section 4).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span><span data-lang="pt">O modelo mental</span
@@ -125,6 +128,10 @@ const assets = [
           </p>
         </div>
       </div>
+      <blockquote class="keyphrase" data-id="sc-l1-pipeline">
+        <span data-lang="pt">Uma consulta SQL é um <mark>pipeline</mark>: obter linhas, filtrar, agrupar, mostrar.</span>
+        <span data-lang="en">An SQL query is a <mark>pipeline</mark>: get rows, filter, group, present.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">2</span><code>SELECT</code> + <code>WHERE</code>
@@ -143,10 +150,10 @@ const assets = [
         >
       </p>
       <div class="code-stage">
-        <pre><code><span style="color:#c4b5fd">SELECT</span> id, customer_id, total
-<span style="color:#c4b5fd">FROM</span> orders
-<span style="color:#c4b5fd">WHERE</span> status = <span style="color:#5eead4">'paid'</span> <span style="color:#c4b5fd">AND</span> total &gt; 100
-<span style="color:#c4b5fd">ORDER BY</span> total <span style="color:#c4b5fd">DESC</span>;</code></pre>
+        <pre><code><span class="k">SELECT</span> id, customer_id, total
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">'paid'</span> <span class="k">AND</span> total &gt; 100
+<span class="k">ORDER BY</span> total <span class="k">DESC</span>;</code></pre>
       </div>
       <div class="table-wrap">
         <table>
@@ -211,9 +218,9 @@ const assets = [
         </div>
       </div>
       <div class="code-stage">
-        <pre><code><span style="color:#c4b5fd">SELECT</span> c.name, o.total
-<span style="color:#c4b5fd">FROM</span> customers c
-<span style="color:#c4b5fd">JOIN</span> orders o <span style="color:#c4b5fd">ON</span> o.customer_id = c.id;</code></pre>
+        <pre><code><span class="k">SELECT</span> c.name, o.total
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.id;</code></pre>
       </div>
       <div class="security-pair">
         <div class="concept-card">
@@ -235,6 +242,10 @@ const assets = [
           </p>
         </div>
       </div>
+      <blockquote class="keyphrase" data-id="sc-l1-join-on">
+        <span data-lang="pt"><code>JOIN ... ON</code> diz qual <mark>chave</mark> conecta uma linha à outra.</span>
+        <span data-lang="en"><code>JOIN ... ON</code> says which <mark>key</mark> connects one row to another.</span>
+      </blockquote>
       <p class="cite-line">
         <span data-lang="pt">Fonte primária:</span
         ><span data-lang="en">Primary source:</span>
@@ -262,13 +273,13 @@ const assets = [
         >
       </p>
       <div class="code-stage">
-        <pre><code><span style="color:#c4b5fd">SELECT</span> status,
-       <span style="color:#5eead4">COUNT</span>(*) <span style="color:#c4b5fd">AS</span> orders,
-       <span style="color:#5eead4">SUM</span>(total) <span style="color:#c4b5fd">AS</span> revenue
-<span style="color:#c4b5fd">FROM</span> orders
-<span style="color:#c4b5fd">WHERE</span> created_at &gt;= <span style="color:#5eead4">'2026-08-01'</span>
-<span style="color:#c4b5fd">GROUP BY</span> status
-<span style="color:#c4b5fd">HAVING</span> <span style="color:#5eead4">COUNT</span>(*) &gt; 1;</code></pre>
+        <pre><code><span class="k">SELECT</span> status,
+       <span class="s">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="s">SUM</span>(total) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> created_at &gt;= <span class="s">'2026-08-01'</span>
+<span class="k">GROUP BY</span> status
+<span class="k">HAVING</span> <span class="s">COUNT</span>(*) &gt; 1;</code></pre>
       </div>
       <div class="table-wrap">
         <table>
@@ -305,32 +316,57 @@ const assets = [
           >
         </p>
       </div>
+      <blockquote class="keyphrase" data-id="sc-l1-where-having">
+        <span data-lang="pt"><code>WHERE</code> filtra <mark>linhas</mark> antes de agrupar; <code>HAVING</code> filtra <mark>grupos</mark> depois.</span>
+        <span data-lang="en"><code>WHERE</code> filters <mark>rows</mark> before grouping; <code>HAVING</code> filters <mark>groups</mark> after.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">Teste de recuperação</span
         ><span data-lang="en">Retrieval check</span>
       </h2>
-      <div class="playground" data-sql-quiz data-answer="where">
-        <label for="sql-answer"
-          ><span data-lang="pt"
-            >Você quer receita por status, mas apenas para pedidos de agosto.
-            Onde filtra a data?</span
-          ><span data-lang="en"
-            >You want revenue by status, but only for August orders. Where do
-            you filter the date?</span
-          ></label
-        ><br /><select id="sql-answer">
-          <option value="">—</option>
-          <option value="select">SELECT</option>
-          <option value="where">WHERE</option>
-          <option value="having">HAVING</option></select
-        ><button type="button">
-          <span data-lang="pt">Verificar</span><span data-lang="en">Check</span>
-        </button>
-        <div class="result" aria-live="polite">
-          <span data-lang="pt">Escolha sem olhar acima.</span
-          ><span data-lang="en">Choose without looking above.</span>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Qual cláusula faz o trabalho? Escolha sem olhar acima.</span><span data-lang="en">Which clause does the job? Choose without looking above.</span></h3></div>
+        <div class="ex-item" data-correct="where"
+          data-explain-pt="WHERE filtra linhas antes do agrupamento: só pedidos de agosto entram nos grupos." data-explain-en="WHERE filters rows before grouping: only August orders enter the groups.">
+          <div class="ex-stem"><span data-lang="pt">Você quer receita por status, mas apenas para pedidos de agosto. Onde filtra a data?</span><span data-lang="en">You want revenue by status, but only for August orders. Where do you filter the date?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="select">SELECT</button>
+            <button class="ex-opt" data-pick="where">WHERE</button>
+            <button class="ex-opt" data-pick="group">GROUP BY</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="having"
+          data-explain-pt="Contar pedidos por status já é um grupo; filtrar grupos depois de agregar é HAVING." data-explain-en="Counting orders per status is already a group; filtering groups after aggregation is HAVING.">
+          <div class="ex-stem"><span data-lang="pt">Mostre só os status que têm mais de um pedido.</span><span data-lang="en">Show only the statuses that have more than one order.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="select">SELECT</button>
+            <button class="ex-opt" data-pick="where">WHERE</button>
+            <button class="ex-opt" data-pick="group">GROUP BY</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="select"
+          data-explain-pt="Escolher quais colunas aparecem na saída é o SELECT." data-explain-en="Choosing which columns appear in the output is SELECT.">
+          <div class="ex-stem"><span data-lang="pt">Você quer ver só o nome do cliente e o total, nada mais.</span><span data-lang="en">You want to see only the customer name and the total, nothing else.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="select">SELECT</button>
+            <button class="ex-opt" data-pick="where">WHERE</button>
+            <button class="ex-opt" data-pick="group">GROUP BY</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="group"
+          data-explain-pt="GROUP BY cria um balde por valor: uma linha de saída por grupo." data-explain-en="GROUP BY makes one bucket per value: one output row per group.">
+          <div class="ex-stem"><span data-lang="pt">Você quer uma linha de saída por status, com a soma de cada um.</span><span data-lang="en">You want one output row per status, with each one's sum.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="select">SELECT</button>
+            <button class="ex-opt" data-pick="where">WHERE</button>
+            <button class="ex-opt" data-pick="group">GROUP BY</button>
+            <button class="ex-opt" data-pick="having">HAVING</button>
+          </div>
         </div>
       </div>
       <details>
@@ -378,6 +414,33 @@ const assets = [
           ><span data-lang="en">Next lesson: OAuth →</span></a
         >
       </p>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="https://www.postgresql.org/docs/current/tutorial.html">tutorial do PostgreSQL</a>.</span>
+          <span data-lang="en">Sources: <a href="https://www.postgresql.org/docs/current/tutorial.html">PostgreSQL tutorial</a>.</span>
+        </div>
+        <a class="next-card" href="0002-oauth-flow.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 2 — Fluxo OAuth →</span><span data-lang="en">Lesson 2 — OAuth flow →</span></div></a
+        >
+        <a class="next-card" href="0003-sql-sandbox.html"
+          ><span class="lbl"><span data-lang="pt">Praticar</span><span data-lang="en">Practice</span></span>
+          <div class="t"><span data-lang="pt">Sandbox SQL →</span><span data-lang="en">SQL sandbox →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <a class="next-card" href="../reference/software-concepts-cheatsheet.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Folha rápida →</span><span data-lang="en">Cheat sheet →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
   </Fragment>
 </Lesson>

@@ -1,620 +1,241 @@
 /* =========================================================================
-   Pi Learning — shared lesson sidebar (auto-injected)
-   Add ONE line to a lesson:  <script src="../assets/nav.js" defer></script>
-   It injects a left sidebar listing the topic's lessons (bilingual via PiI18n),
-   highlights the current page, links the glossary + hub + other topic, and
-   collapses to a slide-in drawer on mobile. No innerHTML. Desktop: body is
-   padded so the fixed sidebar never covers content.
+   Course sidebar (design-system component). Styles in course.css.
+   Per-topic config: COURSE_TITLE, COURSE_ICON and pages[] below; the rest is shared.
+   - Collapsible: 280px panel <-> 72px icon rail (remembered), drawer < 1024px
+   - Phosphor icon per lesson + progress ring from reading-ui's section checks
+   - "On this page" outline with scrollspy for the current lesson
+   - Light/dark toggle (hub-theme; the head script applies it before paint)
+   - Exposes window.COURSE = { pages } for course.js (hero meta, glossary)
    ========================================================================= */
 (() => {
-	const MANIFEST = {
-		pi: {
-			name: { pt: "Pi Power-User", en: "Pi Power-User" },
-			lessons: [
-				{
-					f: "0001-the-core-loop.html",
-					n: "01",
-					t: { pt: "O core loop", en: "The core loop" },
-				},
-				{
-					f: "0002-driving-the-tui.html",
-					n: "02",
-					t: { pt: "Dirigindo o TUI", en: "Driving the TUI" },
-				},
-				{
-					f: "0003-sessions-branching-compaction.html",
-					n: "03",
-					t: { pt: "Sessões & compaction", en: "Sessions & compaction" },
-				},
-				{
-					f: "0004-context-files.html",
-					n: "04",
-					t: { pt: "Arquivos de contexto", en: "Context files" },
-				},
-				{ f: "0005-skills.html", n: "05", t: { pt: "Skills", en: "Skills" } },
-				{
-					f: "0006-extensions.html",
-					n: "06",
-					t: { pt: "Extensões", en: "Extensions" },
-				},
-				{
-					f: "0007-packages.html",
-					n: "07",
-					t: { pt: "Packages", en: "Packages" },
-				},
-				{
-					f: "0008-o-mapa-dos-agentes.html",
-					n: "08",
-					t: { pt: "O mapa dos agentes", en: "The agent map" },
-				},
-				{
-					f: "0009-orquestra-de-agentes.html",
-					n: "09",
-					t: { pt: "Orquestra de agentes", en: "Agent orchestra" },
-				},
-			],
-			extra: [
-				{ f: "pi-glossary.html", t: { pt: "📖 Glossário", en: "📖 Glossary" } },
-			],
-		},
-		"behavioral-interview": {
-			name: { pt: "Entrevista Behavioral", en: "Behavioral Interview" },
-			lessons: [
-				{
-					f: "0001-bluf-star.html",
-					n: "01",
-					t: { pt: "BLUF + STAR", en: "BLUF + STAR" },
-				},
-				{
-					f: "0002-the-dojo.html",
-					n: "02",
-					t: { pt: "O Dojo", en: "The Dojo" },
-				},
-				{
-					f: "0003-the-pitch.html",
-					n: "03",
-					t: { pt: "O Pitch", en: "The Pitch" },
-				},
-				{
-					f: "0004-follow-ups.html",
-					n: "04",
-					t: { pt: "Follow-ups", en: "Follow-ups" },
-				},
-				{
-					f: "0005-architecture-grill.html",
-					n: "05",
-					t: { pt: "Architecture Grill", en: "Architecture Grill" },
-				},
-				{
-					f: "0006-fanout-decoded.html",
-					n: "06",
-					t: { pt: "Fan-out, Decoded", en: "Fan-out, Decoded" },
-				},
-				{
-					f: "0007-monitoring-lag-decoded.html",
-					n: "07",
-					t: { pt: "Monitoring & Lag", en: "Monitoring & Lag" },
-				},
-			],
-			extra: [],
-		},
-		"system-design": {
-			name: { pt: "System Design", en: "System Design" },
-			lessons: [
-				{
-					f: "0001-the-design-loop.html",
-					n: "01",
-					t: { pt: "O loop de design", en: "The design loop" },
-				},
-				{
-					f: "0002-the-four-forces.html",
-					n: "02",
-					t: { pt: "As quatro forças", en: "The four forces" },
-				},
-				{
-					f: "0003-scale-and-estimation.html",
-					n: "03",
-					t: { pt: "Escala e estimativa", en: "Scale & estimation" },
-				},
-				{
-					f: "0004-state-and-boundaries.html",
-					n: "04",
-					t: { pt: "Estado e fronteiras", en: "State & boundaries" },
-				},
-			],
-			extra: [],
-		},
-		"clearone-interview": {
-			name: { pt: "ClearOne (entrevista)", en: "ClearOne (interview)" },
-			lessons: [
-				{
-					f: "0001-clearone-playbook.html",
-					n: "01",
-					t: { pt: "O playbook", en: "The playbook" },
-				},
-				{
-					f: "0002-stack-cheatsheet.html",
-					n: "02",
-					t: { pt: "Lembretes do stack", en: "Stack reminders" },
-				},
-			],
-			extra: [
-				{
-					f: "my-stories.html",
-					t: { pt: "📖 Minhas histórias", en: "📖 My stories" },
-				},
-			],
-		},
-	};
-	const OTHER = {
-		pi: "behavioral-interview",
-		"behavioral-interview": "pi",
-		"system-design": "pi",
-		"clearone-interview": "behavioral-interview",
-	};
+	const COURSE_TITLE = "Behavioral Interview";
+	const COURSE_ICON = "chats-circle"; // Phosphor name
+	const pages = [
+		// one entry per lesson, in order; icon = Phosphor name (phosphoricons.com)
+		{ file: "0001-bluf-star.html", icon: "megaphone", pt: "BLUF + STAR", en: "BLUF + STAR" },
+		{ file: "0002-the-dojo.html", icon: "barbell", pt: "O Dojo", en: "The Dojo" },
+		{ file: "0003-the-pitch.html", icon: "presentation", pt: "O Pitch", en: "The Pitch" },
+		{ file: "0004-follow-ups.html", icon: "target", pt: "Follow-ups", en: "Follow-ups" },
+		{ file: "0005-architecture-grill.html", icon: "fire", pt: "Architecture Grill", en: "Architecture Grill" },
+		{ file: "0006-fanout-decoded.html", icon: "tree-structure", pt: "Fan-out, decodificado", en: "Fan-out, decoded" },
+		{ file: "0007-monitoring-lag-decoded.html", icon: "chart-line", pt: "Monitoramento e lag", en: "Monitoring & lag" },
+	];
+	window.COURSE = { pages, title: COURSE_TITLE };
 
 	const path = location.pathname.replace(/\\/g, "/");
 	const here = path.split("/").pop();
-	const inRef = /\/reference\//.test(path);
-	const m = path.match(/\/topics\/([^/]+)\//);
-	const topic = m ? m[1] : null;
-	if (!topic || !MANIFEST[topic]) return;
-	const data = MANIFEST[topic];
-	const lesBase = inRef ? "../lessons/" : "";
-	const refBase = inRef ? "" : "../reference/";
-	const oth = OTHER[topic];
-	const othFirst = MANIFEST[oth].lessons[0];
-	const othHref = "../../" + oth + "/lessons/" + othFirst.f;
-	const hubHref = "../../../index.html";
-	const lang = () => (window.PiI18n && PiI18n.lang) || "pt";
-	const L = (o) => (o && (o[lang()] || o.pt)) || "";
+	const inReference = path.includes("/reference/");
+	const lessonsBase = inReference ? "../lessons/" : "";
+	const refBase = inReference ? "" : "../reference/";
+	const en = () => window.PiI18n?.lang === "en";
+	const t = (pt, e) => (en() ? e : pt);
+	const read = (k, d) => {
+		try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; }
+	};
+	const write = (k, v) => {
+		try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+	};
+	const el = (tag, cls, text) => {
+		const n = document.createElement(tag);
+		if (cls) n.className = cls;
+		if (text != null) n.textContent = text;
+		return n;
+	};
+	const icon = (name) => el("i", "ph ph-" + name);
 
-	const CSS = `
-.pi-nav{position:fixed;top:0;left:0;height:100vh;width:250px;z-index:200;background:var(--paper-2);border-right:1px solid var(--line);box-shadow:var(--shadow-lg);transform:translateX(-100%);transition:transform .22s ease;display:flex;flex-direction:column;font-size:.86rem;overflow-y:auto}
-.pi-nav.open{transform:translateX(0)}
-.pi-nav .pn-head{padding:20px 18px 12px;border-bottom:1px solid var(--line)}
-.pi-nav .pn-head .pn-topic{font:700 1.02rem/1.2 "Space Grotesk",sans-serif;color:var(--ink);display:block}
-.pi-nav .pn-head .pn-sub{font:700 .6rem "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-top:4px;display:block}
-.pi-nav .pn-sec{padding:14px 18px 4px;font:700 .58rem "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.pi-nav a.pn-link{display:flex;gap:10px;align-items:center;padding:10px 18px;min-height:44px;color:var(--ink-soft);text-decoration:none;border-left:3px solid transparent;transition:background .12s,color .12s}
-.pi-nav a.pn-link:hover{color:var(--ink);background:rgba(255,255,255,.04)}
-.pi-nav a.pn-link.active{color:var(--violet);border-left-color:var(--violet);background:var(--violet-50);font-weight:700}
-.pi-nav a.pn-link .pn-n{font:700 .68rem "JetBrains Mono",monospace;color:var(--ink-soft);min-width:20px;flex:none}
-.pi-nav a.pn-link.active .pn-n{color:var(--violet)}
-.pi-nav .pn-foot{margin-top:auto;padding:12px 18px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.pi-nav .pn-foot a{color:var(--ink-soft);text-decoration:none;font-size:.82rem;display:flex;gap:8px;align-items:center}
-.pi-nav .pn-foot a:hover{color:var(--ink)}
-.pi-nav .pn-foot a.pn-other{color:var(--teal);font-weight:600}
-.pi-nav .pn-close{position:absolute;top:12px;right:12px;cursor:pointer;border:0;background:transparent;color:var(--ink-soft);font-size:1.3rem;line-height:1;display:none}
-.pn-toggle{position:fixed;top:16px;left:16px;z-index:201;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);cursor:pointer;font-size:1.15rem;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow)}
-.pn-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:199;opacity:0;pointer-events:none;transition:opacity .2s}
-.pn-backdrop.show{opacity:1;pointer-events:auto}
-@media (min-width:1024px){
-  body.pn-has{padding-left:250px}
-  .pi-nav{transform:translateX(0);box-shadow:none}
-  .pn-toggle{display:none!important}
-  .pi-nav .pn-close{display:none!important}
-}
-@media (max-width:1023px){
-  .pn-toggle{display:flex}
-  .pi-nav .pn-close{display:block}
-  body.pn-has .hero .eyebrow{padding-left:54px}
-}`;
-	const style = document.createElement("style");
-	style.textContent = CSS;
-	document.head.appendChild(style);
+	// remember this lesson's section count so other pages can draw its ring
+	const sections = [...document.querySelectorAll("article.lesson h2.section")];
+	// keyed by path: every topic has its own 0001-*.html
+	if (sections.length && pages.some((p) => p.file === here)) write("hub-sections:" + location.pathname, sections.length);
+	const pathOf = (href) => new URL(href, location.href).pathname;
+	const progress = (file) => {
+		const total = read("hub-sections:" + pathOf(lessonsBase + file), 0);
+		const state = read("pi-study:" + pathOf(lessonsBase + file), {});
+		const done = Object.values(state).filter(Boolean).length;
+		return { done, total, pct: total ? Math.min(1, done / total) : 0 };
+	};
 
-	const nav = document.createElement("nav");
-	nav.className = "pi-nav";
-	nav.setAttribute("aria-label", "Lessons");
+	/* ---------- build ---------- */
+	const nav = el("aside", "cn");
+	nav.setAttribute("aria-label", COURSE_TITLE);
+	const head = el("div", "cn-head");
+	const logo = el("div", "cn-logo");
+	logo.append(icon(COURSE_ICON));
+	const title = el("div", "cn-title");
+	const titleMain = el("strong", null, COURSE_TITLE);
+	const titleSub = el("small");
+	title.append(titleMain, titleSub);
+	head.append(logo, title);
 
-	const head = document.createElement("div");
-	head.className = "pn-head";
-	const topicEl = document.createElement("span");
-	topicEl.className = "pn-topic";
-	const subEl = document.createElement("span");
-	subEl.className = "pn-sub";
-	head.append(topicEl, subEl);
-	nav.append(head);
+	const scroll = el("div", "cn-scroll");
+	const secLessons = el("span", "cn-sec");
+	scroll.append(secLessons);
+	const NS = "http://www.w3.org/2000/svg";
+	const C = 2 * Math.PI * 14;
+	const links = pages.map((p, i) => {
+		const a = el("a", "cn-link");
+		a.href = lessonsBase + p.file;
+		if (here === p.file) a.classList.add("active");
+		const ico = el("span", "cn-ico");
+		const ring = document.createElementNS(NS, "svg");
+		ring.setAttribute("class", "cn-ring");
+		ring.setAttribute("viewBox", "0 0 32 32");
+		const bg = document.createElementNS(NS, "circle");
+		const fg = document.createElementNS(NS, "circle");
+		[bg, fg].forEach((c, k) => {
+			c.setAttribute("cx", 16);
+			c.setAttribute("cy", 16);
+			c.setAttribute("r", 14);
+			c.setAttribute("class", k ? "fg" : "bg");
+		});
+		fg.style.strokeDasharray = C;
+		ring.append(bg, fg);
+		ico.append(ring, icon(p.icon));
+		const txt = el("span", "cn-text");
+		const name = el("b");
+		const sub = el("small");
+		txt.append(name, sub);
+		a.append(ico, txt);
+		scroll.append(a);
+		let toc = null;
+		if (here === p.file && sections.length) {
+			toc = el("nav", "cn-toc");
+			sections.forEach((h, k) => {
+				if (!h.id) h.id = "s" + (k + 1);
+				const l = el("a");
+				l.href = "#" + h.id;
+				toc.append(l);
+			});
+			scroll.append(toc);
+		}
+		return { a, p, i, fg, name, sub, toc };
+	});
+	const secRef = el("span", "cn-sec");
+	scroll.append(secRef);
+	const gl = el("a", "cn-link");
+	gl.href = refBase + "glossary.html";
+	if (here === "glossary.html") gl.classList.add("active");
+	const glIco = el("span", "cn-ico");
+	glIco.append(icon("book-open-text"));
+	const glTxt = el("span", "cn-text");
+	const glName = el("b");
+	const glSub = el("small");
+	glTxt.append(glName, glSub);
+	gl.append(glIco, glTxt);
+	scroll.append(gl);
 
-	const lesLabel = document.createElement("div");
-	lesLabel.className = "pn-sec";
-	nav.append(lesLabel);
+	const foot = el("div", "cn-foot");
+	const home = el("a", "cn-btn");
+	home.href = "../../../index.html";
+	home.append(icon("house"));
+	const theme = el("button", "cn-btn cn-theme");
+	theme.type = "button";
+	const collapse = el("button", "cn-btn cn-collapse");
+	collapse.type = "button";
+	collapse.append(icon("caret-double-left"));
+	foot.append(home, theme, collapse);
+	nav.append(head, scroll, foot);
 
-	const lessonRefs = [];
-	data.lessons.forEach((ls) => {
-		const a = document.createElement("a");
-		a.className = "pn-link";
-		a.href = lesBase + ls.f;
-		if (here === ls.f) a.classList.add("active");
-		const num = document.createElement("span");
-		num.className = "pn-n";
-		num.textContent = ls.n;
-		const lbl = document.createElement("span");
-		lbl.className = "pn-l";
-		a.append(num, lbl);
-		nav.append(a);
-		lessonRefs.push({ lbl, t: ls.t });
+	const burger = el("button", "cn-burger");
+	burger.type = "button";
+	burger.append(icon("list"));
+	const backdrop = el("div", "cn-backdrop");
+	const tip = el("div", "cn-tip");
+	document.body.append(nav, burger, backdrop, tip);
+	document.body.classList.add("cn-has-nav");
+	if (read("hub-nav-collapsed", false)) document.body.classList.add("cn-collapsed");
+
+	/* ---------- behavior ---------- */
+	collapse.addEventListener("click", () => {
+		const on = !document.body.classList.contains("cn-collapsed");
+		document.body.classList.toggle("cn-collapsed", on);
+		write("hub-nav-collapsed", on);
+		dispatchEvent(new Event("resize")); // let canvases re-fit
+	});
+	const setOpen = (open) => {
+		nav.classList.toggle("open", open);
+		backdrop.classList.toggle("show", open);
+	};
+	burger.addEventListener("click", () => setOpen(true));
+	backdrop.addEventListener("click", () => setOpen(false));
+
+	// tooltips in rail mode
+	const isLight = () => document.documentElement.dataset.theme === "light";
+	theme.addEventListener("click", () => {
+		const next = isLight() ? "dark" : "light";
+		document.documentElement.dataset.theme = next;
+		try { localStorage.setItem("hub-theme", next); } catch {}
+		dispatchEvent(new Event("themechange")); // 3D stages rebuild their palette
+		render();
 	});
 
-	let extraRef = null;
-	if (data.extra.length) {
-		const refLabel = document.createElement("div");
-		refLabel.className = "pn-sec";
-		nav.append(refLabel);
-		data.extra.forEach((ex) => {
-			const a = document.createElement("a");
-			a.className = "pn-link";
-			a.href = refBase + ex.f;
-			if (here === ex.f) a.classList.add("active");
-			const lbl = document.createElement("span");
-			lbl.className = "pn-l";
-			a.append(lbl);
-			nav.append(a);
-			extraRef = { refLabel, lbl, t: ex.t };
+	[...links.map((l) => l.a), gl, home, theme, collapse].forEach((a) => {
+		a.addEventListener("mouseenter", () => {
+			if (!document.body.classList.contains("cn-collapsed") && ![home, theme, collapse].includes(a)) return;
+			tip.textContent = a.dataset.tip || "";
+			const r = a.getBoundingClientRect();
+			tip.style.left = r.right + 10 + "px";
+			tip.style.top = r.top + r.height / 2 - 14 + "px";
+			tip.classList.add("show");
 		});
+		a.addEventListener("mouseleave", () => tip.classList.remove("show"));
+	});
+
+	// scrollspy for "On this page"
+	const cur = links.find((l) => l.toc);
+	if (cur) {
+		const tocLinks = [...cur.toc.children];
+		const spy = () => {
+			let on = 0;
+			sections.forEach((h, k) => {
+				if (h.getBoundingClientRect().top < innerHeight * 0.35) on = k;
+			});
+			tocLinks.forEach((l, k) => l.classList.toggle("on", k === on));
+		};
+		addEventListener("scroll", spy, { passive: true });
+		spy();
+		tocLinks.forEach((l) => l.addEventListener("click", () => setOpen(false)));
 	}
 
-	const foot = document.createElement("div");
-	foot.className = "pn-foot";
-	const hubA = document.createElement("a");
-	hubA.href = hubHref;
-	hubA.textContent = "⬡ ";
-	const hubLbl = document.createElement("span");
-	hubA.append(hubLbl);
-	const othA = document.createElement("a");
-	othA.className = "pn-other";
-	othA.href = othHref;
-	othA.textContent = "↗ ";
-	const othLbl = document.createElement("span");
-	othA.append(othLbl);
-	foot.append(hubA, othA);
-	nav.append(foot);
-
-	const closeBtn = document.createElement("button");
-	closeBtn.className = "pn-close";
-	closeBtn.setAttribute("aria-label", "Close");
-	closeBtn.textContent = "×";
-	closeBtn.addEventListener("click", () => {
-		nav.classList.remove("open");
-		backdrop.classList.remove("show");
-	});
-	nav.append(closeBtn);
-
-	document.body.append(nav);
-	document.body.classList.add("pn-has");
-
-	const toggle = document.createElement("button");
-	toggle.className = "pn-toggle";
-	toggle.setAttribute("aria-label", "Lessons");
-	toggle.textContent = "☰";
-	const backdrop = document.createElement("div");
-	backdrop.className = "pn-backdrop";
-	document.body.append(toggle, backdrop);
-	toggle.addEventListener("click", () => {
-		nav.classList.add("open");
-		backdrop.classList.add("show");
-	});
-	backdrop.addEventListener("click", () => {
-		nav.classList.remove("open");
-		backdrop.classList.remove("show");
-	});
-
-	const LES_SEC = { pt: "Lições", en: "Lessons" };
-	const REF_SEC = { pt: "Referência", en: "Reference" };
-	const HUB_LBL = { pt: "Hub · todos os tópicos", en: "Hub · all topics" };
 	function render() {
-		topicEl.textContent = L(data.name);
-		subEl.textContent = lang() === "en" ? "Course" : "Curso";
-		lesLabel.textContent = L(LES_SEC);
-		lessonRefs.forEach((r) => (r.lbl.textContent = L(r.t)));
-		if (extraRef) {
-			extraRef.refLabel.textContent = L(REF_SEC);
-			extraRef.lbl.textContent = L(extraRef.t);
-		}
-		hubLbl.textContent = L(HUB_LBL);
-		othLbl.textContent = L(MANIFEST[oth].name);
+		titleSub.textContent = t(`Curso · ${pages.length} lições`, `Course · ${pages.length} lessons`);
+		secLessons.textContent = t("Lições", "Lessons");
+		secRef.textContent = t("Referência", "Reference");
+		links.forEach(({ a, p, i, fg, name, sub, toc }) => {
+			const pr = progress(p.file);
+			fg.style.strokeDashoffset = C * (1 - pr.pct);
+			name.textContent = t(p.pt, p.en);
+			sub.textContent = pr.total
+				? `${String(i + 1).padStart(2, "0")} · ${pr.done}/${pr.total} ${t("seções", "sections")}`
+				: `${String(i + 1).padStart(2, "0")} · ${t("não iniciada", "not started")}`;
+			a.dataset.tip = `${i + 1}. ${t(p.pt, p.en)}`;
+			if (toc) {
+				const state = read("pi-study:" + location.pathname, {});
+				[...toc.children].forEach((l, k) => {
+					// heading text without its number badge, check button, or the other language
+					const h = sections[k].cloneNode(true);
+					h.querySelectorAll(`.num, .section-check, [data-lang="${en() ? "pt" : "en"}"]`).forEach((x) => x.remove());
+					l.textContent = h.textContent.replace(/\s+/g, " ").trim();
+					l.classList.toggle("done", !!state[k]);
+				});
+			}
+		});
+		glName.textContent = t("Glossário", "Glossary");
+		const terms = (window.GLOSSARY || []).length; // glossary-data.js loads after nav.js: re-rendered on DOMContentLoaded
+		glSub.textContent = terms ? t(`${terms} termos`, `${terms} terms`) : "";
+		gl.dataset.tip = t("Glossário", "Glossary");
+		home.dataset.tip = t("Início · todos os tópicos", "Home · all topics");
+		home.setAttribute("aria-label", home.dataset.tip);
+		theme.replaceChildren(icon(isLight() ? "moon" : "sun"));
+		theme.dataset.tip = isLight() ? t("Modo escuro", "Dark mode") : t("Modo claro", "Light mode");
+		theme.setAttribute("aria-label", theme.dataset.tip);
+		collapse.dataset.tip = t("Recolher / expandir", "Collapse / expand");
+		collapse.setAttribute("aria-label", collapse.dataset.tip);
+		burger.setAttribute("aria-label", t("Abrir menu", "Open menu"));
 	}
 	render();
-	if (window.PiI18n) PiI18n.on(render);
-})();
-
-(() => {
-	function init() {
-		const root = document.querySelector("article.lesson");
-		const isEnglish = () =>
-			window.PiI18n?.lang
-				? window.PiI18n.lang === "en"
-				: document.documentElement.lang.startsWith("en");
-		const L = (pt, en) => (isEnglish() ? en : pt);
-
-		/* Reading progress */
-		const progress = document.createElement("div");
-		progress.className = "reading-progress";
-		progress.setAttribute("role", "progressbar");
-		progress.setAttribute("aria-valuemin", "0");
-		progress.setAttribute("aria-valuemax", "100");
-		const bar = document.createElement("span");
-		progress.append(bar);
-		document.body.append(progress);
-
-		let frame = 0;
-		function updateProgress() {
-			frame = 0;
-			const max = document.documentElement.scrollHeight - innerHeight;
-			const value =
-				max > 0 ? Math.min(100, Math.max(0, (scrollY / max) * 100)) : 100;
-			bar.style.width = `${value}%`;
-			progress.setAttribute("aria-valuenow", String(Math.round(value)));
-		}
-		function requestUpdate() {
-			if (!frame) frame = requestAnimationFrame(updateProgress);
-		}
-		addEventListener("scroll", requestUpdate, { passive: true });
-		addEventListener("resize", requestUpdate);
-		updateProgress();
-
-		/* Collapsible desktop sidebar */
-		const nav = document.querySelector(".pi-nav");
-		const navToggle = document.querySelector(".pn-toggle");
-		let collapse = null;
-		if (nav && navToggle) {
-			const navKey = "pi-learning-sidebar-collapsed";
-			collapse = document.createElement("button");
-			collapse.type = "button";
-			collapse.className = "pn-collapse";
-			collapse.textContent = "‹";
-			nav.append(collapse);
-			try {
-				if (localStorage.getItem(navKey) === "1")
-					document.body.classList.add("pn-collapsed");
-			} catch {}
-			collapse.addEventListener("click", () => {
-				document.body.classList.add("pn-collapsed");
-				try {
-					localStorage.setItem(navKey, "1");
-				} catch {}
-			});
-			navToggle.addEventListener("click", () => {
-				if (innerWidth < 1024) return;
-				document.body.classList.remove("pn-collapsed");
-				nav.classList.remove("open");
-				document.querySelector(".pn-backdrop")?.classList.remove("show");
-				try {
-					localStorage.setItem(navKey, "0");
-				} catch {}
-			});
-		}
-
-		if (!root) {
-			const renderChromeLabels = () => {
-				progress.setAttribute(
-					"aria-label",
-					L("Progresso da leitura", "Reading progress"),
-				);
-				if (collapse) {
-					const text = L("Recolher barra lateral", "Collapse sidebar");
-					collapse.setAttribute("aria-label", text);
-					collapse.setAttribute("title", text);
-				}
-			};
-			renderChromeLabels();
-			window.PiI18n?.on(renderChromeLabels);
-			return;
-		}
-
-		/* Active recall targets: lesson emphasis + reference-page prompts. */
-		const targets = [];
-		function enhanceTargets(scope = root) {
-			const candidates = scope.querySelectorAll(
-				[
-					"p strong",
-					"p mark.skim",
-					"p em:not(.plain)",
-					"li strong",
-					"li b:first-child",
-					"p > b:first-child",
-					".term h3",
-					".term .test",
-					"#md-content h2",
-					"#md-content h3",
-					"#md-content strong",
-				].join(", "),
-			);
-			let added = 0;
-			candidates.forEach((target) => {
-				if (
-					target.dataset.recallReady ||
-					target.closest(".hero, .quiz, .ex, .study-tools")
-				)
-					return;
-				target.dataset.recallReady = "1";
-				target.classList.add("recall-target");
-				target.dataset.recallIndex = String(targets.length);
-				target.tabIndex = 0;
-				target.setAttribute("role", "button");
-				target.addEventListener("click", () =>
-					target.classList.toggle("revealed"),
-				);
-				target.addEventListener("keydown", (event) => {
-					if (event.key !== "Enter" && event.key !== " ") return;
-					event.preventDefault();
-					target.classList.toggle("revealed");
-				});
-				targets.push(target);
-				added++;
-			});
-			return added;
-		}
-		enhanceTargets();
-
-		/* Persisted section checkpoints. */
-		const pageKey = `pi-study:${location.pathname}`;
-		const load = () => {
-			try {
-				return JSON.parse(localStorage.getItem(pageKey) || "{}");
-			} catch {
-				return {};
-			}
-		};
-		const state = load();
-		const save = () => {
-			try {
-				localStorage.setItem(pageKey, JSON.stringify(state));
-			} catch {}
-		};
-		const sections = [...root.querySelectorAll("h2.section")];
-		const checks = sections.map((heading, index) => {
-			const button = document.createElement("button");
-			button.type = "button";
-			button.className = "section-check";
-			button.dataset.section = String(index);
-			button.setAttribute("aria-pressed", String(!!state[index]));
-			if (state[index]) heading.classList.add("is-learned");
-			button.addEventListener("click", () => {
-				state[index] = !state[index];
-				heading.classList.toggle("is-learned", !!state[index]);
-				button.setAttribute("aria-pressed", String(!!state[index]));
-				save();
-				renderStatus();
-				renderLabels();
-			});
-			heading.append(button);
-			return button;
-		});
-
-		/* Reusable study toolbar. */
-		const tools = document.createElement("aside");
-		tools.className = "study-tools";
-		tools.setAttribute("aria-label", "Study tools");
-		const status = document.createElement("span");
-		status.className = "study-status";
-		const recall = document.createElement("button");
-		recall.type = "button";
-		recall.className = "study-recall";
-		recall.setAttribute("aria-pressed", "false");
-		const test = document.createElement("button");
-		test.type = "button";
-		test.className = "study-test";
-		const reset = document.createElement("button");
-		reset.type = "button";
-		reset.className = "study-reset";
-		tools.append(status, recall, test, reset);
-		document.body.append(tools);
-
-		function setRecall(on) {
-			document.body.classList.toggle("study-recall-mode", on);
-			recall.setAttribute("aria-pressed", String(on));
-			if (!on) targets.forEach((target) => target.classList.remove("revealed"));
-			renderLabels();
-		}
-		recall.addEventListener("click", () =>
-			setRecall(!document.body.classList.contains("study-recall-mode")),
-		);
-		test.addEventListener("click", () => {
-			const visible = targets.filter((target) => target.offsetParent !== null);
-			const pool = visible.length ? visible : targets;
-			if (!pool.length) return;
-			setRecall(true);
-			targets.forEach((target) => target.classList.remove("revealed"));
-			const target = pool[Math.floor(Math.random() * pool.length)];
-			target.scrollIntoView({ behavior: "smooth", block: "center" });
-			target.focus({ preventScroll: true });
-			target.classList.add("recall-focus");
-			setTimeout(() => target.classList.remove("recall-focus"), 1400);
-		});
-		reset.addEventListener("click", () => {
-			for (const key of Object.keys(state)) delete state[key];
-			save();
-			sections.forEach((heading) => heading.classList.remove("is-learned"));
-			checks.forEach((button) => button.setAttribute("aria-pressed", "false"));
-			setRecall(false);
-			renderStatus();
-			renderLabels();
-		});
-
-		function renderStatus() {
-			const completed = sections.filter((_, index) => state[index]).length;
-			status.textContent = sections.length
-				? `${completed}/${sections.length}`
-				: `${targets.length}`;
-		}
-
-		function renderLabels() {
-			progress.setAttribute(
-				"aria-label",
-				L("Progresso da leitura", "Reading progress"),
-			);
-			if (collapse) {
-				const text = L("Recolher barra lateral", "Collapse sidebar");
-				collapse.setAttribute("aria-label", text);
-				collapse.setAttribute("title", text);
-			}
-			tools?.setAttribute(
-				"aria-label",
-				L("Ferramentas de estudo", "Study tools"),
-			);
-			status?.setAttribute(
-				"title",
-				sections.length
-					? L("Seções concluídas", "Completed sections")
-					: L("Conceitos para recordar", "Concepts to recall"),
-			);
-			if (recall) {
-				const on = document.body.classList.contains("study-recall-mode");
-				recall.textContent = on
-					? L("Mostrar pistas", "Show clues")
-					: L("Recordar", "Recall");
-				recall.setAttribute(
-					"title",
-					L(
-						"Oculte frases-chave e tente lembrar",
-						"Hide key phrases and recall them",
-					),
-				);
-			}
-			if (test) {
-				test.textContent = L("Teste-me", "Test me");
-				test.disabled = targets.length === 0;
-			}
-			if (reset) reset.textContent = L("Reiniciar", "Reset");
-			checks.forEach((button, index) => {
-				const done = !!state[index];
-				button.textContent = done ? "✓" : "○";
-				button.setAttribute(
-					"aria-label",
-					done
-						? L("Marcar seção como não concluída", "Mark section incomplete")
-						: L("Marcar seção como concluída", "Mark section complete"),
-				);
-			});
-			targets.forEach((target) =>
-				target.setAttribute(
-					"aria-label",
-					L(
-						"Clique para revelar a frase-chave",
-						"Click to reveal the key phrase",
-					),
-				),
-			);
-		}
-
-		const observer = new MutationObserver((mutations) => {
-			if (!mutations.some((mutation) => mutation.addedNodes.length)) return;
-			if (enhanceTargets()) {
-				renderStatus();
-				renderLabels();
-			}
-			requestUpdate();
-		});
-		observer.observe(root, { childList: true, subtree: true });
-
-		renderStatus();
-		renderLabels();
-		window.PiI18n?.on(renderLabels);
-	}
-
-	if (document.readyState === "loading")
-		document.addEventListener("DOMContentLoaded", init);
-	else init();
+	document.addEventListener("DOMContentLoaded", render);
+	window.PiI18n?.on(render);
+	// section checkboxes (reading-ui) update rings + outline
+	document.addEventListener("click", (e) => e.target.closest?.(".section-check") && setTimeout(render, 0));
 })();

@@ -8,13 +8,21 @@ const titleFallback = "URL shortener brief";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width,initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -54,20 +62,12 @@ const assets = [
             ></span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <a href="0002-the-difficulty-ladder.html"
-            ><span data-lang="pt">Escada</span
-            ><span data-lang="en">Ladder</span></a
-          >
-          · <span data-lang="pt">próximo:</span
-          ><span data-lang="en">next:</span>
-          <a href="0004-starter-onboarding-email.html"
-            ><span data-lang="pt">Onboarding+email</span
-            ><span data-lang="en">Onboarding+email</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: num encurtador de URL, o que acontece mais, criar links ou redirecionar? Que componente isso justifica?</span><span data-lang="en">Before reading: in a URL shortener, what happens more, creating links or redirecting? What component does that justify?</span></summary>
+        <p><span data-lang="pt">Redirecionar, geralmente <strong>100:1</strong>. Leitura pesada justifica um <strong>cache</strong> na frente do banco para os códigos quentes.</span><span data-lang="en">Redirecting, usually <strong>100:1</strong>. Read-heavy justifies a <strong>cache</strong> in front of the DB for hot codes.</span></p>
+      </details>
 
       <div class="callout key">
         <p>
@@ -224,11 +224,16 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sdp-l3-ratio">
+        <span data-lang="pt">Leitura ≫ escrita (<mark>100:1</mark>) justifica um <mark>cache</mark> na frente do banco.</span>
+        <span data-lang="en">Read ≫ write (<mark>100:1</mark>) justifies a <mark>cache</mark> in front of the DB.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span><span data-lang="pt">Desenhe (5 min)</span
         ><span data-lang="en">Draw (5 min)</span>
       </h2>
-      <div class="scroll-x" style="margin: 18px 0">
+      <div class="scroll-x" style="margin: 18px auto; max-width: 860px">
         <svg
           viewBox="0 0 720 240"
           width="100%"
@@ -252,7 +257,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L0,6 L7,3 z" fill="#8b6ff7" />
+              <path d="M0,0 L0,6 L7,3 z" fill="var(--violet)" />
             </marker>
           </defs>
           <g font-family="Space Grotesk" font-size="12" font-weight="700">
@@ -262,10 +267,10 @@ const assets = [
               width="90"
               height="50"
               rx="10"
-              fill="#211d33"
-              stroke="#2dd4bf"
+              fill="var(--violet-50)"
+              stroke="var(--teal)"
             />
-            <text x="65" y="119" fill="#2dd4bf" text-anchor="middle">
+            <text x="65" y="119" fill="var(--teal)" text-anchor="middle" data-pt="Cliente" data-en="Client">
               Cliente
             </text>
             <rect
@@ -274,20 +279,20 @@ const assets = [
               width="90"
               height="50"
               rx="10"
-              fill="#211d33"
-              stroke="#8b6ff7"
+              fill="var(--violet-50)"
+              stroke="var(--violet)"
             />
-            <text x="225" y="119" fill="#8b6ff7" text-anchor="middle">API</text>
+            <text x="225" y="119" fill="var(--violet)" text-anchor="middle">API</text>
             <rect
               x="330"
               y="50"
               width="100"
               height="44"
               rx="10"
-              fill="#0c2a27"
-              stroke="#2dd4bf"
+              fill="var(--teal-50)"
+              stroke="var(--teal)"
             />
-            <text x="380" y="77" fill="#2dd4bf" text-anchor="middle">
+            <text x="380" y="77" fill="var(--teal)" text-anchor="middle">
               Cache
             </text>
             <rect
@@ -296,25 +301,25 @@ const assets = [
               width="100"
               height="50"
               rx="10"
-              fill="#2a1207"
-              stroke="#f59e0b"
+              fill="var(--amber-50)"
+              stroke="var(--amber)"
             />
-            <text x="380" y="153" fill="#fbbf24" text-anchor="middle">DB</text>
+            <text x="380" y="153" fill="var(--amber)" text-anchor="middle">DB</text>
             <rect
               x="180"
               y="185"
               width="120"
               height="40"
               rx="9"
-              fill="#0c2a27"
-              stroke="#2dd4bf"
+              fill="var(--teal-50)"
+              stroke="var(--teal)"
             />
-            <text x="240" y="209" fill="#2dd4bf" text-anchor="middle">
+            <text x="240" y="209" fill="var(--teal)" text-anchor="middle" data-pt="gerador de código" data-en="code generator">
               gerador de código
             </text>
           </g>
           <g
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2"
             fill="none"
             marker-end="url(#ua)"
@@ -325,7 +330,7 @@ const assets = [
             <path d="M270 140 C300 140 300 150 330 155" />
           </g>
           <g
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2"
             fill="none"
             stroke-dasharray="4 4"
@@ -349,6 +354,13 @@ const assets = [
           redirect.”</span
         >
       </p>
+
+      <div id="story"></div>
+
+      <blockquote class="keyphrase" data-id="sdp-l3-base62">
+        <span data-lang="pt">7 chars <mark>base62</mark> dão 62⁷ ≈ 3,5 trilhões de códigos: gere <mark>aleatório</mark> e cheque colisão.</span>
+        <span data-lang="en">7 <mark>base62</mark> chars give 62⁷ ≈ 3.5 trillion codes: generate <mark>random</mark> and check for collision.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">4</span
@@ -384,7 +396,24 @@ const assets = [
               ><span data-lang="en">Global incrementing counter</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Contar cliques vira um write adicional; ele vai para uma fila assíncrona, fora do caminho do redirect, para não deixar o redirect lento."
+          data-explain-en="Counting clicks becomes an extra write; it goes to an async queue, off the redirect path, so the redirect stays fast.">
+          <div class="ex-stem"><span data-lang="pt">Analytics: contar cliques. Onde vai esse write?</span><span data-lang="en">Analytics: count clicks. Where does that write go?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">No caminho do redirect, síncrono</span><span data-lang="en">On the redirect path, synchronous</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Numa fila assíncrona, fora do redirect</span><span data-lang="en">On an async queue, off the redirect</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="É L1: 100M URLs × ~100 bytes ≈ 10 GB cabem num banco. Shardar, consensus e locks não são necessários neste nível."
+          data-explain-en="It's L1: 100M URLs × ~100 bytes ≈ 10 GB fits one database. Sharding, consensus, and locks aren't needed at this level.">
+          <div class="ex-stem"><span data-lang="pt">~10 GB de dados. O banco precisa de sharding?</span><span data-lang="en">~10 GB of data. Does the DB need sharding?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Não: cabe num banco, é L1</span><span data-lang="en">No: it fits one DB, it's L1</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Sim: shardar desde o dia um</span><span data-lang="en">Yes: shard from day one</span></button>
+          </div>
         </div>
       </div>
       <details>
@@ -457,6 +486,11 @@ const assets = [
           >
         </p>
       </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: narre os dois caminhos, criar e redirecionar, em uma frase cada.</span><span data-lang="en">Recall: narrate both paths, create and redirect, in one sentence each.</span></summary>
+        <p><span data-lang="pt">Criar: a API pede um código ao gerador e grava no DB (código → URL longa). Redirecionar: a API procura no cache; no miss busca no DB e devolve um redirect HTTP.</span><span data-lang="en">Create: the API asks the generator for a code and stores it in the DB (code → long URL). Redirect: the API checks the cache; on a miss it reads the DB and returns an HTTP redirect.</span></p>
+      </details>
       <p class="cite">
         <span data-lang="pt">Próximo nível →</span
         ><span data-lang="en">Next level →</span>
@@ -465,6 +499,56 @@ const assets = [
           ><span data-lang="en">Onboarding + email (ClearOne)</span></a
         >
       </p>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a>.</span>
+        </div>
+        <a class="next-card" href="0004-starter-onboarding-email.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">L1–2 · Onboarding + email →</span><span data-lang="en">L1–2 · Onboarding + email →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "path", label: { pt: "Caminho", en: "Path" } }, { id: "ratio", label: { pt: "leitura:escrita", en: "read:write" } }],
+          nodes: {
+            client: { kind: "laptop", at: [-6, 0], color: "teal", label: { pt: "cliente", en: "client" } },
+            api: { kind: "server", at: [-2, 0], color: "violet", label: "API" },
+            gen: { kind: "gate", at: [-2, 3.8], color: "teal", label: { pt: "gerador de código", en: "code generator" } },
+            cache: { kind: "stack", at: [2.5, -2.5], color: "teal", label: "Redis cache" },
+            db: { kind: "vault", at: [2.5, 2.5], color: "amber", label: "DB" },
+          },
+          steps: [
+            { name: { pt: "Prompt", en: "Prompt" }, lit: ["client", "api"], chips: { ratio: "100:1" },
+              title: { pt: "Cola uma URL longa, recebe um código", en: "Paste a long URL, get a code" },
+              body: { pt: "Clarifique primeiro: leitura ≫ escrita (**100:1**). Isso já justifica um componente.", en: "Clarify first: read ≫ write (**100:1**). That already justifies a component." } },
+            { name: { pt: "Código", en: "Code" }, lit: ["client", "api", "gen"], flows: [{ path: ["client", "api", "gen"], color: "teal" }], chips: { path: { pt: "criar", en: "create" } },
+              title: { pt: "Criar: pede um código", en: "Create: ask for a code" },
+              body: { pt: "7 chars **base62** aleatórios. 62⁷ ≈ 3,5 trilhões: colisão é rara.", en: "7 random **base62** chars. 62⁷ ≈ 3.5 trillion: collisions are rare." } },
+            { name: { pt: "Gravar", en: "Store" }, lit: ["api", "gen", "db"], flows: [{ path: ["api", "db"], color: "amber" }],
+              title: { pt: "Grava código → URL longa", en: "Store code → long URL" },
+              body: { pt: "Um `SELECT … WHERE code=` resolve a colisão. ~100M × 100 bytes ≈ **10 GB**.", en: "A `SELECT … WHERE code=` handles collisions. ~100M × 100 bytes ≈ **10 GB**." } },
+            { name: "Hit", lit: ["client", "api", "cache"], flows: [{ path: ["client", "api", "cache"], color: "violet" }], chips: { path: "redirect" },
+              title: { pt: "Redirecionar: procura no cache", en: "Redirect: check the cache" },
+              body: { pt: "Códigos quentes vivem no **Redis**. Hit: devolve o redirect HTTP sem tocar no banco.", en: "Hot codes live in **Redis**. Hit: return the HTTP redirect without touching the DB." } },
+            { name: "Miss", lit: ["api", "cache", "db"], flows: [{ path: ["api", "cache"], color: "rose" }, { path: ["api", "db"], color: "amber" }],
+              title: { pt: "Miss: o banco aguenta", en: "Miss: the DB handles it" },
+              body: { pt: "No miss, lê do DB e devolve o redirect. Falha neste nível = mais lento, não fora do ar.", en: "On a miss, read the DB and return the redirect. Failure at this level = slower, not down." } },
+            { name: { pt: "Quadro", en: "Board" }, lit: [], flows: [{ path: ["client", "api", "cache"], color: "violet" }, { path: ["api", "gen"], color: "teal" }, { path: ["api", "db"], color: "amber" }],
+              title: { pt: "4 caixas, 2 caminhos, 1 tradeoff", en: "4 boxes, 2 paths, 1 tradeoff" },
+              body: { pt: "Sem sharding, consensus ou locks: é L1. O tradeoff: aleatório + checa colisão vs contador global.", en: "No sharding, consensus, or locks: it's L1. The tradeoff: random + collision check vs a global counter." },
+              key: { pt: "Narre leitura E escrita.", en: "Narrate BOTH read AND write." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

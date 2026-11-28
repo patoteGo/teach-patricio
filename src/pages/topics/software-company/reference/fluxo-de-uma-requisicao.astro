@@ -8,13 +8,21 @@ const titleFallback = "Zapt · Referência — Como uma requisição viaja";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n        align-items: flex-start;\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-left: 4px solid var(--violet);\n        border-radius: 12px;\n        padding: 12px 14px;\n        box-shadow: var(--shadow);\n      }\n      .flow-stage .fs-icon {\n        font-size: 1.4rem;\n        line-height: 1.2;\n        flex: none;\n      }\n      .flow-stage b {\n        font-size: 1rem;\n      }\n      .flow-stage .fs-note {\n        font-size: 0.9rem;\n        color: var(--ink-soft);\n        margin-top: 2px;\n      }\n      .flow-arrow {\n        text-align: center;\n        font-size: 1.3rem;\n        color: var(--ink-soft);\n        font-weight: 700;\n        line-height: 1;\n        margin: 4px 0;\n      }\n      .gates {\n        display: flex;\n        flex-direction: column;\n        gap: 0;\n      }\n      .gate {\n        display: flex;\n        align-items: center;\n        gap: 10px;\n        background: var(--amber-50);\n        border: 1px solid #fde2b0;\n        border-radius: 10px;\n        padding: 8px 12px;\n        font-size: 0.9rem;\n      }\n      .gate .gn {\n        font: 700 0.7rem \"JetBrains Mono\";\n        color: var(--amber);\n        background: #fff;\n        border: 1px solid #fde2b0;\n        border-radius: 6px;\n        padding: 2px 6px;\n        flex: none;\n      }\n      .onion {\n        display: grid;\n        gap: 8px;\n      }\n      .layer {\n        border-radius: 10px;\n        padding: 10px 14px;\n        border: 1px solid var(--line);\n        font-size: 0.92rem;\n      }\n      .layer .dep {\n        font: 600 0.72rem \"JetBrains Mono\";\n        color: var(--teal);\n      }";
+const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n        align-items: flex-start;\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-left: 4px solid var(--violet);\n        border-radius: 12px;\n        padding: 12px 14px;\n        box-shadow: var(--shadow);\n      }\n      .flow-stage .fs-icon {\n        font-size: 1.4rem;\n        line-height: 1.2;\n        flex: none;\n      }\n      .flow-stage b {\n        font-size: 1rem;\n      }\n      .flow-stage .fs-note {\n        font-size: 0.9rem;\n        color: var(--ink-soft);\n        margin-top: 2px;\n      }\n      .flow-arrow {\n        text-align: center;\n        font-size: 1.3rem;\n        color: var(--ink-soft);\n        font-weight: 700;\n        line-height: 1;\n        margin: 4px 0;\n      }\n      .gates {\n        display: flex;\n        flex-direction: column;\n        gap: 0;\n      }\n      .mw-gate {\n        display: flex;\n        align-items: center;\n        gap: 10px;\n        background: var(--amber-50);\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        padding: 8px 12px;\n        font-size: 0.9rem;\n      }\n      .mw-gate .gn {\n        font: 700 0.7rem \"JetBrains Mono\";\n        color: var(--amber);\n        background: var(--paper);\n        border: 1px solid var(--line);\n        border-radius: 6px;\n        padding: 2px 6px;\n        flex: none;\n      }\n      .onion {\n        display: grid;\n        gap: 8px;\n      }\n      .layer {\n        border-radius: 10px;\n        padding: 10px 14px;\n        border: 1px solid var(--line);\n        font-size: 0.92rem;\n      }\n      .layer .dep {\n        font: 600 0.72rem \"JetBrains Mono\";\n        color: var(--teal);\n      }";
 
 ---
 <Lesson
@@ -71,8 +79,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
       <div
         style="display: flex; flex-direction: column; gap: 0; margin-top: 18px"
       >
-        <div class="flow-stage" style="border-left-color: #3b82f6">
-          <span class="fs-icon">👤</span>
+        <div class="flow-stage" style="border-left-color: var(--teal)">
+          <span class="fs-icon"><i class="ph ph-user"></i></span>
           <div>
             <b>Navegador</b>
             <div class="fs-note">
@@ -91,8 +99,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
           ><span data-lang="en">cookie attached by the browser</span>
         </div>
 
-        <div class="flow-stage" style="border-left-color: #3b82f6">
-          <span class="fs-icon">🖥️</span>
+        <div class="flow-stage" style="border-left-color: var(--teal)">
+          <span class="fs-icon"><i class="ph ph-desktop"></i></span>
           <div>
             <b>Astro SSR (Node — <code class="inline">@astrojs/node</code>)</b>
             <div class="fs-note">
@@ -108,8 +116,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
         </div>
         <div class="flow-arrow">↓</div>
 
-        <div class="flow-stage" style="border-left-color: #3b82f6">
-          <span class="fs-icon">📨</span>
+        <div class="flow-stage" style="border-left-color: var(--teal)">
+          <span class="fs-icon"><i class="ph ph-envelope-simple"></i></span>
           <div>
             <b><code class="inline">src/lib/api.ts</code></b>
             <div class="fs-note">
@@ -136,8 +144,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
           >
         </div>
 
-        <div class="flow-stage" style="border-left-color: #f59e0b">
-          <span class="fs-icon">🛡️</span>
+        <div class="flow-stage" style="border-left-color: var(--amber)">
+          <span class="fs-icon"><i class="ph ph-shield-check"></i></span>
           <div>
             <b
               ><span data-lang="pt"
@@ -161,8 +169,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
         </div>
         <div class="flow-arrow">↓</div>
 
-        <div class="flow-stage" style="border-left-color: #6c4bf0">
-          <span class="fs-icon">🎮</span>
+        <div class="flow-stage" style="border-left-color: var(--violet)">
+          <span class="fs-icon"><i class="ph ph-game-controller"></i></span>
           <div>
             <b
               >Controller
@@ -187,8 +195,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
         </div>
         <div class="flow-arrow">↓</div>
 
-        <div class="flow-stage" style="border-left-color: #6c4bf0">
-          <span class="fs-icon">🧠</span>
+        <div class="flow-stage" style="border-left-color: var(--violet)">
+          <span class="fs-icon"><i class="ph ph-brain"></i></span>
           <div>
             <b
               >Service
@@ -211,8 +219,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
         </div>
         <div class="flow-arrow">↓</div>
 
-        <div class="flow-stage" style="border-left-color: #6c4bf0">
-          <span class="fs-icon">🔌</span>
+        <div class="flow-stage" style="border-left-color: var(--violet)">
+          <span class="fs-icon"><i class="ph ph-plugs"></i></span>
           <div>
             <b
               ><code class="inline">ITaskRepository</code>
@@ -232,8 +240,8 @@ const pageStyle = ".flow-stage {\n        display: flex;\n        gap: 12px;\n  
         </div>
         <div class="flow-arrow">↓</div>
 
-        <div class="flow-stage" style="border-left-color: #0fb9a4">
-          <span class="fs-icon">🗄️</span>
+        <div class="flow-stage" style="border-left-color: var(--ink-soft)">
+          <span class="fs-icon"><i class="ph ph-database"></i></span>
           <div>
             <b
               ><code class="inline">EfTaskRepository</code> → EF Core →
@@ -371,7 +379,7 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
         >
       </p>
       <div class="gates" style="margin-top: 12px">
-        <div class="gate">
+        <div class="mw-gate">
           <span class="gn">1</span> <b>ExceptionHandler</b> —
           <span data-lang="pt"
             >envolve tudo; traduz <code class="inline">DomainException</code> em
@@ -382,7 +390,7 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
           >
         </div>
         <div class="flow-arrow">↓</div>
-        <div class="gate">
+        <div class="mw-gate">
           <span class="gn">2</span> <b>CORS</b> —
           <span data-lang="pt">deixa o frontend chamar (com credencial).</span
           ><span data-lang="en"
@@ -390,7 +398,7 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
           >
         </div>
         <div class="flow-arrow">↓</div>
-        <div class="gate">
+        <div class="mw-gate">
           <span class="gn">3</span> <b>StaticFiles</b> —
           <span data-lang="pt"
             >serve <code class="inline">/uploads/...</code> (fotos de
@@ -401,13 +409,13 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
           >
         </div>
         <div class="flow-arrow">↓</div>
-        <div class="gate">
+        <div class="mw-gate">
           <span class="gn">4</span> <b>Authentication</b> —
           <span data-lang="pt">lê o cookie → "quem é você?".</span
           ><span data-lang="en">reads the cookie → "who are you?".</span>
         </div>
         <div class="flow-arrow">↓</div>
-        <div class="gate">
+        <div class="mw-gate">
           <span class="gn">5</span> <b>Authorization</b> —
           <span data-lang="pt"
             >aplica <code class="inline">[Authorize]</code> → "você
@@ -418,7 +426,7 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
           >
         </div>
         <div class="flow-arrow">↓</div>
-        <div class="gate">
+        <div class="mw-gate">
           <span class="gn">6</span> <b>MapControllers</b> —
           <span data-lang="pt">finalmente chega no controller.</span
           ><span data-lang="en">finally reaches the controller.</span>
@@ -490,7 +498,7 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
             ></span
           >
         </div>
-        <div class="layer" style="background: #eef2ff">
+        <div class="layer" style="background: var(--amber-50)">
           <b>Application</b> — Services, DTOs,
           <code class="inline">I*Repository</code>,
           <code class="inline">IUnitOfWork</code>.
@@ -501,7 +509,7 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
         </div>
         <div
           class="layer"
-          style="background: #fff; border: 2px solid var(--violet)"
+          style="background: var(--paper); border: 2px solid var(--violet)"
         >
           <b>Core</b>
           <span data-lang="pt"
@@ -512,8 +520,8 @@ headers: { ...(cookie ? { Cookie: cookie } : {}) }</pre>
             <code class="inline">DomainException</code>.</span
           >
           <span class="dep"
-            ><span data-lang="pt">depende de → ninguém 🎯</span
-            ><span data-lang="en">depends on → nobody 🎯</span></span
+            ><span data-lang="pt">depende de → ninguém <i class="ph ph-target"></i></span
+            ><span data-lang="en">depends on → nobody <i class="ph ph-target"></i></span></span
           >
         </div>
       </div>
@@ -597,35 +605,21 @@ options.Events.OnRedirectToLogin = ctx =&gt; { ctx.Response.StatusCode = 401; <s
       </div>
 
       <footer class="lesson-foot">
-        <div class="next-card">
-          <span class="lbl"
-            ><span data-lang="pt">📖 Referência</span
-            ><span data-lang="en">📖 Reference</span></span
-          >
-          <div class="t">
-            <span data-lang="pt"
-              >O mapa central do Zapt. Revisite sempre que algo parecer
-              mágico.</span
-            ><span data-lang="en"
-              >The central Zapt map. Revisit whenever something feels
-              magical.</span
-            >
-          </div>
+        <div>
+          <span data-lang="pt"><strong>Referência:</strong> o mapa central do Zapt. Revisite sempre que algo parecer mágico.</span
+          ><span data-lang="en"><strong>Reference:</strong> the central Zapt map. Revisit whenever something feels magical.</span>
         </div>
-        <div style="flex: 1 1 260px">
-          <span class="lbl"
-            ><span data-lang="pt">Dúvida?</span
-            ><span data-lang="en">Stuck?</span></span
-          >
-          <div class="t">
-            <span data-lang="pt"
-              >Pergunte ao agente — ele transforma qualquer pedaço deste mapa
-              num exercício ativo.</span
-            ><span data-lang="en"
-              >Ask the agent — it turns any piece of this map into an active
-              exercise.</span
-            >
-          </div>
+        <a class="next-card" href="../lessons/0001-antes-do-codigo.html"
+          ><span class="lbl"><span data-lang="pt">Lição 1</span><span data-lang="en">Lesson 1</span></span>
+          <div class="t"><span data-lang="pt">Antes do código →</span><span data-lang="en">Before the code →</span></div></a
+        >
+        <a class="next-card" href="glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Dúvida? Pergunte ao agente — ele transforma qualquer pedaço deste mapa num exercício ativo.</span
+          ><span data-lang="en">Stuck? Ask the agent — it turns any piece of this map into an active exercise.</span>
         </div>
       </footer>
     </article>

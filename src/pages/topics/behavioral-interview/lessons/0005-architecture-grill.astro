@@ -1,27 +1,65 @@
 ---
-// Migrated verbatim from public/topics/behavioral-interview/lessons/0005-architecture-grill.html (URL unchanged: builds to 0005-architecture-grill.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Behavioral interview · Lesson 5 — the Architecture Grill (Cencosud ingest project).
+// Design system: .claude/skills/course-design/SKILL.md. Bilingual data-lang spans, is:raw body.
+// The grill saves ratings to localStorage "grill-cencosud" and syncs to /api/progress?k=grill-cencosud.
 import Lesson from "../../../../layouts/Lesson.astro";
-const titlePt = "";
-const titleEn = "";
-const titleFallback = "Behavioral Interview · Lesson 5 — The Architecture Grill";
-const bodyClass = "";
-const htmlLang = "en";
+const titlePt = "Entrevista comportamental · Lição 5 — Architecture Grill";
+const titleEn = "Behavioral interview · Lesson 5 — Architecture Grill";
+const titleFallback = titleEn;
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f59e0b;\n      }\n      .grill-tabs {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 8px;\n        margin: 18px 0 6px;\n      }\n      .grill-tabs button {\n        border: 1px solid var(--border, #d8d4e8);\n        background: transparent;\n        color: inherit;\n        border-radius: 999px;\n        padding: 6px 14px;\n        font-size: 13px;\n        cursor: pointer;\n        font-weight: 600;\n      }\n      .grill-tabs button.on {\n        background: #6c4bf0;\n        color: #fff;\n        border-color: #6c4bf0;\n      }\n      .probe {\n        border: 1px solid var(--border, #d8d4e8);\n        border-radius: 14px;\n        padding: 18px;\n        margin: 14px 0;\n      }\n      .probe .why {\n        font-size: 13px;\n        opacity: 0.75;\n        font-style: italic;\n      }\n      .probe .model {\n        display: none;\n        margin-top: 12px;\n        border-top: 1px dashed var(--border, #d8d4e8);\n        padding-top: 12px;\n      }\n      .probe.open .model {\n        display: block;\n      }\n      .probe .trap {\n        margin-top: 10px;\n        background: rgba(251, 113, 133, 0.08);\n        border-left: 3px solid #fb7185;\n        padding: 8px 12px;\n        border-radius: 0 8px 8px 0;\n        font-size: 14px;\n      }\n      .probe .actions {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 8px;\n        margin-top: 12px;\n      }\n      .probe .actions button {\n        border-radius: 8px;\n        border: 1px solid var(--border, #d8d4e8);\n        background: transparent;\n        color: inherit;\n        padding: 6px 12px;\n        cursor: pointer;\n        font-size: 13px;\n        font-weight: 600;\n      }\n      .probe button.reveal {\n        background: #6c4bf0;\n        color: #fff;\n        border-color: #6c4bf0;\n      }\n      .rate-nailed {\n        border-color: #10b981 !important;\n      }\n      .rate-shaky {\n        border-color: #f59e0b !important;\n      }\n      .rate-missed {\n        border-color: #fb7185 !important;\n      }\n      .grill-score {\n        position: sticky;\n        top: 8px;\n        z-index: 5;\n        display: flex;\n        gap: 12px;\n        align-items: center;\n        background: rgba(20, 19, 43, 0.92);\n        backdrop-filter: blur(6px);\n        color: #fff;\n        border-radius: 12px;\n        padding: 10px 16px;\n        margin: 14px 0;\n        font-size: 14px;\n        font-weight: 600;\n      }\n      .grill-score button {\n        margin-left: auto;\n        border: none;\n        background: #fff;\n        color: #14132b;\n        border-radius: 8px;\n        padding: 6px 12px;\n        cursor: pointer;\n        font-weight: 700;\n        font-size: 13px;\n      }\n      .timerbox {\n        display: flex;\n        gap: 10px;\n        align-items: center;\n        margin: 10px 0;\n      }\n      .timerbox .t {\n        font-variant-numeric: tabular-nums;\n        font-size: 26px;\n        font-weight: 700;\n      }\n      .timerbox button {\n        border-radius: 8px;\n        border: 1px solid var(--border, #d8d4e8);\n        background: transparent;\n        color: inherit;\n        padding: 6px 14px;\n        cursor: pointer;\n        font-weight: 600;\n      }\n      .pitch-check label {\n        display: flex;\n        gap: 10px;\n        align-items: flex-start;\n        margin: 8px 0;\n        cursor: pointer;\n      }\n      .pitch-check input {\n        margin-top: 4px;\n      }";
-
+const pageStyle = `
+.grill-score #syncDot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-soft); }
+.grill-score #syncDot[data-saving] { background: var(--amber); }
+.grill-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+.grill-tabs button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-weight: 600; }
+.grill-tabs button.on { background: var(--primary-fill); color: var(--on-primary); border-color: var(--primary-fill); }
+.probe { border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 14px 0; }
+.probe .why { font-size: 13px; opacity: 0.75; font-style: italic; }
+.probe .model { display: none; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.probe.open .model { display: block; }
+.probe .trap { margin-top: 10px; background: color-mix(in srgb, var(--rose) 8%, transparent); border-left: 3px solid var(--rose); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 14px; }
+.probe .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.probe .actions button { border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.probe button.reveal { background: var(--primary-fill); color: var(--on-primary); border-color: var(--primary-fill); }
+.rate-nailed { border-color: var(--teal) !important; }
+.rate-shaky { border-color: var(--amber) !important; }
+.rate-missed { border-color: var(--rose) !important; }
+.grill-score { position: sticky; top: 8px; z-index: 5; display: flex; gap: 12px; align-items: center; background: color-mix(in srgb, var(--paper-2) 92%, transparent); backdrop-filter: blur(6px); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 14px 0; font-size: 14px; font-weight: 600; }
+.grill-score .sc-n { color: var(--teal); }
+.grill-score .sc-s { color: var(--amber); }
+.grill-score .sc-m { color: var(--rose); }
+.grill-score button { margin-left: auto; border: none; background: var(--primary-fill); color: var(--on-primary); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700; font-size: 13px; }
+.timerbox { display: flex; gap: 10px; align-items: center; margin: 10px 0; }
+.timerbox .t { font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; }
+.timerbox button { border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; padding: 6px 14px; cursor: pointer; font-weight: 600; }
+.pitch-check label { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; cursor: pointer; }
+.pitch-check input { margin-top: 4px; }
+.rubric .card:nth-child(1) { border-top: 4px solid var(--teal); }
+.rubric .card:nth-child(2) { border-top: 4px solid var(--violet); }
+.rubric .card:nth-child(3) { border-top: 4px solid var(--amber); }
+.rubric .card:nth-child(4) { border-top: 4px solid var(--rose); }
+.pitch-quote { margin: 0; font-size: 17px; line-height: 1.6; }
+`;
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
-	htmlLang={htmlLang}
 	viewport={viewport}
 	assets={assets}
 	pageStyle={pageStyle}
@@ -29,92 +67,113 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ Lesson 05 · English drill</span>
-        <h1>"The project you're most proud of —<br />architecturally."</h1>
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Entrevista comportamental · Lição 5</span>
+          <span data-lang="en">⬡ Behavioral interview · Lesson 5</span>
+        </span>
+        <h1>
+          <span data-lang="pt">"O projeto de que você mais se orgulha — em termos de arquitetura."</span>
+          <span data-lang="en">"The project you're most proud of — architecturally."</span>
+        </h1>
         <p class="lead">
-          Yesterday this question slipped away from you. Here's the diagnosis:
-          it is
-          <strong>not a story question</strong> — it's an architecture-judgment
-          question wearing a story costume. The interviewer isn't scoring your
-          narrative. They're asking:
-          <em
-            >does this person understand what they built, and can they justify
-            every decision in it?</em
-          >
-          This lesson is a grill deck for the Cencosud ingest project: one
-          upgraded pitch, then the follow-up probes on SQS, data, scale, and
-          team that a senior interviewer will throw.
-        </p>
-        <p class="lesson-nav-top">
-          ↑ Part of the <a href="../MISSION.md">course</a> · prev:
-          <a href="./0004-follow-ups.html">Follow-ups</a> · story source:
-          <a href="../my-stories.md">my-stories.md</a> (Story 1)
+          <span data-lang="pt">
+            Ontem essa pergunta escapou de você. O diagnóstico: ela
+            <strong>não é uma pergunta de história</strong>, é uma pergunta de
+            julgamento de arquitetura vestida de história. O entrevistador não está
+            pontuando sua narrativa. Ele pergunta:
+            <em>essa pessoa entende o que construiu e consegue justificar cada decisão?</em>
+            Esta lição é um deck de grill para o projeto de ingest da Cencosud: um
+            pitch melhorado e depois os follow-ups sobre SQS, dados, escala e time
+            que um entrevistador sênior vai jogar.
+          </span>
+          <span data-lang="en">
+            Yesterday this question slipped away from you. Here's the diagnosis:
+            it is <strong>not a story question</strong> — it's an
+            architecture-judgment question wearing a story costume. The interviewer
+            isn't scoring your narrative. They're asking:
+            <em>does this person understand what they built, and can they justify every decision in it?</em>
+            This lesson is a grill deck for the Cencosud ingest project: one
+            upgraded pitch, then the follow-up probes on SQS, data, scale, and team
+            that a senior interviewer will throw.
+          </span>
         </p>
       </header>
 
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: quando pedem o projeto de que você mais se orgulha "em termos de arquitetura", o que o entrevistador está pontuando?</span><span data-lang="en">Before you read: when they ask for the project you're proudest of "architecturally", what is the interviewer scoring?</span></summary>
+        <p><span data-lang="pt">Quatro coisas: que você entregou algo real, que justifica cada decisão (com a alternativa rejeitada), que domina a mecânica do que operou e que pensou no time e na organização. Um pitch STAR puro só cobre a primeira.</span><span data-lang="en">Four things: that you shipped something real, that you justify every decision (with the rejected alternative), that you know the mechanics of what you operated, and that you designed for the team and org. A plain STAR pitch only covers the first.</span></p>
+      </details>
+
       <!-- ============ 1. WHY IT DIDN'T LAND ============ -->
       <h2 class="section">
-        <span class="num">1</span>Why the answer didn't convince
+        <span class="num">1</span>
+        <span data-lang="pt">Por que a resposta não convenceu</span>
+        <span data-lang="en">Why the answer didn't convince</span>
       </h2>
       <p class="kicker">
-        "Project you're proud of <em>in an architectural sense</em>" has a
-        hidden rubric. The interviewer is scoring four things, and a straight
-        STAR pitch only covers the first:
+        <span data-lang="pt">"Projeto de que você se orgulha <em>em termos de arquitetura</em>" tem uma rubrica escondida. O entrevistador pontua quatro coisas, e um pitch STAR direto só cobre a primeira:</span>
+        <span data-lang="en">"Project you're proud of <em>in an architectural sense</em>" has a hidden rubric. The interviewer is scoring four things, and a straight STAR pitch only covers the first:</span>
       </p>
-      <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #0fb9a4">
-          <h4>1 · You shipped something real</h4>
+      <div class="grid cols-2 rubric" style="margin-top: 18px">
+        <div class="card">
+          <h4><span data-lang="pt">1 · Você entregou algo real</span><span data-lang="en">1 · You shipped something real</span></h4>
           <p>
-            Scale, ownership, impact. Your BLUF already does this — millions of
-            events/day, spikes, one source of truth.
-            <strong>This part you nailed yesterday.</strong>
+            <span data-lang="pt">Escala, ownership, impacto. Seu BLUF já faz isso — milhões de eventos/dia, picos, uma fonte única da verdade. <strong>Essa parte você acertou ontem.</strong></span>
+            <span data-lang="en">Scale, ownership, impact. Your BLUF already does this — millions of events/day, spikes, one source of truth. <strong>This part you nailed yesterday.</strong></span>
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #6c4bf0">
-          <h4>2 · Decision justification</h4>
+        <div class="card">
+          <h4><span data-lang="pt">2 · Justificativa das decisões</span><span data-lang="en">2 · Decision justification</span></h4>
           <p>
-            <em>Why</em> SQS, why Node, why batch inserts, why normalize at the
-            edge. Each decision needs a because — and a rejected alternative
-            named. "We used SQS" scores zero; "SQS over Kafka because
-            events-per-second didn't justify operating Kafka" scores senior.
+            <span data-lang="pt"><em>Por que</em> SQS, por que Node, por que batch inserts, por que normalizar na borda. Cada decisão precisa de um porquê — e de uma alternativa rejeitada com nome. "Usamos SQS" vale zero; "SQS em vez de Kafka porque eventos por segundo não justificavam operar Kafka" soa sênior.</span>
+            <span data-lang="en"><em>Why</em> SQS, why Node, why batch inserts, why normalize at the edge. Each decision needs a because — and a rejected alternative named. "We used SQS" scores zero; "SQS over Kafka because events-per-second didn't justify operating Kafka" scores senior.</span>
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #f59e0b">
-          <h4>3 · Depth of mechanics</h4>
+        <div class="card">
+          <h4><span data-lang="pt">3 · Profundidade da mecânica</span><span data-lang="en">3 · Depth of mechanics</span></h4>
           <p>
-            Do you know what you actually operated? At-least-once delivery,
-            visibility timeout, consumer lag, DLQ behavior. This is where "I
-            built it" separates from "I was on the team."
+            <span data-lang="pt">Você sabe o que realmente operou? Entrega at-least-once, visibility timeout, consumer lag, comportamento da DLQ. É aqui que "eu construí" se separa de "eu estava no time".</span>
+            <span data-lang="en">Do you know what you actually operated? At-least-once delivery, visibility timeout, consumer lag, DLQ behavior. This is where "I built it" separates from "I was on the team."</span>
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fb7185">
-          <h4>4 · Team- and org-level judgment</h4>
+        <div class="card">
+          <h4><span data-lang="pt">4 · Julgamento de time e organização</span><span data-lang="en">4 · Team- and org-level judgment</span></h4>
           <p>
-            Architecture is a people decision too: Java estate + one Node
-            service, who owned the event contract, what you'd do differently.
-            Senior = you designed <em>for the organization</em>, not just the
-            workload.
+            <span data-lang="pt">Arquitetura também é decisão sobre pessoas: um parque Java + um serviço Node, quem era dono do contrato de eventos, o que você faria diferente. Sênior = você desenhou <em>para a organização</em>, não só para a carga.</span>
+            <span data-lang="en">Architecture is a people decision too: Java estate + one Node service, who owned the event contract, what you'd do differently. Senior = you designed <em>for the organization</em>, not just the workload.</span>
           </p>
         </div>
       </div>
-      <p class="callout">
-        <strong>The one-line fix:</strong> after your BLUF, immediately name
-        your <strong>three architectural decisions</strong> — "(1) SQS as the
-        decoupling backbone, (2) normalize at the edge into one internal event,
-        (3) batch writes to Postgres." That sentence is an invitation: the
-        follow-ups now land on ground <em>you</em> chose.
-      </p>
+
+      <blockquote class="keyphrase" data-id="bi-l5-hidden-rubric">
+        <span data-lang="pt">Não é uma pergunta de história: é uma pergunta de <mark>julgamento</mark> de arquitetura vestida de história.</span>
+        <span data-lang="en">It's not a story question: it's an architecture-<mark>judgment</mark> question wearing a story costume.</span>
+      </blockquote>
+
+      <div class="callout">
+        <p>
+          <span data-lang="pt"><strong>A correção em uma linha:</strong> logo depois do seu BLUF, nomeie suas <strong>três decisões de arquitetura</strong> — "(1) SQS como espinha dorsal de desacoplamento, (2) normalizar na borda em um único evento interno, (3) batch writes no Postgres." Essa frase é um convite: os follow-ups agora caem em terreno que <em>você</em> escolheu.</span>
+          <span data-lang="en"><strong>The one-line fix:</strong> after your BLUF, immediately name your <strong>three architectural decisions</strong> — "(1) SQS as the decoupling backbone, (2) normalize at the edge into one internal event, (3) batch writes to Postgres." That sentence is an invitation: the follow-ups now land on ground <em>you</em> chose.</span>
+        </p>
+      </div>
+
+      <blockquote class="keyphrase" data-id="bi-l5-three-decisions">
+        <span data-lang="pt">Depois do BLUF, nomeie suas <mark>três decisões</mark>: os follow-ups caem em terreno que você escolheu.</span>
+        <span data-lang="en">After the BLUF, name your <mark>three decisions</mark>: the follow-ups land on ground you chose.</span>
+      </blockquote>
 
       <!-- ============ 2. THE PITCH ============ -->
       <h2 class="section">
-        <span class="num">2</span>The pitch (architecture edition, ~45s)
+        <span class="num">2</span>
+        <span data-lang="pt">O pitch (edição arquitetura, ~45s)</span>
+        <span data-lang="en">The pitch (architecture edition, ~45s)</span>
       </h2>
       <p class="kicker">
-        Rehearse this out loud with the timer. Hit every checklist item. Don't
-        memorize the words — memorize the <em>shape</em>.
+        <span data-lang="pt">Ensaie em voz alta com o cronômetro. Cumpra cada item do checklist. Não decore as palavras — decore o <em>formato</em>. (O pitch fica em inglês: é a língua da entrevista.)</span>
+        <span data-lang="en">Rehearse this out loud with the timer. Hit every checklist item. Don't memorize the words — memorize the <em>shape</em>.</span>
       </p>
       <div class="card">
-        <blockquote style="margin: 0; font-size: 17px; line-height: 1.6">
+        <blockquote class="pitch-quote">
           "The ingest service at Cencosud. We had many external delivery
           partners, each shipping tracking events in their own format, and every
           internal service needed one consistent answer to
@@ -132,138 +191,199 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
       </div>
       <div class="timerbox">
         <span class="t" id="pitchTimer">0:45</span>
-        <button id="pitchStart">▶ Start</button>
-        <button id="pitchStop">■ Stop</button>
+        <button id="pitchStart"><i class="ph ph-play"></i> <span data-lang="pt">Iniciar</span><span data-lang="en">Start</span></button>
+        <button id="pitchStop"><i class="ph ph-stop"></i> <span data-lang="pt">Parar</span><span data-lang="en">Stop</span></button>
       </div>
       <div class="card pitch-check">
-        <h4>Self-audit — tick only what you actually said</h4>
-        <label
-          ><input type="checkbox" /> Headline names the
-          <strong>architectural problem</strong> (N formats → 1 truth), not just
-          "I built a service"</label
-        >
-        <label
-          ><input type="checkbox" /> The <strong>three decisions</strong> are
-          named: SQS decoupling · normalize-at-edge · batch inserts</label
-        >
-        <label
-          ><input type="checkbox" /> Scale with numbers: millions/day, sale-day
-          spikes (~3×/year)</label
-        >
-        <label
-          ><input type="checkbox" /> At least one
-          <strong>tradeoff voiced</strong> ("right-sized for the workload and
-          team")</label
-        >
-        <label
-          ><input type="checkbox" /> "I designed and owned" — ownership
-          language, no hiding in "we"</label
-        >
+        <h4><span data-lang="pt">Autoauditoria — marque só o que você realmente disse</span><span data-lang="en">Self-audit — tick only what you actually said</span></h4>
+        <label><input type="checkbox" /> <span><span data-lang="pt">A manchete nomeia o <strong>problema de arquitetura</strong> (N formatos → 1 verdade), não só "eu construí um serviço"</span><span data-lang="en">Headline names the <strong>architectural problem</strong> (N formats → 1 truth), not just "I built a service"</span></span></label>
+        <label><input type="checkbox" /> <span><span data-lang="pt">As <strong>três decisões</strong> estão nomeadas: desacoplamento com SQS · normalizar na borda · batch inserts</span><span data-lang="en">The <strong>three decisions</strong> are named: SQS decoupling · normalize-at-edge · batch inserts</span></span></label>
+        <label><input type="checkbox" /> <span><span data-lang="pt">Escala com números: milhões/dia, picos de dia de liquidação (~3×/ano)</span><span data-lang="en">Scale with numbers: millions/day, sale-day spikes (~3×/year)</span></span></label>
+        <label><input type="checkbox" /> <span><span data-lang="pt">Pelo menos um <strong>tradeoff dito em voz alta</strong> ("dimensionado para a carga e para o time")</span><span data-lang="en">At least one <strong>tradeoff voiced</strong> ("right-sized for the workload and team")</span></span></label>
+        <label><input type="checkbox" /> <span><span data-lang="pt">"I designed and owned" — linguagem de ownership, sem se esconder no "nós"</span><span data-lang="en">"I designed and owned" — ownership language, no hiding in "we"</span></span></label>
       </div>
 
       <!-- ============ 3. THE GRILL ============ -->
-      <h2 class="section"><span class="num">3</span>The grill</h2>
+      <h2 class="section">
+        <span class="num">3</span>
+        <span data-lang="pt">O grill</span>
+        <span data-lang="en">The grill</span>
+      </h2>
       <p class="kicker">
-        The drill: <strong>say your answer out loud first</strong>, then reveal
-        the model answer, then rate yourself honestly. Shaky and Missed are the
-        valuable ratings — they tell you what to re-drill tomorrow (spacing
-        works: come back after 1 day, then 3).
+        <span data-lang="pt">O treino: <strong>diga sua resposta em voz alta primeiro</strong>, depois revele a resposta-modelo e se avalie com honestidade. Shaky e Missed são as notas valiosas — dizem o que retreinar amanhã (espaçamento funciona: volte depois de 1 dia, depois de 3).</span>
+        <span data-lang="en">The drill: <strong>say your answer out loud first</strong>, then reveal the model answer, then rate yourself honestly. Shaky and Missed are the valuable ratings — they tell you what to re-drill tomorrow (spacing works: come back after 1 day, then 3).</span>
       </p>
       <div class="grill-score">
-        <span>Nailed <span id="scN">0</span></span>
-        <span style="color: #f59e0b">Shaky <span id="scS">0</span></span>
-        <span style="color: #fb7185">Missed <span id="scM">0</span></span>
-        <span
-          id="syncDot"
-          style="
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #94a3b8;
-          "
-          title=""
-        ></span>
-        <button id="randomProbe">🎲 Random probe</button>
+        <span class="sc-n">Nailed <span id="scN">0</span></span>
+        <span class="sc-s">Shaky <span id="scS">0</span></span>
+        <span class="sc-m">Missed <span id="scM">0</span></span>
+        <span id="syncDot" title=""></span>
+        <button id="randomProbe"><i class="ph ph-dice-five"></i> <span data-lang="pt">Probe aleatório</span><span data-lang="en">Random probe</span></button>
       </div>
       <div class="grill-tabs" id="tabs"></div>
       <div id="deck"></div>
-      <noscript
-        ><p>Enable JavaScript to run the interactive drill.</p></noscript
-      >
+      <noscript><p>Enable JavaScript to run the interactive drill.</p></noscript>
 
-      <!-- ============ 4. SOURCES + NEXT ============ -->
-      <h2 class="section"><span class="num">4</span>Primary sources</h2>
+      <blockquote class="keyphrase" data-id="bi-l5-idempotent">
+        <span data-lang="pt">O SQS garante que duplicatas vão acontecer: a resposta são escritas <mark>idempotentes</mark>, não "tomar cuidado".</span>
+        <span data-lang="en">SQS guarantees duplicates will happen: the answer is <mark>idempotent</mark> writes, not "being careful".</span>
+      </blockquote>
+
+      <!-- ============ 4. DRILL ============ -->
+      <h2 class="section">
+        <span class="num">4</span>
+        <span data-lang="pt">Treino: qual parte da rubrica?</span>
+        <span data-lang="en">Drill: which part of the rubric?</span>
+      </h2>
+      <div class="ex classify" id="ex-rubric">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Cada frase do seu pitch pontua em qual das quatro dimensões da seção 1?</span><span data-lang="en">Which of the four dimensions in section 1 does each sentence of your pitch score on?</span></h3>
+          <span class="ex-score"></span>
+        </div>
+
+        <div class="ex-item" data-correct="decision"
+          data-explain-pt="Nomear a alternativa rejeitada (Kafka) e o porquê é justificativa de decisão."
+          data-explain-en="Naming the rejected alternative (Kafka) and the because is decision justification.">
+          <div class="ex-stem"><span data-lang="pt">"SQS em vez de Kafka, porque eventos por segundo não justificavam operar Kafka."</span><span data-lang="en">"SQS over Kafka, because events-per-second didn't justify operating Kafka."</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="shipped"><span data-lang="pt">Impacto</span><span data-lang="en">Impact</span></button
+            ><button class="ex-opt" data-pick="decision"><span data-lang="pt">Decisão</span><span data-lang="en">Decision</span></button
+            ><button class="ex-opt" data-pick="mechanics"><span data-lang="pt">Mecânica</span><span data-lang="en">Mechanics</span></button
+            ><button class="ex-opt" data-pick="org"><span data-lang="pt">Organização</span><span data-lang="en">Org</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="mechanics"
+          data-explain-pt="Saber que a mensagem volta após o visibility timeout mostra que você operou o SQS de verdade."
+          data-explain-en="Knowing the message comes back after the visibility timeout shows you really operated SQS.">
+          <div class="ex-stem"><span data-lang="pt">"Se o consumer cai antes do commit, a mensagem reaparece depois do visibility timeout."</span><span data-lang="en">"If the consumer dies before commit, the message reappears after the visibility timeout."</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="shipped"><span data-lang="pt">Impacto</span><span data-lang="en">Impact</span></button
+            ><button class="ex-opt" data-pick="decision"><span data-lang="pt">Decisão</span><span data-lang="en">Decision</span></button
+            ><button class="ex-opt" data-pick="mechanics"><span data-lang="pt">Mecânica</span><span data-lang="en">Mechanics</span></button
+            ><button class="ex-opt" data-pick="org"><span data-lang="pt">Organização</span><span data-lang="en">Org</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="shipped"
+          data-explain-pt="Escala, picos e fonte única da verdade provam que você entregou algo real."
+          data-explain-en="Scale, spikes and one source of truth prove you shipped something real.">
+          <div class="ex-stem"><span data-lang="pt">"Milhões de eventos por dia, picos de liquidação e uma única fonte da verdade."</span><span data-lang="en">"Millions of events a day, sale-day spikes, and one source of truth."</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="shipped"><span data-lang="pt">Impacto</span><span data-lang="en">Impact</span></button
+            ><button class="ex-opt" data-pick="decision"><span data-lang="pt">Decisão</span><span data-lang="en">Decision</span></button
+            ><button class="ex-opt" data-pick="mechanics"><span data-lang="pt">Mecânica</span><span data-lang="en">Mechanics</span></button
+            ><button class="ex-opt" data-pick="org"><span data-lang="pt">Organização</span><span data-lang="en">Org</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="org"
+          data-explain-pt="Conter o custo de um segundo runtime para os colegas Java é julgamento de organização."
+          data-explain-en="Containing a second runtime's cost for Java teammates is org-level judgment.">
+          <div class="ex-stem"><span data-lang="pt">"Mesmo Terraform, mesmo New Relic, mesmo pipeline: o on-call Java nunca sentiu diferença."</span><span data-lang="en">"Same Terraform, same New Relic, same pipeline: Java on-call never felt a difference."</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="shipped"><span data-lang="pt">Impacto</span><span data-lang="en">Impact</span></button
+            ><button class="ex-opt" data-pick="decision"><span data-lang="pt">Decisão</span><span data-lang="en">Decision</span></button
+            ><button class="ex-opt" data-pick="mechanics"><span data-lang="pt">Mecânica</span><span data-lang="en">Mechanics</span></button
+            ><button class="ex-opt" data-pick="org"><span data-lang="pt">Organização</span><span data-lang="en">Org</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+
+        <div class="ex-item" data-correct="mechanics"
+          data-explain-pt="O limite de 10 mensagens por receive é o detalhe que separa quem operou de quem ouviu falar."
+          data-explain-en="The 10-message receive limit is the detail that separates hands-on from hearsay.">
+          <div class="ex-stem"><span data-lang="pt">"O SQS entrega no máximo 10 mensagens por receive, então o flush no Postgres juntava vários."</span><span data-lang="en">"SQS returns at most 10 messages per receive, so the Postgres flush combined several."</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="shipped"><span data-lang="pt">Impacto</span><span data-lang="en">Impact</span></button
+            ><button class="ex-opt" data-pick="decision"><span data-lang="pt">Decisão</span><span data-lang="en">Decision</span></button
+            ><button class="ex-opt" data-pick="mechanics"><span data-lang="pt">Mecânica</span><span data-lang="en">Mechanics</span></button
+            ><button class="ex-opt" data-pick="org"><span data-lang="pt">Organização</span><span data-lang="en">Org</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+      </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: por que CPU é o sinal errado para escalar um consumer de SQS, e o que usar no lugar?</span><span data-lang="en">Recall: why is CPU the wrong signal to autoscale an SQS consumer, and what do you use instead?</span></summary>
+        <p><span data-lang="pt">CPU mostra o quanto os pods trabalham, não quanto trabalho está esperando. Um consumer Node I/O-bound fica quase ocioso enquanto o backlog explode. Escale pela fila: queue depth / idade da mensagem mais antiga como métrica customizada (HPA custom metrics ou KEDA).</span><span data-lang="en">CPU shows how hard pods work, not how much work is waiting. An I/O-bound Node consumer sits mostly idle while the backlog explodes. Scale on the queue: queue depth / oldest-message age as a custom metric (HPA custom metrics or KEDA).</span></p>
+      </details>
+
+      <!-- ============ 5. SOURCES ============ -->
+      <h2 class="section">
+        <span class="num">5</span>
+        <span data-lang="pt">Fontes primárias</span>
+        <span data-lang="en">Primary sources</span>
+      </h2>
       <p>
-        Every model answer above is grounded in the AWS documentation — read the
-        first one tonight, it's short and it's the probe interviewers love most:
+        <span data-lang="pt">Toda resposta-modelo acima se apoia na documentação da AWS — leia a primeira hoje à noite, é curta e é o probe que entrevistadores mais adoram:</span>
+        <span data-lang="en">Every model answer above is grounded in the AWS documentation — read the first one tonight, it's short and it's the probe interviewers love most:</span>
       </p>
       <ul>
         <li>
-          <a
-            class="cite"
-            href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
-            >Amazon SQS at-least-once delivery</a
-          >
-          — the official statement that duplicates happen, i.e. why your
-          idempotency answer exists.
+          <a class="cite" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html">Amazon SQS at-least-once delivery</a>
+          <span data-lang="pt">— a declaração oficial de que duplicatas acontecem, ou seja, por que sua resposta de idempotência existe.</span>
+          <span data-lang="en">— the official statement that duplicates happen, i.e. why your idempotency answer exists.</span>
         </li>
         <li>
-          <a
-            class="cite"
-            href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
-            >SQS visibility timeout</a
-          >
-          — the mechanism behind "what if a consumer dies mid-processing?"
+          <a class="cite" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html">SQS visibility timeout</a>
+          <span data-lang="pt">— o mecanismo por trás de "e se um consumer morrer no meio do processamento?"</span>
+          <span data-lang="en">— the mechanism behind "what if a consumer dies mid-processing?"</span>
         </li>
         <li>
-          <a
-            class="cite"
-            href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
-            >SQS dead-letter queues</a
-          >
-          — poison-message handling and maxReceiveCount.
+          <a class="cite" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html">SQS dead-letter queues</a>
+          <span data-lang="pt">— tratamento de poison messages e maxReceiveCount.</span>
+          <span data-lang="en">— poison-message handling and maxReceiveCount.</span>
         </li>
         <li>
-          <a
-            class="cite"
-            href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html"
-            >SQS message quotas</a
-          >
-          — the 10-message receive batch limit behind your batch-size answer.
+          <a class="cite" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html">SQS message quotas</a>
+          <span data-lang="pt">— o limite de 10 mensagens por receive por trás da sua resposta sobre tamanho de batch.</span>
+          <span data-lang="en">— the 10-message receive batch limit behind your batch-size answer.</span>
         </li>
         <li>
-          <a
-            class="cite"
-            href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html"
-            >FIFO exactly-once processing</a
-          >
-          — the tradeoff you name when asked "why not FIFO?"
+          <a class="cite" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html">FIFO exactly-once processing</a>
+          <span data-lang="pt">— o tradeoff que você nomeia quando perguntam "por que não FIFO?"</span>
+          <span data-lang="en">— the tradeoff you name when asked "why not FIFO?"</span>
         </li>
       </ul>
-      <div class="next-card">
-        <h4>Stuck mid-probe? Ask your teacher.</h4>
+
+      <div class="callout key">
         <p>
-          This lesson is a mirror, not a wall. If any model answer feels wrong
-          for <em>your</em> system — batch size, lag metric, partner count —
-          open the agent and pressure-test it: "here's what actually happened,
-          help me say it senior." That conversation is the real feedback loop.
-        </p>
-        <p style="margin-top: 8px">
-          Next drills: <a href="./0002-the-dojo.html">the Dojo</a> for timed
-          full answers · <a href="./0004-follow-ups.html">Lesson 4</a> for probe
-          technique in general.
+          <span data-lang="pt"><strong>Travou no meio de um probe? Pergunte ao seu professor.</strong> Esta lição é um espelho, não um muro. Se alguma resposta-modelo parecer errada para o <em>seu</em> sistema — tamanho de batch, métrica de lag, número de parceiros — abra o agente e teste: "foi isso que aconteceu de verdade, me ajuda a dizer como sênior." Essa conversa é o ciclo de feedback real.</span>
+          <span data-lang="en"><strong>Stuck mid-probe? Ask your teacher.</strong> This lesson is a mirror, not a wall. If any model answer feels wrong for <em>your</em> system — batch size, lag metric, partner count — open the agent and pressure-test it: "here's what actually happened, help me say it senior." That conversation is the real feedback loop.</span>
         </p>
       </div>
+      <p>
+        <span data-lang="pt">Próximos treinos: <a href="./0002-the-dojo.html">o Dojo</a> para respostas completas cronometradas · <a href="./0004-follow-ups.html">Lição 4</a> para técnica de follow-up em geral. Fonte da história: <a href="../my-stories.md">my-stories.md</a> (História 1).</span>
+        <span data-lang="en">Next drills: <a href="./0002-the-dojo.html">the Dojo</a> for timed full answers · <a href="./0004-follow-ups.html">Lesson 4</a> for probe technique in general. Story source: <a href="../my-stories.md">my-stories.md</a> (Story 1).</span>
+      </p>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Anterior: <a href="./0004-follow-ups.html">Follow-ups</a> · <a href="../MISSION.md">missão</a> · <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Previous: <a href="./0004-follow-ups.html">Follow-ups</a> · <a href="../MISSION.md">mission</a> · <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="0006-fanout-decoded.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 6 — Fan-out, decodificado →</span><span data-lang="en">Lesson 6 — Fan-out, decoded →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
 
-    <footer class="lesson-foot">
-      <p>
-        Behavioral Interview · Lesson 5 — The Architecture Grill · part of the
-        <a href="../../../index.html">Learning Hub</a>
-      </p>
-    </footer>
-
     <script>
+      // Each probe: English fields + `pt` translation. Order is load-bearing:
+      // ratings are stored by PROBES index under "grill-cencosud".
       const PROBES = [
         // ---- SQS MECHANICS ----
         {
@@ -272,6 +392,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "The #1 probe for anyone who claims SQS experience. Get this cold.",
           a: "Idempotent writes at the database. Each event carries a stable ID — partner event ID or a hash of partner + order + status + timestamp — enforced by a unique constraint, so inserts are upserts (<code>ON CONFLICT DO NOTHING/UPDATE</code>). A redelivered message is a no-op, never a double-count. We didn't try to dedupe in the consumer's memory — statelessness beats caching when you scale pods.",
           trap: "Saying ‘we were careful not to process twice.’ SQS guarantees duplicates WILL happen. No idempotency story = you didn't really run SQS in prod.",
+          pt: {
+            q: "O SQS é at-least-once. Como você lidou com duplicatas?",
+            why: "O probe nº 1 para quem diz ter experiência com SQS. Saiba de cor.",
+            a: "Escritas idempotentes no banco. Cada evento carrega um ID estável — o ID do evento do parceiro ou um hash de parceiro + pedido + status + timestamp — garantido por uma unique constraint, então inserts são upserts (<code>ON CONFLICT DO NOTHING/UPDATE</code>). Uma mensagem reentregue é um no-op, nunca uma contagem dupla. Não tentamos deduplicar na memória do consumer — statelessness ganha de cache quando você escala pods.",
+            trap: "Dizer ‘tomávamos cuidado para não processar duas vezes.’ O SQS garante que duplicatas VÃO acontecer. Sem história de idempotência = você não rodou SQS em produção de verdade.",
+          },
         },
         {
           cat: "SQS",
@@ -279,6 +405,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Tests whether you understand delivery semantics vs. processing semantics.",
           a: "Nothing is lost. The message stays invisible until the <a class='cite' href='https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html'>visibility timeout</a> expires, then SQS redelivers it to another consumer. That's exactly why writes had to be idempotent — the crash path and the duplicate path are the same problem. Tuning mattered too: timeout comfortably longer than the worst-case batch commit, so healthy consumers weren't racing redelivery.",
           trap: "Mixing up visibility timeout with retention (14 days default — messages don't vanish at visibility-timeout expiry).",
+          pt: {
+            q: "O que acontece se seu serviço lê uma mensagem e cai antes do commit?",
+            why: "Testa se você entende semântica de entrega vs. semântica de processamento.",
+            a: "Nada se perde. A mensagem fica invisível até o <a class='cite' href='https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html'>visibility timeout</a> expirar, e então o SQS a reentrega a outro consumer. É exatamente por isso que as escritas tinham de ser idempotentes — o caminho do crash e o caminho da duplicata são o mesmo problema. O ajuste também importava: timeout bem maior que o pior caso de commit do batch, para consumers saudáveis não competirem com a reentrega.",
+            trap: "Confundir visibility timeout com retenção (14 dias por padrão — mensagens não somem quando o visibility timeout expira).",
+          },
         },
         {
           cat: "SQS",
@@ -286,6 +418,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Checks you chose, rather than defaulted.",
           a: "We didn't need ordering or exactly-once — tracking events are per-package state updates, and each event carries its own timestamp, so the final state is order-independent once we normalize. FIFO would have capped throughput (FIFO queues have lower limits and need message group IDs) and added deduplication-id bookkeeping for no business value. If strict per-order ordering had mattered, message-group-per-order in FIFO would be the move — but our data model made it unnecessary.",
           trap: "Claiming you got exactly-once from FIFO — AWS calls it exactly-once <em>processing</em> with best-effort duplicates, and dedup only inside a 5-minute window. Don't overclaim.",
+          pt: {
+            q: "Por que uma fila standard e não FIFO?",
+            why: "Confere se você escolheu, em vez de ir no padrão.",
+            a: "Não precisávamos de ordem nem de exactly-once — eventos de rastreio são atualizações de estado por pacote, e cada evento carrega seu próprio timestamp, então o estado final independe da ordem depois de normalizar. FIFO teria limitado o throughput (filas FIFO têm limites menores e exigem message group IDs) e somado a contabilidade de deduplication-id sem valor de negócio. Se ordem estrita por pedido importasse, message-group-por-pedido em FIFO seria o caminho — mas nosso modelo de dados tornou isso desnecessário.",
+            trap: "Dizer que você teve exactly-once com FIFO — a AWS chama de exactly-once <em>processing</em> com duplicatas best-effort, e dedup só dentro de uma janela de 5 minutos. Não exagere.",
+          },
         },
         {
           cat: "SQS",
@@ -293,6 +431,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Ops maturity probe. Everyone who ran a queue has this story.",
           a: "Redrive policy to a dead-letter queue: after <code>maxReceiveCount</code> failed deliveries the message lands in the DLQ instead of looping forever and clogging the consumers. DLQ depth was an alarm — a partner sending a malformed payload showed up as DLQ noise within minutes, not as a mysterious consumer stall. Then it's triage: fix the normalizer, replay from the DLQ.",
           trap: "No DLQ answer at all — that's a red flag, it means one bad message could wedge the pipeline.",
+          pt: {
+            q: "Como você lidou com poison messages?",
+            why: "Probe de maturidade operacional. Todo mundo que rodou uma fila tem essa história.",
+            a: "Redrive policy para uma dead-letter queue: depois de <code>maxReceiveCount</code> entregas com falha a mensagem cai na DLQ em vez de ficar em loop para sempre entupindo os consumers. A profundidade da DLQ era um alarme — um parceiro mandando payload malformado aparecia como ruído na DLQ em minutos, não como um travamento misterioso do consumer. Depois é triagem: corrige o normalizer, faz replay a partir da DLQ.",
+            trap: "Nenhuma resposta sobre DLQ — é sinal vermelho, significa que uma mensagem ruim poderia travar o pipeline.",
+          },
         },
         {
           cat: "SQS",
@@ -300,6 +444,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "The '10' separates hands-on from hearsay.",
           a: "SQS caps a receive batch at <a class='cite' href='https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html'>10 messages</a>, so the consumer looped: long-poll receive of up to 10, process, then flush the accumulated DB batch — which was larger than 10, so one Postgres write amortized several SQS receives. Long polling also cut empty receives, which matters for cost and latency at our volume.",
           trap: "Inventing a batch of 500 messages per SQS receive. The limit is 10 — it's the kind of number an interviewer knows.",
+          pt: {
+            q: "Quantas mensagens você buscava por chamada? Havia limite?",
+            why: "O '10' separa quem operou de quem ouviu falar.",
+            a: "O SQS limita um receive a <a class='cite' href='https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html'>10 mensagens</a>, então o consumer fazia loop: long-poll de até 10, processa, depois faz flush do batch acumulado no banco — que era maior que 10, então uma escrita no Postgres amortizava vários receives do SQS. Long polling também cortava receives vazios, o que importa para custo e latência no nosso volume.",
+            trap: "Inventar um batch de 500 mensagens por receive do SQS. O limite é 10 — é o tipo de número que o entrevistador conhece.",
+          },
         },
         {
           cat: "SQS",
@@ -307,6 +457,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "The classic right-sizing probe. Your best senior moment.",
           a: "Right-sizing. Kafka buys replayable ordered logs and massive throughput — we needed neither: our volume was millions/day, not millions/second; ordering was unnecessary by design; and Kafka means running brokers (or MSK cost) plus an ops skill the team didn't have. SQS gave us the two things we actually needed — spike absorption and consumer decoupling — as a managed service with DLQ semantics built in. If the estate later needed stream processing, that's the trigger to revisit; it wasn't our trigger.",
           trap: "Knocking Kafka (‘Kafka is overkill’ as a slogan). Name what Kafka would have bought and why the workload didn't need it.",
+          pt: {
+            q: "Por que SQS — por que não Kafka (ou Kinesis)?",
+            why: "O probe clássico de dimensionamento. Seu melhor momento sênior.",
+            a: "Dimensionamento certo. Kafka compra logs ordenados com replay e throughput enorme — não precisávamos de nenhum dos dois: nosso volume era milhões/dia, não milhões/segundo; ordem era desnecessária por design; e Kafka significa operar brokers (ou o custo do MSK) mais uma habilidade operacional que o time não tinha. O SQS nos deu as duas coisas de que realmente precisávamos — absorver picos e desacoplar consumers — como serviço gerenciado, com semântica de DLQ embutida. Se o parque depois precisasse de stream processing, esse seria o gatilho para revisitar; não era o nosso gatilho.",
+            trap: "Falar mal do Kafka (‘Kafka é exagero’ como slogan). Diga o que o Kafka teria comprado e por que a carga não precisava disso.",
+          },
         },
 
         // ---- DATA / POSTGRES ----
@@ -316,6 +472,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Follows the claim. Numbers or it didn't happen.",
           a: "Each Postgres write flushed a chunk of normalized events — tens to a couple hundred rows — accumulated from several SQS receive batches. The size balanced three costs: bigger batches amortize round-trips and WAL pressure; too big and you hold a transaction too long, and a failure retries a huge chunk. It was tuned empirically watching Postgres lock/commit metrics and consumer lag in New Relic, not picked from a blog post.",
           trap: "A precise, unexplained number (‘we used 500’). If you give a number, give the reasoning loop: observe → tune → observe.",
+          pt: {
+            q: "Me explique o batch insert. Qual tamanho, e por que esse tamanho?",
+            why: "Vem depois da afirmação. Números, ou não aconteceu.",
+            a: "Cada escrita no Postgres fazia flush de um bloco de eventos normalizados — de dezenas a umas duzentas linhas — acumulados de vários receives do SQS. O tamanho equilibrava três custos: batches maiores amortizam round-trips e pressão no WAL; grandes demais e você segura uma transação por tempo demais, e uma falha refaz um bloco enorme. Foi ajustado empiricamente olhando métricas de lock/commit do Postgres e consumer lag no New Relic, não tirado de um post de blog.",
+            trap: "Um número preciso e sem explicação (‘usamos 500’). Se der um número, dê o ciclo de raciocínio: observar → ajustar → observar.",
+          },
         },
         {
           cat: "Data",
@@ -323,6 +485,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Transactional honesty check.",
           a: "Nothing from that batch — the flush is one transaction, so it's all-or-nothing, and SQS redelivers after the visibility timeout. But this is exactly where partial failure could bite if I'd flushed per-row: half-committed state plus redelivery equals messier duplicates. One transaction per batch + idempotent upserts = redelivery is always safe.",
           trap: "Hand-waving ‘we retried the failed ones.’ Explain the transaction boundary — that's the actual architecture.",
+          pt: {
+            q: "O batch falha na metade. O que está no banco agora?",
+            why: "Checagem de honestidade transacional.",
+            a: "Nada daquele batch — o flush é uma transação só, então é tudo-ou-nada, e o SQS reentrega depois do visibility timeout. Mas é exatamente aqui que a falha parcial morderia se eu fizesse flush linha a linha: estado meio commitado mais reentrega dá duplicatas mais bagunçadas. Uma transação por batch + upserts idempotentes = reentrega é sempre segura.",
+            trap: "Enrolar com ‘a gente fazia retry dos que falharam.’ Explique a fronteira da transação — essa é a arquitetura de verdade.",
+          },
         },
         {
           cat: "Data",
@@ -330,6 +498,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Tests whether you saw the whole path, not just your service.",
           a: "Two paths. Real-time: the service fanned the normalized event out to downstream consumers — each service got its own copy pushed to its own queue, so nobody polled and nobody touched our database. The Postgres table we persisted served the query side — support lookups, audit, package history. The design object I cared about was the internal event schema: one versioned contract. The table behind it was ours to change; the schema was public, so it evolved additively only. And partner quirks stopped at the normalizer — downstream never saw a partner format. <em>(Full walkthrough: <a class='cite' href='./0006-fanout-decoded.html'>Lesson 6</a>.)</em>",
           trap: "Only describing your write path. The interviewer's real question is: did you design a contract for the org?",
+          pt: {
+            q: "Como os serviços downstream liam isso? Uma tabela grande?",
+            why: "Testa se você enxergou o caminho inteiro, não só seu serviço.",
+            a: "Dois caminhos. Tempo real: o serviço fazia fan-out do evento normalizado para os consumers downstream — cada serviço recebia sua própria cópia na sua própria fila, então ninguém fazia polling e ninguém tocava no nosso banco. A tabela Postgres que persistíamos servia o lado de consulta — atendimento, auditoria, histórico do pacote. O objeto de design que me importava era o schema do evento interno: um contrato versionado. A tabela por trás era nossa para mudar; o schema era público, então só evoluía de forma aditiva. E as esquisitices dos parceiros paravam no normalizer — downstream nunca via um formato de parceiro. <em>(Passo a passo completo: <a class='cite' href='./0006-fanout-decoded.html'>Lição 6</a>.)</em>",
+            trap: "Descrever só seu caminho de escrita. A pergunta real do entrevistador é: você desenhou um contrato para a organização?",
+          },
         },
         {
           cat: "Data",
@@ -337,6 +511,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Real-world ops — this WILL happen and they know it.",
           a: "First line: validation at the edge of the normalizer — unknown/invalid shapes go to the DLQ with the partner ID attached, so the blast radius is one partner, never the pipeline. The rest keep flowing. Then the fix is a normalizer change for that partner only — the whole point of normalize-at-edge is that partner churn is a one-file change, not a downstream incident. Alert on per-partner DLQ rate to catch the silent ones.",
           trap: "‘We had a meeting about API contracts.’ Fine, but the system answer is: DLQ isolation + per-partner normalizer + per-partner alarms.",
+          pt: {
+            q: "Um parceiro muda o formato do payload sem avisar. O que acontece?",
+            why: "Operação no mundo real — isso VAI acontecer e eles sabem.",
+            a: "Primeira linha: validação na borda do normalizer — formatos desconhecidos/inválidos vão para a DLQ com o ID do parceiro anexado, então o raio de impacto é um parceiro, nunca o pipeline. O resto continua fluindo. Depois a correção é uma mudança no normalizer só daquele parceiro — o ponto de normalizar na borda é que mudança de parceiro vira mudança de um arquivo, não um incidente downstream. Alerte na taxa de DLQ por parceiro para pegar os silenciosos.",
+            trap: "‘Fizemos uma reunião sobre contratos de API.’ Tudo bem, mas a resposta de sistema é: isolamento via DLQ + normalizer por parceiro + alarmes por parceiro.",
+          },
         },
 
         // ---- SCALE / K8S ----
@@ -346,6 +526,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Honesty + incident narrative probe. Your best story — own it.",
           a: "Consumer lag spiked — events arrived faster than the allocated pods could consume, and queue depth started climbing. Because we had queue depth/lag instrumented in New Relic, we saw it as a lag problem, not a mystery. We scaled up pods and the lag drained. The senior follow-up I'd add: the structural fix was autoscaling on queue lag (HPA on a lag/queue-depth metric) so the next spike self-heals instead of paging a human — instrument before you scale.",
           trap: "Blaming capacity or the platform. The senior answer is: what did the metrics show → what did you do → what changed structurally so it can't recur.",
+          pt: {
+            q: "O que quebrou no dia da liquidação? Me conte o incidente.",
+            why: "Probe de honestidade + narrativa de incidente. Sua melhor história — assuma.",
+            a: "O consumer lag disparou — os eventos chegavam mais rápido do que os pods alocados conseguiam consumir, e a profundidade da fila começou a subir. Como tínhamos queue depth/lag instrumentados no New Relic, vimos como um problema de lag, não um mistério. Escalamos os pods e o lag drenou. O follow-up sênior que eu acrescentaria: a correção estrutural foi autoscaling pelo lag da fila (HPA numa métrica de lag/queue depth), para o próximo pico se curar sozinho em vez de acordar um humano — instrumente antes de escalar.",
+            trap: "Culpar capacidade ou a plataforma. A resposta sênior é: o que as métricas mostraram → o que você fez → o que mudou estruturalmente para não se repetir.",
+          },
         },
         {
           cat: "Scale",
@@ -353,6 +539,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Observability = seniority shorthand.",
           a: "New Relic: throughput (rpm), error rate, p95/p99 latency on the consumer, and - the one that mattered - SQS queue depth / consumer lag. Lag is the leading indicator for a queue-based system: latency can look fine while you're silently minutes behind. ‘How stale is the tracking view’ is the business translation of that metric. <em>(Full walkthrough: <a class='cite' href='./0007-monitoring-lag-decoded.html'>Lesson 7</a>.)</em>",
           trap: "Listing generic APM dashboards without the queue-specific metric. Lag IS the answer for ingest systems.",
+          pt: {
+            q: "Como você sabia que estava ficando para trás? O que você monitorava?",
+            why: "Observabilidade = atalho para senioridade.",
+            a: "New Relic: throughput (rpm), taxa de erro, latência p95/p99 no consumer e - a que importava - queue depth / consumer lag do SQS. Lag é o indicador antecedente de um sistema baseado em fila: a latência pode parecer ótima enquanto você está, em silêncio, minutos atrasado. ‘Quão desatualizada está a visão de rastreio’ é a tradução de negócio dessa métrica. <em>(Passo a passo completo: <a class='cite' href='./0007-monitoring-lag-decoded.html'>Lição 7</a>.)</em>",
+            trap: "Listar dashboards genéricos de APM sem a métrica específica da fila. Lag É a resposta para sistemas de ingest.",
+          },
         },
         {
           cat: "Scale",
@@ -360,6 +552,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Separates K8s understanding from YAML copying.",
           a: "CPU shows how hard pods work, not how much work is waiting. An I/O-bound Node consumer is mostly idle waiting on SQS and Postgres — CPU stays low while the backlog explodes. The right signal is the queue itself: expose queue depth / oldest-message age as a custom metric and scale pods on that (HPA custom metrics, or KEDA, which natively scales on SQS). You want capacity proportional to backlog, not to utilization.",
           trap: "Saying CPU would've been fine. It contradicts the ‘I/O-heavy, that's why Node’ claim in your own pitch — keep your story internally consistent.",
+          pt: {
+            q: "Autoscaling por CPU não funcionaria aqui. Por que não, e o que usar?",
+            why: "Separa quem entende K8s de quem copia YAML.",
+            a: "CPU mostra o quanto os pods trabalham, não quanto trabalho está esperando. Um consumer Node I/O-bound fica quase ocioso esperando SQS e Postgres — a CPU fica baixa enquanto o backlog explode. O sinal certo é a própria fila: exponha queue depth / idade da mensagem mais antiga como métrica customizada e escale os pods por ela (HPA custom metrics, ou KEDA, que escala nativamente por SQS). Você quer capacidade proporcional ao backlog, não à utilização.",
+            trap: "Dizer que CPU teria funcionado. Isso contradiz o ‘I/O pesado, por isso Node’ do seu próprio pitch — mantenha a história coerente.",
+          },
         },
 
         // ---- ARCHITECTURE TRADEOFFS ----
@@ -369,6 +567,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "ETL-vs-at-the-edge — a genuine architecture judgment.",
           a: "Cost of complexity placement. Normalizing on read means every downstream consumer reimplements partner quirks, forever — N consumers × M partners. Normalizing at ingest pays the complexity once, at the seam, and everything downstream gets one clean contract. The tradeoff: the ingest service becomes schema-coupled to every partner, so we isolated that in the normalizer layer and kept the internal event versioned. For a read-heavy, many-consumer estate, paying once at write time was clearly right.",
           trap: "Treating this as a slogan (‘normalize early is best practice’). It's a tradeoff — say who pays and when.",
+          pt: {
+            q: "Por que normalizar no ingest em vez de guardar cru e normalizar na leitura?",
+            why: "ETL vs. na borda — um julgamento de arquitetura genuíno.",
+            a: "Custo de onde a complexidade mora. Normalizar na leitura significa que cada consumer downstream reimplementa as esquisitices dos parceiros, para sempre — N consumers × M parceiros. Normalizar no ingest paga a complexidade uma vez, na costura, e todo o downstream recebe um contrato limpo. O tradeoff: o serviço de ingest fica acoplado ao schema de cada parceiro, então isolamos isso na camada de normalizer e mantivemos o evento interno versionado. Para um parque com muita leitura e muitos consumers, pagar uma vez na escrita era claramente o certo.",
+            trap: "Tratar isso como slogan (‘normalizar cedo é boa prática’). É um tradeoff — diga quem paga e quando.",
+          },
         },
         {
           cat: "Architecture",
@@ -376,6 +580,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "The team-knowledge probe. This is where yesterday probably wobbled.",
           a: "It was a deliberate exception, not a preference. The service was pure I/O orchestration — receive, transform, batch-write, no CPU-heavy domain logic — exactly Node's strength, and it ran on a small resource footprint, which mattered in a shared cluster. I knew the cost of a second runtime: different build/deploy, different observability idioms, harder on-call for Java teammates. So the deal was: the service stays stateless and boring, infrastructure-as-code everything (Terraform), and full New Relic parity with the Java estate so it was never a second-class citizen. If it had grown CPU-heavy domain logic, I'd have moved it to Java.",
           trap: "Sounding like you just wanted Node. Name the organizational cost you accepted and contained — that's the senior answer.",
+          pt: {
+            q: "O parque era Java. Você introduziu Node. Defenda essa decisão.",
+            why: "O probe de conhecimento do time. Foi aqui que ontem provavelmente balançou.",
+            a: "Foi uma exceção deliberada, não uma preferência. O serviço era pura orquestração de I/O — receber, transformar, escrever em batch, sem lógica de domínio pesada em CPU — exatamente o forte do Node, e rodava com pouco recurso, o que importava num cluster compartilhado. Eu sabia o custo de um segundo runtime: build/deploy diferente, idiomas de observabilidade diferentes, on-call mais difícil para os colegas Java. Então o acordo foi: o serviço fica stateless e sem graça, tudo como infraestrutura-como-código (Terraform), e paridade total de New Relic com o parque Java para nunca ser cidadão de segunda classe. Se tivesse crescido lógica de domínio pesada em CPU, eu teria migrado para Java.",
+            trap: "Soar como se você só quisesse Node. Nomeie o custo organizacional que você aceitou e conteve — essa é a resposta sênior.",
+          },
         },
         {
           cat: "Architecture",
@@ -383,6 +593,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Contract design probe — did you own a schema or just a payload?",
           a: "One versioned schema: package/order identity, partner ID, normalized status mapped into a single status taxonomy, event timestamp, and a stable event ID for idempotency. The status taxonomy was the hard part — partners' vocabularies overlap but don't match (‘out for delivery’ vs ‘in transit’), so we built the mapping per partner and the internal enum once. Additive changes only (new optional fields, new enum values); breaking changes meant a new version and a migration window with downstream teams.",
           trap: "Describing a JSON blob with no versioning story. An unversioned shared contract is a distributed monolith.",
+          pt: {
+            q: "Como é o evento interno? Ele precisou mudar alguma vez?",
+            why: "Probe de design de contrato — você era dono de um schema ou só de um payload?",
+            a: "Um schema versionado: identidade do pacote/pedido, ID do parceiro, status normalizado mapeado numa taxonomia única de status, timestamp do evento e um ID de evento estável para idempotência. A taxonomia de status era a parte difícil — os vocabulários dos parceiros se sobrepõem mas não batem (‘out for delivery’ vs ‘in transit’), então construímos o mapeamento por parceiro e o enum interno uma vez. Só mudanças aditivas (novos campos opcionais, novos valores de enum); mudanças incompatíveis significavam uma nova versão e uma janela de migração com os times downstream.",
+            trap: "Descrever um blob JSON sem história de versionamento. Um contrato compartilhado sem versão é um monolito distribuído.",
+          },
         },
         {
           cat: "Architecture",
@@ -390,6 +606,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Reflection probe — always comes. Have ONE you believe.",
           a: "Autoscale on queue lag from day one — the sale-day incident taught me instrument-then-automate, and that's a general rule now. If I rebuilt it: I'd also look at <a class='cite' href='https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html'>event-source mapping autoscaling</a> or KEDA so scaling is a platform property, not something each service reinvents.",
           trap: "The humble-brag (‘I'd document more’). Give a real gap with a structural fix — that's what the question rewards.",
+          pt: {
+            q: "O que você faria diferente hoje?",
+            why: "Probe de reflexão — sempre vem. Tenha UMA em que você acredita.",
+            a: "Autoscaling pelo lag da fila desde o primeiro dia — o incidente da liquidação me ensinou instrumentar-depois-automatizar, e isso virou regra geral. Se eu reconstruísse: também olharia <a class='cite' href='https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html'>event-source mapping autoscaling</a> ou KEDA, para escalar ser uma propriedade da plataforma, não algo que cada serviço reinventa.",
+            trap: "O falso-humilde (‘eu documentaria mais’). Dê uma lacuna real com uma correção estrutural — é isso que a pergunta recompensa.",
+          },
         },
 
         // ---- TEAM / ORG ----
@@ -399,6 +621,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Org-design probe dressed as a data question.",
           a: "I owned the schema, but deliberately with a lightweight review: I proposed changes, downstream consumers reviewed anything that touched their reads, additive changes went in without ceremony. The alternative — committee ownership — would have slowed every partner integration to committee speed. Clear single owner + cheap review loop beat shared ownership for a contract with N consumers.",
           trap: "‘The team owned it.’ Vague. Ownership questions want a mechanism, not a vibe.",
+          pt: {
+            q: "Quem era dono do contrato de evento interno — você ou os times downstream?",
+            why: "Probe de design organizacional vestido de pergunta sobre dados.",
+            a: "Eu era dono do schema, mas de propósito com uma revisão leve: eu propunha mudanças, os consumers downstream revisavam o que mexia nas leituras deles, mudanças aditivas entravam sem cerimônia. A alternativa — ownership por comitê — teria deixado cada integração de parceiro na velocidade de comitê. Um dono claro + ciclo de revisão barato ganhou de ownership compartilhado para um contrato com N consumers.",
+            trap: "‘O time era dono.’ Vago. Perguntas de ownership querem um mecanismo, não uma vibe.",
+          },
         },
         {
           cat: "Team",
@@ -406,6 +634,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Influence-without-authority — the actual senior skill.",
           a: "I sold it as a contained experiment with an exit clause: the service is stateless, it's I/O-only, and if it ever becomes a maintenance burden we migrate it to Java — the SQS/Postgres architecture is language-agnostic, so it's a rewrite of one service, not a redesign. I made it safe to say yes to. And I kept the operational surface identical — same Terraform, same New Relic, same deploy pipeline — so on-call never felt a difference.",
           trap: "Framing the team as an obstacle you overcame. The win is that nobody had to lose.",
+          pt: {
+            q: "Como o time, forte em Java, reagiu a um serviço Node? Como você lidou com isso?",
+            why: "Influência sem autoridade — a habilidade sênior de verdade.",
+            a: "Vendi como um experimento contido com cláusula de saída: o serviço é stateless, só faz I/O, e se virar fardo de manutenção migramos para Java — a arquitetura SQS/Postgres não depende de linguagem, então é reescrever um serviço, não redesenhar. Tornei seguro dizer sim. E mantive a superfície operacional idêntica — mesmo Terraform, mesmo New Relic, mesmo pipeline de deploy — para o on-call nunca sentir diferença.",
+            trap: "Enquadrar o time como um obstáculo que você superou. A vitória é que ninguém precisou perder.",
+          },
         },
         {
           cat: "Team",
@@ -413,6 +647,12 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "Tests whether your architecture delivered its promise.",
           a: "The design goal was: a new partner = one normalizer (mapping their statuses into the taxonomy) + credentials/config + a DLQ alarm. No downstream change, no schema change — the internal event doesn't care where a tracking event came from. That's the payoff of normalize-at-edge: partner count scales the one thing that's cheap to scale.",
           trap: "Vagueness. If you can't say roughly how many partners or how long onboarding took, the architecture story deflates — go pin real numbers with yourself before the next interview.",
+          pt: {
+            q: "Quantos parceiros? Qual era o custo de adicionar um novo?",
+            why: "Testa se sua arquitetura entregou o que prometia.",
+            a: "A meta de design era: um parceiro novo = um normalizer (mapeando os status dele na taxonomia) + credenciais/config + um alarme de DLQ. Nenhuma mudança downstream, nenhuma mudança de schema — o evento interno não liga de onde veio um evento de rastreio. Esse é o retorno de normalizar na borda: o número de parceiros escala a única coisa que é barata de escalar.",
+            trap: "Ser vago. Se você não consegue dizer mais ou menos quantos parceiros ou quanto tempo levava o onboarding, a história de arquitetura murcha — fixe números reais com você mesmo antes da próxima entrevista.",
+          },
         },
         {
           cat: "Team",
@@ -420,11 +660,20 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
           why: "The closing probe — it's the question again, one level deeper.",
           a: "Because every decision in it was a right-sizing decision made consciously: SQS over Kafka, Node over Java, normalize-at-edge over normalize-on-read, batch writes over per-event writes. Nothing in it is the biggest or flashiest technology — all of it fits the workload and the team that had to run it. And it held: millions of events a day, sale-day spikes, one consistent source of truth for the whole company. Architecture that's still boring on Black Friday — that's what I'm proud of.",
           trap: "Pride framed as scale (‘millions of events!’). Pride framed as judgment — right-sized, conscious tradeoffs, held under load — is the senior signal.",
+          pt: {
+            q: "Por que este é o projeto de que você mais se orgulha?",
+            why: "O probe de fechamento — é a pergunta de novo, um nível mais fundo.",
+            a: "Porque cada decisão nele foi uma decisão de dimensionamento feita conscientemente: SQS em vez de Kafka, Node em vez de Java, normalizar na borda em vez de na leitura, escritas em batch em vez de por evento. Nada ali é a tecnologia maior ou mais chamativa — tudo cabe na carga e no time que precisava operar. E aguentou: milhões de eventos por dia, picos de liquidação, uma fonte da verdade consistente para a empresa inteira. Arquitetura que continua sem graça na Black Friday — é disso que eu me orgulho.",
+            trap: "Orgulho enquadrado como escala (‘milhões de eventos!’). Orgulho enquadrado como julgamento — dimensionado, tradeoffs conscientes, aguentou sob carga — é o sinal sênior.",
+          },
         },
       ];
 
       // ---- render ----
       const CATS = ["All", ...new Set(PROBES.map((p) => p.cat))];
+      const CAT_PT = { All: "Todos", SQS: "SQS", Data: "Dados", Scale: "Escala", Architecture: "Arquitetura", Team: "Time" };
+      // bilingual fragment: i18n.css hides the other language
+      const bi = (pt, en) => `<span data-lang="pt">${pt}</span><span data-lang="en">${en}</span>`;
       const tabs = document.getElementById("tabs"),
         deck = document.getElementById("deck");
       const store = "grill-cencosud";
@@ -492,17 +741,17 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
         el.className = "probe card";
         el.append(
           ...nodes(`
-          <h4 style="margin:0">${p.cat} · probe</h4>
-          <p style="font-size:17px;margin:8px 0 2px"><strong>${p.q}</strong></p>
-          <p class="why">Why they ask: ${p.why}</p>
+          <h4 style="margin:0">${bi(CAT_PT[p.cat] || p.cat, p.cat)} · probe</h4>
+          <p style="font-size:17px;margin:8px 0 2px"><strong>${bi(p.pt.q, p.q)}</strong></p>
+          <p class="why">${bi("Por que perguntam: " + p.pt.why, "Why they ask: " + p.why)}</p>
           <div class="model">
-            <p><strong>Model answer</strong> (make it yours — numbers, real details):</p>
-            <p>${p.a}</p>
-            <div class="trap">⚠ <strong>Trap:</strong> ${p.trap}</div>
+            <p>${bi("<strong>Resposta-modelo</strong> (deixe com a sua cara — números, detalhes reais):", "<strong>Model answer</strong> (make it yours — numbers, real details):")}</p>
+            <p>${bi(p.pt.a, p.a)}</p>
+            <div class="trap"><i class="ph ph-warning"></i> ${bi("<strong>Armadilha:</strong> " + p.pt.trap, "<strong>Trap:</strong> " + p.trap)}</div>
           </div>
           <div class="actions">
-            <button class="reveal">Reveal model answer</button>
-            <span style="align-self:center;font-size:13px;opacity:.7">Rate after saying yours aloud:</span>
+            <button class="reveal">${bi("Revelar resposta-modelo", "Reveal model answer")}</button>
+            <span style="align-self:center;font-size:13px;opacity:.7">${bi("Avalie depois de dizer a sua em voz alta:", "Rate after saying yours aloud:")}</span>
             <button class="rate rate-nailed">Nailed</button>
             <button class="rate rate-shaky">Shaky</button>
             <button class="rate rate-missed">Missed</button>
@@ -527,7 +776,13 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
       let shown = PROBES;
       CATS.forEach((c, idx) => {
         const b = document.createElement("button");
-        b.textContent = c === "All" ? "All (" + PROBES.length + ")" : c;
+        b.append(
+          ...nodes(
+            c === "All"
+              ? bi("Todos (" + PROBES.length + ")", "All (" + PROBES.length + ")")
+              : bi(CAT_PT[c] || c, c),
+          ),
+        );
         if (!idx) b.classList.add("on");
         b.onclick = () => {
           tabs
@@ -546,7 +801,7 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
         const el = deck.children[i];
         if (el) {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
-          el.style.outline = "2px solid #6c4bf0";
+          el.style.outline = "2px solid var(--violet)";
           setTimeout(() => (el.style.outline = ""), 1500);
         }
       };
@@ -575,5 +830,5 @@ const pageStyle = ".grill-score #syncDot[data-saving] {\n        background: #f5
       };
       document.getElementById("pitchStop").onclick = () => clearInterval(tick);
     </script>
-  </Fragment>
+	</Fragment>
 </Lesson>

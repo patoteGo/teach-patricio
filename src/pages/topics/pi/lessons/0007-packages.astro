@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0007-packages.html (URL unchanged: builds to 0007-packages.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Pi · Lição 7 — Pacotes do Pi";
 const titleEn = "Pi · Lesson 7 — Pi Packages";
@@ -8,11 +7,21 @@ const titleFallback = "Pi · Lição 7 — Pacotes do Pi";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -54,25 +63,12 @@ const assets = [
             real.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">anterior</span
-          ><span data-lang="en">prev</span>:
-          <a href="./0006-extensions.html"
-            ><span data-lang="pt">Lição 6 · Extensões</span
-            ><span data-lang="en">Lesson 6 · Extensions</span></a
-          >
-          · <span data-lang="pt">ref</span><span data-lang="en">ref</span>:
-          <a href="../reference/pi-glossary.html"
-            ><span data-lang="pt">Glossário</span
-            ><span data-lang="en">Glossary</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: um pacote do Pi de um autor desconhecido é tão seguro quanto um tema de editor?</span><span data-lang="en">Before reading: is a Pi package from an unknown author as safe as an editor theme?</span></summary>
+        <p><span data-lang="pt">Não. Pacotes rodam com seu <strong>acesso total ao sistema</strong>: extensões executam código e skills podem mandar o modelo rodar binários. Leia antes de instalar (seção 5).</span><span data-lang="en">No. Packages run with your <strong>full system access</strong>: extensions execute code and skills can tell the model to run binaries. Read before you install (section 5).</span></p>
+      </details>
 
       <!-- ===================== 1. THE BIG PICTURE ===================== -->
       <h2 class="section">
@@ -115,8 +111,8 @@ const assets = [
             width="320"
             height="170"
             rx="16"
-            fill="#211d33"
-            stroke="#8b6ff7"
+            fill="var(--violet-50)"
+            stroke="var(--violet)"
             stroke-width="2.5"
             stroke-dasharray="7 5"
           />
@@ -127,9 +123,9 @@ const assets = [
             font-family="Space Grotesk"
             font-size="13"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
           >
-            📦 my-pi-toolkit
+            • my-pi-toolkit
           </text>
           <g font-family="JetBrains Mono" font-size="10.5">
             <rect
@@ -138,13 +134,13 @@ const assets = [
               width="130"
               height="32"
               rx="8"
-              fill="#211d33"
+              fill="var(--violet-50)"
             />
             <text
               x="335"
               y="104"
               text-anchor="middle"
-              fill="#8b6ff7"
+              fill="var(--violet)"
               font-weight="700"
             >
               extensions/
@@ -155,13 +151,13 @@ const assets = [
               width="140"
               height="32"
               rx="8"
-              fill="#0c2a27"
+              fill="var(--teal-50)"
             />
             <text
               x="480"
               y="104"
               text-anchor="middle"
-              fill="#2dd4bf"
+              fill="var(--teal)"
               font-weight="700"
             >
               skills/
@@ -172,13 +168,13 @@ const assets = [
               width="130"
               height="32"
               rx="8"
-              fill="#2b2110"
+              fill="var(--amber-50)"
             />
             <text
               x="335"
               y="144"
               text-anchor="middle"
-              fill="#fbbf24"
+              fill="var(--amber)"
               font-weight="700"
             >
               prompts/
@@ -189,13 +185,13 @@ const assets = [
               width="140"
               height="32"
               rx="8"
-              fill="#2c1622"
+              fill="var(--rose-50)"
             />
             <text
               x="480"
               y="144"
               text-anchor="middle"
-              fill="#fb7185"
+              fill="var(--rose)"
               font-weight="700"
             >
               themes/
@@ -207,7 +203,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt='declarado em package.json sob a chave "pi"'
             data-en='declared in package.json under the "pi" key'
           >
@@ -218,14 +214,14 @@ const assets = [
           <path
             d="M575 100 C 625 100, 640 90, 680 78"
             fill="none"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2.5"
             marker-end="url(#p1)"
           />
           <path
             d="M575 150 C 625 150, 640 162, 680 174"
             fill="none"
-            stroke="#60a5fa"
+            stroke="var(--blue)"
             stroke-width="2.5"
             marker-end="url(#p1)"
           />
@@ -238,29 +234,29 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#8b6ff7" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--violet)" />
             </marker>
           </defs>
-          <rect x="688" y="62" width="110" height="34" rx="9" fill="#2dd4bf" />
+          <rect x="688" y="62" width="110" height="34" rx="9" fill="var(--teal)" />
           <text
             x="743"
             y="84"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#fff"
+            fill="var(--paper)"
             font-weight="700"
           >
             npm
           </text>
-          <rect x="688" y="156" width="110" height="34" rx="9" fill="#60a5fa" />
+          <rect x="688" y="156" width="110" height="34" rx="9" fill="var(--blue)" />
           <text
             x="743"
             y="178"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#fff"
+            fill="var(--paper)"
             font-weight="700"
           >
             git
@@ -270,7 +266,7 @@ const assets = [
           <path
             d="M245 110 C 180 110, 150 95, 110 80"
             fill="none"
-            stroke="#9ea2b8"
+            stroke="var(--ink-soft)"
             stroke-width="2"
             stroke-dasharray="4 4"
             marker-end="url(#p2)"
@@ -278,7 +274,7 @@ const assets = [
           <path
             d="M245 150 C 180 150, 150 168, 110 182"
             fill="none"
-            stroke="#9ea2b8"
+            stroke="var(--ink-soft)"
             stroke-width="2"
             stroke-dasharray="4 4"
             marker-end="url(#p2)"
@@ -292,7 +288,7 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L6,3 L0,6 Z" fill="#9ea2b8" />
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--ink-soft)" />
             </marker>
           </defs>
           <text
@@ -301,7 +297,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
           >
             ~/.pi/agent/
           </text>
@@ -311,7 +307,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="9.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="global"
             data-en="global"
           >
@@ -323,7 +319,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
           >
             .pi/
           </text>
@@ -333,7 +329,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="9.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="local do projeto"
             data-en="project-local"
           >
@@ -358,6 +354,11 @@ const assets = [
       </div>
 
       <!-- ===================== 2. INSTALL & MANAGE ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l7-bundle">
+        <span data-lang="pt">Um pacote é só as quatro primitivas numa caixa com <mark>nome, versão e canal</mark>.</span>
+        <span data-lang="en">A package is just the four primitives in a box with a <mark>name, version and channel</mark>.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">Instalar &amp; gerenciar</span
@@ -378,7 +379,7 @@ const assets = [
       </p>
 
       <div class="grid cols-3" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #2dd4bf">
+        <div class="card" style="border-top: 4px solid var(--teal)">
           <h4>npm</h4>
           <p class="mono" style="font-size: 0.82rem">
             npm:@foo/bar<br />npm:@foo/bar@1.2.3
@@ -387,7 +388,7 @@ const assets = [
             → <code class="inline">~/.pi/agent/npm/</code>
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #60a5fa">
+        <div class="card" style="border-top: 4px solid var(--blue)">
           <h4>git</h4>
           <p class="mono" style="font-size: 0.82rem">
             git:github.com/u/repo@v1<br />git:git@github.com:u/repo
@@ -399,7 +400,7 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fbbf24">
+        <div class="card" style="border-top: 4px solid var(--amber)">
           <h4>
             <span data-lang="pt">caminho local</span
             ><span data-lang="en">local path</span>
@@ -468,9 +469,9 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
       </p>
 
       <div class="grid cols-2" style="margin-top: 14px">
-        <div class="card" style="border-left: 4px solid #2dd4bf">
+        <div class="card" style="border-left: 4px solid var(--teal)">
           <h4>
-            📌 <span data-lang="pt">Fixado</span
+            <i class="ph ph-push-pin"></i> <span data-lang="pt">Fixado</span
             ><span data-lang="en">Pinned</span> <code class="inline">@ref</code>
           </h4>
           <p>
@@ -485,9 +486,9 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
             >
           </p>
         </div>
-        <div class="card" style="border-left: 4px solid #9ea2b8">
+        <div class="card" style="border-left: 4px solid var(--ink-soft)">
           <h4>
-            🌀 <span data-lang="pt">Flutuante (sem ref)</span
+            <i class="ph ph-spiral"></i> <span data-lang="pt">Flutuante (sem ref)</span
             ><span data-lang="en">Floating (no ref)</span>
           </h4>
           <p>
@@ -522,6 +523,11 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
       </div>
 
       <!-- ===================== 4. CREATING A PACKAGE ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l7-pin">
+        <span data-lang="pt">Pacotes <mark>fixados</mark> (@1.2.3) não derivam: pi update os pula.</span>
+        <span data-lang="en"><mark>Pinned</mark> packages (@1.2.3) don't drift: pi update skips them.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span><span data-lang="pt">Criando o seu</span
         ><span data-lang="en">Creating your own</span>
@@ -643,9 +649,9 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
       <div class="grid cols-3" style="margin-top: 16px">
         <div
           class="card"
-          style="border-top: 4px solid #2dd4bf; text-align: center"
+          style="border-top: 4px solid var(--teal); text-align: center"
         >
-          <div style="font-size: 30px">🔍</div>
+          <div style="font-size: 30px"><i class="ph ph-magnifying-glass"></i></div>
           <h4 style="text-align: center">
             <span data-lang="pt">Leia o código</span
             ><span data-lang="en">Read the code</span>
@@ -667,9 +673,9 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
         </div>
         <div
           class="card"
-          style="border-top: 4px solid #8b6ff7; text-align: center"
+          style="border-top: 4px solid var(--violet); text-align: center"
         >
-          <div style="font-size: 30px">🚪</div>
+          <div style="font-size: 30px"><i class="ph ph-door"></i></div>
           <h4 style="text-align: center">
             <span data-lang="pt">Confiança controla</span
             ><span data-lang="en">Trust gates it</span>
@@ -688,9 +694,9 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
         </div>
         <div
           class="card"
-          style="border-top: 4px solid #fbbf24; text-align: center"
+          style="border-top: 4px solid var(--amber); text-align: center"
         >
-          <div style="font-size: 30px">🧪</div>
+          <div style="font-size: 30px"><i class="ph ph-flask"></i></div>
           <h4 style="text-align: center">
             <span data-lang="pt">Teste antes</span
             ><span data-lang="en">Try first</span>
@@ -709,6 +715,11 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
       </div>
 
       <!-- ===================== 6. FILTER & ENABLE ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l7-trust">
+        <span data-lang="pt">Um pacote roda com seu <mark>acesso total</mark>: revise antes de confiar.</span>
+        <span data-lang="en">A package runs with your <mark>full access</mark>: review before you trust.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">6</span
         ><span data-lang="pt">Filtrar &amp; ativar/desativar</span
@@ -782,162 +793,57 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
         ><span data-lang="en">Check your instincts</span>
       </h2>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Por padrão, para onde o
-            <code class="inline">pi install</code> escreve?</span
-          ><span data-lang="en"
-            >Q1. By default, where does
-            <code class="inline">pi install</code> write?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: o padrão é o escopo de usuário (global). Local do projeto: isso exige -l. Um diretório temporário: temp é o pi -e. Nenhum lugar salvo: sempre é salvo em algum lugar."
+          data-explain-en="Exact: the default is the user (global) scope. Project local: that needs -l. A temp dir: temp is pi -e. Nowhere saved: it's always saved somewhere.">
+          <div class="ex-stem"><span data-lang="pt">Por padrão, para onde o <code class="inline">pi install</code> escreve?</span><span data-lang="en">By default, where does <code class="inline">pi install</code> write?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Nenhum lugar salvo</span><span data-lang="en">Nowhere saved</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Global do usuário</span><span data-lang="en">User global</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Local do projeto</span><span data-lang="en">Project local</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Um diretório temporário</span><span data-lang="en">A temp dir</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: o padrão é o escopo de usuário (global)."
-            data-fb-en="Exact: the default is the user (global) scope."
-          >
-            <span data-lang="pt">Global do usuário</span
-            ><span data-lang="en">User global</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — isso exige -l."
-            data-fb-en="No — that needs -l."
-          >
-            <span data-lang="pt">Local do projeto</span
-            ><span data-lang="en">Project local</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — temp é o pi -e."
-            data-fb-en="No — temp is pi -e."
-          >
-            <span data-lang="pt">Um diretório temporário</span
-            ><span data-lang="en">A temp dir</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — sempre é salvo em algum lugar."
-            data-fb-en="No — it's always saved somewhere."
-          >
-            <span data-lang="pt">Nenhum lugar salvo</span
-            ><span data-lang="en">Nowhere saved</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: fixados são pulados, só reconciliados ao ref. Sempre os atualizam: fixados não derivam. Os deletam inteiramente: eles ficam. Quebram a instalação: a instalação segue intacta."
+          data-explain-en="Exact: pinned ones are skipped, only reconciled to the ref. Always upgrade them: pinned ones don't drift. Delete them entirely: they stay. Break the install: the install stays intact.">
+          <div class="ex-stem"><span data-lang="pt">Pacotes fixados e <code class="inline">pi update --extensions</code>?</span><span data-lang="en">Pinned packages and <code class="inline">pi update --extensions</code>?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Sempre os atualizam</span><span data-lang="en">Always upgrade them</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Os deletam inteiramente</span><span data-lang="en">Delete them entirely</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Quebram a instalação</span><span data-lang="en">Break the install</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Pulam os fixados</span><span data-lang="en">Skip pinned ones</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: sempre revise o código-fonte de terceiros. Pagar por uma licença: a maioria é grátis; o ponto é revisar. Confiar no autor: confiança cega não é higiene. Reiniciar seu Pi: não há nada para reiniciar."
+          data-explain-en="Exact: always review third-party source. Pay for a license: most are free; the point is to review. Trust the author: blind trust isn't hygiene. Reboot your Pi: nothing to reboot.">
+          <div class="ex-stem"><span data-lang="pt">Antes de instalar um pacote de terceiros, você deve…</span><span data-lang="en">Before installing a third-party package, you must…</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Revisar o código-fonte</span><span data-lang="en">Review source</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Pagar por uma licença</span><span data-lang="en">Pay for a license</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Confiar no autor</span><span data-lang="en">Trust the author</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Reiniciar seu Pi</span><span data-lang="en">Reboot your Pi</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. Pacotes fixados e
-            <code class="inline">pi update --extensions</code>?</span
-          ><span data-lang="en"
-            >Q2. Pinned packages and
-            <code class="inline">pi update --extensions</code>?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: fixados são pulados, só reconciliados ao ref."
-            data-fb-en="Exact: pinned ones are skipped, only reconciled to the ref."
-          >
-            <span data-lang="pt">Pulam os fixados</span
-            ><span data-lang="en">Skip pinned ones</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — fixados não derivam."
-            data-fb-en="No — pinned ones don't drift."
-          >
-            <span data-lang="pt">Sempre os atualizam</span
-            ><span data-lang="en">Always upgrade them</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — eles ficam."
-            data-fb-en="No — they stay."
-          >
-            <span data-lang="pt">Os deletam inteiramente</span
-            ><span data-lang="en">Delete them entirely</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — a instalação segue intacta."
-            data-fb-en="No — the install stays intact."
-          >
-            <span data-lang="pt">Quebram a instalação</span
-            ><span data-lang="en">Break the install</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. Antes de instalar um pacote de terceiros, você deve…</span
-          ><span data-lang="en"
-            >Q3. Before installing a third-party package, you must…</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: sempre revise o código-fonte de terceiros."
-            data-fb-en="Exact: always review third-party source."
-          >
-            <span data-lang="pt">Revisar o código-fonte</span
-            ><span data-lang="en">Review source</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — a maioria é grátis; o ponto é revisar."
-            data-fb-en="No — most are free; the point is to review."
-          >
-            <span data-lang="pt">Pagar por uma licença</span
-            ><span data-lang="en">Pay for a license</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — confiança cega não é higiene."
-            data-fb-en="No — blind trust isn't hygiene."
-          >
-            <span data-lang="pt">Confiar no autor</span
-            ><span data-lang="en">Trust the author</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — não há nada para reiniciar."
-            data-fb-en="No — nothing to reboot."
-          >
-            <span data-lang="pt">Reiniciar seu Pi</span
-            ><span data-lang="en">Reboot your Pi</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: qual a diferença entre <code>pi install</code> e <code>pi install -l</code>?</span><span data-lang="en">Recall: what's the difference between <code>pi install</code> and <code>pi install -l</code>?</span></summary>
+        <p><span data-lang="pt">Sem flag, grava nas configurações de usuário (global). Com <code>-l</code>, grava no projeto: compartilhável e auto-instalado para o time.</span><span data-lang="en">Without the flag it writes to user settings (global). With <code>-l</code> it writes to the project: shareable and auto-installed for the team.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: como marcar seu próprio repositório como pacote do Pi?</span><span data-lang="en">Recall: how do you mark your own repo as a Pi package?</span></summary>
+        <p><span data-lang="pt">Adicione uma chave <code>pi</code> ao <code>package.json</code> (ou use os diretórios convencionais) e a keyword <code>pi-package</code>.</span><span data-lang="en">Add a <code>pi</code> key to <code>package.json</code> (or use the conventional directories) and the <code>pi-package</code> keyword.</span></p>
+      </details>
 
       <!-- ===================== 8. COURSE COMPLETE ===================== -->
       <h2 class="section">
         <span class="num">8</span
-        ><span data-lang="pt">Você terminou o curso 🎉</span
-        ><span data-lang="en">You've finished the course 🎉</span>
+        ><span data-lang="pt">Você terminou o curso <i class="ph ph-confetti"></i></span
+        ><span data-lang="en">You've finished the course <i class="ph ph-confetti"></i></span>
       </h2>
       <p class="kicker">
         <span data-lang="pt"
@@ -969,100 +875,100 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
             y1="45"
             x2="780"
             y2="45"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="3"
           />
           <g font-family="Space Grotesk" font-size="11" font-weight="700">
-            <circle cx="70" cy="45" r="16" fill="#8b6ff7" />
-            <text x="70" y="50" text-anchor="middle" fill="#fff">1</text>
+            <circle cx="70" cy="45" r="16" fill="var(--violet)" />
+            <text x="70" y="50" text-anchor="middle" fill="var(--paper)">1</text>
             <text
               x="70"
               y="80"
               text-anchor="middle"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               font-weight="600"
               data-pt="loop central"
               data-en="core loop"
             >
               loop central
             </text>
-            <circle cx="190" cy="45" r="16" fill="#8b6ff7" />
-            <text x="190" y="50" text-anchor="middle" fill="#fff">2</text>
+            <circle cx="190" cy="45" r="16" fill="var(--violet)" />
+            <text x="190" y="50" text-anchor="middle" fill="var(--paper)">2</text>
             <text
               x="190"
               y="80"
               text-anchor="middle"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               font-weight="600"
               data-pt="dirigir TUI"
               data-en="drive TUI"
             >
               dirigir TUI
             </text>
-            <circle cx="310" cy="45" r="16" fill="#8b6ff7" />
-            <text x="310" y="50" text-anchor="middle" fill="#fff">3</text>
+            <circle cx="310" cy="45" r="16" fill="var(--violet)" />
+            <text x="310" y="50" text-anchor="middle" fill="var(--paper)">3</text>
             <text
               x="310"
               y="80"
               text-anchor="middle"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               font-weight="600"
               data-pt="sessões"
               data-en="sessions"
             >
               sessões
             </text>
-            <circle cx="430" cy="45" r="16" fill="#2dd4bf" />
-            <text x="430" y="50" text-anchor="middle" fill="#fff">4</text>
+            <circle cx="430" cy="45" r="16" fill="var(--teal)" />
+            <text x="430" y="50" text-anchor="middle" fill="var(--paper)">4</text>
             <text
               x="430"
               y="80"
               text-anchor="middle"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               font-weight="600"
               data-pt="contexto"
               data-en="context"
             >
               contexto
             </text>
-            <circle cx="550" cy="45" r="16" fill="#2dd4bf" />
-            <text x="550" y="50" text-anchor="middle" fill="#fff">5</text>
+            <circle cx="550" cy="45" r="16" fill="var(--teal)" />
+            <text x="550" y="50" text-anchor="middle" fill="var(--paper)">5</text>
             <text
               x="550"
               y="80"
               text-anchor="middle"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               font-weight="600"
             >
               skills
             </text>
-            <circle cx="670" cy="45" r="16" fill="#2dd4bf" />
-            <text x="670" y="50" text-anchor="middle" fill="#fff">6</text>
+            <circle cx="670" cy="45" r="16" fill="var(--teal)" />
+            <text x="670" y="50" text-anchor="middle" fill="var(--paper)">6</text>
             <text
               x="670"
               y="80"
               text-anchor="middle"
               font-size="9.5"
-              fill="#9ea2b8"
+              fill="var(--ink-soft)"
               font-weight="600"
               data-pt="extensões"
               data-en="extensions"
             >
               extensões
             </text>
-            <circle cx="770" cy="45" r="18" fill="#fbbf24" />
-            <text x="770" y="50" text-anchor="middle" fill="#fff">7</text>
+            <circle cx="770" cy="45" r="18" fill="var(--amber)" />
+            <text x="770" y="50" text-anchor="middle" fill="var(--paper)">7</text>
             <text
               x="770"
               y="80"
               text-anchor="middle"
               font-size="9.5"
-              fill="#fbbf24"
+              fill="var(--amber)"
               font-weight="700"
               data-pt="pacotes"
               data-en="packages"
@@ -1093,7 +999,7 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
       <div class="grid cols-3" style="margin-top: 14px">
         <div class="card">
           <h4>
-            💬 <span data-lang="pt">Comunidade</span
+            <i class="ph ph-chat-circle-dots"></i> <span data-lang="pt">Comunidade</span
             ><span data-lang="en">Community</span>
           </h4>
           <p>
@@ -1115,7 +1021,7 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
         </div>
         <div class="card">
           <h4>
-            🗂️ <span data-lang="pt">Navegar</span
+            <i class="ph ph-folders"></i> <span data-lang="pt">Navegar</span
             ><span data-lang="en">Browse</span>
           </h4>
           <p>
@@ -1135,7 +1041,7 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
         </div>
         <div class="card">
           <h4>
-            📚 <span data-lang="pt">Mine padrões</span
+            <i class="ph ph-books"></i> <span data-lang="pt">Mine padrões</span
             ><span data-lang="en">Mine patterns</span>
           </h4>
           <p>
@@ -1169,7 +1075,7 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
 
       <div class="callout tip">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Continue perguntando.</span
             ><span data-lang="en">Keep asking.</span></strong
@@ -1186,46 +1092,28 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div
-          class="next-card"
-          style="background: linear-gradient(120deg, #2dd4bf, #8b6ff7)"
-        >
-          <div class="lbl" style="color: #fff">
-            <span data-lang="pt">Projeto final →</span
-            ><span data-lang="en">Capstone →</span>
-          </div>
-          <div class="t" style="color: #fff">
-            <span data-lang="pt">Construa seus dotfiles do Pi</span
-            ><span data-lang="en">Build your Pi dotfiles</span>
-          </div>
-          <p
-            style="
-              margin: 8px 0 0;
-              font-size: 0.85rem;
-              color: rgba(255, 255, 255, 0.9);
-            "
-          >
-            <span data-lang="pt"
-              >Um setup global <code style="color: #fff">~/.pi/agent/</code> —
-              suas skills, uma extensão ou duas, um pacote fixado, um
-              <code style="color: #fff">settings.json</code> ajustado. Peça-me
-              para scaffoldá-lo.</span
-            ><span data-lang="en"
-              >A global <code style="color: #fff">~/.pi/agent/</code> setup —
-              your skills, an extension or two, a pinned package, a tuned
-              <code style="color: #fff">settings.json</code>. Ask me to scaffold
-              it.</span
-            >
-          </p>
+      <div class="callout tip">
+        <p><strong><span data-lang="pt">Projeto final →</span
+            ><span data-lang="en">Capstone →</span></strong> <strong><span data-lang="pt">Construa seus dotfiles do Pi</span
+            ><span data-lang="en">Build your Pi dotfiles</span></strong></p>
+        
+      </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
         </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/pi-glossary.html"
+        <a class="next-card" href="./0008-o-mapa-dos-agentes.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt">Lição 8 — O mapa dos agentes</span><span data-lang="en">Lesson 8 — The agent map</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário do Pi</span
               ><span data-lang="en">Pi glossary</span></a
             >
@@ -1239,58 +1127,8 @@ pi update npm:@foo/bar             <span class="c"><span data-lang="pt"># atuali
               ><span data-lang="pt">Recomeçar na L1</span
               ><span data-lang="en">Restart at L1</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
-    <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
-    </script>
   </Fragment>
 </Lesson>

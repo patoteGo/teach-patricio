@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0002-driving-the-tui.html (URL unchanged: builds to 0002-driving-the-tui.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Pi · Lição 2 — Dirigindo o TUI";
 const titleEn = "Pi · Lesson 2 — Driving the TUI";
@@ -8,11 +7,21 @@ const titleFallback = "Pi · Lição 2 — Dirigindo o TUI";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -49,26 +58,12 @@ const assets = [
             <em>steering a live agent without ever waiting for it.</em></span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">parte de</span
-          ><span data-lang="en">part of</span>
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">anterior</span
-          ><span data-lang="en">prev</span>:
-          <a href="./0001-the-core-loop.html"
-            ><span data-lang="pt">Lição 1 · O Core Loop</span
-            ><span data-lang="en">Lesson 1 · The Core Loop</span></a
-          >
-          · <span data-lang="pt">ref</span><span data-lang="en">ref</span>:
-          <a href="../reference/pi-glossary.html"
-            ><span data-lang="pt">Glossário</span
-            ><span data-lang="en">Glossary</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: o agente está no meio de uma tarefa e você lembra de algo. Você precisa esperar ele terminar?</span><span data-lang="en">Before reading: the agent is mid-task and you remember something. Do you have to wait for it to finish?</span></summary>
+        <p><span data-lang="pt">Não. <strong>Enter</strong> enfileira um steering (entregue após o lote de ferramentas atual); <strong>Alt+Enter</strong> enfileira um follow-up (entregue no fim). Seção 3.</span><span data-lang="en">No. <strong>Enter</strong> queues a steering message (delivered after the current tool batch); <strong>Alt+Enter</strong> queues a follow-up (delivered at the end). Section 3.</span></p>
+      </details>
 
       <!-- ===================== 1. SCREEN ANATOMY ===================== -->
       <h2 class="section">
@@ -101,17 +96,17 @@ const assets = [
             Anatomia do TUI do Pi
           </title>
           <!-- outer terminal frame -->
-          <rect x="10" y="10" width="800" height="310" rx="14" fill="#211d33" />
-          <circle cx="30" cy="30" r="5" fill="#fb7185" />
-          <circle cx="46" cy="30" r="5" fill="#fbbf24" />
-          <circle cx="62" cy="30" r="5" fill="#2dd4bf" />
+          <rect x="10" y="10" width="800" height="310" rx="14" fill="var(--violet-50)" />
+          <circle cx="30" cy="30" r="5" fill="var(--rose)" />
+          <circle cx="46" cy="30" r="5" fill="var(--amber)" />
+          <circle cx="62" cy="30" r="5" fill="var(--teal)" />
           <text
             x="410"
             y="34"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="~/projects/myapp — pi"
             data-en="~/projects/myapp — pi"
           >
@@ -125,21 +120,21 @@ const assets = [
             width="772"
             height="40"
             rx="8"
-            fill="#1f1d3a"
-            stroke="#3a3766"
+            fill="var(--violet-50)"
+            stroke="var(--violet-50)"
           />
           <text
             x="36"
             y="72"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#c4b5ff"
+            fill="var(--violet)"
             data-pt="⬡ atalhos · AGENTS.md · 2 skills · 1 extensão"
             data-en="⬡ shortcuts · AGENTS.md · 2 skills · 1 extension"
           >
             ⬡ atalhos · AGENTS.md · 2 skills · 1 extensão
           </text>
-          <rect x="700" y="58" width="84" height="20" rx="6" fill="#8b6ff7" />
+          <rect x="700" y="58" width="84" height="20" rx="6" fill="var(--violet)" />
           <text
             x="742"
             y="72"
@@ -147,7 +142,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="10"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="CABEÇALHO"
             data-en="HEADER"
           >
@@ -161,15 +156,15 @@ const assets = [
             width="772"
             height="150"
             rx="8"
-            fill="#1f1d3a"
-            stroke="#3a3766"
+            fill="var(--violet-50)"
+            stroke="var(--violet-50)"
           />
           <text
             x="36"
             y="116"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="&gt; adicione um endpoint de health"
             data-en="&gt; add a health endpoint"
           >
@@ -180,46 +175,46 @@ const assets = [
             y="138"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#7ee0c8"
-            data-pt="🔧 read src/routes.ts"
-            data-en="🔧 read src/routes.ts"
+            fill="var(--teal)"
+            data-pt="› read src/routes.ts"
+            data-en="› read src/routes.ts"
           >
-            🔧 read src/routes.ts
+            › read src/routes.ts
           </text>
           <text
             x="36"
             y="156"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#7ee0c8"
-            data-pt="🔧 bash npm test"
-            data-en="🔧 bash npm test"
+            fill="var(--teal)"
+            data-pt="› bash npm test"
+            data-en="› bash npm test"
           >
-            🔧 bash npm test
+            › bash npm test
           </text>
           <text
             x="36"
             y="178"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#c4b5ff"
-            data-pt="🧠 thinking… (recolhido)"
-            data-en="🧠 thinking… (collapsed)"
+            fill="var(--violet)"
+            data-pt="~ thinking… (recolhido)"
+            data-en="~ thinking… (collapsed)"
           >
-            🧠 thinking… (recolhido)
+            ~ thinking… (recolhido)
           </text>
           <text
             x="36"
             y="200"
             font-family="JetBrains Mono"
             font-size="10.5"
-            fill="#e8e6ff"
-            data-pt="💬 Pronto — GET /health → 200"
-            data-en="💬 Done — GET /health → 200"
+            fill="var(--ink)"
+            data-pt="» Pronto — GET /health → 200"
+            data-en="» Done — GET /health → 200"
           >
-            💬 Pronto — GET /health → 200
+            » Pronto — GET /health → 200
           </text>
-          <rect x="700" y="196" width="84" height="20" rx="6" fill="#2dd4bf" />
+          <rect x="700" y="196" width="84" height="20" rx="6" fill="var(--teal)" />
           <text
             x="742"
             y="210"
@@ -227,7 +222,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="10"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="MENSAGENS"
             data-en="MESSAGES"
           >
@@ -241,8 +236,8 @@ const assets = [
             width="520"
             height="50"
             rx="8"
-            fill="#2a2748"
-            stroke="#8b6ff7"
+            fill="var(--violet-50)"
+            stroke="var(--violet)"
             stroke-width="2"
           />
           <text
@@ -250,13 +245,13 @@ const assets = [
             y="284"
             font-family="JetBrains Mono"
             font-size="12"
-            fill="#e8e6ff"
+            fill="var(--ink)"
             data-pt="▎agora adicione /metrics_"
             data-en="▎now add /metrics_"
           >
             ▎agora adicione /metrics_
           </text>
-          <rect x="554" y="262" width="80" height="20" rx="6" fill="#fbbf24" />
+          <rect x="554" y="262" width="80" height="20" rx="6" fill="var(--amber)" />
           <text
             x="594"
             y="276"
@@ -264,7 +259,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="10"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="EDITOR"
             data-en="EDITOR"
           >
@@ -278,15 +273,15 @@ const assets = [
             width="242"
             height="50"
             rx="8"
-            fill="#1f1d3a"
-            stroke="#3a3766"
+            fill="var(--violet-50)"
+            stroke="var(--violet-50)"
           />
           <text
             x="564"
             y="272"
             font-family="JetBrains Mono"
             font-size="8.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="~/myapp · s: health-endpoint"
             data-en="~/myapp · s: health-endpoint"
           >
@@ -297,13 +292,13 @@ const assets = [
             y="286"
             font-family="JetBrains Mono"
             font-size="8.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="↑12k ↓3k R8k · $0.04 · 18% · sonnet"
             data-en="↑12k ↓3k R8k · $0.04 · 18% · sonnet"
           >
             ↑12k ↓3k R8k · $0.04 · 18% · sonnet
           </text>
-          <rect x="730" y="276" width="56" height="20" rx="6" fill="#64748b" />
+          <rect x="730" y="276" width="56" height="20" rx="6" fill="var(--ink-soft)" />
           <text
             x="758"
             y="290"
@@ -311,7 +306,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="9"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="RODAPÉ"
             data-en="FOOTER"
           >
@@ -430,10 +425,10 @@ const assets = [
       </p>
 
       <div class="grid cols-2" style="margin-top: 18px">
-        <div class="card" style="border-top: 4px solid #8b6ff7">
+        <div class="card" style="border-top: 4px solid var(--violet)">
           <h4>
-            <span data-lang="pt">🎛️ Modelos &amp; thinking</span
-            ><span data-lang="en">🎛️ Models &amp; thinking</span>
+            <span data-lang="pt"><i class="ph ph-sliders-horizontal"></i> Modelos &amp; thinking</span
+            ><span data-lang="en"><i class="ph ph-sliders-horizontal"></i> Models &amp; thinking</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -458,10 +453,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fb7185">
+        <div class="card" style="border-top: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">📣 Dirigindo o loop</span
-            ><span data-lang="en">📣 Steering the loop</span>
+            <span data-lang="pt"><i class="ph ph-megaphone"></i> Dirigindo o loop</span
+            ><span data-lang="en"><i class="ph ph-megaphone"></i> Steering the loop</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -483,10 +478,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #2dd4bf">
+        <div class="card" style="border-top: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">🧹 Domando a saída</span
-            ><span data-lang="en">🧹 Taming the output</span>
+            <span data-lang="pt"><i class="ph ph-broom"></i> Domando a saída</span
+            ><span data-lang="en"><i class="ph ph-broom"></i> Taming the output</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -512,10 +507,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fbbf24">
+        <div class="card" style="border-top: 4px solid var(--amber)">
           <h4>
-            <span data-lang="pt">🌲 Sessões</span
-            ><span data-lang="en">🌲 Sessions</span>
+            <span data-lang="pt"><i class="ph ph-tree"></i> Sessões</span
+            ><span data-lang="en"><i class="ph ph-tree"></i> Sessions</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -535,10 +530,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #60a5fa">
+        <div class="card" style="border-top: 4px solid var(--blue)">
           <h4>
-            <span data-lang="pt">✍️ Ofício do editor</span
-            ><span data-lang="en">✍️ Editor craft</span>
+            <span data-lang="pt"><i class="ph ph-pencil-simple"></i> Ofício do editor</span
+            ><span data-lang="en"><i class="ph ph-pencil-simple"></i> Editor craft</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -562,10 +557,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #64748b">
+        <div class="card" style="border-top: 4px solid var(--ink-soft)">
           <h4>
-            <span data-lang="pt">🛑 Sair &amp; limpar</span
-            ><span data-lang="en">🛑 Exit &amp; clear</span>
+            <span data-lang="pt"><i class="ph ph-stop-circle"></i> Sair &amp; limpar</span
+            ><span data-lang="en"><i class="ph ph-stop-circle"></i> Exit &amp; clear</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -620,7 +615,7 @@ const assets = [
 
       <div class="grid cols-3" style="margin-top: 18px">
         <div class="card" style="text-align: center">
-          <div style="font-size: 34px; margin-bottom: 6px">↩️</div>
+          <div style="font-size: 34px; margin-bottom: 6px">↩</div>
           <h4 style="text-align: center">
             <span data-lang="pt">Steering</span
             ><span data-lang="en">Steering</span>
@@ -650,7 +645,7 @@ const assets = [
           </div>
         </div>
         <div class="card" style="text-align: center">
-          <div style="font-size: 34px; margin-bottom: 6px">📋</div>
+          <div style="font-size: 34px; margin-bottom: 6px"><i class="ph ph-clipboard-text"></i></div>
           <h4 style="text-align: center">
             <span data-lang="pt">Follow-up</span
             ><span data-lang="en">Follow-up</span>
@@ -678,7 +673,7 @@ const assets = [
           </div>
         </div>
         <div class="card" style="text-align: center">
-          <div style="font-size: 34px; margin-bottom: 6px">✋</div>
+          <div style="font-size: 34px; margin-bottom: 6px"><i class="ph ph-hand-palm"></i></div>
           <h4 style="text-align: center">
             <span data-lang="pt">Abortar</span><span data-lang="en">Abort</span>
           </h4>
@@ -728,44 +723,44 @@ const assets = [
             y1="60"
             x2="800"
             y2="60"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="3"
           />
           <!-- turn segments -->
-          <rect x="60" y="52" width="120" height="16" rx="8" fill="#8b6ff7" />
+          <rect x="60" y="52" width="120" height="16" rx="8" fill="var(--violet)" />
           <text
             x="120"
             y="44"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="turno 1"
             data-en="turn 1"
           >
             turno 1
           </text>
-          <rect x="220" y="52" width="160" height="16" rx="8" fill="#8b6ff7" />
+          <rect x="220" y="52" width="160" height="16" rx="8" fill="var(--violet)" />
           <text
             x="300"
             y="44"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="turno 2 (ferramentas)"
             data-en="turn 2 (tools)"
           >
             turno 2 (ferramentas)
           </text>
-          <rect x="420" y="52" width="100" height="16" rx="8" fill="#2dd4bf" />
+          <rect x="420" y="52" width="100" height="16" rx="8" fill="var(--teal)" />
           <text
             x="470"
             y="44"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             data-pt="turno 3"
             data-en="turn 3"
           >
@@ -777,13 +772,13 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="10"
-            fill="#64748b"
+            fill="var(--ink-soft)"
             data-pt="agent_end"
             data-en="agent_end"
           >
             agent_end
           </text>
-          <circle cx="560" cy="60" r="6" fill="#64748b" />
+          <circle cx="560" cy="60" r="6" fill="var(--ink-soft)" />
 
           <!-- steering drop -->
           <line
@@ -791,23 +786,23 @@ const assets = [
             y1="86"
             x2="300"
             y2="66"
-            stroke="#fb7185"
+            stroke="var(--rose)"
             stroke-width="2"
             stroke-dasharray="3 3"
           />
-          <circle cx="300" cy="60" r="5" fill="#fb7185" />
+          <circle cx="300" cy="60" r="5" fill="var(--rose)" />
           <text
             x="300"
             y="104"
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#fb7185"
+            fill="var(--rose)"
             font-weight="600"
-            data-pt="↩️ steering → injetado após as ferramentas do turno 2"
-            data-en="↩️ steering → injected after turn 2's tools"
+            data-pt="↩ steering → injetado após as ferramentas do turno 2"
+            data-en="↩ steering → injected after turn 2's tools"
           >
-            ↩️ steering → injetado após as ferramentas do turno 2
+            ↩ steering → injetado após as ferramentas do turno 2
           </text>
 
           <!-- follow-up drop -->
@@ -816,23 +811,23 @@ const assets = [
             y1="92"
             x2="560"
             y2="66"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2"
             stroke-dasharray="3 3"
           />
-          <circle cx="560" cy="60" r="5" fill="#2dd4bf" />
+          <circle cx="560" cy="60" r="5" fill="var(--teal)" />
           <text
             x="560"
             y="110"
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             font-weight="600"
-            data-pt="📋 follow-up → inicia uma nova execução"
-            data-en="📋 follow-up → starts a fresh run"
+            data-pt="+ follow-up → inicia uma nova execução"
+            data-en="+ follow-up → starts a fresh run"
           >
-            📋 follow-up → inicia uma nova execução
+            + follow-up → inicia uma nova execução
           </text>
         </svg>
       </div>
@@ -867,6 +862,11 @@ const assets = [
       </p>
 
       <!-- ===================== 4. READING THE FOOTER ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l2-steer">
+        <span data-lang="pt">O <mark>steering</mark> edita o plano da execução atual; o <mark>follow-up</mark> enfileira a próxima.</span>
+        <span data-lang="en"><mark>Steering</mark> edits the current run's plan; a <mark>follow-up</mark> queues the next run.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span><span data-lang="pt">Leia seu orçamento</span
         ><span data-lang="en">Read your budget</span>
@@ -895,42 +895,42 @@ const assets = [
           "
         >
           <span
-            >↑ <strong style="color: #8b6ff7">12.4k</strong>
+            >↑ <strong style="color: var(--violet)">12.4k</strong>
             <span class="kicker"
               ><span data-lang="pt">entrada</span
               ><span data-lang="en">input</span></span
             ></span
           >
           <span
-            >↓ <strong style="color: #2dd4bf">3.1k</strong>
+            >↓ <strong style="color: var(--teal)">3.1k</strong>
             <span class="kicker"
               ><span data-lang="pt">saída</span
               ><span data-lang="en">output</span></span
             ></span
           >
           <span
-            >R <strong style="color: #60a5fa">8.0k</strong>
+            >R <strong style="color: var(--blue)">8.0k</strong>
             <span class="kicker"
               ><span data-lang="pt">leitura de cache</span
               ><span data-lang="en">cache read</span></span
             ></span
           >
           <span
-            >W <strong style="color: #fbbf24">2.2k</strong>
+            >W <strong style="color: var(--amber)">2.2k</strong>
             <span class="kicker"
               ><span data-lang="pt">escrita de cache</span
               ><span data-lang="en">cache write</span></span
             ></span
           >
           <span
-            >CH <strong style="color: #9ea2b8">87%</strong>
+            >CH <strong style="color: var(--ink-soft)">87%</strong>
             <span class="kicker"
               ><span data-lang="pt">acerto de cache</span
               ><span data-lang="en">cache hit</span></span
             ></span
           >
-          <span>$ <strong style="color: #fb7185">0.04</strong></span>
-          <span>_CTX <strong style="color: #fb7185">18%</strong></span>
+          <span>$ <strong style="color: var(--rose)">0.04</strong></span>
+          <span>_CTX <strong style="color: var(--rose)">18%</strong></span>
         </div>
         <!-- context gauge -->
         <div style="margin-top: 14px">
@@ -938,7 +938,7 @@ const assets = [
             style="
               height: 16px;
               border-radius: 8px;
-              background: #181a26;
+              background: var(--paper-2);
               overflow: hidden;
             "
           >
@@ -946,7 +946,7 @@ const assets = [
               style="
                 height: 100%;
                 width: 18%;
-                background: linear-gradient(90deg, #0fb9a4, #6c4bf0);
+                background: linear-gradient(90deg, var(--teal), var(--violet));
               "
             ></div>
           </div>
@@ -981,6 +981,11 @@ const assets = [
       </div>
 
       <!-- ===================== 5. ESSENTIAL COMMANDS ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l2-budget">
+        <span data-lang="pt">O rodapé é seu painel: leia o <mark>contexto %</mark> e o custo antes de continuar.</span>
+        <span data-lang="en">The footer is your dashboard: read <mark>context %</mark> and cost before you keep going.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">Comandos que você digita todo dia</span
@@ -1094,157 +1099,51 @@ const assets = [
         >
       </p>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. No meio do loop, você quer adicionar uma tarefa
-            <em>depois</em> que o agente terminar tudo. Qual tecla?</span
-          ><span data-lang="en"
-            >Q1. Mid-loop, you want to add a task <em>after</em> the agent
-            finishes everything. Which key?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: Alt+Enter enfileira um follow-up, entregue só no fim. Só Enter: Enter entrega steering após o lote atual, não no fim. Shift mais Enter: Shift+Enter só insere uma nova linha. Control mais C: Ctrl+C limpa o editor (ou encerra em dobro)."
+          data-explain-en="Exact: Alt+Enter queues a follow-up, delivered only at the end. Just plain Enter: Enter delivers steering after the current batch, not at the end. Shift plus Enter: Shift+Enter just inserts a newline. Control plus C: Ctrl+C clears the editor (or quits on double).">
+          <div class="ex-stem"><span data-lang="pt">No meio do loop, você quer adicionar uma tarefa <em>depois</em> que o agente terminar tudo. Qual tecla?</span><span data-lang="en">Mid-loop, you want to add a task <em>after</em> the agent finishes everything. Which key?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Control mais C</span><span data-lang="en">Control plus C</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Alt mais Enter</span><span data-lang="en">Alt plus Enter</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Só Enter</span><span data-lang="en">Just plain Enter</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Shift mais Enter</span><span data-lang="en">Shift plus Enter</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: Alt+Enter enfileira um follow-up, entregue só no fim."
-            data-fb-en="Exact: Alt+Enter queues a follow-up, delivered only at the end."
-          >
-            <span data-lang="pt">Alt mais Enter</span
-            ><span data-lang="en">Alt plus Enter</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — Enter entrega steering após o lote atual, não no fim."
-            data-fb-en="No — Enter delivers steering after the current batch, not at the end."
-          >
-            <span data-lang="pt">Só Enter</span
-            ><span data-lang="en">Just plain Enter</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — Shift+Enter só insere uma nova linha."
-            data-fb-en="No — Shift+Enter just inserts a newline."
-          >
-            <span data-lang="pt">Shift mais Enter</span
-            ><span data-lang="en">Shift plus Enter</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — Ctrl+C limpa o editor (ou encerra em dobro)."
-            data-fb-en="No — Ctrl+C clears the editor (or quits on double)."
-          >
-            <span data-lang="pt">Control mais C</span
-            ><span data-lang="en">Control plus C</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: Esc aborta a execução; nada é perdido. Digitar /compact: /compact libera contexto, não para o agente. Pressionar Ctrl mais L: Ctrl+L abre o seletor de modelos. Fechar o terminal: fechar o terminal perde a sessão; Esc é mais seguro."
+          data-explain-en="Exact: Esc aborts the run; nothing is lost. Type /compact: /compact frees context, it doesn't stop the agent. Press Ctrl plus L: Ctrl+L opens the model picker. Close terminal: closing the terminal loses the session; Esc is safer.">
+          <div class="ex-stem"><span data-lang="pt">O agente está fazendo a coisa errada agora. Ação imediata mais segura?</span><span data-lang="en">The agent is doing the wrong thing now. Safest immediate action?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Digitar /compact</span><span data-lang="en">Type /compact</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Pressionar Ctrl mais L</span><span data-lang="en">Press Ctrl plus L</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Fechar o terminal</span><span data-lang="en">Close terminal</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Pressionar Escape</span><span data-lang="en">Press Escape</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: cache hit (CH) marca tokens reaproveitados, mais baratos. Tokens de entrada: input conta tokens enviados, não reaproveitados. Tokens de saída: output conta tokens gerados pelo modelo. Percentual de contexto: contexto % mede o quão cheia está a janela."
+          data-explain-en="Exact: cache hit (CH) marks reused tokens, cheaper. Input tokens: input counts tokens sent, not reused. Output tokens: output counts tokens generated by the model. Context percent: context % measures how full the window is.">
+          <div class="ex-stem"><span data-lang="pt">Qual número do rodapé sinaliza tokens baratos reaproveitados?</span><span data-lang="en">Which footer number signals cheap, reused tokens?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Acerto de cache</span><span data-lang="en">Cache hit rate</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Tokens de entrada</span><span data-lang="en">Input tokens</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Tokens de saída</span><span data-lang="en">Output tokens</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Percentual de contexto</span><span data-lang="en">Context percent</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. O agente está fazendo a coisa errada agora. Ação imediata mais
-            segura?</span
-          ><span data-lang="en"
-            >Q2. The agent is doing the wrong thing now. Safest immediate
-            action?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: Esc aborta a execução; nada é perdido."
-            data-fb-en="Exact: Esc aborts the run; nothing is lost."
-          >
-            <span data-lang="pt">Pressionar Escape</span
-            ><span data-lang="en">Press Escape</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — /compact libera contexto, não para o agente."
-            data-fb-en="No — /compact frees context, it doesn't stop the agent."
-          >
-            <span data-lang="pt">Digitar /compact</span
-            ><span data-lang="en">Type /compact</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — Ctrl+L abre o seletor de modelos."
-            data-fb-en="No — Ctrl+L opens the model picker."
-          >
-            <span data-lang="pt">Pressionar Ctrl mais L</span
-            ><span data-lang="en">Press Ctrl plus L</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — fechar o terminal perde a sessão; Esc é mais seguro."
-            data-fb-en="No — closing the terminal loses the session; Esc is safer."
-          >
-            <span data-lang="pt">Fechar o terminal</span
-            ><span data-lang="en">Close terminal</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. Qual número do rodapé sinaliza tokens baratos
-            reaproveitados?</span
-          ><span data-lang="en"
-            >Q3. Which footer number signals cheap, reused tokens?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: cache hit (CH) marca tokens reaproveitados, mais baratos."
-            data-fb-en="Exact: cache hit (CH) marks reused tokens, cheaper."
-          >
-            <span data-lang="pt">Acerto de cache</span
-            ><span data-lang="en">Cache hit rate</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — input conta tokens enviados, não reaproveitados."
-            data-fb-en="No — input counts tokens sent, not reused."
-          >
-            <span data-lang="pt">Tokens de entrada</span
-            ><span data-lang="en">Input tokens</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — output conta tokens gerados pelo modelo."
-            data-fb-en="No — output counts tokens generated by the model."
-          >
-            <span data-lang="pt">Tokens de saída</span
-            ><span data-lang="en">Output tokens</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — contexto % mede o quão cheia está a janela."
-            data-fb-en="No — context % measures how full the window is."
-          >
-            <span data-lang="pt">Percentual de contexto</span
-            ><span data-lang="en">Context percent</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais são as quatro regiões da tela, de cima para baixo?</span><span data-lang="en">Recall: what are the four screen regions, top to bottom?</span></summary>
+        <p><span data-lang="pt">Cabeçalho (o que está carregado), mensagens, editor (a cor da borda = nível de thinking) e rodapé (cwd, sessão, tokens, contexto %, modelo).</span><span data-lang="en">Header (what's loaded), messages, editor (border color = thinking level) and footer (cwd, session, tokens, context %, model).</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: o que acontece com as mensagens enfileiradas quando você aperta Esc?</span><span data-lang="en">Recall: what happens to queued messages when you press Esc?</span></summary>
+        <p><span data-lang="pt">A execução para e as mensagens voltam ao editor (Alt+↑). Nada se perde.</span><span data-lang="en">The run stops and the messages return to the editor (Alt+↑). Nothing is lost.</span></p>
+      </details>
 
       <!-- ===================== PRIMARY SOURCE + FOOTER ===================== -->
       <h2 class="section">
@@ -1290,7 +1189,7 @@ const assets = [
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte-me qualquer coisa.</span
             ><span data-lang="en">Ask me anything.</span></strong
@@ -1308,37 +1207,32 @@ const assets = [
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <a href="./0003-sessions-branching-compaction.html"
-              ><span data-lang="pt">Sessões, ramificação &amp; compactação</span
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="./0003-sessions-branching-compaction.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span
+            ><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt">Sessões, ramificação &amp; compactação</span
               ><span data-lang="en"
                 >Sessions, branching &amp; compaction</span
-              ></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+              ></div>
+          <p style="margin: 8px 0 0; font-size: 0.85rem"><span data-lang="pt"
               >Sessões longas, múltiplos ramos, e não perder a cabeça quando o
               contexto enche.</span
             ><span data-lang="en"
               >Long sessions, multiple branches, and not losing your mind when
               the context fills up.</span
-            >
-          </p>
-        </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/pi-glossary.html"
+            ></p></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário do Pi</span
               ><span data-lang="en">Pi glossary</span></a
             >
@@ -1347,58 +1241,8 @@ const assets = [
               ><span data-lang="pt">Missão</span
               ><span data-lang="en">Mission</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
-    <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
-        });
-      });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
-    </script>
   </Fragment>
 </Lesson>

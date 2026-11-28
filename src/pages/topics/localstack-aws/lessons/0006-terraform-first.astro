@@ -4,29 +4,36 @@ import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "LocalStack 6 — Terraform I";
 const titleEn = "LocalStack 6 — Terraform I";
 const titleFallback = "LocalStack 6 — Terraform I";
-const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ LocalStack · Lição 6 · Médio</span>
+        <span class="eyebrow"><span data-lang="pt">⬡ LocalStack · Lição 6 · Médio</span><span data-lang="en">⬡ LocalStack · Lesson 6 · Medium</span></span>
         <h1>
           <span data-lang="pt">Terraform: a infra vira código (revisável)</span
           ><span data-lang="en">Terraform: infra becomes code (reviewable)</span>
@@ -45,6 +52,11 @@ const assets = [
           >
         </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: logo depois de um <code>apply</code>, sem mudar nada, você roda <code>tflocal plan</code> de novo. O que ele mostra?</span><span data-lang="en">Before reading: right after an <code>apply</code>, changing nothing, you run <code>tflocal plan</code> again. What does it show?</span></summary>
+        <p><span data-lang="pt">Nenhuma mudança. O plano compara o estado salvo com o código; se os dois batem, não há nada a criar, mudar ou apagar.</span><span data-lang="en">No changes. The plan compares the saved state with the code; when they match, there's nothing to create, change or destroy.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -80,11 +92,18 @@ terraform version             <span class="c"># binary oficial necessário</span
         >
       </div>
 
+      <blockquote class="keyphrase" data-id="ls-l6-plan">
+        <span data-lang="pt">O <mark>plano</mark> é o diff da infraestrutura: estado salvo contra código desejado.</span>
+        <span data-lang="en">The <mark>plan</mark> is the infrastructure diff: saved state against desired code.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">Sua primeira stack como código</span
         ><span data-lang="en">Your first stack as code</span>
       </h2>
+      <div id="story"></div>
+
       <pre class="block"><code><span class="c"># main.tf — com tflocal, o provider pode ficar mínimo</span>
 <span class="k">terraform</span> {
   required_providers {
@@ -213,13 +232,72 @@ curl http://localhost:4566/tf-site-patricio/index.html
         >
       </div>
 
+      <blockquote class="keyphrase" data-id="ls-l6-pathstyle">
+        <span data-lang="pt">Sem o tflocal, o S3 no LocalStack precisa de <mark>s3_use_path_style</mark> = true.</span>
+        <span data-lang="en">Without tflocal, S3 on LocalStack needs <mark>s3_use_path_style</mark> = true.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">Recupere sem pistas</span
         ><span data-lang="en">Retrieve without clues</span>
       </h2>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Qual passo do loop? Responda antes de rolar até os cartões de recall.</span><span data-lang="en">Which loop step? Answer before scrolling to the recall cards.</span></h3><span class="ex-score"></span></div>
+        <div class="ex-item" data-correct="plan"
+          data-explain-pt="plan só calcula o diff entre estado e código." data-explain-en="plan only computes the diff between state and code.">
+          <div class="ex-stem"><span data-lang="pt">Mostra <code>Plan: 2 to add</code> sem mudar nada.</span><span data-lang="en">Shows <code>Plan: 2 to add</code> without changing anything.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="init"><span data-lang="pt">init</span><span data-lang="en">init</span></button>
+            <button class="ex-opt" data-pick="plan"><span data-lang="pt">plan</span><span data-lang="en">plan</span></button>
+            <button class="ex-opt" data-pick="apply"><span data-lang="pt">apply</span><span data-lang="en">apply</span></button>
+            <button class="ex-opt" data-pick="destroy"><span data-lang="pt">destroy</span><span data-lang="en">destroy</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="init"
+          data-explain-pt="init prepara a pasta: providers e backend." data-explain-en="init prepares the folder: providers and backend.">
+          <div class="ex-stem"><span data-lang="pt">Baixa o provider <code>hashicorp/aws</code>.</span><span data-lang="en">Downloads the <code>hashicorp/aws</code> provider.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="init"><span data-lang="pt">init</span><span data-lang="en">init</span></button>
+            <button class="ex-opt" data-pick="plan"><span data-lang="pt">plan</span><span data-lang="en">plan</span></button>
+            <button class="ex-opt" data-pick="apply"><span data-lang="pt">apply</span><span data-lang="en">apply</span></button>
+            <button class="ex-opt" data-pick="destroy"><span data-lang="pt">destroy</span><span data-lang="en">destroy</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="apply"
+          data-explain-pt="apply executa o plano." data-explain-en="apply executes the plan.">
+          <div class="ex-stem"><span data-lang="pt">Cria o bucket no LocalStack e grava o estado.</span><span data-lang="en">Creates the bucket in LocalStack and writes the state.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="init"><span data-lang="pt">init</span><span data-lang="en">init</span></button>
+            <button class="ex-opt" data-pick="plan"><span data-lang="pt">plan</span><span data-lang="en">plan</span></button>
+            <button class="ex-opt" data-pick="apply"><span data-lang="pt">apply</span><span data-lang="en">apply</span></button>
+            <button class="ex-opt" data-pick="destroy"><span data-lang="pt">destroy</span><span data-lang="en">destroy</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="destroy"
+          data-explain-pt="destroy é o fim do loop: tudo descartável." data-explain-en="destroy ends the loop: everything disposable.">
+          <div class="ex-stem"><span data-lang="pt">Apaga tudo o que o estado conhece.</span><span data-lang="en">Deletes everything the state knows about.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="init"><span data-lang="pt">init</span><span data-lang="en">init</span></button>
+            <button class="ex-opt" data-pick="plan"><span data-lang="pt">plan</span><span data-lang="en">plan</span></button>
+            <button class="ex-opt" data-pick="apply"><span data-lang="pt">apply</span><span data-lang="en">apply</span></button>
+            <button class="ex-opt" data-pick="destroy"><span data-lang="pt">destroy</span><span data-lang="en">destroy</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="plan"
+          data-explain-pt="Revisar = ler o plano." data-explain-en="Review = read the plan.">
+          <div class="ex-stem"><span data-lang="pt">Você quer revisar o que vai mudar antes de mexer.</span><span data-lang="en">You want to review what will change before touching anything.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="init"><span data-lang="pt">init</span><span data-lang="en">init</span></button>
+            <button class="ex-opt" data-pick="plan"><span data-lang="pt">plan</span><span data-lang="en">plan</span></button>
+            <button class="ex-opt" data-pick="apply"><span data-lang="pt">apply</span><span data-lang="en">apply</span></button>
+            <button class="ex-opt" data-pick="destroy"><span data-lang="pt">destroy</span><span data-lang="en">destroy</span></button>
+          </div>
+        </div>
+      </div>
+
       <div class="grid cols-2">
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">O que o Terraform compara no plan?</span
             ><span data-lang="en">What does Terraform compare in the plan?</span>
@@ -229,7 +307,7 @@ curl http://localhost:4566/tf-site-patricio/index.html
             ><span data-lang="en">Saved state ↔ desired code.</span>
           </p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">O que o tflocal faz por você?</span
             ><span data-lang="en">What does tflocal do for you?</span>
@@ -241,14 +319,14 @@ curl http://localhost:4566/tf-site-patricio/index.html
             provider.</span>
           </p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">Qual flag evita o DNS wildcard do S3?</span
             ><span data-lang="en">Which flag avoids S3's wildcard DNS?</span>
           </summary>
           <p><code>s3_use_path_style = true</code></p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">O loop completo em 4 comandos?</span
             ><span data-lang="en">The full loop in 4 commands?</span>
@@ -257,13 +335,15 @@ curl http://localhost:4566/tf-site-patricio/index.html
         </details>
       </div>
 
-      <footer class="lesson-foot">
+      <footer class="lesson-foot" id="next">
         <div>
           <span data-lang="pt">Fonte primária:</span
           ><span data-lang="en">Primary source:</span>
           <a href="https://docs.localstack.cloud/aws/connecting/infrastructure-as-code/terraform/"
             >LocalStack · Terraform integration</a
           >
+        
+          · <a href="../reference/cli-cookbook.html">Cookbook</a> · <a href="../reference/glossary.html"><span data-lang="pt">Glossário</span><span data-lang="en">Glossary</span></a>
         </div>
         <a class="next-card" href="0007-terraform-stack.html"
           ><span class="lbl"
@@ -286,5 +366,258 @@ curl http://localhost:4566/tf-site-patricio/index.html
         </div>
       </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          "chips": [
+            {
+              "id": "plan",
+              "label": "Plan"
+            },
+            {
+              "id": "res",
+              "label": {
+                "pt": "Recursos",
+                "en": "Resources"
+              }
+            }
+          ],
+          "nodes": {
+            "code": {
+              "kind": "doc",
+              "at": [
+                -6,
+                0
+              ],
+              "color": "violet",
+              "label": "main.tf"
+            },
+            "tf": {
+              "kind": "gate",
+              "at": [
+                -2,
+                0
+              ],
+              "color": "violet",
+              "label": "tflocal"
+            },
+            "state": {
+              "kind": "vault",
+              "at": [
+                2,
+                -3.5
+              ],
+              "color": "amber",
+              "label": "tfstate"
+            },
+            "ls": {
+              "kind": "server",
+              "at": [
+                2,
+                2
+              ],
+              "color": "teal",
+              "label": "LocalStack :4566"
+            },
+            "bucket": {
+              "kind": "stack",
+              "at": [
+                6,
+                2
+              ],
+              "color": "teal",
+              "label": "tf-site-patricio"
+            }
+          },
+          "steps": [
+            {
+              "name": "init",
+              "lit": [
+                "code",
+                "tf"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "code",
+                    "tf"
+                  ],
+                  "color": "violet"
+                }
+              ],
+              "title": {
+                "pt": "init: provider e wrapper",
+                "en": "init: provider and wrapper"
+              },
+              "body": {
+                "pt": "`tflocal init` baixa o provider `hashicorp/aws`. O `tflocal` **injeta os endpoints do LocalStack** por baixo, sem você editar HCL.",
+                "en": "`tflocal init` downloads the `hashicorp/aws` provider. `tflocal` **injects the LocalStack endpoints** underneath, without you editing HCL."
+              }
+            },
+            {
+              "name": "plan",
+              "lit": [
+                "code",
+                "tf",
+                "state"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "state",
+                    "tf"
+                  ],
+                  "color": "amber"
+                }
+              ],
+              "chips": {
+                "plan": "2 to add"
+              },
+              "title": {
+                "pt": "plan: estado contra código",
+                "en": "plan: state against code"
+              },
+              "body": {
+                "pt": "O estado ainda está vazio; o código pede bucket + versioning. O **plano** é o diff: `Plan: 2 to add, 0 to change, 0 to destroy`.",
+                "en": "The state is still empty; the code asks for bucket + versioning. The **plan** is the diff: `Plan: 2 to add, 0 to change, 0 to destroy`."
+              }
+            },
+            {
+              "name": "apply",
+              "lit": [
+                "tf",
+                "ls",
+                "bucket",
+                "state"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "tf",
+                    "ls",
+                    "bucket"
+                  ],
+                  "color": "teal"
+                },
+                {
+                  "path": [
+                    "tf",
+                    "state"
+                  ],
+                  "color": "amber"
+                }
+              ],
+              "chips": {
+                "res": 2
+              },
+              "title": {
+                "pt": "apply cria e anota",
+                "en": "apply creates and records"
+              },
+              "body": {
+                "pt": "`tflocal apply -auto-approve` cria os recursos no LocalStack e **grava o estado**: agora o Terraform sabe o que existe.",
+                "en": "`tflocal apply -auto-approve` creates the resources in LocalStack and **writes the state**: now Terraform knows what exists."
+              }
+            },
+            {
+              "name": "aws_s3_object",
+              "lit": [
+                "code",
+                "bucket"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "code",
+                    "tf",
+                    "ls",
+                    "bucket"
+                  ],
+                  "color": "violet"
+                }
+              ],
+              "chips": {
+                "plan": "1 to add",
+                "res": 3
+              },
+              "title": {
+                "pt": "Os cliques viram código",
+                "en": "Clicks become code"
+              },
+              "body": {
+                "pt": "O desafio adiciona o `index.html` como `aws_s3_object`. `curl` em `localhost:4566/tf-site-patricio/index.html` usa **path-style**.",
+                "en": "The challenge adds `index.html` as an `aws_s3_object`. `curl` on `localhost:4566/tf-site-patricio/index.html` uses **path-style**."
+              }
+            },
+            {
+              "name": "destroy",
+              "lit": [
+                "tf",
+                "bucket"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "tf",
+                    "ls",
+                    "bucket"
+                  ],
+                  "color": "rose"
+                }
+              ],
+              "chips": {
+                "res": 0
+              },
+              "title": {
+                "pt": "destroy limpa tudo",
+                "en": "destroy cleans everything"
+              },
+              "body": {
+                "pt": "`tflocal destroy -auto-approve` apaga **o que o estado conhece**. Descartável de verdade.",
+                "en": "`tflocal destroy -auto-approve` deletes **what the state knows about**. Truly disposable."
+              }
+            },
+            {
+              "name": {
+                "pt": "O loop",
+                "en": "The loop"
+              },
+              "lit": [],
+              "flows": [
+                {
+                  "path": [
+                    "code",
+                    "tf",
+                    "ls",
+                    "bucket"
+                  ],
+                  "color": "violet"
+                },
+                {
+                  "path": [
+                    "tf",
+                    "state"
+                  ],
+                  "color": "amber"
+                }
+              ],
+              "title": {
+                "pt": "init → plan → apply → destroy",
+                "en": "init → plan → apply → destroy"
+              },
+              "body": {
+                "pt": "CLI é ação manual; Terraform é declaração revisável. O plano é o **diff da sua infraestrutura**.",
+                "en": "The CLI is manual action; Terraform is a reviewable declaration. The plan is the **diff of your infrastructure**."
+              },
+              "key": {
+                "pt": "Estado salvo ↔ código desejado = plano.",
+                "en": "Saved state ↔ desired code = plan."
+              }
+            }
+          ]
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

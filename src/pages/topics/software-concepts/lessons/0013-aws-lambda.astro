@@ -1,28 +1,34 @@
 ---
-// Lesson 13 — AWS Lambda, foundational. Registered in nav.js, README, hub (index.astro), and chained from 0012's concept-nav.
+// Software concepts · Lesson 13 — course design system (scaffold: _template/lessons/0001-start-here.astro).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "AWS Lambda — o código que só acorda quando é chamado";
 const titleEn = "AWS Lambda — code that only wakes up when called";
 const titleFallback = "AWS Lambda";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -58,18 +64,10 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0012-load-balancer.html"
-          ><span data-lang="pt">← Load balancer</span
-          ><span data-lang="en">← Load balancer</span></a
-        ><a href="0007-aws-sqs.html"
-          ><span data-lang="pt">SQS</span><span data-lang="en">SQS</span></a
-        ><a href="0008-aws-s3.html"
-          ><span data-lang="pt">S3</span><span data-lang="en">S3</span></a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha</span><span data-lang="en">Cheat</span></a
-        >
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: um site recebe 5 visitas por dia. Num servidor sempre ligado, quanto tempo você paga? E numa função que só acorda quando chamada?</span><span data-lang="en">Before you read: a site gets 5 visits a day. On an always-on server, how much time do you pay for? And on a function that only wakes when called?</span></summary>
+        <p><span data-lang="pt">No servidor você paga 24 horas por dia, mesmo às 3 da manhã sem ninguém. Na Lambda você paga só as 5 chamadas e os milissegundos que elas rodam: parado, custa ~zero.</span><span data-lang="en">On the server you pay 24 hours a day, even at 3am with nobody around. On Lambda you pay only for the 5 calls and the milliseconds they run: idle, it costs ~zero.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -138,11 +136,18 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l13-serverless">
+        <span data-lang="pt">Serverless não é “sem servidor”: é sem servidor <mark>seu</mark>.</span>
+        <span data-lang="en">Serverless doesn't mean “no server”: it means no server <mark>of yours</mark>.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">O modelo mental (a vida de uma chamada)</span
         ><span data-lang="en">The mental model (the life of one call)</span>
       </h2>
+
+      <div id="story"></div>
       <div class="flow-board" data-flow>
         <div class="flow-row">
           <span class="step">1</span>
@@ -302,6 +307,11 @@ const assets = [
         >
       </p>
 
+      <blockquote class="keyphrase" data-id="sc-l13-stateless">
+        <span data-lang="pt">Cada cópia é <mark>stateless</mark>: o estado entre chamadas vive fora, no S3, DynamoDB ou Redis.</span>
+        <span data-lang="en">Each copy is <mark>stateless</mark>: state between calls lives outside, in S3, DynamoDB or Redis.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">EC2 vs Lambda — quando cada um brilha</span
@@ -412,20 +422,25 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l13-billing">
+        <span data-lang="pt">Lambda cobra por <mark>chamada</mark> + tempo de execução: tráfego esporádico → Lambda; tráfego constante 24/7 → EC2.</span>
+        <span data-lang="en">Lambda bills per <mark>call</mark> + execution time: sporadic traffic → Lambda; steady 24/7 traffic → EC2.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">A jogada de entrevista (30 segundos)</span
         ><span data-lang="en">The interview move (30 seconds)</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8">// o código TODO que você entrega pra AWS — um handler</span>
+        <pre><code><span data-lang="pt"><span style="color:var(--ink-soft)">// o código TODO que você entrega pra AWS — um handler</span>
 export const handler = async (event) => {
   // "event" é o JSON do disparo: quem, o quê, quando
   const file = event.Records[0].s3.object.key; // foto enviada
 
   await resize(file);           // faz o trabalho (~300ms)
   return { statusCode: 200 };   // responde e morre
-};</span><span data-lang="en"><span style="color:#8b88b8">// the ENTIRE code you hand AWS — one handler</span>
+};</span><span data-lang="en"><span style="color:var(--ink-soft)">// the ENTIRE code you hand AWS — one handler</span>
 export const handler = async (event) => {
   // "event" is the trigger's JSON: who, what, when
   const file = event.Records[0].s3.object.key; // uploaded photo
@@ -454,106 +469,69 @@ export const handler = async (event) => {
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Sua função guarda um contador de vendas numa variável global. Depois
-            de algumas horas, o número não bate com o banco. Por quê?</span
-          ><span data-lang="en"
-            >Your function keeps a sales counter in a global variable. After a
-            few hours the number doesn't match the database. Why?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Bug na variável é improvável — o problema é o modelo: a AWS reinicia e duplica ambientes quando quer. Contador em memória nunca foi confiável aqui."
-            data-fb-en="A variable bug is unlikely — the problem is the model: AWS restarts and duplicates environments at will. An in-memory counter was never reliable here."
-          >
-            <span data-lang="pt">Bug na variável — troque por let</span
-            ><span data-lang="en">A variable bug — switch to let</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: cada chamada pode cair num ambiente diferente (ou num recém-reiniciado, zerado). Estado entre chamadas tem que viver fora: DynamoDB, Redis, S3."
-            data-fb-en="Exactly: each call may land on a different environment (or a freshly restarted, blank one). State between calls must live outside: DynamoDB, Redis, S3."
-          >
-            <span data-lang="pt"
-              >Lambda é stateless — cada ambiente tem a própria memória, que
-              some</span
-            ><span data-lang="en"
-              >Lambda is stateless — each environment has its own memory, which
-              vanishes</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Global variables existem, sim — a questão é que não são confiáveis entre chamadas. Esconder o estado em arquivo local tem o mesmo fim: /tmp também some no reinício."
-            data-fb-en="Global variables do exist — the point is they're not reliable across calls. Hiding state in a local file ends the same way: /tmp also vanishes on restart."
-          >
-            <span data-lang="pt"
-              >Lambda não permite variáveis globais</span
-            ><span data-lang="en">Lambda doesn't allow global variables</span>
-          </button>
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Treino</span>
+        <span data-lang="en">Drill</span>
+      </h2>
+
+      <div class="ex classify">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Responda cada cenário antes de reler as seções 3 e 4.</span><span data-lang="en">Answer each scenario before rereading sections 3 and 4.</span></h3>
+          <span class="ex-score"></span>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="stateless"
+          data-explain-pt="Cada chamada pode cair num ambiente diferente, ou num recém-reiniciado e zerado. Variável global existe, mas não é confiável entre chamadas (e /tmp também some). Estado entre chamadas vive fora: DynamoDB, Redis, S3."
+          data-explain-en="Each call may land on a different environment, or a freshly restarted, blank one. Global variables exist but aren&#x27;t reliable across calls (and /tmp vanishes too). State between calls lives outside: DynamoDB, Redis, S3.">
+          <div class="ex-stem"><span data-lang="pt">Sua função guarda um contador de vendas numa variável global. Depois de algumas horas, o número não bate com o banco. Por quê?</span><span data-lang="en">Your function keeps a sales counter in a global variable. After a few hours the number doesn't match the database. Why?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="let"><span data-lang="pt">Bug na variável: troque por let</span><span data-lang="en">A variable bug: switch to let</span></button>
+            <button class="ex-opt" data-pick="stateless"><span data-lang="pt">Stateless: a memória de cada cópia some</span><span data-lang="en">Stateless: each copy's memory vanishes</span></button>
+            <button class="ex-opt" data-pick="noglobal"><span data-lang="pt">Lambda proíbe variáveis globais</span><span data-lang="en">Lambda forbids global variables</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="keep"
+          data-explain-pt="5 chamadas por dia custam centavos por mês. O EC2 trocaria “centavos por chamada” por “horas 24/7”. O cold start existe, mas é irrelevante para um site institucional. Tráfego esporádico → Lambda."
+          data-explain-en="5 calls a day cost pennies a month. EC2 would trade “pennies per call” for “24/7 hours”. The cold start is real but irrelevant for a portfolio site. Sporadic traffic → Lambda.">
+          <div class="ex-stem"><span data-lang="pt">Seu site institucional roda em Lambda + API Gateway com ~5 visitas por dia. Um colega diz: “troca por um EC2, é mais sério.” Vale?</span><span data-lang="en">Your portfolio site runs on Lambda + API Gateway with ~5 visits a day. A colleague says: “switch to EC2, it's more serious.” Worth it?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="pro"><span data-lang="pt">Sim: EC2 é mais profissional</span><span data-lang="en">Yes: EC2 is more professional</span></button>
+            <button class="ex-opt" data-pick="cold"><span data-lang="pt">Sim: o cold start espanta visitas</span><span data-lang="en">Yes: cold starts scare visitors off</span></button>
+            <button class="ex-opt" data-pick="keep"><span data-lang="pt">Não: Lambda parado custa ~zero</span><span data-lang="en">No: idle Lambda costs ~zero</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="ec2"
+          data-explain-pt="Cada chamada de Lambda dura no máximo 15 minutos; mais memória ou cópias pré-aquecidas não mudam esse limite. Tarefa longa → EC2/containers."
+          data-explain-en="Each Lambda call lasts at most 15 minutes; more memory or pre-warmed copies don&#x27;t change that limit. Long task → EC2/containers.">
+          <div class="ex-stem"><span data-lang="pt">Um job de relatório leva 40 minutos por execução. Onde ele roda?</span><span data-lang="en">A report job takes 40 minutes per run. Where does it run?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="ec2"><span data-lang="pt">EC2/containers: passa de 15 min</span><span data-lang="en">EC2/containers: over 15 min</span></button>
+            <button class="ex-opt" data-pick="mem"><span data-lang="pt">Lambda com mais memória</span><span data-lang="en">Lambda with more memory</span></button>
+            <button class="ex-opt" data-pick="prov"><span data-lang="pt">Lambda pré-aquecida</span><span data-lang="en">Pre-warmed Lambda</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="prov"
+          data-explain-pt="É o cold start: a primeira chamada após um período parado paga o boot. Para uma API onde cada 100 ms contam, mantenha cópias pré-aquecidas (provisioned concurrency), ou aceite que Lambda não é a ferramenta ali."
+          data-explain-en="It&#x27;s the cold start: the first call after an idle period pays the boot. For an API where every 100 ms counts, keep pre-warmed copies (provisioned concurrency), or accept Lambda isn&#x27;t the tool there.">
+          <div class="ex-stem"><span data-lang="pt">Uma API onde cada 100 ms contam fica lenta só na primeira chamada depois de um tempo parada.</span><span data-lang="en">An API where every 100 ms counts is slow only on the first call after sitting idle.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="timeout"><span data-lang="pt">Subir o timeout para 15 min</span><span data-lang="en">Raise the timeout to 15 min</span></button>
+            <button class="ex-opt" data-pick="prov"><span data-lang="pt">Provisioned concurrency</span><span data-lang="en">Provisioned concurrency</span></button>
+            <button class="ex-opt" data-pick="global"><span data-lang="pt">Cache numa variável global</span><span data-lang="en">Cache in a global variable</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Seu site institucional usa Lambda + API Gateway e recebe ~5 visitas
-            por dia. Um colega diz: “troca por um EC2, é mais sério.” Vale?</span
-          ><span data-lang="en"
-            >Your portfolio site runs on Lambda + API Gateway and gets ~5 visits
-            a day. A colleague says: “switch to EC2, it's more serious.” Worth
-            it?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Agora você paga 24/7 para servir 5 visitas — o caso onde Lambda brilha justamente porque parado custa ~zero."
-            data-fb-en="Now you pay 24/7 to serve 5 visits — the exact case where Lambda shines because idle costs ~zero."
-          >
-            <span data-lang="pt">Sim — EC2 é mais profissional</span
-            ><span data-lang="en">Yes — EC2 is more professional</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: 5 chamadas/dia custam centavos por mês. O EC2 trocaria “centavos por chamada” por “horas 24/7”. A regra: tráfego esporádico → Lambda."
-            data-fb-en="Correct: 5 calls/day cost pennies a month. EC2 would trade “pennies per call” for “24/7 hours”. The rule: sporadic traffic → Lambda."
-          >
-            <span data-lang="pt"
-              >Não — 5 visitas/dia no Lambda custam quase zero; o EC2 cobraria
-              24/7</span
-            ><span data-lang="en"
-              >No — 5 visits/day on Lambda cost near zero; EC2 would bill
-              24/7</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Cold start existe (~fração de segundo), mas para um site institucional é irrelevante — e não é motivo para pagar um servidor 24/7."
-            data-fb-en="The cold start is real (~a fraction of a second), but for a portfolio site it's irrelevant — not a reason to pay for a 24/7 server."
-          >
-            <span data-lang="pt"
-              >Sim — o cold start do Lambda vai espantar os visitantes</span
-            ><span data-lang="en"
-              >Yes — Lambda's cold start will scare visitors away</span
-            >
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: quais são os 2 sinais para trocar Lambda por EC2/containers?</span><span data-lang="en">Recall: what are the 2 signals to switch from Lambda to EC2/containers?</span></summary>
+        <p><span data-lang="pt">1) A tarefa passa de 15 minutos por chamada. 2) O tráfego vira alto e constante 24/7: aí pagar chamada por chamada sai mais caro que uma máquina ligada.</span><span data-lang="en">1) The task exceeds 15 minutes per call. 2) Traffic turns high and steady 24/7: then paying call by call costs more than a machine that's always on.</span></p>
+      </details>
 
-      <p class="cite-line">
+      <p class="cite">
         <span data-lang="pt">Revisão:</span><span data-lang="en">Review:</span>
         <a href="0007-aws-sqs.html"
           ><span data-lang="pt">SQS (a fila que a Lambda consome)</span
@@ -570,6 +548,63 @@ export const handler = async (event) => {
           >AWS Lambda Developer Guide</a
         >.
       </p>
+      <footer class="lesson-foot" id="next">
+        <div><span data-lang="pt">Relacionadas: <a href="0012-load-balancer.html">← Load balancer</a> · <a href="0007-aws-sqs.html">SQS</a> · <a href="0008-aws-s3.html">S3</a> · <a href="../reference/software-concepts-cheatsheet.html">Folha</a>.</span><span data-lang="en">Related: <a href="0012-load-balancer.html">← Load balancer</a> · <a href="0007-aws-sqs.html">SQS</a> · <a href="0008-aws-s3.html">S3</a> · <a href="../reference/software-concepts-cheatsheet.html">Cheat sheet</a>.</span></div>
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div><span data-lang="pt">Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e pode destrinchar qualquer seção.</span><span data-lang="en">Stuck on any part? Ask the agent — it's your teacher and can break down any section.</span></div>
+      </footer>
     </article>
-  </Fragment>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "running", label: { pt: "Cópias rodando", en: "Copies running" } },
+            { id: "cost", label: { pt: "Custo agora", en: "Cost now" } },
+            { id: "boot", label: "Cold start" },
+          ],
+          nodes: {
+            user: { kind: "person", at: [-6.5, 0], color: "violet", label: { pt: "USUÁRIO · upload", en: "USER · upload" } },
+            s3: { kind: "vault", at: [-2.5, 0], color: "teal", label: "S3" },
+            fn: { kind: "server", at: [1.5, 0], color: "violet", label: "LAMBDA · handler" },
+            fn2: { kind: "server", at: [1.5, -3.5], color: "violet", label: { pt: "cópia 2", en: "copy 2" } },
+            fn3: { kind: "server", at: [1.5, 3.5], color: "violet", label: { pt: "cópia 100", en: "copy 100" } },
+            ddb: { kind: "stack", at: [6, 0], color: "amber", label: { pt: "DYNAMODB · estado", en: "DYNAMODB · state" } },
+          },
+          steps: [
+            { name: { pt: "Dormindo", en: "Asleep" }, lit: ["fn"], chips: { running: 0, cost: "$0" },
+              title: { pt: "Nada chamou: nada roda, nada custa", en: "Nothing called: nothing runs, nothing costs" },
+              body: { pt: "Seu código está guardado na AWS, **dormindo**. Sem servidor ligado às 3 da manhã cobrando por segundo.", en: "Your code is stored at AWS, **asleep**. No server running at 3am billing by the second." } },
+            { name: { pt: "Evento", en: "Event" }, lit: ["user", "s3", "fn"], flows: [{ path: ["user", "s3", "fn"], color: "teal" }],
+              title: { pt: "Um evento chega", en: "An event arrives" },
+              body: { pt: "Uma foto cai no S3 e dispara a função. O evento é um **JSON** com os detalhes (`event.Records[0].s3.object.key`). Podia ser HTTP via API Gateway, SQS ou um cron do EventBridge.", en: "A photo lands in S3 and fires the function. The event is a **JSON** with the details (`event.Records[0].s3.object.key`). It could be HTTP via API Gateway, SQS, or an EventBridge cron." } },
+            { name: "Cold start", lit: ["fn"], chips: { boot: "< 1 s", running: 1 },
+              title: { pt: "A AWS dá partida no ambiente", en: "AWS starts the environment" },
+              body: { pt: "Ninguém chamava há um tempo: boot da linguagem + seu código. É o **cold start**, uma fração de segundo que a primeira chamada paga.", en: "Nobody had called in a while: language boot + your code. That's the **cold start**, a fraction of a second the first call pays." } },
+            { name: { pt: "Roda", en: "Runs" }, lit: ["fn", "s3"], flows: [{ path: ["fn", "s3"], color: "violet" }], chips: { cost: "$ / ms" },
+              title: { pt: "O handler faz uma coisa", en: "The handler does one thing" },
+              body: { pt: "Gera a thumbnail (~300 ms) e grava de volta no S3. Cada chamada dura no máximo **15 minutos**. Você paga **chamada + tempo de execução**.", en: "Generates the thumbnail (~300 ms) and writes it back to S3. Each call lasts at most **15 minutes**. You pay **call + execution time**." } },
+            { name: { pt: "100 juntos", en: "100 at once" }, lit: ["s3", "fn", "fn2", "fn3"], flows: [{ path: ["s3", "fn"], color: "teal" }, { path: ["s3", "fn2"], color: "teal" }, { path: ["s3", "fn3"], color: "teal" }], chips: { running: 100 },
+              title: { pt: "100 eventos, 100 cópias", en: "100 events, 100 copies" },
+              body: { pt: "Chegaram 100 uploads juntos: a AWS cria **100 cópias em paralelo**, sem você configurar nada.", en: "100 uploads arrived together: AWS spins up **100 copies in parallel**, nothing for you to configure." } },
+            { name: "Stateless", lit: ["fn", "fn2", "fn3", "ddb"], flows: [{ path: ["fn", "ddb"], color: "amber" }, { path: ["fn2", "ddb"], color: "amber" }, { path: ["fn3", "ddb"], color: "amber" }],
+              title: { pt: "Nenhuma cópia lembra de nada", en: "No copy remembers anything" },
+              body: { pt: "Cada cópia tem memória própria, que some quando o ambiente reinicia. O estado entre chamadas vive **fora**: DynamoDB, S3, Redis.", en: "Each copy has its own memory, which vanishes when the environment restarts. State between calls lives **outside**: DynamoDB, S3, Redis." },
+              key: { pt: "Um freela, não um funcionário: lê o briefing, faz o trabalho, vai embora.", en: "A freelancer, not an employee: reads the briefing, does the job, leaves." } },
+            { name: { pt: "Dorme", en: "Sleeps" }, lit: ["fn"], chips: { running: 0, cost: "$0" },
+              title: { pt: "Responde e volta a dormir", en: "Responds and goes back to sleep" },
+              body: { pt: "O resultado sai e o ambiente congela, pronto para a próxima. Parado, custa ~zero.", en: "The result goes out and the environment freezes, ready for the next one. Idle, it costs ~zero." } },
+            { name: { pt: "O quadro", en: "The picture" }, lit: [],
+              flows: [{ path: ["user", "s3", "fn", "ddb"], color: "teal" }, { path: ["s3", "fn2"], color: "teal" }, { path: ["s3", "fn3"], color: "teal" }],
+              title: { pt: "Cola entre serviços", en: "Glue between services" },
+              body: { pt: "Evento entra, função acorda, faz uma coisa, grava o estado fora e dorme. Passou de 15 min ou o tráfego virou constante? EC2/containers.", en: "Event in, function wakes, does one thing, stores state outside, sleeps. Over 15 min or traffic turned constant? EC2/containers." },
+              key: { pt: "Serverless = sem servidor seu.", en: "Serverless = no server of yours." } },
+          ],
+        });
+      });
+    </script>
+	</Fragment>
 </Lesson>

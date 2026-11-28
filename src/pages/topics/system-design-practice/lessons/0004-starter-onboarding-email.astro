@@ -8,13 +8,21 @@ const titleFallback = "Onboarding + email brief";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width,initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -48,20 +56,12 @@ const assets = [
             teaches you to talk through the async part without freezing.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑
-          <a href="0002-the-difficulty-ladder.html"
-            ><span data-lang="pt">Escada</span
-            ><span data-lang="en">Ladder</span></a
-          >
-          · <span data-lang="pt">próximo:</span
-          ><span data-lang="en">next:</span>
-          <a href="0005-starter-webhook-delivery.html"
-            ><span data-lang="pt">Webhook (Lob)</span
-            ><span data-lang="en">Webhook (Lob)</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: se a API chama o serviço de email dentro do request de cadastro e o serviço cai, o que acontece com o cadastro?</span><span data-lang="en">Before reading: if the API calls the email service inside the signup request and that service is down, what happens to the signup?</span></summary>
+        <p><span data-lang="pt">O cadastro inteiro falha por causa do email. Por isso o email vai para uma <strong>fila</strong>: a API responde rápido e um worker reenvia se o email falhar.</span><span data-lang="en">The whole signup fails because of email. That's why the email goes on a <strong>queue</strong>: the API responds fast and a worker retries if email fails.</span></p>
+      </details>
 
       <div class="callout key">
         <p>
@@ -130,16 +130,16 @@ const assets = [
       </h2>
       <div class="code-stage">
         <pre><code>users(
-  id, email <span style="color:#fbbf24">UNIQUE</span>,
+  id, email <span style="color:var(--amber)">UNIQUE</span>,
   password_hash,
-  status <span style="color:#5eead4">-- pending | verified</span>,
+  status <span style="color:var(--teal)">-- pending | verified</span>,
   created_at
 )
 verify_tokens(
-  token <span style="color:#fbbf24">PK</span>,
+  token <span style="color:var(--amber)">PK</span>,
   user_id,
   expires_at,
-  used <span style="color:#5eead4">-- boolean</span>
+  used <span style="color:var(--teal)">-- boolean</span>
 )</code></pre>
       </div>
       <p>
@@ -154,13 +154,18 @@ verify_tokens(
         >
       </p>
 
+      <blockquote class="keyphrase" data-id="sdp-l4-token">
+        <span data-lang="pt">O usuário nasce <mark>pending</mark>; um token de <mark>uso único</mark> com expiração o torna verified.</span>
+        <span data-lang="en">The user is born <mark>pending</mark>; a <mark>single-use</mark> token with an expiry makes them verified.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span
         ><span data-lang="pt"
           >Desenhe (5 min) — a parte assíncrona é o ponto</span
         ><span data-lang="en">Draw (5 min) — the async part is the point</span>
       </h2>
-      <div class="scroll-x" style="margin: 18px 0">
+      <div class="scroll-x" style="margin: 18px auto; max-width: 860px">
         <svg
           viewBox="0 0 720 260"
           width="100%"
@@ -184,7 +189,7 @@ verify_tokens(
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L0,6 L7,3 z" fill="#8b6ff7" />
+              <path d="M0,0 L0,6 L7,3 z" fill="var(--violet)" />
             </marker>
           </defs>
           <g font-family="Space Grotesk" font-size="12" font-weight="700">
@@ -194,10 +199,10 @@ verify_tokens(
               width="80"
               height="44"
               rx="10"
-              fill="#211d33"
-              stroke="#2dd4bf"
+              fill="var(--violet-50)"
+              stroke="var(--teal)"
             />
-            <text x="55" y="127" fill="#2dd4bf" text-anchor="middle">
+            <text x="55" y="127" fill="var(--teal)" text-anchor="middle">
               React
             </text>
             <rect
@@ -206,10 +211,10 @@ verify_tokens(
               width="90"
               height="44"
               rx="10"
-              fill="#211d33"
-              stroke="#8b6ff7"
+              fill="var(--violet-50)"
+              stroke="var(--violet)"
             />
-            <text x="195" y="127" fill="#8b6ff7" text-anchor="middle">
+            <text x="195" y="127" fill="var(--violet)" text-anchor="middle">
               API Node
             </text>
             <rect
@@ -218,20 +223,20 @@ verify_tokens(
               width="80"
               height="44"
               rx="10"
-              fill="#2a1207"
-              stroke="#f59e0b"
+              fill="var(--amber-50)"
+              stroke="var(--amber)"
             />
-            <text x="340" y="127" fill="#fbbf24" text-anchor="middle">DB</text>
+            <text x="340" y="127" fill="var(--amber)" text-anchor="middle">DB</text>
             <rect
               x="300"
               y="185"
               width="90"
               height="40"
               rx="9"
-              fill="#0c2a27"
-              stroke="#2dd4bf"
+              fill="var(--teal-50)"
+              stroke="var(--teal)"
             />
-            <text x="345" y="210" fill="#2dd4bf" text-anchor="middle">
+            <text x="345" y="210" fill="var(--teal)" text-anchor="middle" data-pt="fila" data-en="queue">
               fila
             </text>
             <rect
@@ -240,10 +245,10 @@ verify_tokens(
               width="90"
               height="40"
               rx="9"
-              fill="#211d33"
-              stroke="#8b6ff7"
+              fill="var(--violet-50)"
+              stroke="var(--violet)"
             />
-            <text x="495" y="210" fill="#8b6ff7" text-anchor="middle">
+            <text x="495" y="210" fill="var(--violet)" text-anchor="middle">
               worker
             </text>
             <rect
@@ -252,15 +257,15 @@ verify_tokens(
               width="100"
               height="40"
               rx="9"
-              fill="#2a1207"
-              stroke="#f59e0b"
+              fill="var(--amber-50)"
+              stroke="var(--amber)"
             />
-            <text x="640" y="210" fill="#fbbf24" text-anchor="middle">
+            <text x="640" y="210" fill="var(--amber)" text-anchor="middle">
               SES/email
             </text>
           </g>
           <g
-            stroke="#8b6ff7"
+            stroke="var(--violet)"
             stroke-width="2"
             fill="none"
             marker-end="url(#oba)"
@@ -269,7 +274,7 @@ verify_tokens(
             <path d="M240 122 H300" />
           </g>
           <g
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2"
             fill="none"
             stroke-dasharray="4 4"
@@ -296,6 +301,13 @@ verify_tokens(
           email fails, the queue retries.”</span
         >
       </p>
+
+      <div id="story"></div>
+
+      <blockquote class="keyphrase" data-id="sdp-l4-async">
+        <span data-lang="pt">A API grava e publica o email numa <mark>fila</mark>, sem esperar: o email não pode <mark>derrubar</mark> o cadastro.</span>
+        <span data-lang="en">The API stores and publishes the email to a <mark>queue</mark>, without waiting: email must not <mark>break</mark> signup.</span>
+      </blockquote>
       <div class="callout warn">
         <p>
           <span data-lang="pt"
@@ -347,7 +359,24 @@ verify_tokens(
               ><span data-lang="en">Let it send 5× anyway</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Chamar o SES síncrono dentro do request é a armadilha clássica: se ele cair, o cadastro inteiro falha. A fila desacopla e reenvia."
+          data-explain-en="Calling SES synchronously inside the request is the classic trap: if it's down, the whole signup fails. The queue decouples and retries.">
+          <div class="ex-stem"><span data-lang="pt">O SES está fora do ar. Como o cadastro sobrevive?</span><span data-lang="en">SES is down. How does signup survive?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Chama o email síncrono e mostra erro</span><span data-lang="en">Call email synchronously and show an error</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Publica na fila; o worker reenvia depois</span><span data-lang="en">Publish to the queue; the worker retries later</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Duplo submit cria dois usuários com o mesmo email; o índice único no email (mais idempotência) faz o segundo falhar de forma segura."
+          data-explain-en="A double submit creates two users with the same email; the unique index on email (plus idempotency) makes the second one fail safely.">
+          <div class="ex-stem"><span data-lang="pt">O usuário clica “enviar” duas vezes no formulário. O que evita duplicata?</span><span data-lang="en">The user clicks “submit” twice on the form. What prevents a duplicate?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Índice único no email + idempotência</span><span data-lang="en">Unique index on email + idempotency</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Desabilitar o botão e confiar no front</span><span data-lang="en">Disable the button and trust the front end</span></button>
+          </div>
         </div>
       </div>
       <details>
@@ -417,14 +446,19 @@ verify_tokens(
           they want.</span
         >
       </p>
+
+      <blockquote class="keyphrase" data-id="sdp-l4-clearone">
+        <span data-lang="pt">Stack ClearOne: React + Node + <mark>AWS Lambda</mark> + DynamoDB/Postgres + <mark>SES</mark>.</span>
+        <span data-lang="en">ClearOne stack: React + Node + <mark>AWS Lambda</mark> + DynamoDB/Postgres + <mark>SES</mark>.</span>
+      </blockquote>
       <div class="callout info">
         <p>
           <span data-lang="pt"
-            >🗣️ <strong>Pergunte ao agente:</strong> “me dê a versão serverless
+            ><i class="ph ph-chat-circle-dots"></i> <strong>Pergunte ao agente:</strong> “me dê a versão serverless
             disso na AWS” ou “como ficaria com Next.js + Supabase?” para alavar
             ao stack exato.</span
           ><span data-lang="en"
-            >🗣️ <strong>Ask the agent:</strong> “give me the serverless AWS
+            ><i class="ph ph-chat-circle-dots"></i> <strong>Ask the agent:</strong> “give me the serverless AWS
             version” or “how would it look with Next.js + Supabase?” to pin it
             to the exact stack.</span
           >
@@ -438,6 +472,60 @@ verify_tokens(
           ><span data-lang="en">Webhook delivery</span></a
         >
       </p>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a>.</span>
+        </div>
+        <a class="next-card" href="0005-starter-webhook-delivery.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">L2 · Webhook (Lob) →</span><span data-lang="en">L2 · Webhook (Lob) →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "status", label: "status" }, { id: "resp", label: { pt: "Resposta", en: "Response" } }],
+          nodes: {
+            react: { kind: "laptop", at: [-6, -1.5], color: "teal", label: "React" },
+            api: { kind: "server", at: [-2.5, -1.5], color: "violet", label: "API Node" },
+            db: { kind: "vault", at: [1.5, -3.5], color: "amber", label: "DB" },
+            queue: { kind: "stack", at: [-0.5, 2.5], color: "teal", label: { pt: "fila", en: "queue" } },
+            worker: { kind: "server", at: [3, 2.5], color: "violet", label: "worker" },
+            ses: { kind: "doc", at: [6, 2.5], color: "amber", label: "SES / email" },
+          },
+          steps: [
+            { name: { pt: "Formulário", en: "Form" }, lit: ["react", "api"], flows: [{ path: ["react", "api"], color: "violet" }],
+              title: { pt: "Formulário em várias etapas", en: "Multi-step form" },
+              body: { pt: "O React envia o cadastro para a API Node. Clarifique: rascunho? email único? volume?", en: "React sends the signup to the Node API. Clarify: drafts? unique email? volume?" } },
+            { name: { pt: "Gravar", en: "Store" }, lit: ["api", "db"], flows: [{ path: ["api", "db"], color: "amber" }], chips: { status: "pending" },
+              title: { pt: "O usuário nasce pending", en: "The user is born pending" },
+              body: { pt: "`users` com email **UNIQUE** + `verify_tokens` (uso único, `expires_at`).", en: "`users` with a **UNIQUE** email + `verify_tokens` (single-use, `expires_at`)." } },
+            { name: { pt: "Publicar", en: "Publish" }, lit: ["api", "db", "queue"], flows: [{ path: ["api", "queue"], color: "teal" }], chips: { resp: { pt: "rápida", en: "fast" } },
+              title: { pt: "Publica na fila, sem esperar", en: "Publish to the queue, without waiting" },
+              body: { pt: "A API responde ao usuário **já**. O email é problema da fila.", en: "The API answers the user **now**. The email is the queue's problem." } },
+            { name: "Worker", lit: ["queue", "worker", "ses"], flows: [{ path: ["queue", "worker", "ses"], color: "violet" }],
+              title: { pt: "Um worker chama o email", en: "A worker calls email" },
+              body: { pt: "O worker pega da fila e chama o **SES** com o link de verificação.", en: "The worker pulls from the queue and calls **SES** with the verification link." } },
+            { name: { pt: "Falha", en: "Failure" }, lit: ["queue", "worker", "ses"], flows: [{ path: ["worker", "ses"], color: "rose" }, { path: ["queue", "worker"], color: "teal" }],
+              title: { pt: "SES caiu? A fila reenvia", en: "SES down? The queue retries" },
+              body: { pt: "O cadastro já respondeu. A mensagem volta à fila e tenta de novo. **Async desacopla.**", en: "Signup already responded. The message returns to the queue and tries again. **Async decouples.**" } },
+            { name: { pt: "Clique", en: "Click" }, lit: ["react", "api", "db"], flows: [{ path: ["react", "api", "db"], color: "violet" }], chips: { status: "verified" },
+              title: { pt: "O clique confirma", en: "The click confirms" },
+              body: { pt: "Token válido e não expirado → `used=true`, usuário vira **verified**. Reenvio gera token novo e invalida o anterior.", en: "Valid, unexpired token → `used=true`, user becomes **verified**. Resend makes a new token and invalidates the old one." } },
+            { name: { pt: "Quadro", en: "Board" }, lit: [], flows: [{ path: ["react", "api", "db"], color: "violet" }, { path: ["api", "queue", "worker", "ses"], color: "teal" }],
+              title: { pt: "Um passo assíncrono", en: "One async step" },
+              body: { pt: "React → API → DB no caminho síncrono; fila → worker → SES fora dele. É a plataforma da ClearOne.", en: "React → API → DB on the sync path; queue → worker → SES off it. That's ClearOne's platform." },
+              key: { pt: "Email lento ou fora não derruba o cadastro.", en: "Slow or failed email never breaks signup." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

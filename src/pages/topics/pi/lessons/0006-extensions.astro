@@ -1,6 +1,5 @@
 ---
-// Migrated verbatim from public/topics/pi/lessons/0006-extensions.html (URL unchanged: builds to 0006-extensions.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Pi · lesson — course design system (.claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Pi · Lição 6 — Extensões";
 const titleEn = "Pi · Lesson 6 — Extensions";
@@ -8,11 +7,21 @@ const titleFallback = "Pi · Lição 6 — Extensões";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -53,18 +62,12 @@ const assets = [
             where Pi stops being a tool and becomes a platform.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          <span data-lang="pt"
-            >↑ <a href="../MISSION.md">Missão</a> · anterior:
-            <a href="./0005-skills.html">Lição 5 · Skills</a> · ref:
-            <a href="../reference/pi-glossary.html">Glossário</a></span
-          ><span data-lang="en"
-            >↑ <a href="../MISSION.md">Mission</a> · prev:
-            <a href="./0005-skills.html">Lesson 5 · Skills</a> · ref:
-            <a href="../reference/pi-glossary.html">Glossary</a></span
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: você quer impedir que o modelo rode <code>rm -rf</code>. Uma skill resolve?</span><span data-lang="en">Before reading: you want to stop the model from running <code>rm -rf</code>. Does a skill do it?</span></summary>
+        <p><span data-lang="pt">Não com garantia. Uma skill só <em>pede</em> ao modelo. Uma <strong>extensão</strong> com o hook <code>tool_call</code> bloqueia o comando antes de ele rodar. Seção 4.</span><span data-lang="en">Not reliably. A skill only <em>asks</em> the model. An <strong>extension</strong> with the <code>tool_call</code> hook blocks the command before it runs. Section 4.</span></p>
+      </details>
 
       <!-- ===================== 1. WHAT IT IS ===================== -->
       <h2 class="section">
@@ -94,10 +97,10 @@ const assets = [
 }</pre>
 
       <div class="grid cols-3" style="margin-top: 16px">
-        <div class="card" style="border-top: 4px solid #0fb9a4">
+        <div class="card" style="border-top: 4px solid var(--teal)">
           <h4>
-            <span data-lang="pt">🔧 Ferramentas customizadas</span
-            ><span data-lang="en">🔧 Custom tools</span>
+            <span data-lang="pt"><i class="ph ph-wrench"></i> Ferramentas customizadas</span
+            ><span data-lang="en"><i class="ph ph-wrench"></i> Custom tools</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -111,10 +114,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #6c4bf0">
+        <div class="card" style="border-top: 4px solid var(--violet)">
           <h4>
-            <span data-lang="pt">📣 Comandos &amp; UI</span
-            ><span data-lang="en">📣 Commands &amp; UI</span>
+            <span data-lang="pt"><i class="ph ph-megaphone"></i> Comandos &amp; UI</span
+            ><span data-lang="en"><i class="ph ph-megaphone"></i> Commands &amp; UI</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -127,10 +130,10 @@ const assets = [
             >
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #ef476f">
+        <div class="card" style="border-top: 4px solid var(--rose)">
           <h4>
-            <span data-lang="pt">🛡️ Hooks de evento</span
-            ><span data-lang="en">🛡️ Event hooks</span>
+            <span data-lang="pt"><i class="ph ph-shield"></i> Hooks de evento</span
+            ><span data-lang="en"><i class="ph ph-shield"></i> Event hooks</span>
           </h4>
           <p>
             <span data-lang="pt"
@@ -178,22 +181,29 @@ const assets = [
       </p>
 
       <!-- ===================== 2. EVENT LIFECYCLE ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l6-line">
+        <span data-lang="pt">Uma skill diz ao modelo o que fazer; uma <mark>extensão</mark> muda o que o Pi é.</span>
+        <span data-lang="en">A skill tells the model what to do; an <mark>extension</mark> changes what Pi is.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">2</span
         ><span data-lang="pt">O ciclo de vida de eventos — intercepte tudo</span
         ><span data-lang="en">The event lifecycle — hook anything</span>
       </h2>
+
+      <div id="story"></div>
       <p class="kicker">
         <span data-lang="pt"
           >O Pi emite eventos em cada estágio do loop do agente. Cada um é um
           ponto onde você pode se plugar. Os em
-          <span style="color: #fb7185; font-weight: 700">vermelho</span> podem
+          <span style="color: var(--rose); font-weight: 700">vermelho</span> podem
           <strong>bloquear ou alterar</strong> — esses são os hooks de
           poder.</span
         ><span data-lang="en"
           >Pi emits events at every stage of the agent loop. Each is a place you
           can plug in. The ones in
-          <span style="color: #fb7185; font-weight: 700">red</span> can
+          <span style="color: var(--rose); font-weight: 700">red</span> can
           <strong>block or mutate</strong> — those are the power hooks.</span
         >
       </p>
@@ -222,11 +232,11 @@ const assets = [
               refY="3"
               orient="auto"
             >
-              <path d="M0,0 L7,3 L0,6 Z" fill="#2dd4bf" />
+              <path d="M0,0 L7,3 L0,6 Z" fill="var(--teal)" />
             </marker>
           </defs>
           <!-- startup -->
-          <rect x="20" y="16" width="180" height="40" rx="10" fill="#64748b" />
+          <rect x="20" y="16" width="180" height="40" rx="10" fill="var(--ink-soft)" />
           <text
             x="110"
             y="41"
@@ -234,7 +244,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="12"
             font-weight="700"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="inicialização"
             data-en="startup"
           >
@@ -245,7 +255,7 @@ const assets = [
             y1="56"
             x2="110"
             y2="80"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="2"
           />
 
@@ -255,8 +265,8 @@ const assets = [
             width="180"
             height="40"
             rx="10"
-            fill="#181a26"
-            stroke="#8b6ff7"
+            fill="var(--paper-2)"
+            stroke="var(--violet)"
             stroke-width="2"
           />
           <text
@@ -265,7 +275,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             font-weight="700"
             data-pt="session_start"
             data-en="session_start"
@@ -277,7 +287,7 @@ const assets = [
             y1="120"
             x2="110"
             y2="144"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="2"
           />
 
@@ -287,8 +297,8 @@ const assets = [
             width="180"
             height="40"
             rx="10"
-            fill="#181a26"
-            stroke="#8b6ff7"
+            fill="var(--paper-2)"
+            stroke="var(--violet)"
             stroke-width="2"
           />
           <text
@@ -297,7 +307,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             font-weight="700"
             data-pt="before_agent_start"
             data-en="before_agent_start"
@@ -311,7 +321,7 @@ const assets = [
             y="168"
             font-family="Inter"
             font-size="11"
-            fill="#9ea2b8"
+            fill="var(--ink-soft)"
             data-pt="prompt →"
             data-en="prompt →"
           >
@@ -325,8 +335,8 @@ const assets = [
             width="500"
             height="320"
             rx="16"
-            fill="#211d33"
-            stroke="#3a3f55"
+            fill="var(--violet-50)"
+            stroke="var(--line)"
             stroke-dasharray="6 5"
           />
           <text
@@ -336,7 +346,7 @@ const assets = [
             font-family="Space Grotesk"
             font-size="12"
             font-weight="700"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             data-pt="LOOP DE TURNO (repete)"
             data-en="TURN LOOP (repeats)"
           >
@@ -349,8 +359,8 @@ const assets = [
             width="180"
             height="38"
             rx="9"
-            fill="#181a26"
-            stroke="#fb7185"
+            fill="var(--paper-2)"
+            stroke="var(--rose)"
             stroke-width="2"
           />
           <text
@@ -359,7 +369,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#fb7185"
+            fill="var(--rose)"
             font-weight="700"
             data-pt="contexto"
             data-en="context"
@@ -371,7 +381,7 @@ const assets = [
             y="132"
             font-family="Inter"
             font-size="10.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="modifica mensagens"
             data-en="modify messages"
           >
@@ -382,18 +392,18 @@ const assets = [
             y1="146"
             x2="430"
             y2="158"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="2"
           />
 
-          <rect x="340" y="158" width="180" height="38" rx="9" fill="#211d33" />
+          <rect x="340" y="158" width="180" height="38" rx="9" fill="var(--violet-50)" />
           <text
             x="430"
             y="182"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="modelo raciocina"
             data-en="model reasons"
           >
@@ -404,7 +414,7 @@ const assets = [
             y="182"
             font-family="Inter"
             font-size="10.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="thinking + chamadas de ferramenta"
             data-en="thinking + tool calls"
           >
@@ -415,7 +425,7 @@ const assets = [
             y1="196"
             x2="430"
             y2="208"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="2"
           />
 
@@ -425,8 +435,8 @@ const assets = [
             width="180"
             height="38"
             rx="9"
-            fill="#181a26"
-            stroke="#fb7185"
+            fill="var(--paper-2)"
+            stroke="var(--rose)"
             stroke-width="2.5"
           />
           <text
@@ -435,19 +445,19 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#fb7185"
+            fill="var(--rose)"
             font-weight="700"
-            data-pt="tool_call ⚡"
-            data-en="tool_call ⚡"
+            data-pt="tool_call •"
+            data-en="tool_call •"
           >
-            tool_call ⚡
+            tool_call •
           </text>
           <text
             x="540"
             y="232"
             font-family="Inter"
             font-size="10.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             font-weight="700"
             data-pt="BLOQUEIA / altera entrada"
             data-en="BLOCK / mutate input"
@@ -459,18 +469,18 @@ const assets = [
             y1="246"
             x2="430"
             y2="258"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="2"
           />
 
-          <rect x="340" y="258" width="180" height="38" rx="9" fill="#2dd4bf" />
+          <rect x="340" y="258" width="180" height="38" rx="9" fill="var(--teal)" />
           <text
             x="430"
             y="282"
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#fff"
+            fill="var(--paper)"
             data-pt="ferramenta executa"
             data-en="tool executes"
           >
@@ -481,7 +491,7 @@ const assets = [
             y="282"
             font-family="Inter"
             font-size="10.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="Pi executa"
             data-en="Pi runs it"
           >
@@ -492,7 +502,7 @@ const assets = [
             y1="296"
             x2="430"
             y2="308"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="2"
           />
 
@@ -502,8 +512,8 @@ const assets = [
             width="180"
             height="38"
             rx="9"
-            fill="#181a26"
-            stroke="#fb7185"
+            fill="var(--paper-2)"
+            stroke="var(--rose)"
             stroke-width="2.5"
           />
           <text
@@ -512,19 +522,19 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#fb7185"
+            fill="var(--rose)"
             font-weight="700"
-            data-pt="tool_result ⚡"
-            data-en="tool_result ⚡"
+            data-pt="tool_result •"
+            data-en="tool_result •"
           >
-            tool_result ⚡
+            tool_result •
           </text>
           <text
             x="540"
             y="332"
             font-family="Inter"
             font-size="10.5"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             font-weight="700"
             data-pt="ALTERA resultado"
             data-en="MODIFY result"
@@ -536,7 +546,7 @@ const assets = [
           <path
             d="M430 346 C 430 372, 760 372, 760 250 C 760 130, 600 128, 524 128"
             fill="none"
-            stroke="#2dd4bf"
+            stroke="var(--teal)"
             stroke-width="2.5"
             stroke-dasharray="5 5"
             marker-end="url(#e1)"
@@ -547,7 +557,7 @@ const assets = [
             text-anchor="middle"
             font-family="Inter"
             font-size="10.5"
-            fill="#2dd4bf"
+            fill="var(--teal)"
             font-weight="700"
             data-pt="repete até o modelo parar de chamar ferramentas"
             data-en="loops until model stops calling tools"
@@ -561,7 +571,7 @@ const assets = [
             y1="184"
             x2="110"
             y2="410"
-            stroke="#3a3f55"
+            stroke="var(--line)"
             stroke-width="2"
           />
           <rect
@@ -570,8 +580,8 @@ const assets = [
             width="180"
             height="40"
             rx="10"
-            fill="#181a26"
-            stroke="#8b6ff7"
+            fill="var(--paper-2)"
+            stroke="var(--violet)"
             stroke-width="2"
           />
           <text
@@ -580,7 +590,7 @@ const assets = [
             text-anchor="middle"
             font-family="JetBrains Mono"
             font-size="11"
-            fill="#8b6ff7"
+            fill="var(--violet)"
             font-weight="700"
             data-pt="agent_settled"
             data-en="agent_settled"
@@ -592,7 +602,7 @@ const assets = [
             y="465"
             font-family="Inter"
             font-size="10"
-            fill="#a0a3b5"
+            fill="var(--ink-soft)"
             data-pt="…depois session_shutdown ao sair/trocar"
             data-en="…then session_shutdown on exit/switch"
           >
@@ -621,6 +631,11 @@ const assets = [
       </div>
 
       <!-- ===================== 3. CUSTOM TOOLS ===================== -->
+      <blockquote class="keyphrase" data-id="pi-l6-hooks">
+        <span data-lang="pt">Dois hooks fazem 80% do trabalho: <mark>tool_call</mark> antes e <mark>tool_result</mark> depois.</span>
+        <span data-lang="en">Two hooks do 80% of the work: <mark>tool_call</mark> before and <mark>tool_result</mark> after.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span
         ><span data-lang="pt">Ferramentas customizadas — novas capacidades</span
@@ -911,155 +926,51 @@ pi -e ./safety.ts                         <span class="c"># -e = --extension</sp
         ><span data-lang="en">Check your hooks</span>
       </h2>
 
-      <div class="quiz" id="q1" role="group" aria-labelledby="q1l">
-        <div class="q" id="q1l">
-          <span data-lang="pt"
-            >Q1. Como o Pi carrega uma extensão TypeScript?</span
-          ><span data-lang="en"
-            >Q1. How does Pi load a TypeScript extension?</span
-          >
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor resposta em cada cartão.</span><span data-lang="en">Pick the best answer on each card.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Exato: jiti carrega TS sem passo de build. Depois do webpack: não há webpack no Pi. Via MCP: MCP não está no núcleo do Pi. Como bytecode: é TypeScript carregado em runtime."
+          data-explain-en="Exact: jiti loads TS with no build step. After webpack: there's no webpack in Pi. Through MCP: MCP isn't in Pi's core. As bytecode: it's TypeScript loaded at runtime.">
+          <div class="ex-stem"><span data-lang="pt">Como o Pi carrega uma extensão TypeScript?</span><span data-lang="en">How does Pi load a TypeScript extension?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Como bytecode</span><span data-lang="en">As bytecode</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Via jiti</span><span data-lang="en">Via jiti</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Depois do webpack</span><span data-lang="en">After webpack</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">Via MCP</span><span data-lang="en">Through MCP</span></button>
+          </div>
         </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: jiti carrega TS sem passo de build."
-            data-fb-en="Exact: jiti loads TS with no build step."
-          >
-            <span data-lang="pt">Via jiti</span
-            ><span data-lang="en">Via jiti</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — não há webpack no Pi."
-            data-fb-en="No — there's no webpack in Pi."
-          >
-            <span data-lang="pt">Depois do webpack</span
-            ><span data-lang="en">After webpack</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — MCP não está no núcleo do Pi."
-            data-fb-en="No — MCP isn't in Pi's core."
-          >
-            <span data-lang="pt">Via MCP</span
-            ><span data-lang="en">Through MCP</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — é TypeScript carregado em runtime."
-            data-fb-en="No — it's TypeScript loaded at runtime."
-          >
-            <span data-lang="pt">Como bytecode</span
-            ><span data-lang="en">As bytecode</span>
-          </button>
+        <div class="ex-item" data-correct="d"
+          data-explain-pt="Exato: tool_call dispara antes da execução e pode bloquear. tool_result: tool_result dispara depois, tarde demais para bloquear. agent_start: esse evento não existe no Pi. turn_end: turn_end é ao fim do turno."
+          data-explain-en="Exact: tool_call fires before execution and can block. tool_result: tool_result fires after, too late to block. agent_start: that event doesn't exist in Pi. turn_end: turn_end is at the end of the turn.">
+          <div class="ex-stem"><span data-lang="pt">Você quer bloquear uma chamada bash perigosa. Intercepta qual evento?</span><span data-lang="en">You want to block a dangerous bash call. Hook which event?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">tool_result</span><span data-lang="en">tool_result</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">agent_start</span><span data-lang="en">agent_start</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">turn_end</span><span data-lang="en">turn_end</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">tool_call</span><span data-lang="en">tool_call</span></button>
+          </div>
         </div>
-        <div class="verdict" aria-live="polite"></div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Exato: content (para o modelo) + details (metadados). apenas uma string: uma string pura não vale. uma promise pura: tem que resolver para o objeto estruturado. apenas um código de status: não é um status HTTP."
+          data-explain-en="Exact: content (for the model) + details (metadata). just a string: a bare string won't do. a raw promise: it must resolve to the structured object. status code only: it's not an HTTP status.">
+          <div class="ex-stem"><span data-lang="pt">O execute() de uma ferramenta customizada retorna um objeto com?</span><span data-lang="en">A custom tool's execute() returns an object with?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">content, details</span><span data-lang="en">content, details</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">apenas uma string</span><span data-lang="en">just a string</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">uma promise pura</span><span data-lang="en">a raw promise</span></button>
+            <button class="ex-opt" data-pick="d"><span data-lang="pt">apenas um código de status</span><span data-lang="en">status code only</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="quiz" id="q2" role="group" aria-labelledby="q2l">
-        <div class="q" id="q2l">
-          <span data-lang="pt"
-            >Q2. Você quer bloquear uma chamada bash perigosa. Intercepta qual
-            evento?</span
-          ><span data-lang="en"
-            >Q2. You want to block a dangerous bash call. Hook which
-            event?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: tool_call dispara antes da execução e pode bloquear."
-            data-fb-en="Exact: tool_call fires before execution and can block."
-          >
-            <span data-lang="pt">tool_call</span
-            ><span data-lang="en">tool_call</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — tool_result dispara depois, tarde demais para bloquear."
-            data-fb-en="No — tool_result fires after, too late to block."
-          >
-            <span data-lang="pt">tool_result</span
-            ><span data-lang="en">tool_result</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — esse evento não existe no Pi."
-            data-fb-en="No — that event doesn't exist in Pi."
-          >
-            <span data-lang="pt">agent_start</span
-            ><span data-lang="en">agent_start</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — turn_end é ao fim do turno."
-            data-fb-en="No — turn_end is at the end of the turn."
-          >
-            <span data-lang="pt">turn_end</span
-            ><span data-lang="en">turn_end</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
-
-      <div class="quiz" id="q3" role="group" aria-labelledby="q3l">
-        <div class="q" id="q3l">
-          <span data-lang="pt"
-            >Q3. O execute() de uma ferramenta customizada retorna um objeto
-            com?</span
-          ><span data-lang="en"
-            >Q3. A custom tool's execute() returns an object with?</span
-          >
-        </div>
-        <div class="options">
-          <button
-            class="opt"
-            data-correct="true"
-            data-fb-pt="Exato: content (para o modelo) + details (metadados)."
-            data-fb-en="Exact: content (for the model) + details (metadata)."
-          >
-            <span data-lang="pt">content, details</span
-            ><span data-lang="en">content, details</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — uma string pura não vale."
-            data-fb-en="No — a bare string won't do."
-          >
-            <span data-lang="pt">apenas uma string</span
-            ><span data-lang="en">just a string</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — tem que resolver para o objeto estruturado."
-            data-fb-en="No — it must resolve to the structured object."
-          >
-            <span data-lang="pt">uma promise pura</span
-            ><span data-lang="en">a raw promise</span>
-          </button>
-          <button
-            class="opt"
-            data-correct="false"
-            data-fb-pt="Não — não é um status HTTP."
-            data-fb-en="No — it's not an HTTP status."
-          >
-            <span data-lang="pt">apenas um código de status</span
-            ><span data-lang="en">status code only</span>
-          </button>
-        </div>
-        <div class="verdict" aria-live="polite"></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: como o hook tool_call bloqueia uma ferramenta?</span><span data-lang="en">Recall: how does the tool_call hook block a tool?</span></summary>
+        <p><span data-lang="pt">Retornando <code>{ block: true }</code>, ou alterando <code>event.input</code> em vez de bloquear.</span><span data-lang="en">By returning <code>{ block: true }</code>, or by mutating <code>event.input</code> instead of blocking.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="pt">Recall: como testar uma extensão sem instalá-la?</span><span data-lang="en">Recall: how do you test an extension without installing it?</span></summary>
+        <p><span data-lang="pt"><code>pi -e ./safety.ts</code> a carrega para uma execução. Ou solte-a em <code>~/.pi/agent/extensions/</code> e rode <code>/reload</code>.</span><span data-lang="en"><code>pi -e ./safety.ts</code> loads it for one run. Or drop it in <code>~/.pi/agent/extensions/</code> and run <code>/reload</code>.</span></p>
+      </details>
 
       <!-- ===================== PRIMARY SOURCE + FOOTER ===================== -->
       <h2 class="section">
@@ -1120,7 +1031,7 @@ pi -e ./safety.ts                         <span class="c"># -e = --extension</sp
 
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-chat-circle-dots"></i>
           <strong
             ><span data-lang="pt">Pergunte-me qualquer coisa.</span
             ><span data-lang="en">Ask me anything.</span></strong
@@ -1140,35 +1051,30 @@ pi -e ./safety.ts                         <span class="c"># -e = --extension</sp
         </p>
       </div>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Próxima lição →</span
-            ><span data-lang="en">Next lesson →</span>
-          </div>
-          <div class="t">
-            <a href="./0007-packages.html"
-              ><span data-lang="pt">Pi Packages: compartilhe &amp; instale</span
-              ><span data-lang="en">Pi Packages: share &amp; install</span></a
-            >
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a>.</span>
+        </div>
+        <a class="next-card" href="./0007-packages.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição →</span
+            ><span data-lang="en">Next lesson →</span></span>
+          <div class="t"><span data-lang="pt">Pi Packages: compartilhe &amp; instale</span
+              ><span data-lang="en">Pi Packages: share &amp; install</span></div>
+          <p style="margin: 8px 0 0; font-size: 0.85rem"><span data-lang="pt"
               >Empacote extensões, skills, prompts &amp; temas — distribua via
               npm ou git e revise antes de confiar.</span
             ><span data-lang="en"
               >Bundle extensions, skills, prompts &amp; themes — distribute via
               npm or git, and review before you trust.</span
-            >
-          </p>
-        </div>
-        <div style="flex: 0 1 220px">
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/pi-glossary.html"
+            ></p></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário do Pi →</span><span data-lang="en">Pi glossary →</span></div></a
+        >
+        <div>
+          <a href="../reference/glossary.html"
               ><span data-lang="pt">Glossário do Pi</span
               ><span data-lang="en">Pi glossary</span></a
             >
@@ -1177,58 +1083,47 @@ pi -e ./safety.ts                         <span class="c"># -e = --extension</sp
               ><span data-lang="pt">Missão</span
               ><span data-lang="en">Mission</span></a
             >
-          </p>
         </div>
       </footer>
     </article>
-
     <script>
-      // bilingual quiz wiring — data-correct + per-lang feedback
-      function verdictFor(btn, quiz) {
-        const correct = btn.dataset.correct === "true";
-        const fb = btn.getAttribute(
-          PiI18n.lang === "en" ? "data-fb-en" : "data-fb-pt",
-        );
-        const sec = quiz.id.replace("q", "");
-        const fallback =
-          PiI18n.lang === "en"
-            ? "✗ Not quite — re-read section " + sec + "."
-            : "✗ Quase — releia a seção " + sec + ".";
-        return {
-          ok: correct,
-          text: (correct ? "✓ " : "✗ ") + (fb || fallback),
-        };
-      }
-      function resetQuiz(quiz) {
-        quiz.querySelectorAll(".opt").forEach((b) => {
-          b.classList.remove("correct", "wrong");
-          b.setAttribute("aria-pressed", "false");
-        });
-        const v = quiz.querySelector(".verdict");
-        v.textContent = "";
-        v.className = "verdict";
-      }
-      document.querySelectorAll(".quiz").forEach((quiz) => {
-        quiz.querySelectorAll(".opt").forEach((btn) => {
-          btn.setAttribute("aria-pressed", "false");
-          btn.addEventListener("click", () => {
-            quiz.querySelectorAll(".opt").forEach((b) => {
-              b.classList.remove("correct", "wrong");
-              b.setAttribute("aria-pressed", "false");
-            });
-            const v = verdictFor(btn, quiz);
-            btn.classList.add(v.ok ? "correct" : "wrong");
-            btn.setAttribute("aria-pressed", "true");
-            const verdict = quiz.querySelector(".verdict");
-            verdict.textContent = v.text;
-            verdict.className = "verdict " + (v.ok ? "ok" : "no");
-          });
+      document.addEventListener("DOMContentLoaded", () => {
+        // Stage schema: see the header of assets/stage.js.
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "hook", label: { pt: "Evento", en: "Event" } }],
+          nodes: {
+            you: { kind: "person", at: [-5, 0], color: "amber", label: { pt: "Você", en: "You" } },
+            pi: { kind: "server", at: [-1.5, 0], color: "violet", label: "Pi" },
+            ext: { kind: "gate", at: [1.5, 2.5], color: "rose", label: { pt: "Extensão", en: "Extension" } },
+            llm: { kind: "eye", at: [3, -2], color: "teal", label: "LLM" },
+            tool: { kind: "stack", at: [5, 1.5], color: "teal", label: "bash" },
+          },
+          steps: [
+            { name: { pt: "Início", en: "Start" }, lit: ["you", "pi", "ext"], flows: [{ path: ["you", "pi"], color: "amber" }], chips: { hook: "before_agent_start" },
+              title: { pt: "A sessão começa", en: "The session starts" },
+              body: { pt: "O Pi emite `session_start` e, a cada prompt, `before_agent_start`. A extensão está **ouvindo**.", en: "Pi emits `session_start` and, on each prompt, `before_agent_start`. The extension is **listening**." } },
+            { name: { pt: "Contexto", en: "Context" }, lit: ["pi", "ext", "llm"], flows: [{ path: ["pi", "ext", "llm"], color: "violet" }], chips: { hook: "context" },
+              title: { pt: "Antes do modelo", en: "Before the model" },
+              body: { pt: "No evento `context` a extensão pode **modificar as mensagens** que o modelo vai ver.", en: "On the `context` event the extension can **modify the messages** the model will see." } },
+            { name: { pt: "Pede", en: "Asks" }, lit: ["llm", "pi"], flows: [{ path: ["llm", "pi"], color: "teal" }],
+              title: { pt: "O modelo pede uma ferramenta", en: "The model asks for a tool" },
+              body: { pt: "Ele raciocina e emite uma chamada, por exemplo `bash rm -rf build`.", en: "It reasons and emits a call, e.g. `bash rm -rf build`." } },
+            { name: "tool_call", lit: ["pi", "ext"], flows: [{ path: ["pi", "ext"], color: "rose" }], chips: { hook: "tool_call" },
+              title: { pt: "O portão: tool_call", en: "The gate: tool_call" },
+              body: { pt: "Antes de rodar, a extensão pode **bloquear** (`{ block: true }`) ou alterar `event.input`.", en: "Before it runs, the extension can **block** (`{ block: true }`) or mutate `event.input`." } },
+            { name: { pt: "Executa", en: "Runs" }, lit: ["pi", "tool"], flows: [{ path: ["pi", "tool"], color: "violet" }],
+              title: { pt: "A ferramenta roda", en: "The tool runs" },
+              body: { pt: "Se passou pelo portão, **o Pi executa** a chamada.", en: "If it passed the gate, **Pi runs** the call." } },
+            { name: "tool_result", lit: ["tool", "ext", "llm"], flows: [{ path: ["tool", "ext", "llm"], color: "teal" }], chips: { hook: "tool_result" },
+              title: { pt: "Depois: tool_result", en: "After: tool_result" },
+              body: { pt: "A extensão pode **modificar o resultado** (redigir segredos, resumir) antes de ele voltar ao modelo.", en: "The extension can **modify the result** (redact secrets, summarize) before it returns to the model." } },
+            { name: { pt: "Mapa", en: "Map" }, lit: [], flows: [{ path: ["you", "pi", "ext", "llm", "pi", "ext", "tool", "ext", "llm"], color: "violet" }], chips: { hook: "agent_settled" },
+              title: { pt: "O ciclo inteiro", en: "The whole cycle" },
+              body: { pt: "O loop repete até o modelo parar de chamar ferramentas: `agent_settled`. Na saída, `session_shutdown`.", en: "The loop repeats until the model stops calling tools: `agent_settled`. On exit, `session_shutdown`." },
+              key: { pt: "Toda etapa do loop é um ponto onde a extensão pode se plugar.", en: "Every stage of the loop is a point where the extension can plug in." } },
+          ],
         });
       });
-      // re-render in the new language on switch (i18n.js is deferred, so hook DOMContentLoaded)
-      document.addEventListener("DOMContentLoaded", () =>
-        PiI18n.on(() => document.querySelectorAll(".quiz").forEach(resetQuiz)),
-      );
     </script>
   </Fragment>
 </Lesson>

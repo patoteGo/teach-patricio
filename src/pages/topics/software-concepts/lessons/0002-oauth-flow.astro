@@ -1,20 +1,28 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0002-oauth-flow.html (URL unchanged: builds to 0002-oauth-flow.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 2 — course design system (see .claude/skills/course-design/SKILL.md).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "OAuth — o fluxo básico, visualmente";
 const titleEn = "OAuth — the basic flow, visually";
 const titleFallback = "OAuth flow";
-const bodyClass = "lang-pt";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
 ];
 
 ---
@@ -22,13 +30,13 @@ const assets = [
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
+	viewport={viewport}
 	assets={assets}
 >
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ OAuth 2.0 · Authorization Code + PKCE</span>
+        <span class="eyebrow"><span data-lang="pt">⬡ OAuth 2.0 · Authorization Code + PKCE · Lição 2</span><span data-lang="en">⬡ OAuth 2.0 · Authorization Code + PKCE · Lesson 2</span></span>
         <h1>
           <span data-lang="pt">Dê acesso, não sua senha.</span
           ><span data-lang="en">Grant access, not your password.</span>
@@ -43,15 +51,11 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0001-sql-foundations.html">← SQL</a
-        ><a href="0002-oauth-flow.html">OAuth</a
-        ><a href="0003-sql-sandbox.html">⌨ Sandbox</a
-        ><a href="../reference/software-concepts-cheatsheet.html"
-          ><span data-lang="pt">Folha rápida</span
-          ><span data-lang="en">Cheat sheet</span></a
-        ><a href="../../../index.html">Hub</a>
-      </nav>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: se alguém interceptar o <code>code</code> no redirect, consegue trocá-lo por um token?</span><span data-lang="en">Before reading: if someone intercepts the <code>code</code> in the redirect, can they exchange it for a token?</span></summary>
+        <p><span data-lang="pt">Não, com PKCE. A troca exige o <code>verifier</code>, um segredo que só o client tem; o servidor só viu o hash dele (seção 5).</span><span data-lang="en">Not with PKCE. The exchange requires the <code>verifier</code>, a secret only the client holds; the server only saw its hash (section 5).</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -71,6 +75,10 @@ const assets = [
           for authentication.</span
         >
       </p>
+      <blockquote class="keyphrase" data-id="sc-l2-delegated">
+        <span data-lang="pt">OAuth é <mark>autorização</mark> delegada, não login: o app recebe permissão limitada, nunca a senha.</span>
+        <span data-lang="en">OAuth is delegated <mark>authorization</mark>, not login: the app gets limited permission, never the password.</span>
+      </blockquote>
       <div class="callout warn">
         <p>
           <span data-lang="pt"
@@ -90,7 +98,7 @@ const assets = [
       </h2>
       <div class="actors">
         <div class="actor">
-          <span class="icon">🧑</span
+          <span class="icon"><i class="ph ph-user"></i></span
           ><strong
             ><span data-lang="pt">Dono do recurso</span
             ><span data-lang="en">Resource owner</span></strong
@@ -100,20 +108,20 @@ const assets = [
           >
         </div>
         <div class="actor">
-          <span class="icon">📱</span><strong>Client</strong><br /><small
+          <span class="icon"><i class="ph ph-device-mobile"></i></span><strong>Client</strong><br /><small
             ><span data-lang="pt">app pedindo acesso</span
             ><span data-lang="en">app requesting access</span></small
           >
         </div>
         <div class="actor">
-          <span class="icon">🪪</span><strong>Authorization server</strong
+          <span class="icon"><i class="ph ph-identification-card"></i></span><strong>Authorization server</strong
           ><br /><small
             ><span data-lang="pt">login, consentimento, tokens</span
             ><span data-lang="en">login, consent, tokens</span></small
           >
         </div>
         <div class="actor">
-          <span class="icon">🗄️</span><strong>Resource server</strong
+          <span class="icon"><i class="ph ph-hard-drives"></i></span><strong>Resource server</strong
           ><br /><small
             ><span data-lang="pt">API protegida</span
             ><span data-lang="en">protected API</span></small
@@ -157,6 +165,7 @@ const assets = [
           the token endpoint, not in the authorization URL.</span
         >
       </p>
+      <div id="story"></div>
       <div class="flow-board" data-flow>
         <div class="flow-row">
           <span class="step">1</span>
@@ -321,7 +330,7 @@ const assets = [
         <div class="db-table">
           <b>Client keeps</b>
           <div class="db-row match">
-            <span>verifier</span><span>🎲 secret</span>
+            <span>verifier</span><span><i class="ph ph-dice-five"></i> secret</span>
           </div>
         </div>
         <div class="join-link">SHA-256 →</div>
@@ -335,7 +344,7 @@ const assets = [
       <div class="security-pair">
         <div class="concept-card danger">
           <h3>
-            😈 <span data-lang="pt">Atacante</span
+            <i class="ph ph-detective"></i> <span data-lang="pt">Atacante</span
             ><span data-lang="en">Attacker</span>
           </h3>
           <p>
@@ -349,7 +358,7 @@ const assets = [
           </p>
         </div>
         <div class="concept-card safe">
-          <h3>✅ Client</h3>
+          <h3><i class="ph ph-check-circle"></i> Client</h3>
           <p>
             <span data-lang="pt"
               >Apresenta code + verifier correto: recebe o token.</span
@@ -359,6 +368,10 @@ const assets = [
           </p>
         </div>
       </div>
+      <blockquote class="keyphrase" data-id="sc-l2-pkce">
+        <span data-lang="pt">Um <mark>code</mark> interceptado é inútil sem o <mark>verifier</mark> do PKCE.</span>
+        <span data-lang="en">An intercepted <mark>code</mark> is useless without the PKCE <mark>verifier</mark>.</span>
+      </blockquote>
       <p class="cite-line">
         <a href="https://datatracker.ietf.org/doc/html/rfc7636#section-4"
           >RFC 7636 §4</a
@@ -381,6 +394,54 @@ const assets = [
         ><span data-lang="pt">Cheque sua explicação</span
         ><span data-lang="en">Check your explanation</span>
       </h2>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Code, token ou verifier? Classifique cada descrição.</span><span data-lang="en">Code, token, or verifier? Classify each description.</span></h3></div>
+        <div class="ex-item" data-correct="token"
+          data-explain-pt="O access token é a credencial apresentada ao resource server." data-explain-en="The access token is the credential presented to the resource server.">
+          <div class="ex-stem"><span data-lang="pt">Vai para a API no header <code>Authorization: Bearer</code>.</span><span data-lang="en">Goes to the API in the <code>Authorization: Bearer</code> header.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="code">Code</button>
+            <button class="ex-opt" data-pick="token">Token</button>
+            <button class="ex-opt" data-pick="verifier">Verifier</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="code"
+          data-explain-pt="O authorization code é curto e descartável; só serve para a troca." data-explain-en="The authorization code is short-lived and disposable; it only serves the exchange.">
+          <div class="ex-stem"><span data-lang="pt">Chega no callback do client pela URL do redirect; uso único.</span><span data-lang="en">Arrives at the client callback in the redirect URL; one-time use.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="code">Code</button>
+            <button class="ex-opt" data-pick="token">Token</button>
+            <button class="ex-opt" data-pick="verifier">Verifier</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="verifier"
+          data-explain-pt="O PKCE verifier; o servidor recebeu antes apenas o hash (challenge)." data-explain-en="The PKCE verifier; the server first received only its hash (challenge).">
+          <div class="ex-stem"><span data-lang="pt">Segredo aleatório que o client guarda e só revela na troca.</span><span data-lang="en">Random secret the client keeps and reveals only at the exchange.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="code">Code</button>
+            <button class="ex-opt" data-pick="token">Token</button>
+            <button class="ex-opt" data-pick="verifier">Verifier</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="token"
+          data-explain-pt="Trate tokens como credenciais: o access token é o que dá acesso à API." data-explain-en="Treat tokens as credentials: the access token is what grants API access.">
+          <div class="ex-stem"><span data-lang="pt">Limitado por escopo e tempo; nunca em URLs, logs ou armazenamento inseguro.</span><span data-lang="en">Limited by scope and lifetime; never in URLs, logs, or insecure storage.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="code">Code</button>
+            <button class="ex-opt" data-pick="token">Token</button>
+            <button class="ex-opt" data-pick="verifier">Verifier</button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="code"
+          data-explain-pt="Com PKCE, um code interceptado não pode ser trocado sem o verifier." data-explain-en="With PKCE, an intercepted code can't be exchanged without the verifier.">
+          <div class="ex-stem"><span data-lang="pt">Inútil para um atacante que não tem o verifier.</span><span data-lang="en">Useless to an attacker who lacks the verifier.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="code">Code</button>
+            <button class="ex-opt" data-pick="token">Token</button>
+            <button class="ex-opt" data-pick="verifier">Verifier</button>
+          </div>
+        </div>
+      </div>
       <details>
         <summary>
           <span data-lang="pt"
@@ -476,6 +537,77 @@ const assets = [
           ><span data-lang="en">Review cheat sheet →</span></a
         >
       </p>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6749</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7636">RFC 7636</a>, <a href="https://datatracker.ietf.org/doc/html/rfc9700">RFC 9700</a>.</span>
+          <span data-lang="en">Sources: <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6749</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7636">RFC 7636</a>, <a href="https://datatracker.ietf.org/doc/html/rfc9700">RFC 9700</a>.</span>
+        </div>
+        <a class="next-card" href="0003-sql-sandbox.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 3 — Sandbox SQL →</span><span data-lang="en">Lesson 3 — SQL sandbox →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <a class="next-card" href="../reference/software-concepts-cheatsheet.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Folha rápida →</span><span data-lang="en">Cheat sheet →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "holds", label: { pt: "Client tem", en: "Client holds" } },
+            { id: "password", label: { pt: "Senhas vistas pelo client", en: "Passwords seen by client" } },
+            { id: "scope", label: "Scope" },
+          ],
+          nodes: {
+            user: { kind: "person", at: [-6, 3], color: "teal", label: { pt: "VOCÊ", en: "YOU" } },
+            client: { kind: "laptop", at: [-5, -1.5], color: "violet", label: "CLIENT" },
+            auth: { kind: "gate", at: [0, -4], color: "teal", label: "AUTH SERVER" },
+            api: { kind: "server", at: [5.5, -0.5], color: "violet", label: "RESOURCE SERVER" },
+            thief: { kind: "bug", at: [0.5, 3.5], color: "rose", label: { pt: "ATACANTE", en: "ATTACKER" } },
+          },
+          steps: [
+            { name: "Redirect", lit: ["client", "auth"], flows: [{ path: ["client", "auth"], color: "violet" }], chips: { holds: "verifier", password: 0, scope: "photos:read" },
+              title: { pt: "O client redireciona ao authorization server", en: "The client redirects to the authorization server" },
+              body: { pt: "Leva `client_id`, `redirect_uri`, `scope`, `state` e o **challenge** PKCE (o hash). O verifier fica guardado no client.", en: "It carries `client_id`, `redirect_uri`, `scope`, `state`, and the PKCE **challenge** (the hash). The verifier stays with the client." } },
+            { name: { pt: "Login", en: "Sign-in" }, lit: ["user", "auth"], flows: [{ path: ["user", "auth"], color: "teal" }],
+              title: { pt: "Você faz login e aprova o escopo", en: "You sign in and approve the scope" },
+              body: { pt: "O usuário autentica **diretamente** no authorization server. A senha nunca passa pelo client.", en: "The user authenticates **directly** with the authorization server. The password never passes through the client." } },
+            { name: "Callback", lit: ["auth", "client"], flows: [{ path: ["auth", "client"], color: "teal" }], chips: { holds: "code + verifier" },
+              title: { pt: "O callback traz um code curto", en: "The callback brings a short-lived code" },
+              body: { pt: "Redirect para a URI registrada com `code` + `state`. O code é de uso único e vida curta: **não é um token**.", en: "Redirect to the registered URI with `code` + `state`. The code is one-time and short-lived: **it is not a token**." } },
+            { name: { pt: "Troca", en: "Exchange" }, lit: ["client", "auth"], flows: [{ path: ["client", "auth", "client"], color: "violet" }], chips: { holds: "access token" },
+              title: { pt: "Code + verifier viram tokens", en: "Code + verifier become tokens" },
+              body: { pt: "No token endpoint o client revela o `code_verifier`; o servidor recalcula o hash e, se bater com o challenge, devolve o access token.", en: "At the token endpoint the client reveals the `code_verifier`; the server re-hashes it and, if it matches the challenge, returns the access token." } },
+            { name: { pt: "Ataque", en: "Attack" }, lit: ["thief", "auth"], flows: [{ path: ["thief", "auth"], color: "rose" }],
+              title: { pt: "Um code roubado não basta", en: "A stolen code is not enough" },
+              body: { pt: "O atacante interceptou o `code`, mas não conhece o verifier: **troca recusada**. É isso que o PKCE compra.", en: "The attacker intercepted the `code`, but doesn't know the verifier: **exchange rejected**. That's what PKCE buys." },
+              key: { pt: "Um code interceptado é inútil sem o verifier.", en: "An intercepted code is useless without the verifier." } },
+            { name: "API", lit: ["client", "api"], flows: [{ path: ["client", "api"], color: "violet" }],
+              title: { pt: "O client chama a API com o token", en: "The client calls the API with the token" },
+              body: { pt: "`Authorization: Bearer <access_token>`. O token é limitado por escopo e tempo.", en: "`Authorization: Bearer <access_token>`. The token is limited by scope and lifetime." } },
+            { name: { pt: "Recurso", en: "Resource" }, lit: ["api", "client"], flows: [{ path: ["api", "client"], color: "teal" }],
+              title: { pt: "A API valida token e escopo", en: "The API validates token and scope" },
+              body: { pt: "O resource server confere o token e o `scope` e devolve só o recurso permitido: `photos:read`, sem `photos:delete`.", en: "The resource server checks the token and `scope` and returns only the permitted resource: `photos:read`, without `photos:delete`." } },
+            { name: { pt: "O fluxo", en: "The flow" }, lit: [],
+              flows: [{ path: ["client", "auth", "client", "api"], color: "violet" }, { path: ["user", "auth"], color: "teal" }],
+              title: { pt: "O fluxo inteiro", en: "The whole flow" },
+              body: { pt: "Redirect, login, code no callback, troca com PKCE, token na API. O app age por você sem nunca ver sua senha.", en: "Redirect, sign-in, code at the callback, PKCE exchange, token at the API. The app acts for you without ever seeing your password." },
+              key: { pt: "Dê acesso, não sua senha.", en: "Grant access, not your password." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

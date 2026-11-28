@@ -4,29 +4,36 @@ import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "LocalStack 7 — Terraform II";
 const titleEn = "LocalStack 7 — Terraform II";
 const titleFallback = "LocalStack 7 — Terraform II";
-const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ LocalStack · Lição 7 · Difícil</span>
+        <span class="eyebrow"><span data-lang="pt">⬡ LocalStack · Lição 7 · Difícil</span><span data-lang="en">⬡ LocalStack · Lesson 7 · Hard</span></span>
         <h1>
           <span data-lang="pt">Capstone: uma API completa em um apply</span
           ><span data-lang="en">Capstone: a whole API in one apply</span>
@@ -46,11 +53,18 @@ const assets = [
         </p>
       </header>
 
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: você faz <code>curl</code> duas vezes em <code>?caminho=/home</code>. O que a segunda resposta mostra, e onde esse número mora?</span><span data-lang="en">Before reading: you <code>curl</code> <code>?caminho=/home</code> twice. What does the second response show, and where does that number live?</span></summary>
+        <p><span data-lang="pt"><code>"visitas":"2"</code>. O número mora no DynamoDB (tabela <code>visitas</code>), não na Lambda: <code>UpdateItem</code> com <code>ADD</code> soma 1 a cada chamada.</span><span data-lang="en"><code>"visitas":"2"</code>. The number lives in DynamoDB (the <code>visitas</code> table), not in the Lambda: <code>UpdateItem</code> with <code>ADD</code> adds 1 per call.</span></p>
+      </details>
+
       <h2 class="section">
         <span class="num">1</span
         ><span data-lang="pt">O desenho: pedido → rota → função → tabela</span
         ><span data-lang="en">The design: request → route → function → table</span>
       </h2>
+      <div id="story"></div>
+
       <p>
         <span data-lang="pt"
           >Três recursos e as ligações entre eles: o <strong>API Gateway
@@ -75,6 +89,11 @@ const assets = [
           world; here, v1 suffices.</span
         >
       </div>
+
+      <blockquote class="keyphrase" data-id="ls-l7-chain">
+        <span data-lang="pt">O capstone: API Gateway → <mark>Lambda</mark> → DynamoDB, tudo num apply.</span>
+        <span data-lang="en">The capstone: API Gateway → <mark>Lambda</mark> → DynamoDB, all in one apply.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">2</span
@@ -229,7 +248,7 @@ const assets = [
 <span class="k">export default</span> handler;</code></pre>
         </div>
         <div class="card">
-          <h3>index.py (alternativa)</h3>
+          <h3>index.py <span data-lang="pt">(alternativa)</span><span data-lang="en">(alternative)</span></h3>
           <pre class="block"><code><span class="k">import</span> json, os, boto3
 
 db = boto3.client(<span class="s">"dynamodb"</span>,
@@ -255,6 +274,11 @@ db = boto3.client(<span class="s">"dynamodb"</span>,
                 [<span class="s">"visitas"</span>][<span class="s">"N"</span>]})}</code></pre>
         </div>
       </div>
+
+      <blockquote class="keyphrase" data-id="ls-l7-proxy">
+        <span data-lang="pt"><mark>AWS_PROXY</mark> manda a requisição inteira ao handler, e o retorno vira a resposta HTTP.</span>
+        <span data-lang="en"><mark>AWS_PROXY</mark> sends the whole request to the handler, and the return becomes the HTTP response.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">3</span
@@ -301,6 +325,11 @@ awslocal dynamodb get-item --table-name visitas \
         >
       </div>
 
+      <blockquote class="keyphrase" data-id="ls-l7-permission">
+        <span data-lang="pt"><mark>aws_lambda_permission</mark> autoriza o API Gateway a invocar a função.</span>
+        <span data-lang="en"><mark>aws_lambda_permission</mark> authorizes API Gateway to invoke the function.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">4</span
         ><span data-lang="pt">E o RDS? (nota honesta)</span
@@ -322,9 +351,9 @@ awslocal dynamodb get-item --table-name visitas \
         >
       </p>
       <p class="cite">
-        <a href="https://docs.localstack.cloud/aws/services/apigateway/">API Gateway no LocalStack</a> ·
+        <a href="https://docs.localstack.cloud/aws/services/apigateway/"><span data-lang="pt">API Gateway no LocalStack</span><span data-lang="en">API Gateway on LocalStack</span></a> ·
         <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html">AWS · Lambda proxy integration</a> ·
-        <a href="https://www.localstack.cloud/pricing-comparison">planos LocalStack</a>
+        <a href="https://www.localstack.cloud/pricing-comparison"><span data-lang="pt">planos LocalStack</span><span data-lang="en">LocalStack plans</span></a>
       </p>
 
       <h2 class="section">
@@ -332,8 +361,62 @@ awslocal dynamodb get-item --table-name visitas \
         ><span data-lang="pt">Recupere sem pistas</span
         ><span data-lang="en">Retrieve without clues</span>
       </h2>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Qual peça? Responda antes de rolar até os cartões de recall.</span><span data-lang="en">Which piece? Answer before scrolling to the recall cards.</span></h3><span class="ex-score"></span></div>
+        <div class="ex-item" data-correct="db"
+          data-explain-pt="A tabela visitas, hash_key path." data-explain-en="The visitas table, hash_key path.">
+          <div class="ex-stem"><span data-lang="pt">Guarda o contador de visitas por caminho.</span><span data-lang="en">Stores the visit counter per path.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="api"><span data-lang="pt">API GW</span><span data-lang="en">API GW</span></button>
+            <button class="ex-opt" data-pick="fn"><span data-lang="pt">Lambda</span><span data-lang="en">Lambda</span></button>
+            <button class="ex-opt" data-pick="db"><span data-lang="pt">DynamoDB</span><span data-lang="en">DynamoDB</span></button>
+            <button class="ex-opt" data-pick="iam"><span data-lang="pt">IAM</span><span data-lang="en">IAM</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="api"
+          data-explain-pt="API Gateway v1: resource, method e integration." data-explain-en="API Gateway v1: resource, method and integration.">
+          <div class="ex-stem"><span data-lang="pt">Expõe <code>GET /visita</code> por HTTP.</span><span data-lang="en">Exposes <code>GET /visita</code> over HTTP.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="api"><span data-lang="pt">API GW</span><span data-lang="en">API GW</span></button>
+            <button class="ex-opt" data-pick="fn"><span data-lang="pt">Lambda</span><span data-lang="en">Lambda</span></button>
+            <button class="ex-opt" data-pick="db"><span data-lang="pt">DynamoDB</span><span data-lang="en">DynamoDB</span></button>
+            <button class="ex-opt" data-pick="iam"><span data-lang="pt">IAM</span><span data-lang="en">IAM</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="fn"
+          data-explain-pt="É o handler visitas-api." data-explain-en="It&#x27;s the visitas-api handler.">
+          <div class="ex-stem"><span data-lang="pt">Roda <code>UpdateItem</code> com <code>ADD visitas :um</code>.</span><span data-lang="en">Runs <code>UpdateItem</code> with <code>ADD visitas :um</code>.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="api"><span data-lang="pt">API GW</span><span data-lang="en">API GW</span></button>
+            <button class="ex-opt" data-pick="fn"><span data-lang="pt">Lambda</span><span data-lang="en">Lambda</span></button>
+            <button class="ex-opt" data-pick="db"><span data-lang="pt">DynamoDB</span><span data-lang="en">DynamoDB</span></button>
+            <button class="ex-opt" data-pick="iam"><span data-lang="pt">IAM</span><span data-lang="en">IAM</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="iam"
+          data-explain-pt="Role + policy document: permissões da função." data-explain-en="Role + policy document: the function&#x27;s permissions.">
+          <div class="ex-stem"><span data-lang="pt"><code>api-role</code> com <code>dynamodb:PutItem</code> e <code>GetItem</code>.</span><span data-lang="en"><code>api-role</code> with <code>dynamodb:PutItem</code> and <code>GetItem</code>.</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="api"><span data-lang="pt">API GW</span><span data-lang="en">API GW</span></button>
+            <button class="ex-opt" data-pick="fn"><span data-lang="pt">Lambda</span><span data-lang="en">Lambda</span></button>
+            <button class="ex-opt" data-pick="db"><span data-lang="pt">DynamoDB</span><span data-lang="en">DynamoDB</span></button>
+            <button class="ex-opt" data-pick="iam"><span data-lang="pt">IAM</span><span data-lang="en">IAM</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="api"
+          data-explain-pt="API GW v2 não está no Community." data-explain-en="API GW v2 isn&#x27;t in Community.">
+          <div class="ex-stem"><span data-lang="pt">Seria pago se fosse a v2 (HTTP API).</span><span data-lang="en">Would be paid if it were v2 (HTTP API).</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="api"><span data-lang="pt">API GW</span><span data-lang="en">API GW</span></button>
+            <button class="ex-opt" data-pick="fn"><span data-lang="pt">Lambda</span><span data-lang="en">Lambda</span></button>
+            <button class="ex-opt" data-pick="db"><span data-lang="pt">DynamoDB</span><span data-lang="en">DynamoDB</span></button>
+            <button class="ex-opt" data-pick="iam"><span data-lang="pt">IAM</span><span data-lang="en">IAM</span></button>
+          </div>
+        </div>
+      </div>
+
       <div class="grid cols-2">
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">Qual a cadeia de um GET /visita?</span
             ><span data-lang="en">What is the chain for GET /visita?</span>
@@ -346,7 +429,7 @@ awslocal dynamodb get-item --table-name visitas \
           >
           </p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">Por que AWS_PROXY?</span
             ><span data-lang="en">Why AWS_PROXY?</span>
@@ -359,7 +442,7 @@ awslocal dynamodb get-item --table-name visitas \
             >
           </p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">O que faz a aws_lambda_permission aqui?</span
             ><span data-lang="en">What does aws_lambda_permission do here?</span>
@@ -372,7 +455,7 @@ awslocal dynamodb get-item --table-name visitas \
             >
           </p>
         </details>
-        <details class="card">
+        <details>
           <summary>
             <span data-lang="pt">RDS no Community?</span
             ><span data-lang="en">RDS on Community?</span>
@@ -387,13 +470,15 @@ awslocal dynamodb get-item --table-name visitas \
         </details>
       </div>
 
-      <footer class="lesson-foot">
+      <footer class="lesson-foot" id="next">
         <div>
           <span data-lang="pt">Fonte primária:</span
           ><span data-lang="en">Primary source:</span>
           <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
             >AWS · API Gateway Lambda proxy</a
           >
+        
+          · <a href="../reference/cli-cookbook.html">Cookbook</a> · <a href="../reference/glossary.html"><span data-lang="pt">Glossário</span><span data-lang="en">Glossary</span></a>
         </div>
         <a class="next-card" href="../reference/cli-cookbook.html"
           ><span class="lbl"
@@ -416,5 +501,298 @@ awslocal dynamodb get-item --table-name visitas \
         </div>
       </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          "chips": [
+            {
+              "id": "res",
+              "label": {
+                "pt": "Recursos",
+                "en": "Resources"
+              }
+            },
+            {
+              "id": "status",
+              "label": "HTTP"
+            },
+            {
+              "id": "visits",
+              "label": {
+                "pt": "visitas",
+                "en": "visits"
+              }
+            }
+          ],
+          "nodes": {
+            "you": {
+              "kind": "laptop",
+              "at": [
+                -6.5,
+                0
+              ],
+              "color": "violet",
+              "label": "curl"
+            },
+            "api": {
+              "kind": "gate",
+              "at": [
+                -2.5,
+                0
+              ],
+              "color": "violet",
+              "label": "API GW v1 · /visita"
+            },
+            "perm": {
+              "kind": "doc",
+              "at": [
+                -2.5,
+                -4
+              ],
+              "color": "amber",
+              "label": "aws_lambda_permission"
+            },
+            "fn": {
+              "kind": "server",
+              "at": [
+                1.5,
+                0
+              ],
+              "color": "teal",
+              "label": "visitas-api"
+            },
+            "role": {
+              "kind": "doc",
+              "at": [
+                1.5,
+                -4
+              ],
+              "color": "amber",
+              "label": "api-role"
+            },
+            "db": {
+              "kind": "vault",
+              "at": [
+                5.5,
+                0
+              ],
+              "color": "teal",
+              "label": "DynamoDB · visitas"
+            }
+          },
+          "steps": [
+            {
+              "name": "apply",
+              "lit": [],
+              "chips": {
+                "res": "~13"
+              },
+              "title": {
+                "pt": "Um apply, a API inteira",
+                "en": "One apply, the whole API"
+              },
+              "body": {
+                "pt": "`tflocal apply` cria tabela, role, função, REST API, rota, método, integração, permissão, deployment e stage. **Tudo num arquivo.**",
+                "en": "`tflocal apply` creates the table, role, function, REST API, route, method, integration, permission, deployment and stage. **All in one file.**"
+              }
+            },
+            {
+              "name": {
+                "pt": "Requisição",
+                "en": "Request"
+              },
+              "lit": [
+                "you",
+                "api"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "you",
+                    "api"
+                  ],
+                  "color": "violet"
+                }
+              ],
+              "title": {
+                "pt": "GET /dev/visita?caminho=/home",
+                "en": "GET /dev/visita?caminho=/home"
+              },
+              "body": {
+                "pt": "O `curl` bate no **API Gateway v1 (REST)**. A v2 (HTTP API) é paga no LocalStack; aqui a v1 basta.",
+                "en": "`curl` hits **API Gateway v1 (REST)**. v2 (HTTP API) is paid on LocalStack; here v1 is enough."
+              }
+            },
+            {
+              "name": {
+                "pt": "Rota",
+                "en": "Route"
+              },
+              "lit": [
+                "api",
+                "perm",
+                "fn"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "api",
+                    "fn"
+                  ],
+                  "color": "violet"
+                }
+              ],
+              "title": {
+                "pt": "AWS_PROXY entrega tudo",
+                "en": "AWS_PROXY hands over everything"
+              },
+              "body": {
+                "pt": "A integração `AWS_PROXY` manda **a requisição inteira** ao handler. O `aws_lambda_permission` autoriza o API Gateway a invocar a função.",
+                "en": "The `AWS_PROXY` integration sends **the whole request** to the handler. `aws_lambda_permission` authorizes API Gateway to invoke the function."
+              }
+            },
+            {
+              "name": {
+                "pt": "Tabela",
+                "en": "Table"
+              },
+              "lit": [
+                "fn",
+                "role",
+                "db"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "fn",
+                    "db"
+                  ],
+                  "color": "teal"
+                }
+              ],
+              "title": {
+                "pt": "A função grava",
+                "en": "The function writes"
+              },
+              "body": {
+                "pt": "`UpdateItem` com `ADD visitas :um` soma 1 na chave `path`. A **role** é o que dá à função acesso à tabela.",
+                "en": "`UpdateItem` with `ADD visitas :um` adds 1 to the `path` key. The **role** is what gives the function access to the table."
+              }
+            },
+            {
+              "name": {
+                "pt": "Resposta",
+                "en": "Response"
+              },
+              "lit": [
+                "you",
+                "api",
+                "fn",
+                "db"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "db",
+                    "fn",
+                    "api",
+                    "you"
+                  ],
+                  "color": "teal"
+                }
+              ],
+              "chips": {
+                "status": 200,
+                "visits": 1
+              },
+              "title": {
+                "pt": "O retorno vira HTTP",
+                "en": "The return becomes HTTP"
+              },
+              "body": {
+                "pt": "O handler devolve `statusCode`, `headers` e `body`; o proxy mapeia isso **direto** para a resposta: `{\"caminho\":\"/home\",\"visitas\":\"1\"}`.",
+                "en": "The handler returns `statusCode`, `headers` and `body`; the proxy maps that **directly** to the response: `{\"caminho\":\"/home\",\"visitas\":\"1\"}`."
+              }
+            },
+            {
+              "name": {
+                "pt": "De novo",
+                "en": "Again"
+              },
+              "lit": [
+                "db"
+              ],
+              "flows": [
+                {
+                  "path": [
+                    "you",
+                    "api",
+                    "fn",
+                    "db"
+                  ],
+                  "color": "violet"
+                }
+              ],
+              "chips": {
+                "visits": 2
+              },
+              "title": {
+                "pt": "O contador mora na tabela",
+                "en": "The counter lives in the table"
+              },
+              "body": {
+                "pt": "Segundo `curl`: `visitas: 2`. A função não guarda nada; **a persistência está no DynamoDB**, e `dynamodb get-item` prova isso fora da API.",
+                "en": "Second `curl`: `visitas: 2`. The function keeps nothing; **persistence lives in DynamoDB**, and `dynamodb get-item` proves it outside the API."
+              }
+            },
+            {
+              "name": {
+                "pt": "O desenho",
+                "en": "The design"
+              },
+              "lit": [],
+              "flows": [
+                {
+                  "path": [
+                    "you",
+                    "api",
+                    "fn",
+                    "db"
+                  ],
+                  "color": "teal"
+                },
+                {
+                  "path": [
+                    "perm",
+                    "api"
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "path": [
+                    "role",
+                    "fn"
+                  ],
+                  "color": "amber"
+                }
+              ],
+              "title": {
+                "pt": "requisição → rota → função → tabela",
+                "en": "request → route → function → table"
+              },
+              "body": {
+                "pt": "O desenho que sustenta entrevistas e projetos reais: HTTP na frente, função no meio, dados atrás, permissões ligando tudo.",
+                "en": "The design that carries interviews and real projects: HTTP up front, a function in the middle, data behind, permissions wiring it all."
+              },
+              "key": {
+                "pt": "API GW → Lambda → DynamoDB, num apply.",
+                "en": "API GW → Lambda → DynamoDB, in one apply."
+              }
+            }
+          ]
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

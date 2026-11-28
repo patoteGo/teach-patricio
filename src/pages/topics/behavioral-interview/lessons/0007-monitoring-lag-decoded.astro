@@ -1,27 +1,105 @@
 ---
-// Migrated verbatim from public/topics/behavioral-interview/lessons/0007-monitoring-lag-decoded.html (URL unchanged: builds to 0007-monitoring-lag-decoded.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Behavioral interview · Lesson 7 — the monitoring probe from the Grill: consumer lag as the answer.
+// Bilingual data-lang spans, is:raw body, design-system assets, no emojis.
 import Lesson from "../../../../layouts/Lesson.astro";
-const titlePt = "";
-const titleEn = "";
-const titleFallback = "Behavioral Interview · Lesson 7 — Monitoring & Lag, Decoded";
-const bodyClass = "";
-const htmlLang = "en";
+const titlePt = "Entrevista comportamental · Lição 7 — Monitoramento e lag, decodificado";
+const titleEn = "Behavioral interview · Lesson 7 — Monitoring & lag, decoded";
+const titleFallback = titleEn;
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".flow {\n        width: 100%;\n        height: auto;\n        display: block;\n        margin: 10px 0;\n      }\n      .flow text {\n        font-family: inherit;\n      }\n      .flow text:not([fill]) {\n        fill: currentColor;\n      }\n      /* sensor badges on the pipeline SVG */\n      .sensor rect {\n        fill: rgba(245, 158, 11, 0.1);\n        stroke: #f59e0b;\n        stroke-dasharray: 4 3;\n      }\n      .sensor text {\n        fill: #f59e0b;\n      }\n\n      /* ---- metric explorer ---- */\n      .metric-grid {\n        display: grid;\n        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n        gap: 10px;\n        margin: 16px 0;\n      }\n      .metric-card {\n        border: 1px solid var(--border, #d8d4e8);\n        border-radius: 12px;\n        padding: 12px;\n        cursor: pointer;\n        background: var(--paper-2, #fff);\n        text-align: left;\n        color: inherit;\n        font: inherit;\n        transition:\n          border-color 0.15s,\n          transform 0.15s;\n      }\n      .metric-card:hover {\n        transform: translateY(-2px);\n      }\n      .metric-card .mi {\n        font-size: 22px;\n      }\n      .metric-card .mn {\n        font-weight: 700;\n        font-size: 14px;\n        margin: 4px 0 6px;\n        line-height: 1.25;\n      }\n      .metric-card .mt {\n        display: inline-block;\n        font-size: 10.5px;\n        font-weight: 700;\n        letter-spacing: 0.06em;\n        text-transform: uppercase;\n        border-radius: 999px;\n        padding: 2px 8px;\n      }\n      .mt.lead {\n        background: rgba(15, 185, 164, 0.12);\n        color: #0fb9a4;\n      }\n      .mt.lag {\n        background: rgba(251, 113, 133, 0.12);\n        color: #fb7185;\n      }\n      .mt.star {\n        background: rgba(245, 158, 11, 0.15);\n        color: #f59e0b;\n      }\n      .mt.anti {\n        background: rgba(109, 108, 180, 0.15);\n        color: #8b6ff7;\n      }\n      .metric-card.sel {\n        border-color: #f59e0b;\n        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);\n      }\n      .metric-detail {\n        border: 1px solid var(--border, #d8d4e8);\n        border-left: 4px solid #f59e0b;\n        border-radius: 0 14px 14px 0;\n        padding: 14px 18px;\n        margin: 6px 0 20px;\n        font-size: 15px;\n      }\n      .metric-detail h4 {\n        margin: 0 0 6px;\n      }\n      .metric-detail .who {\n        margin: 8px 0 0;\n      }\n      .metric-detail .who b {\n        display: block;\n        font-size: 12px;\n        letter-spacing: 0.08em;\n        text-transform: uppercase;\n        opacity: 0.65;\n      }\n      .sayline {\n        background: rgba(15, 185, 164, 0.08);\n        border-left: 3px solid #0fb9a4;\n        padding: 8px 12px;\n        border-radius: 0 8px 8px 0;\n        margin-top: 10px;\n        font-size: 14.5px;\n      }\n\n      /* ---- simulator ---- */\n      .sim {\n        border: 1px solid var(--border, #d8d4e8);\n        border-radius: 16px;\n        padding: 16px;\n        margin: 14px 0;\n        background: var(--paper-2, #fff);\n      }\n      .sim-badges {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));\n        gap: 8px;\n        margin-bottom: 10px;\n      }\n      .badge {\n        border: 1px solid var(--border, #d8d4e8);\n        border-radius: 10px;\n        padding: 8px 10px;\n        font-size: 12px;\n        font-weight: 600;\n      }\n      .badge .bv {\n        display: block;\n        font-size: 19px;\n        font-weight: 800;\n        font-variant-numeric: tabular-nums;\n        line-height: 1.2;\n      }\n      .badge.warn .bv {\n        color: #f59e0b;\n      }\n      .badge.alarm .bv {\n        color: #fb7185;\n      }\n      .badge.ok .bv {\n        color: #0fb9a4;\n      }\n      .sim-chart {\n        width: 100%;\n        height: 230px;\n        display: block;\n        border-radius: 10px;\n        background: rgba(109, 108, 180, 0.06);\n      }\n      .sim-controls {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 14px;\n        align-items: center;\n        margin-top: 12px;\n        font-size: 13.5px;\n      }\n      .sim-controls label {\n        display: flex;\n        flex-direction: column;\n        gap: 2px;\n        font-weight: 600;\n        min-width: 170px;\n        flex: 1;\n      }\n      .sim-controls input[type=\"range\"] {\n        width: 100%;\n      }\n      .sim-controls .btns {\n        display: flex;\n        gap: 8px;\n        flex-wrap: wrap;\n      }\n      .sim-controls button {\n        border: 1px solid var(--border, #d8d4e8);\n        background: transparent;\n        color: inherit;\n        border-radius: 9px;\n        padding: 8px 13px;\n        font-weight: 700;\n        font-size: 13px;\n        cursor: pointer;\n      }\n      .sim-controls button.primary {\n        background: #6c4bf0;\n        color: #fff;\n        border-color: #6c4bf0;\n      }\n      .sim-controls button:disabled {\n        opacity: 0.45;\n        cursor: not-allowed;\n      }\n      .sim-note {\n        font-size: 13px;\n        opacity: 0.75;\n        margin: 10px 0 0;\n      }\n      #hpaToggle {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n        font-weight: 600;\n        cursor: pointer;\n      }\n      .sim-verdict {\n        margin-top: 10px;\n        font-size: 14px;\n        font-weight: 600;\n        min-height: 22px;\n      }\n\n      /* ---- knobs ---- */\n      .knob {\n        border: 1px solid var(--border, #d8d4e8);\n        border-radius: 14px;\n        padding: 16px 18px;\n        margin: 12px 0;\n      }\n      .knob h4 {\n        margin: 0;\n      }\n      .knob .what {\n        font-size: 13.5px;\n        opacity: 0.75;\n        margin: 4px 0 10px;\n      }\n      .knob .states {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 8px;\n      }\n      .knob .states button {\n        border: 1px solid var(--border, #d8d4e8);\n        background: transparent;\n        color: inherit;\n        border-radius: 999px;\n        padding: 6px 14px;\n        font-weight: 700;\n        font-size: 13px;\n        cursor: pointer;\n      }\n      .knob .states button.sel {\n        background: #6c4bf0;\n        color: #fff;\n        border-color: #6c4bf0;\n      }\n      .knob .verdict {\n        margin-top: 10px;\n        font-size: 14.5px;\n        border-radius: 0 10px 10px 0;\n        padding: 9px 13px;\n      }\n      .knob .verdict.good {\n        border-left: 3px solid #0fb9a4;\n        background: rgba(15, 185, 164, 0.08);\n      }\n      .knob .verdict.bad {\n        border-left: 3px solid #fb7185;\n        background: rgba(251, 113, 133, 0.08);\n      }\n\n      .quiz .opt {\n        display: block;\n        width: 100%;\n        text-align: left;\n        margin: 6px 0;\n      }";
+const pageStyle = `
+.flow { width: 100%; height: auto; display: block; margin: 10px 0; color: var(--ink); }
+.flow text { font-family: inherit; fill: currentColor; }
+.flow .box { fill: color-mix(in srgb, var(--violet) 12%, transparent); stroke: var(--violet); }
+.flow .src { fill: color-mix(in srgb, var(--teal) 14%, transparent); stroke: var(--line-strong); }
+.flow .db { fill: color-mix(in srgb, var(--amber) 10%, transparent); stroke: var(--amber); }
+.flow .dlq { fill: color-mix(in srgb, var(--rose) 8%, transparent); stroke: var(--rose); }
+.flow .t-violet { fill: var(--violet); }
+.flow .t-amber { fill: var(--amber); }
+.flow .t-rose { fill: var(--rose); }
+.flow .edge { stroke: var(--violet); }
+.flow .edge-d { stroke: var(--rose); }
+.flow .mk { fill: var(--violet); }
+.flow .mk-d { fill: var(--rose); }
+.sensor rect { fill: color-mix(in srgb, var(--amber) 10%, transparent); stroke: var(--amber); stroke-dasharray: 4 3; }
+.sensor text { fill: var(--amber); }
+.sensor-link { stroke: var(--amber); }
+.c-lead { color: var(--teal); font-weight: 700; }
+.c-lag { color: var(--rose); font-weight: 700; }
+.c-amber { color: var(--amber); }
 
+/* ---- metric explorer ---- */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.metric-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; background: var(--paper-2); text-align: left; color: inherit; font: inherit; transition: border-color 0.15s, transform 0.15s; }
+.metric-card:hover { transform: translateY(-2px); }
+.metric-card .mi { font-size: 22px; color: var(--violet); }
+.metric-card .mn { font-weight: 700; font-size: 14px; margin: 4px 0 6px; line-height: 1.25; }
+.mt { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; }
+.mt.lead { background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--teal); }
+.mt.lag { background: color-mix(in srgb, var(--rose) 12%, transparent); color: var(--rose); }
+.mt.star { background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); }
+.mt.anti { background: color-mix(in srgb, var(--ink-soft) 15%, transparent); color: var(--ink-soft); }
+.metric-card.sel { border-color: var(--amber); box-shadow: 0 0 0 2px color-mix(in srgb, var(--amber) 25%, transparent); }
+.metric-detail { border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 6px 0 20px; font-size: 15px; background: var(--paper-2); }
+.metric-detail h4 { margin: 0 0 6px; }
+.metric-detail .who { margin: 8px 0 0; }
+.metric-detail .who b { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
+.sayline { background: color-mix(in srgb, var(--teal) 8%, transparent); border-left: 3px solid var(--teal); padding: 8px 12px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 14.5px; }
+
+/* ---- simulator ---- */
+.sim { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 14px 0; background: var(--paper-2); }
+.sim-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.sim .badge { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; }
+.sim .badge .bv { display: block; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.sim .badge.warn .bv { color: var(--amber); }
+.sim .badge.alarm .bv { color: var(--rose); }
+.sim .badge.ok .bv { color: var(--teal); }
+.sim-chart { width: 100%; height: 230px; display: block; border-radius: 10px; background: color-mix(in srgb, var(--ink-soft) 6%, transparent); }
+.sim-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; font-size: 13.5px; }
+.sim-controls label { display: flex; flex-direction: column; gap: 2px; font-weight: 600; min-width: 170px; flex: 1; }
+.sim-controls input[type="range"] { width: 100%; }
+.sim-controls .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.sim-controls button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 9px; padding: 8px 13px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.sim-controls button.primary { background: var(--primary-fill); color: var(--on-primary); border-color: var(--primary-fill); }
+.sim-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+.sim-note { font-size: 13px; opacity: 0.75; margin: 10px 0 0; }
+#hpaToggle { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.sim-verdict { margin-top: 10px; font-size: 14px; font-weight: 600; min-height: 22px; }
+
+/* ---- knobs ---- */
+.knob { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 12px 0; background: var(--paper-2); }
+.knob h4 { margin: 0; }
+.knob .what { font-size: 13.5px; opacity: 0.75; margin: 4px 0 10px; }
+.knob .states { display: flex; flex-wrap: wrap; gap: 8px; }
+.knob .states button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.knob .states button.sel { background: var(--primary-fill); color: var(--on-primary); border-color: var(--primary-fill); }
+.knob .verdict { margin-top: 10px; font-size: 14.5px; border-radius: 0 10px 10px 0; padding: 9px 13px; }
+.knob .verdict.good { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 8%, transparent); }
+.knob .verdict.bad { border-left: 3px solid var(--rose); background: color-mix(in srgb, var(--rose) 8%, transparent); }
+.card-teal { border-top: 4px solid var(--teal); }
+.card-rose { border-top: 4px solid var(--rose); }
+`;
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
-	htmlLang={htmlLang}
 	viewport={viewport}
 	assets={assets}
 	pageStyle={pageStyle}
@@ -29,37 +107,53 @@ const pageStyle = ".flow {\n        width: 100%;\n        height: auto;\n       
 	<Fragment is:raw>
     <article class="lesson">
       <header class="hero">
-        <span class="eyebrow">⬡ Lesson 07 · Deep dive</span>
-        <h1>"How did you know it<br />was falling behind?"</h1>
+        <span class="eyebrow">
+          <span data-lang="pt">⬡ Entrevista comportamental · Lição 7</span>
+          <span data-lang="en">⬡ Behavioral interview · Lesson 7</span>
+        </span>
+        <h1>
+          <span data-lang="pt">"Como você soube que estava ficando para trás?"</span>
+          <span data-lang="en">"How did you know it was falling behind?"</span>
+        </h1>
         <p class="lead">
-          The observability probe from the Grill. The senior answer is one
-          metric: <strong>consumer lag</strong> — the age of the oldest message
-          in the queue. This lesson shows <em>why</em> lag is the answer: every
-          signal on a queue-based system, every knob that moves it, and a live
-          simulator of the day
-          <strong
-            >p95 latency looked perfectly green while the backlog grew to
-            minutes</strong
-          >.
-        </p>
-        <p class="lesson-nav-top">
-          ↑ Part of the <a href="../MISSION.md">course</a> · drilled from:
-          <a href="./0005-architecture-grill.html">the Architecture Grill</a> ·
-          sibling deep dive:
-          <a href="./0006-fanout-decoded.html">Fan-out, Decoded</a> · story
-          source: <a href="../my-stories.md">my-stories.md</a> (Story 1)
+          <span data-lang="pt">
+            A pergunta de observabilidade do Grill. A resposta sênior é uma
+            métrica: <strong>consumer lag</strong>, a idade da mensagem mais
+            antiga na fila. Esta lição mostra <em>por que</em> lag é a resposta:
+            cada sinal de um sistema baseado em fila, cada ajuste que o move, e um
+            simulador ao vivo do dia em que a latência p95 estava toda verde
+            enquanto o backlog crescia até minutos.
+          </span>
+          <span data-lang="en">
+            The observability probe from the Grill. The senior answer is one
+            metric: <strong>consumer lag</strong>, the age of the oldest message
+            in the queue. This lesson shows <em>why</em> lag is the answer: every
+            signal on a queue-based system, every knob that moves it, and a live
+            simulator of the day p95 latency looked perfectly green while the
+            backlog grew to minutes.
+          </span>
         </p>
       </header>
 
+      <details class="predict">
+        <summary><span data-lang="pt">Dia de promoção: a entrada triplica e a latência p95 continua em 44 ms. O sistema está bem? Qual métrica diria a verdade?</span><span data-lang="en">Sale day: inflow triples and p95 latency stays at 44 ms. Is the system fine? Which metric would tell the truth?</span></summary>
+        <p><span data-lang="pt">Não está. Cada evento continua rápido, mas chegam mais eventos do que os pods drenam, então um backlog cresce em silêncio. Só a <strong>profundidade da fila</strong> e a <strong>idade da mensagem mais antiga (lag)</strong> mostram isso.</span><span data-lang="en">It isn't. Each event is still fast, but more arrive than the pods can drain, so a backlog grows silently. Only <strong>queue depth</strong> and <strong>oldest-message age (lag)</strong> show it.</span></p>
+      </details>
+
       <!-- ============ 1. WHERE EACH SIGNAL LIVES ============ -->
       <h2 class="section">
-        <span class="num">1</span>One pipeline, seven places to measure
+        <span class="num">1</span>
+        <span data-lang="pt">Um pipeline, sete lugares para medir</span>
+        <span data-lang="en">One pipeline, seven places to measure</span>
       </h2>
       <p class="kicker">
-        Before metrics, mechanics. Each signal answers a different question —
-        and each lives at a different point of the pipeline. Amber tags below
-        mark the sensors:
+        <span data-lang="pt">Antes das métricas, a mecânica. Cada sinal responde uma pergunta diferente, e cada um vive num ponto diferente do pipeline. As etiquetas âmbar abaixo marcam os sensores:</span>
+        <span data-lang="en">Before metrics, mechanics. Each signal answers a different question, and each lives at a different point of the pipeline. Amber tags below mark the sensors:</span>
       </p>
+
+      <div id="story"></div>
+
+      <div class="scroll-x">
       <svg
         class="flow"
         viewBox="0 0 900 330"
@@ -67,999 +161,777 @@ const pageStyle = ".flow {\n        width: 100%;\n        height: auto;\n       
         aria-label="Ingest pipeline with sensor locations: partners to SQS to consumers to batched Postgres writes, with a dead-letter queue"
       >
         <defs>
-          <marker
-            id="arr"
-            markerWidth="8"
-            markerHeight="8"
-            refX="7"
-            refY="4"
-            orient="auto"
-          >
-            <path d="M0,0 L8,4 L0,8 z" fill="#6c4bf0" />
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" class="mk" />
           </marker>
-          <marker
-            id="arrD"
-            markerWidth="8"
-            markerHeight="8"
-            refX="7"
-            refY="4"
-            orient="auto"
-          >
-            <path d="M0,0 L8,4 L0,8 z" fill="#fb7185" />
+          <marker id="arrD" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" class="mk-d" />
           </marker>
         </defs>
         <!-- producers -->
         <g font-size="13" font-weight="600">
-          <rect
-            x="15"
-            y="60"
-            width="130"
-            height="40"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
+          <rect x="15" y="60" width="130" height="40" rx="9" class="src" />
           <text x="80" y="85" text-anchor="middle">partners (N fmts)</text>
-          <rect
-            x="15"
-            y="130"
-            width="130"
-            height="40"
-            rx="9"
-            fill="rgba(109,108,180,.15)"
-            stroke="#d8d4e8"
-          />
+          <rect x="15" y="130" width="130" height="40" rx="9" class="src" />
           <text x="80" y="155" text-anchor="middle">sale-day spike 3×</text>
         </g>
         <!-- queue -->
-        <rect
-          x="225"
-          y="95"
-          width="150"
-          height="70"
-          rx="10"
-          fill="rgba(108,75,240,.12)"
-          stroke="#6c4bf0"
-          stroke-width="2"
-        />
-        <text
-          x="300"
-          y="124"
-          text-anchor="middle"
-          font-size="14"
-          font-weight="700"
-          fill="#6c4bf0"
-        >
-          SQS queue
-        </text>
-        <text x="300" y="145" text-anchor="middle" font-size="11.5">
-          the buffer
-        </text>
+        <rect x="225" y="95" width="150" height="70" rx="10" class="box" stroke-width="2" />
+        <text x="300" y="124" text-anchor="middle" font-size="14" font-weight="700" class="t-violet">SQS queue</text>
+        <text x="300" y="145" text-anchor="middle" font-size="11.5">the buffer</text>
         <!-- consumer -->
-        <rect
-          x="470"
-          y="85"
-          width="170"
-          height="90"
-          rx="10"
-          fill="rgba(108,75,240,.12)"
-          stroke="#6c4bf0"
-          stroke-width="2.5"
-        />
-        <text
-          x="555"
-          y="115"
-          text-anchor="middle"
-          font-size="14"
-          font-weight="700"
-          fill="#6c4bf0"
-        >
-          consumer pods
-        </text>
-        <text x="555" y="135" text-anchor="middle" font-size="11.5">
-          receive ≤10 · normalize
-        </text>
-        <text x="555" y="152" text-anchor="middle" font-size="11.5">
-          idempotent upsert
-        </text>
+        <rect x="470" y="85" width="170" height="90" rx="10" class="box" stroke-width="2.5" />
+        <text x="555" y="115" text-anchor="middle" font-size="14" font-weight="700" class="t-violet">consumer pods</text>
+        <text x="555" y="135" text-anchor="middle" font-size="11.5">receive ≤10 · normalize</text>
+        <text x="555" y="152" text-anchor="middle" font-size="11.5">idempotent upsert</text>
         <!-- postgres -->
-        <rect
-          x="745"
-          y="95"
-          width="140"
-          height="70"
-          rx="10"
-          fill="rgba(245,158,11,.10)"
-          stroke="#f59e0b"
-          stroke-width="2"
-        />
-        <text
-          x="815"
-          y="124"
-          text-anchor="middle"
-          font-size="14"
-          font-weight="700"
-          fill="#f59e0b"
-        >
-          Postgres
-        </text>
-        <text
-          x="815"
-          y="145"
-          text-anchor="middle"
-          font-size="11.5"
-          fill="#f59e0b"
-        >
-          batched flush
-        </text>
+        <rect x="745" y="95" width="140" height="70" rx="10" class="db" stroke-width="2" />
+        <text x="815" y="124" text-anchor="middle" font-size="14" font-weight="700" class="t-amber">Postgres</text>
+        <text x="815" y="145" text-anchor="middle" font-size="11.5" class="t-amber">batched flush</text>
         <!-- DLQ -->
-        <rect
-          x="470"
-          y="265"
-          width="170"
-          height="50"
-          rx="10"
-          fill="rgba(251,113,133,.08)"
-          stroke="#fb7185"
-        />
-        <text
-          x="555"
-          y="288"
-          text-anchor="middle"
-          font-size="13"
-          font-weight="700"
-          fill="#fb7185"
-        >
-          dead-letter queue
-        </text>
-        <text
-          x="555"
-          y="305"
-          text-anchor="middle"
-          font-size="11"
-          fill="#fb7185"
-        >
-          after maxReceiveCount
-        </text>
+        <rect x="470" y="265" width="170" height="50" rx="10" class="dlq" />
+        <text x="555" y="288" text-anchor="middle" font-size="13" font-weight="700" class="t-rose">dead-letter queue</text>
+        <text x="555" y="305" text-anchor="middle" font-size="11" class="t-rose">after maxReceiveCount</text>
         <!-- edges -->
-        <g stroke="#6c4bf0" stroke-width="2" fill="none" marker-end="url(#arr)">
+        <g class="edge" stroke-width="2" fill="none" marker-end="url(#arr)">
           <path d="M145,80 C190,80 190,118 223,122" />
           <path d="M145,150 C190,150 190,140 223,133" />
           <path d="M375,130 L468,130" />
           <path d="M640,130 L743,130" />
         </g>
-        <path
-          d="M555,175 L555,263"
-          stroke="#fb7185"
-          stroke-width="2"
-          fill="none"
-          stroke-dasharray="5 4"
-          marker-end="url(#arrD)"
-        />
+        <path d="M555,175 L555,263" class="edge-d" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arrD)" />
         <!-- sensors -->
         <g class="sensor" font-size="11.5" font-weight="700">
           <rect x="228" y="20" width="146" height="44" rx="8" />
-          <text x="301" y="38" text-anchor="middle">📚 queue depth</text>
-          <text x="301" y="54" text-anchor="middle">⏳ oldest age = LAG</text>
+          <text x="301" y="38" text-anchor="middle">queue depth</text>
+          <text x="301" y="54" text-anchor="middle">oldest age = LAG</text>
           <rect x="468" y="12" width="176" height="44" rx="8" />
-          <text x="556" y="30" text-anchor="middle">⚖️ throughput in/out</text>
-          <text x="556" y="46" text-anchor="middle">💥 errors · 📏 p95</text>
+          <text x="556" y="30" text-anchor="middle">throughput in/out</text>
+          <text x="556" y="46" text-anchor="middle">errors · p95</text>
           <rect x="468" y="200" width="176" height="44" rx="8" />
-          <text x="556" y="218" text-anchor="middle">🧠 CPU/mem (the</text>
+          <text x="556" y="218" text-anchor="middle">CPU/mem (the</text>
           <text x="556" y="234" text-anchor="middle">anti-signal)</text>
           <rect x="733" y="195" width="164" height="44" rx="8" />
-          <text x="815" y="213" text-anchor="middle">🗄️ batch size</text>
+          <text x="815" y="213" text-anchor="middle">batch size</text>
           <text x="815" y="229" text-anchor="middle">commit time</text>
           <rect x="660" y="272" width="150" height="40" rx="8" />
-          <text x="735" y="290" text-anchor="middle">☠️ DLQ depth</text>
+          <text x="735" y="290" text-anchor="middle">DLQ depth</text>
           <text x="735" y="304" text-anchor="middle">per partner</text>
         </g>
         <!-- connector dots sensor -> pipeline -->
-        <g
-          stroke="#f59e0b"
-          stroke-dasharray="3 3"
-          stroke-width="1.5"
-          fill="none"
-        >
+        <g class="sensor-link" stroke-dasharray="3 3" stroke-width="1.5" fill="none">
           <path d="M301,64 L300,93" />
           <path d="M556,56 L556,83" />
         </g>
       </svg>
-      <p class="callout">
-        <strong>The interview frame:</strong> "pressure" signals (depth, lag)
-        live on the <em>queue</em>; "health" signals (throughput, errors,
-        latency) live on the <em>consumer</em>; "blast radius" signals (per-
-        partner DLQ) live at the <em>edge</em>. Naming where a signal lives is
-        itself a senior move.
-      </p>
+      </div>
+      <div class="callout">
+        <span data-lang="pt"><strong>O enquadramento para a entrevista:</strong> sinais de "pressão" (depth, lag) vivem na <em>fila</em>; sinais de "saúde" (throughput, erros, latência) vivem no <em>consumer</em>; sinais de "blast radius" (DLQ por parceiro) vivem na <em>borda</em>. Dizer onde um sinal vive já é uma jogada sênior.</span>
+        <span data-lang="en"><strong>The interview frame:</strong> "pressure" signals (depth, lag) live on the <em>queue</em>; "health" signals (throughput, errors, latency) live on the <em>consumer</em>; "blast radius" signals (per-partner DLQ) live at the <em>edge</em>. Naming where a signal lives is itself a senior move.</span>
+      </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: quais são as três famílias de sinais e onde cada uma vive?</span><span data-lang="en">Recall: what are the three signal families and where does each live?</span></summary>
+        <p><span data-lang="pt">Pressão (depth, lag) na fila; saúde (throughput, erros, p95) no consumer; blast radius (DLQ por parceiro) na borda.</span><span data-lang="en">Pressure (depth, lag) on the queue; health (throughput, errors, p95) on the consumer; blast radius (per-partner DLQ) at the edge.</span></p>
+      </details>
 
       <!-- ============ 2. SIGNAL EXPLORER ============ -->
       <h2 class="section">
-        <span class="num">2</span>The signal explorer — what each one tells you,
-        and what it hides
+        <span class="num">2</span>
+        <span data-lang="pt">O explorador de sinais: o que cada um diz, e o que esconde</span>
+        <span data-lang="en">The signal explorer: what each one tells you, and what it hides</span>
       </h2>
       <p class="kicker">
-        Click a signal. The gold one is the answer to the probe; note which ones
-        are <span style="color: #0fb9a4; font-weight: 700">leading</span> (tell
-        you before users feel it) vs
-        <span style="color: #fb7185; font-weight: 700">lagging</span> (confirm
-        it after).
+        <span data-lang="pt">Clique num sinal. O dourado é a resposta para a pergunta; note quais são <span class="c-lead">leading</span> (avisam antes do usuário sentir) e quais são <span class="c-lag">lagging</span> (confirmam depois).</span>
+        <span data-lang="en">Click a signal. The gold one is the answer to the probe; note which ones are <span class="c-lead">leading</span> (tell you before users feel it) vs <span class="c-lag">lagging</span> (confirm it after).</span>
       </p>
       <div class="metric-grid" id="metricGrid"></div>
       <div class="metric-detail" id="metricDetail"></div>
-      <noscript
-        ><p>Enable JavaScript for the interactive explorer.</p></noscript
-      >
+      <noscript><p><span data-lang="pt">Ative o JavaScript para o explorador interativo.</span><span data-lang="en">Enable JavaScript for the interactive explorer.</span></p></noscript>
+
+      <blockquote class="keyphrase" data-id="bi-l7-lag">
+        <span data-lang="pt">Consumer lag é a idade da mensagem mais antiga: o <mark>leading indicator</mark> de um sistema baseado em fila.</span>
+        <span data-lang="en">Consumer lag is the age of the oldest message: the <mark>leading indicator</mark> for a queue-based system.</span>
+      </blockquote>
 
       <!-- ============ 3. THE TRAP, LIVE ============ -->
       <h2 class="section">
-        <span class="num">3</span>The trap, live: green latency, red lag
+        <span class="num">3</span>
+        <span data-lang="pt">A armadilha, ao vivo: latência verde, lag vermelho</span>
+        <span data-lang="en">The trap, live: green latency, red lag</span>
       </h2>
       <p class="kicker">
-        This is the sale-day incident as a simulation. Events arrive faster than
-        the pods can drain (<strong>throughput in &gt; out</strong>) — yet the
-        per-event p95 latency barely moves, because each event is still
-        processed quickly. Only the
-        <strong style="color: #f59e0b">queue depth</strong> and
-        <strong style="color: #f59e0b">oldest-message age</strong> show the
-        truth. Push the buttons and watch:
+        <span data-lang="pt">Este é o incidente do dia de promoção como simulação. Eventos chegam mais rápido do que os pods drenam (<strong>throughput in &gt; out</strong>), mas a latência p95 por evento quase não mexe, porque cada evento ainda é processado rápido. Só a <strong class="c-amber">profundidade da fila</strong> e a <strong class="c-amber">idade da mensagem mais antiga</strong> mostram a verdade. Aperte os botões e observe:</span>
+        <span data-lang="en">This is the sale-day incident as a simulation. Events arrive faster than the pods can drain (<strong>throughput in &gt; out</strong>), yet the per-event p95 latency barely moves, because each event is still processed quickly. Only the <strong class="c-amber">queue depth</strong> and <strong class="c-amber">oldest-message age</strong> show the truth. Push the buttons and watch:</span>
       </p>
       <div class="sim" id="sim">
         <div class="sim-badges">
           <div class="badge" id="bDepth">
-            📚 queue depth<span class="bv">0</span>
+            <i class="ph ph-stack"></i> <span data-lang="pt">profundidade da fila</span><span data-lang="en">queue depth</span><span class="bv">0</span>
           </div>
           <div class="badge" id="bAge">
-            ⏳ oldest-message age<span class="bv">0 s</span>
+            <i class="ph ph-hourglass-medium"></i> <span data-lang="pt">idade da mais antiga</span><span data-lang="en">oldest-message age</span><span class="bv">0 s</span>
           </div>
           <div class="badge" id="bThr">
-            ⚖️ in / out per s<span class="bv">0 / 0</span>
+            <i class="ph ph-scales"></i> <span data-lang="pt">in / out por s</span><span data-lang="en">in / out per s</span><span class="bv">0 / 0</span>
           </div>
           <div class="badge" id="bP95">
-            📏 p95 latency<span class="bv">—</span>
+            <i class="ph ph-ruler"></i> <span data-lang="pt">latência p95</span><span data-lang="en">p95 latency</span><span class="bv">—</span>
           </div>
           <div class="badge" id="bPods">
-            🧠 consumer pods<span class="bv">2</span>
+            <i class="ph ph-cpu"></i> <span data-lang="pt">consumer pods</span><span data-lang="en">consumer pods</span><span class="bv">2</span>
           </div>
           <div class="badge" id="bAlarm">
-            🚨 lag alarm (&gt;30 s)<span class="bv">—</span>
+            <i class="ph ph-siren"></i> <span data-lang="pt">alarme de lag (&gt;30 s)</span><span data-lang="en">lag alarm (&gt;30 s)</span><span class="bv">—</span>
           </div>
         </div>
-        <canvas
-          class="sim-chart"
-          id="simChart"
-          role="img"
-          aria-label="Live chart of queue depth and oldest message age over time"
-        ></canvas>
+        <canvas class="sim-chart" id="simChart" role="img" aria-label="Live chart of queue depth and oldest message age over time"></canvas>
         <div class="sim-controls">
           <label>
-            📥 inflow rate: <span id="rateVal">120</span> events/s
-            <input
-              type="range"
-              id="rate"
-              min="20"
-              max="600"
-              value="120"
-              step="10"
-            />
+            <span><i class="ph ph-download-simple"></i> <span data-lang="pt">taxa de entrada:</span><span data-lang="en">inflow rate:</span> <span id="rateVal">120</span> events/s</span>
+            <input type="range" id="rate" min="20" max="600" value="120" step="10" />
           </label>
           <label>
-            🧠 consumer pods: <span id="podsVal">2</span> (80 events/s each)
+            <span><i class="ph ph-cpu"></i> consumer pods: <span id="podsVal">2</span> <span data-lang="pt">(80 events/s cada)</span><span data-lang="en">(80 events/s each)</span></span>
             <input type="range" id="pods" min="1" max="10" value="2" step="1" />
           </label>
           <label id="hpaToggle">
             <input type="checkbox" id="hpa" />
-            ⚡ autoscale on lag (HPA/KEDA)
+            <i class="ph ph-lightning"></i> <span data-lang="pt">autoscale por lag (HPA/KEDA)</span><span data-lang="en">autoscale on lag (HPA/KEDA)</span>
           </label>
           <div class="btns">
-            <button class="primary" id="btnSpike">
-              🔥 Sale day (3× · 60 s)
-            </button>
-            <button id="btnKill">💀 Kill a pod</button>
-            <button id="btnReset">↺ Reset</button>
+            <button class="primary" id="btnSpike"><i class="ph ph-fire"></i> <span data-lang="pt">Dia de promoção (3× · 60 s)</span><span data-lang="en">Sale day (3× · 60 s)</span></button>
+            <button id="btnKill"><i class="ph ph-skull"></i> <span data-lang="pt">Derrubar um pod</span><span data-lang="en">Kill a pod</span></button>
+            <button id="btnReset"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
           </div>
         </div>
         <p class="sim-note">
-          Default: 120 in vs 2 × 80 = 160 out — comfortable. Drag inflow past
-          160 (or hit 🔥) and watch depth/age climb while p95 stays green. Then
-          tick <em>autoscale on lag</em> and let it self-heal — that's the
-          structural fix from the incident retro.
+          <span data-lang="pt">Padrão: 120 de entrada vs 2 × 80 = 160 de saída, confortável. Arraste a entrada além de 160 (ou aperte <em>Dia de promoção</em>) e veja depth/idade subirem enquanto o p95 fica verde. Depois marque <em>autoscale por lag</em> e deixe o sistema se curar sozinho: essa é a correção estrutural da retro do incidente.</span>
+          <span data-lang="en">Default: 120 in vs 2 × 80 = 160 out, comfortable. Drag inflow past 160 (or hit <em>Sale day</em>) and watch depth/age climb while p95 stays green. Then tick <em>autoscale on lag</em> and let it self-heal: that's the structural fix from the incident retro.</span>
         </p>
         <div class="sim-verdict" id="simVerdict"></div>
       </div>
       <div class="grid cols-2">
-        <div class="card" style="border-top: 4px solid #0fb9a4">
-          <h4>What the sim shows</h4>
+        <div class="card card-teal">
+          <h4><span data-lang="pt">O que o simulador mostra</span><span data-lang="en">What the sim shows</span></h4>
           <p>
-            Lag is the <strong>integral</strong> of the in/out imbalance: it
-            grows slowly, silently, and long after p95 stops moving. A backlog
-            is invisible to per-event latency — each event is fast; there are
-            just too many of them waiting.
+            <span data-lang="pt">Lag é a <strong>integral</strong> do desequilíbrio entre entrada e saída: cresce devagar, em silêncio, e muito depois do p95 parar de mexer. Um backlog é invisível para a latência por evento: cada evento é rápido, só há eventos demais esperando.</span>
+            <span data-lang="en">Lag is the <strong>integral</strong> of the in/out imbalance: it grows slowly, silently, and long after p95 stops moving. A backlog is invisible to per-event latency: each event is fast; there are just too many of them waiting.</span>
           </p>
         </div>
-        <div class="card" style="border-top: 4px solid #fb7185">
-          <h4>What a CPU dashboard would show</h4>
+        <div class="card card-rose">
+          <h4><span data-lang="pt">O que um dashboard de CPU mostraria</span><span data-lang="en">What a CPU dashboard would show</span></h4>
           <p>
-            Almost nothing. The Node consumer is I/O-bound — waiting on SQS and
-            Postgres — so CPU sits near-idle while the mountain grows. That's
-            why <strong>the sale-day scaling signal was lag, not CPU</strong>,
-            and why the retro action was HPA-on-lag.
+            <span data-lang="pt">Quase nada. O consumer Node é I/O-bound, esperando SQS e Postgres, então a CPU fica quase ociosa enquanto a montanha cresce. Por isso <strong>o sinal de escala no dia de promoção foi lag, não CPU</strong>, e a ação da retro foi HPA por lag.</span>
+            <span data-lang="en">Almost nothing. The Node consumer is I/O-bound, waiting on SQS and Postgres, so CPU sits near-idle while the mountain grows. That's why <strong>the sale-day scaling signal was lag, not CPU</strong>, and why the retro action was HPA-on-lag.</span>
           </p>
         </div>
       </div>
 
+      <blockquote class="keyphrase" data-id="bi-l7-p95">
+        <span data-lang="pt">O p95 mede <mark>velocidade</mark>, não capacidade: fica verde enquanto você está minutos atrasado.</span>
+        <span data-lang="en">p95 measures <mark>speed</mark>, not capacity: it stays green while you're minutes behind.</span>
+      </blockquote>
+
       <!-- ============ 4. THE KNOBS ============ -->
       <h2 class="section">
-        <span class="num">4</span>The knobs — and which way is "worse"
+        <span class="num">4</span>
+        <span data-lang="pt">Os ajustes, e qual lado é "pior"</span>
+        <span data-lang="en">The knobs, and which way is "worse"</span>
       </h2>
       <p class="kicker">
-        Monitoring tells you <em>that</em> you're behind; knobs decide
-        <em>how fast you can drain</em>. Interviewers ask about one of these to
-        check you actually tuned the system. Click a setting to see its
-        consequence:
+        <span data-lang="pt">O monitoramento diz <em>que</em> você está atrasado; os ajustes decidem <em>quão rápido você drena</em>. Entrevistadores perguntam sobre um deles para checar se você realmente tunou o sistema. Clique numa opção para ver a consequência:</span>
+        <span data-lang="en">Monitoring tells you <em>that</em> you're behind; knobs decide <em>how fast you can drain</em>. Interviewers ask about one of these to check you actually tuned the system. Click a setting to see its consequence:</span>
       </p>
       <div id="knobs"></div>
-      <noscript><p>Enable JavaScript for the interactive knobs.</p></noscript>
-      <p class="callout">
-        <strong>How to say it:</strong> "Each knob was tuned by the same loop —
-        watch lag and commit-time in New Relic, move one knob, watch again." A
-        number with a reasoning loop beats a number with no story.
-      </p>
+      <noscript><p><span data-lang="pt">Ative o JavaScript para os ajustes interativos.</span><span data-lang="en">Enable JavaScript for the interactive knobs.</span></p></noscript>
+      <div class="callout">
+        <span data-lang="pt"><strong>Como dizer:</strong> "Cada ajuste foi tunado pelo mesmo loop: observar lag e commit time no New Relic, mexer um ajuste, observar de novo." Um número com um raciocínio vence um número sem história.</span>
+        <span data-lang="en"><strong>How to say it:</strong> "Each knob was tuned by the same loop: watch lag and commit-time in New Relic, move one knob, watch again." A number with a reasoning loop beats a number with no story.</span>
+      </div>
+
+      <blockquote class="keyphrase" data-id="bi-l7-scale">
+        <span data-lang="pt">Escale um consumer I/O-bound por <mark>lag</mark>, não por CPU.</span>
+        <span data-lang="en">Scale an I/O-bound consumer on <mark>lag</mark>, not CPU.</span>
+      </blockquote>
 
       <!-- ============ 5. SAY IT ============ -->
       <h2 class="section">
-        <span class="num">5</span>30-second interview version
+        <span class="num">5</span>
+        <span data-lang="pt">Versão de 30 segundos para a entrevista</span>
+        <span data-lang="en">30-second interview version</span>
       </h2>
       <div class="card">
         <blockquote style="margin: 0; font-size: 17px; line-height: 1.6">
-          "Queue depth and consumer lag — the age of the oldest message — in New
-          Relic, plus throughput in versus out, error rate, and p95 on the
-          consumer. Lag was the one that mattered: it's the leading indicator
-          for a queue-based system — per-event latency can look perfectly
-          healthy while you're silently minutes behind. We translated it for the
-          business: lag is <em>how stale the tracking view is</em>. Alarms on
-          lag and on DLQ depth — dead-letter rate per partner, so a malformed
-          payload had a blast radius of one. And after the sale-day incident we
-          scaled pods on lag, not CPU — an I/O-bound consumer's CPU looks idle
-          even with a mountain of backlog."
+          <span data-lang="pt">"Profundidade da fila e consumer lag, a idade da mensagem mais antiga, no New Relic, mais throughput de entrada versus saída, taxa de erro e p95 no consumer. Lag era o que importava: é o leading indicator de um sistema baseado em fila; a latência por evento pode parecer perfeitamente saudável enquanto você está minutos atrasado em silêncio. Traduzimos para o negócio: lag é <em>o quão desatualizada está a tela de rastreamento</em>. Alarmes em lag e em profundidade da DLQ, taxa de dead-letter por parceiro, então um payload malformado tinha blast radius de um. E depois do incidente do dia de promoção, escalamos os pods por lag, não CPU: a CPU de um consumer I/O-bound parece ociosa mesmo com uma montanha de backlog."</span>
+          <span data-lang="en">"Queue depth and consumer lag, the age of the oldest message, in New Relic, plus throughput in versus out, error rate, and p95 on the consumer. Lag was the one that mattered: it's the leading indicator for a queue-based system; per-event latency can look perfectly healthy while you're silently minutes behind. We translated it for the business: lag is <em>how stale the tracking view is</em>. Alarms on lag and on DLQ depth, dead-letter rate per partner, so a malformed payload had a blast radius of one. And after the sale-day incident we scaled pods on lag, not CPU: an I/O-bound consumer's CPU looks idle even with a mountain of backlog."</span>
         </blockquote>
       </div>
 
       <!-- ============ 6. CHECK ============ -->
-      <h2 class="section"><span class="num">6</span>Check yourself</h2>
-      <div class="quiz" id="quiz">
-        <h3>Retrieve from memory — don't scroll up</h3>
-        <div class="q" data-a="2">
-          <p>
-            <strong
-              >Why is consumer lag the leading indicator for a queue-based
-              ingest system?</strong
-            >
-          </p>
-          <button class="opt">
-            Because it's the easiest metric to collect from SQS.
-          </button>
-          <button class="opt">
-            Because it directly measures consumer CPU saturation.
-          </button>
-          <button class="opt">
-            Because it measures backlog/staleness — p95 latency can look fine
-            while you're minutes behind.
-          </button>
-          <div class="verdict"></div>
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Confira</span>
+        <span data-lang="en">Check yourself</span>
+      </h2>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Puxe da memória, não role para cima.</span><span data-lang="en">Retrieve from memory, don't scroll up.</span></h3></div>
+
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Lag mede backlog e desatualização. O p95 por evento pode parecer ótimo enquanto você está minutos atrasado."
+          data-explain-en="Lag measures backlog and staleness. Per-event p95 can look fine while you're minutes behind.">
+          <div class="ex-stem"><span data-lang="pt">Por que consumer lag é o leading indicator de um sistema de ingestão baseado em fila?</span><span data-lang="en">Why is consumer lag the leading indicator for a queue-based ingest system?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">É a métrica mais fácil de coletar do SQS</span><span data-lang="en">It's the easiest metric to collect from SQS</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Mede diretamente a saturação de CPU do consumer</span><span data-lang="en">It directly measures consumer CPU saturation</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Mede backlog; o p95 parece ok com minutos de atraso</span><span data-lang="en">It measures backlog; p95 looks fine minutes behind</span></button>
+          </div>
         </div>
-        <div class="q" data-a="1">
-          <p>
-            <strong
-              >p95 processing latency is green, but queue depth is climbing.
-              What's happening?</strong
-            >
-          </p>
-          <button class="opt">
-            Nothing — green latency means the system is healthy.
-          </button>
-          <button class="opt">
-            Each event is processed fast, but total throughput is below inflow —
-            a backlog is forming.
-          </button>
-          <button class="opt">
-            SQS is duplicating messages; dedupe the consumer.
-          </button>
-          <div class="verdict"></div>
+
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Cada evento é rápido (p95 verde), mas a capacidade total está abaixo da entrada: a fila acumula."
+          data-explain-en="Each event is fast (green p95), but total capacity is below inflow: the queue piles up.">
+          <div class="ex-stem"><span data-lang="pt">A latência p95 está verde, mas a profundidade da fila sobe. O que está acontecendo?</span><span data-lang="en">p95 processing latency is green, but queue depth is climbing. What's happening?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Nada: latência verde quer dizer sistema saudável</span><span data-lang="en">Nothing: green latency means a healthy system</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Throughput abaixo da entrada: um backlog se forma</span><span data-lang="en">Throughput is below inflow: a backlog is forming</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O SQS está duplicando mensagens; faça dedupe</span><span data-lang="en">SQS is duplicating messages; dedupe the consumer</span></button>
+          </div>
         </div>
-        <div class="q" data-a="2">
-          <p>
-            <strong
-              >Why doesn't CPU-based autoscaling work for this consumer?</strong
-            >
-          </p>
-          <button class="opt">
-            CPU metrics aren't available in Kubernetes.
-          </button>
-          <button class="opt">
-            Because CPU thresholds are harder to set than memory thresholds.
-          </button>
-          <button class="opt">
-            It's I/O-bound — CPU stays low waiting on SQS/Postgres while the
-            backlog explodes. Scale on queue depth or lag (HPA custom metric /
-            KEDA).
-          </button>
-          <div class="verdict"></div>
+
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="O consumer espera SQS e Postgres, então a CPU fica baixa enquanto o backlog explode. Escale por depth ou lag (HPA custom metric / KEDA)."
+          data-explain-en="The consumer waits on SQS and Postgres, so CPU stays low while the backlog explodes. Scale on depth or lag (HPA custom metric / KEDA).">
+          <div class="ex-stem"><span data-lang="pt">Por que autoscaling por CPU não funciona para este consumer?</span><span data-lang="en">Why doesn't CPU-based autoscaling work for this consumer?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Métricas de CPU não existem no Kubernetes</span><span data-lang="en">CPU metrics aren't available in Kubernetes</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Limites de CPU são mais difíceis que os de memória</span><span data-lang="en">CPU thresholds are harder to set than memory</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">É I/O-bound: a CPU fica baixa com o backlog alto</span><span data-lang="en">It's I/O-bound: CPU stays low as backlog grows</span></button>
+          </div>
         </div>
-        <div class="q" data-a="0">
-          <p><strong>Visibility timeout should be set…</strong></p>
-          <button class="opt">
-            Comfortably longer than the worst-case batch commit (~6× max
-            processing time), so healthy consumers never race a redelivery.
-          </button>
-          <button class="opt">
-            As short as possible, to redeliver failed messages quickly.
-          </button>
-          <button class="opt">
-            To the SQS maximum (12 h), for maximum safety.
-          </button>
-          <div class="verdict"></div>
+
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Bem acima do commit de batch mais lento (~6× o tempo máximo), para um consumer saudável nunca competir com uma reentrega."
+          data-explain-en="Comfortably above the slowest batch commit (~6× max processing time), so a healthy consumer never races a redelivery.">
+          <div class="ex-stem"><span data-lang="pt">O visibility timeout deve ser…</span><span data-lang="en">Visibility timeout should be set…</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">~6× o tempo máximo de processamento</span><span data-lang="en">~6× the maximum processing time</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">O mais curto possível, para reentregar rápido</span><span data-lang="en">As short as possible, to redeliver fast</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O máximo do SQS (12 h), por segurança</span><span data-lang="en">The SQS maximum (12 h), for safety</span></button>
+          </div>
         </div>
-        <div class="q" data-a="1">
-          <p>
-            <strong
-              >DLQ depth jumps for one partner only. Most likely cause?</strong
-            >
-          </p>
-          <button class="opt">
-            A global SQS outage — all partners would spike equally.
-          </button>
-          <button class="opt">
-            That partner changed their payload format; per-partner DLQ alarms
-            keep the blast radius at one.
-          </button>
-          <button class="opt">The Postgres batch size is too large.</button>
-          <div class="verdict"></div>
+
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Só um parceiro subiu, então a causa é local: ele mudou o payload. Alarmes de DLQ por parceiro mantêm o blast radius em um."
+          data-explain-en="Only one partner spiked, so the cause is local: they changed their payload. Per-partner DLQ alarms keep the blast radius at one.">
+          <div class="ex-stem"><span data-lang="pt">A profundidade da DLQ sobe só para um parceiro. Causa mais provável?</span><span data-lang="en">DLQ depth jumps for one partner only. Most likely cause?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Uma queda global do SQS</span><span data-lang="en">A global SQS outage</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">O parceiro mudou o formato do payload</span><span data-lang="en">The partner changed its payload format</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">O batch do Postgres está grande demais</span><span data-lang="en">The Postgres batch size is too large</span></button>
+          </div>
         </div>
       </div>
 
-      <div class="next-card">
-        <h4>Make it yours</h4>
+      <details>
+        <summary><span data-lang="pt">Recall: por que um maxReceiveCount de 100 é pior que ~5?</span><span data-lang="en">Recall: why is a maxReceiveCount of 100 worse than ~5?</span></summary>
+        <p><span data-lang="pt">Uma mensagem envenenada fica em loop quase para sempre, queimando capacidade do consumer a cada passada; o pipeline trava sem o alarme da DLQ disparar. Com ~5, há retries reais e a mensagem cai na DLQ em minutos.</span><span data-lang="en">A poison message loops near-forever, burning consumer capacity each pass; the pipeline wedges without the DLQ alarm ever firing. With ~5 you get real retries and the message lands in the DLQ within minutes.</span></p>
+      </details>
+
+      <div class="callout key">
         <p>
-          Play the simulator until you can narrate it out loud: "depth climbing,
-          age climbing, p95 flat — that's throughput starvation, add capacity."
-          Then go back to
-          <a href="./0005-architecture-grill.html">the Grill</a> and re-rate the
-          monitoring probe. Pin your real numbers — actual alarm threshold,
-          actual drain time on sale day — before the next interview.
+          <span data-lang="pt"><strong>Faça seu:</strong> jogue com o simulador até conseguir narrar em voz alta: "depth subindo, idade subindo, p95 parado: falta throughput, adicione capacidade." Depois volte ao <a href="./0005-architecture-grill.html">Grill</a> e reavalie a pergunta de monitoramento. Fixe seus números reais (limite real do alarme, tempo real de drenagem no dia de promoção) antes da próxima entrevista.</span>
+          <span data-lang="en"><strong>Make it yours:</strong> play the simulator until you can narrate it out loud: "depth climbing, age climbing, p95 flat: that's throughput starvation, add capacity." Then go back to <a href="./0005-architecture-grill.html">the Grill</a> and re-rate the monitoring probe. Pin your real numbers (actual alarm threshold, actual drain time on sale day) before the next interview.</span>
         </p>
       </div>
+
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a> · treinado a partir do <a href="./0005-architecture-grill.html">Architecture Grill</a> · lição irmã: <a href="./0006-fanout-decoded.html">Fan-out, decodificado</a> · história: <a href="../my-stories.md">my-stories.md</a> (História 1).</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a> · drilled from <a href="./0005-architecture-grill.html">the Architecture Grill</a> · sibling deep dive: <a href="./0006-fanout-decoded.html">Fan-out, decoded</a> · story: <a href="../my-stories.md">my-stories.md</a> (Story 1).</span>
+        </div>
+        <a class="next-card" href="0001-bluf-star.html"
+          ><span class="lbl"><span data-lang="pt">Fim do curso</span><span data-lang="en">End of course</span></span>
+          <div class="t"><span data-lang="pt">Revise a Lição 1 — BLUF + STAR →</span><span data-lang="en">Review Lesson 1 — BLUF + STAR →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
 
-    <footer class="lesson-foot">
-      <p>
-        Behavioral Interview · Lesson 7 — Monitoring &amp; Lag, Decoded · part
-        of the
-        <a href="../../../index.html">Learning Hub</a>
-      </p>
-    </footer>
-
     <script>
-      // ============================================================
-      // Signal explorer (section 2)
-      // ============================================================
-      const METRICS = [
-        {
-          icon: "📚",
-          name: "Queue depth",
-          tag: "leading",
-          tagCls: "lead",
-          what: "Messages waiting in the SQS queue — CloudWatch <code>ApproximateNumberOfMessagesVisible</code>, polled into New Relic. The pressure gauge of the whole pipeline.",
-          hides:
-            "Depth has no clock attached: 5,000 messages could be 30 seconds or 30 minutes of work. It tells you pressure, not pain — pair it with age.",
-          say: "“Depth tells you there's pressure; age tells you it hurts.”",
-        },
-        {
-          icon: "⏳",
-          name: "Consumer lag (oldest-message age)",
-          tag: "leading ★ the answer",
-          tagCls: "star",
-          what: "Age of the oldest message in the queue = how far behind the freshest event your consumers are. The integral of the in/out imbalance.",
-          hides:
-            "Nothing about correctness — you can be perfectly caught up while writing garbage. Correctness is error rate's job.",
-          say: "“Lag is the leading indicator: latency looks fine while you're silently minutes behind. Business translation: how stale is the tracking view.”",
-        },
-        {
-          icon: "⚖️",
-          name: "Throughput in vs out",
-          tag: "leading",
-          tagCls: "lead",
-          what: "Events/s published vs events/s consumed (consumer rpm in New Relic). Lag's first derivative: if in > out for a minute, a backlog is mathematically guaranteed.",
-          hides:
-            "Instantaneous imbalance — a short burst moves lag later. Trends matter more than samples.",
-          say: "“We watched the in/out pair — the moment the lines crossed for more than a minute, the lag alarm was next.”",
-        },
-        {
-          icon: "💥",
-          name: "Error rate",
-          tag: "lagging",
-          tagCls: "lag",
-          what: "Failed normalizations / failed DB flushes on the consumer. Spikes usually mean a partner changed a payload — not your code.",
-          hides:
-            "Silent failures — a normalizer that maps everything to a wrong-but-valid status errors zero times. Pair with per-partner data-quality checks.",
-          say: "“Error rate told us <em>why</em> we were behind: a malformed partner payload, visible in the per-partner DLQ rate within minutes.”",
-        },
-        {
-          icon: "📏",
-          name: "p95 / p99 processing latency",
-          tag: "lagging — the trap",
-          tagCls: "lag",
-          what: "Time to process one event. Healthy as long as each event is handled quickly — which it is, even with a mountain of backlog.",
-          hides:
-            "Backlog. This is the trap: green p95 while the system is minutes behind. It measures speed, not capacity.",
-          say: "“p95 answers ‘is the code slow?’ — it cannot answer ‘are we keeping up?’ Only lag answers that.”",
-        },
-        {
-          icon: "☠️",
-          name: "DLQ depth (per partner)",
-          tag: "leading",
-          tagCls: "lead",
-          what: "Messages that failed <code>maxReceiveCount</code> times. Alarming on it per partner means a poison payload is caught in minutes with the culprit named.",
-          hides:
-            "Messages stuck mid-flight (visible-timeout limbo) — those never hit the DLQ; only lag shows them.",
-          say: "“DLQ depth per partner was our blast-radius alarm — one bad payload, one partner, never the pipeline.”",
-        },
-        {
-          icon: "🧠",
-          name: "Consumer CPU / memory",
-          tag: "anti-signal",
-          tagCls: "anti",
-          what: "The utilization dashboard's favorite metric. For an I/O-bound Node consumer it sits near idle while the queue grows.",
-          hides:
-            "Everything that matters here. Low CPU on this service means nothing — the work is waiting on SQS and Postgres.",
-          say: "“CPU was the metric we deliberately did NOT scale on — it stays low even on the day the backlog hit minutes.”",
-        },
-        {
-          icon: "🗄️",
-          name: "Batch flush &amp; commit time",
-          tag: "leading (downstream)",
-          tagCls: "lead",
-          what: "Rows per flush and Postgres commit duration. The consumer's real capacity ceiling: pods can only drain as fast as the DB commits.",
-          hides:
-            "Queue-side problems — the flush can be perfectly healthy while inflow doubles.",
-          say: "“Commit time was our capacity floor: batch size was tuned against it — observe, tune, observe.”",
-        },
-      ];
-      const mgrid = document.getElementById("metricGrid");
-      const mdetail = document.getElementById("metricDetail");
-      // Build nodes from author-authored HTML (DOMParser keeps scripts inert)
-      const nodes = (html) => {
-        const doc = new DOMParser().parseFromString(
-          `<div>${html}</div>`,
-          "text/html",
-        );
-        return [...doc.body.firstElementChild.childNodes];
-      };
-      METRICS.forEach((m, i) => {
-        const b = document.createElement("button");
-        b.className = "metric-card";
-        b.append(
-          ...nodes(`<span class="mi">${m.icon}</span>
-            <div class="mn">${m.name}</div>
-            <span class="mt ${m.tagCls}">${m.tag}</span>`),
-        );
-        b.onclick = () => {
-          mgrid
-            .querySelectorAll(".metric-card")
-            .forEach((x) => x.classList.remove("sel"));
-          b.classList.add("sel");
-          mdetail.replaceChildren(
-            ...nodes(`<h4>${m.icon} ${m.name} — <span class="mt ${m.tagCls}">${m.tag}</span></h4>
-              <p style="margin:6px 0">${m.what}</p>
-              <p class="who"><b>What it hides</b>${m.hides}</p>
-              <div class="sayline">🗣 <strong>Say it like this:</strong> ${m.say}</div>`),
-          );
+      document.addEventListener("DOMContentLoaded", () => {
+        const L = (o) => (o == null || typeof o === "string" ? o : window.PiI18n?.lang === "en" ? o.en : o.pt);
+        const tok = (n) => getComputedStyle(document.body).getPropertyValue("--" + n).trim();
+        // Build nodes from author-authored HTML (DOMParser keeps scripts inert)
+        const nodes = (html) => {
+          const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+          return [...doc.body.firstElementChild.childNodes];
         };
-        mgrid.appendChild(b);
-      });
-      mgrid.children[1].click(); // default: the answer itself
+        const ico = (n) => `<i class="ph ph-${n}"></i>`;
 
-      // ============================================================
-      // Queue simulator (section 3)
-      // ============================================================
-      const S = {
-        inRate: 120,
-        pods: 2,
-        perPod: 80,
-        depth: 0,
-        age: 0,
-        spike: 0,
-        hpa: false,
-        hpaCool: 0,
-        thrIn: 120,
-        thrOut: 120,
-        t: 0,
-        hist: [],
-      };
-      const el = (id) => document.getElementById(id);
-      const rateS = el("rate"),
-        podsS = el("pods"),
-        hpaC = el("hpa");
-      rateS.oninput = () => {
-        S.inRate = +rateS.value;
-        el("rateVal").textContent = S.inRate;
-      };
-      podsS.oninput = () => {
-        S.pods = +podsS.value;
-        el("podsVal").textContent = S.pods;
-      };
-      hpaC.onchange = () => {
-        S.hpa = hpaC.checked;
-        podsS.disabled = S.hpa;
-      };
-      el("btnSpike").onclick = () => (S.spike = 60);
-      el("btnKill").onclick = () => {
-        S.pods = Math.max(1, S.pods - 1);
-        podsS.value = S.pods;
-        el("podsVal").textContent = S.pods;
-      };
-      el("btnReset").onclick = () => {
-        S.depth = S.age = S.spike = S.t = S.hpaCool = 0;
-        S.hist = [];
-      };
+        // ============================================================
+        // 3D story (section 1): the sale-day incident, signal by signal
+        // ============================================================
+        Stage.mount(document.getElementById("story"), {
+          chips: [
+            { id: "depth", label: { pt: "Depth", en: "Depth" } },
+            { id: "lag", label: { pt: "Lag", en: "Lag" } },
+            { id: "p95", label: { pt: "p95", en: "p95" } },
+            { id: "pods", label: { pt: "Pods", en: "Pods" } },
+          ],
+          nodes: {
+            partners: { kind: "doc", at: [-6, 0], color: "teal", label: "partners" },
+            sqs: { kind: "stack", at: [-2, 0], color: "violet", label: "SQS" },
+            pods: { kind: "server", at: [2, 0], color: "violet", label: "consumer pods" },
+            pg: { kind: "vault", at: [6, 0], color: "amber", label: "Postgres" },
+            dlq: { kind: "bug", at: [2, 3.5], color: "rose", label: "DLQ" },
+            nr: { kind: "eye", at: [-2, -3.5], color: "amber", label: "New Relic" },
+          },
+          steps: [
+            { name: { pt: "Normal", en: "Steady" }, lit: ["partners", "sqs", "pods", "pg"],
+              flows: [{ path: ["partners", "sqs", "pods", "pg"], color: "violet" }],
+              chips: { depth: "0", lag: "0 s", p95: "44 ms", pods: "2" },
+              title: { pt: "Dia normal: drena mais do que chega", en: "Normal day: drain beats inflow" },
+              body: { pt: "Parceiros publicam 120 events/s no **SQS**; 2 pods × 80 drenam 160/s, normalizam e fazem flush em batch no Postgres. Depth ≈ 0, lag ≈ 0.", en: "Partners publish 120 events/s to **SQS**; 2 pods × 80 drain 160/s, normalize, and batch-flush to Postgres. Depth ≈ 0, lag ≈ 0." } },
+            { name: { pt: "Pico", en: "Spike" }, lit: ["partners", "sqs"],
+              flows: [{ path: ["partners", "sqs"], color: "rose" }, { path: ["sqs", "pods", "pg"], color: "violet" }],
+              chips: { depth: "12k", lag: "2 min" },
+              title: { pt: "Dia de promoção: entrada 3×", en: "Sale day: inflow 3×" },
+              body: { pt: "360 events/s chegam, 160 saem. **Throughput in > out**: a fila acumula e a idade da mensagem mais antiga sobe.", en: "360 events/s arrive, 160 leave. **Throughput in > out**: the queue piles up and the oldest message keeps aging." } },
+            { name: { pt: "Armadilha", en: "Trap" }, lit: ["pods"],
+              flows: [{ path: ["sqs", "pods", "pg"], color: "violet" }],
+              chips: { p95: "44 ms", lag: "4 min" },
+              title: { pt: "p95 verde, CPU ociosa", en: "Green p95, idle CPU" },
+              body: { pt: "Cada evento ainda é rápido, então o **p95 fica verde**. O consumer é I/O-bound, então a **CPU fica ociosa**. Os dois dashboards dizem \"tudo bem\".", en: "Each event is still fast, so **p95 stays green**. The consumer is I/O-bound, so **CPU sits idle**. Both dashboards say \"fine\"." } },
+            { name: { pt: "Alarme", en: "Alarm" }, lit: ["sqs", "nr"],
+              flows: [{ path: ["sqs", "nr"], color: "amber" }],
+              title: { pt: "O alarme de lag dispara", en: "The lag alarm fires" },
+              body: { pt: "O New Relic lê depth e **idade da mais antiga** da fila. Lag > 30 s: alarme. Tradução para o negócio: a tela de rastreamento está minutos desatualizada.", en: "New Relic reads the queue's depth and **oldest-message age**. Lag > 30 s: alarm. Business translation: the tracking view is minutes stale." } },
+            { name: { pt: "DLQ", en: "DLQ" }, lit: ["pods", "dlq", "nr"],
+              flows: [{ path: ["pods", "dlq"], color: "rose" }, { path: ["dlq", "nr"], color: "amber" }],
+              title: { pt: "Payload envenenado: blast radius de um", en: "Poison payload: blast radius of one" },
+              body: { pt: "Um parceiro muda o payload. Depois de **maxReceiveCount** tentativas a mensagem vai para a DLQ, e o alarme de DLQ **por parceiro** nomeia o culpado em minutos.", en: "One partner changes its payload. After **maxReceiveCount** tries the message goes to the DLQ, and the **per-partner** DLQ alarm names the culprit within minutes." } },
+            { name: { pt: "Correção", en: "Fix" }, lit: [],
+              flows: [{ path: ["partners", "sqs", "pods", "pg"], color: "teal" }, { path: ["sqs", "nr"], color: "amber" }],
+              chips: { depth: "0", lag: "0 s", pods: "6" },
+              title: { pt: "Escalar por lag, não CPU", en: "Scale on lag, not CPU" },
+              body: { pt: "A ação da retro: **HPA/KEDA por lag** adiciona pods até a drenagem passar da entrada. O backlog some e o próximo pico se cura sozinho.", en: "The retro action: **HPA/KEDA on lag** adds pods until drain beats inflow. The backlog clears and the next spike self-heals." },
+              key: { pt: "Lag é o leading indicator; escale por ele.", en: "Lag is the leading indicator; scale on it." } },
+          ],
+        });
 
-      function step() {
-        S.t++;
-        const spikeOn = S.spike > 0;
-        if (spikeOn) S.spike--;
-        const inR = S.inRate * (spikeOn ? 3 : 1);
-        let cap = S.pods * S.perPod;
-        const out = Math.min(cap, inR + S.depth);
-        S.depth = Math.max(0, S.depth + inR - out);
-        S.thrIn = inR;
-        S.thrOut = out;
-        // oldest-message age: grows while backlog isn't draining, collapses
-        // fast once capacity exceeds inflow (ponytail: 1st-order approx)
-        if (S.depth > 0 && inR > cap * 0.95) S.age += 1;
-        else S.age = Math.max(0, S.age - 4);
-        // HPA on lag: add pods while age over threshold, shed when drained
-        if (S.hpa && S.hpaCool-- <= 0) {
-          if (S.age > 30 && S.pods < 10) {
-            S.pods++;
-            S.hpaCool = 10;
-          } else if (S.age === 0 && S.depth < cap * 0.2 && S.pods > 1) {
-            S.pods--;
-            S.hpaCool = 15;
-          }
+        // ============================================================
+        // Signal explorer (section 2)
+        // ============================================================
+        const METRICS = [
+          {
+            icon: "stack",
+            name: { pt: "Profundidade da fila", en: "Queue depth" },
+            tag: { pt: "leading", en: "leading" },
+            tagCls: "lead",
+            what: { pt: "Mensagens esperando na fila SQS: CloudWatch <code>ApproximateNumberOfMessagesVisible</code>, lido pelo New Relic. O manômetro de pressão do pipeline inteiro.", en: "Messages waiting in the SQS queue: CloudWatch <code>ApproximateNumberOfMessagesVisible</code>, polled into New Relic. The pressure gauge of the whole pipeline." },
+            hides: { pt: "Depth não tem relógio: 5.000 mensagens podem ser 30 segundos ou 30 minutos de trabalho. Mostra pressão, não dor; combine com a idade.", en: "Depth has no clock attached: 5,000 messages could be 30 seconds or 30 minutes of work. It tells you pressure, not pain; pair it with age." },
+            say: { pt: "“Depth diz que há pressão; a idade diz que está doendo.”", en: "“Depth tells you there's pressure; age tells you it hurts.”" },
+          },
+          {
+            icon: "hourglass-medium",
+            name: { pt: "Consumer lag (idade da mais antiga)", en: "Consumer lag (oldest-message age)" },
+            tag: { pt: "leading ★ a resposta", en: "leading ★ the answer" },
+            tagCls: "star",
+            what: { pt: "Idade da mensagem mais antiga na fila = o quanto seus consumers estão atrás do evento mais novo. A integral do desequilíbrio entre entrada e saída.", en: "Age of the oldest message in the queue = how far behind the freshest event your consumers are. The integral of the in/out imbalance." },
+            hides: { pt: "Nada sobre corretude: você pode estar em dia e gravando lixo. Corretude é trabalho da taxa de erro.", en: "Nothing about correctness: you can be perfectly caught up while writing garbage. Correctness is error rate's job." },
+            say: { pt: "“Lag é o leading indicator: a latência parece ótima enquanto você está minutos atrasado em silêncio. Tradução para o negócio: o quão desatualizada está a tela de rastreamento.”", en: "“Lag is the leading indicator: latency looks fine while you're silently minutes behind. Business translation: how stale is the tracking view.”" },
+          },
+          {
+            icon: "scales",
+            name: { pt: "Throughput in vs out", en: "Throughput in vs out" },
+            tag: { pt: "leading", en: "leading" },
+            tagCls: "lead",
+            what: { pt: "Events/s publicados vs events/s consumidos (rpm do consumer no New Relic). A primeira derivada do lag: se in > out por um minuto, um backlog é matematicamente garantido.", en: "Events/s published vs events/s consumed (consumer rpm in New Relic). Lag's first derivative: if in > out for a minute, a backlog is mathematically guaranteed." },
+            hides: { pt: "Desequilíbrio instantâneo: um burst curto só mexe no lag depois. Tendência importa mais que amostra.", en: "Instantaneous imbalance: a short burst moves lag later. Trends matter more than samples." },
+            say: { pt: "“Observávamos o par in/out: no momento em que as linhas se cruzavam por mais de um minuto, o alarme de lag era o próximo.”", en: "“We watched the in/out pair: the moment the lines crossed for more than a minute, the lag alarm was next.”" },
+          },
+          {
+            icon: "warning-octagon",
+            name: { pt: "Taxa de erro", en: "Error rate" },
+            tag: { pt: "lagging", en: "lagging" },
+            tagCls: "lag",
+            what: { pt: "Normalizações e flushes no banco que falharam no consumer. Picos geralmente significam que um parceiro mudou o payload, não o seu código.", en: "Failed normalizations / failed DB flushes on the consumer. Spikes usually mean a partner changed a payload, not your code." },
+            hides: { pt: "Falhas silenciosas: um normalizador que mapeia tudo para um status errado-mas-válido erra zero vezes. Combine com checagens de qualidade por parceiro.", en: "Silent failures: a normalizer that maps everything to a wrong-but-valid status errors zero times. Pair with per-partner data-quality checks." },
+            say: { pt: "“A taxa de erro nos disse <em>por que</em> estávamos atrasados: um payload malformado de um parceiro, visível na taxa de DLQ por parceiro em minutos.”", en: "“Error rate told us <em>why</em> we were behind: a malformed partner payload, visible in the per-partner DLQ rate within minutes.”" },
+          },
+          {
+            icon: "ruler",
+            name: { pt: "Latência de processamento p95 / p99", en: "p95 / p99 processing latency" },
+            tag: { pt: "lagging, a armadilha", en: "lagging, the trap" },
+            tagCls: "lag",
+            what: { pt: "Tempo para processar um evento. Saudável enquanto cada evento é tratado rápido, e ele é, mesmo com uma montanha de backlog.", en: "Time to process one event. Healthy as long as each event is handled quickly, which it is, even with a mountain of backlog." },
+            hides: { pt: "Backlog. Esta é a armadilha: p95 verde enquanto o sistema está minutos atrasado. Mede velocidade, não capacidade.", en: "Backlog. This is the trap: green p95 while the system is minutes behind. It measures speed, not capacity." },
+            say: { pt: "“O p95 responde ‘o código está lento?’; não consegue responder ‘estamos dando conta?’. Só o lag responde isso.”", en: "“p95 answers ‘is the code slow?’; it cannot answer ‘are we keeping up?’ Only lag answers that.”" },
+          },
+          {
+            icon: "skull",
+            name: { pt: "Profundidade da DLQ (por parceiro)", en: "DLQ depth (per partner)" },
+            tag: { pt: "leading", en: "leading" },
+            tagCls: "lead",
+            what: { pt: "Mensagens que falharam <code>maxReceiveCount</code> vezes. Alarmar por parceiro significa pegar um payload envenenado em minutos, com o culpado nomeado.", en: "Messages that failed <code>maxReceiveCount</code> times. Alarming on it per partner means a poison payload is caught in minutes with the culprit named." },
+            hides: { pt: "Mensagens presas no meio do caminho (limbo do visibility timeout): nunca chegam à DLQ; só o lag as mostra.", en: "Messages stuck mid-flight (visibility-timeout limbo): those never hit the DLQ; only lag shows them." },
+            say: { pt: "“Profundidade da DLQ por parceiro era nosso alarme de blast radius: um payload ruim, um parceiro, nunca o pipeline.”", en: "“DLQ depth per partner was our blast-radius alarm: one bad payload, one partner, never the pipeline.”" },
+          },
+          {
+            icon: "cpu",
+            name: { pt: "CPU / memória do consumer", en: "Consumer CPU / memory" },
+            tag: { pt: "anti-sinal", en: "anti-signal" },
+            tagCls: "anti",
+            what: { pt: "A métrica favorita do dashboard de utilização. Para um consumer Node I/O-bound, fica quase ociosa enquanto a fila cresce.", en: "The utilization dashboard's favorite metric. For an I/O-bound Node consumer it sits near idle while the queue grows." },
+            hides: { pt: "Tudo o que importa aqui. CPU baixa neste serviço não quer dizer nada: o trabalho está esperando SQS e Postgres.", en: "Everything that matters here. Low CPU on this service means nothing: the work is waiting on SQS and Postgres." },
+            say: { pt: "“CPU foi a métrica em que deliberadamente NÃO escalamos: fica baixa até no dia em que o backlog chegou a minutos.”", en: "“CPU was the metric we deliberately did NOT scale on: it stays low even on the day the backlog hit minutes.”" },
+          },
+          {
+            icon: "database",
+            name: { pt: "Flush do batch e commit time", en: "Batch flush &amp; commit time" },
+            tag: { pt: "leading (downstream)", en: "leading (downstream)" },
+            tagCls: "lead",
+            what: { pt: "Linhas por flush e duração do commit no Postgres. O teto real de capacidade do consumer: os pods só drenam tão rápido quanto o banco faz commit.", en: "Rows per flush and Postgres commit duration. The consumer's real capacity ceiling: pods can only drain as fast as the DB commits." },
+            hides: { pt: "Problemas do lado da fila: o flush pode estar perfeito enquanto a entrada dobra.", en: "Queue-side problems: the flush can be perfectly healthy while inflow doubles." },
+            say: { pt: "“Commit time era nosso piso de capacidade: o tamanho do batch foi tunado contra ele; observar, tunar, observar.”", en: "“Commit time was our capacity floor: batch size was tuned against it; observe, tune, observe.”" },
+          },
+        ];
+        const mgrid = document.getElementById("metricGrid");
+        const mdetail = document.getElementById("metricDetail");
+        let selMetric = 1; // default: the answer itself
+        function renderMetrics() {
+          mgrid.replaceChildren();
+          METRICS.forEach((m, i) => {
+            const b = document.createElement("button");
+            b.className = "metric-card" + (i === selMetric ? " sel" : "");
+            b.append(...nodes(`<span class="mi">${ico(m.icon)}</span><div class="mn">${L(m.name)}</div><span class="mt ${m.tagCls}">${L(m.tag)}</span>`));
+            b.onclick = () => {
+              selMetric = i;
+              renderMetrics();
+            };
+            mgrid.appendChild(b);
+          });
+          const m = METRICS[selMetric];
+          mdetail.replaceChildren(
+            ...nodes(`<h4>${ico(m.icon)} ${L(m.name)} — <span class="mt ${m.tagCls}">${L(m.tag)}</span></h4>
+              <p style="margin:6px 0">${L(m.what)}</p>
+              <p class="who"><b>${L({ pt: "O que esconde", en: "What it hides" })}</b>${L(m.hides)}</p>
+              <div class="sayline">${ico("chat-circle-dots")} <strong>${L({ pt: "Diga assim:", en: "Say it like this:" })}</strong> ${L(m.say)}</div>`),
+          );
+        }
+        renderMetrics();
+
+        // ============================================================
+        // Queue simulator (section 3)
+        // ============================================================
+        const S = { inRate: 120, pods: 2, perPod: 80, depth: 0, age: 0, spike: 0, hpa: false, hpaCool: 0, thrIn: 120, thrOut: 120, t: 0, hist: [] };
+        const el = (id) => document.getElementById(id);
+        const rateS = el("rate"),
+          podsS = el("pods"),
+          hpaC = el("hpa");
+        rateS.oninput = () => {
+          S.inRate = +rateS.value;
+          el("rateVal").textContent = S.inRate;
+        };
+        podsS.oninput = () => {
+          S.pods = +podsS.value;
+          el("podsVal").textContent = S.pods;
+        };
+        hpaC.onchange = () => {
+          S.hpa = hpaC.checked;
+          podsS.disabled = S.hpa;
+        };
+        el("btnSpike").onclick = () => (S.spike = 60);
+        el("btnKill").onclick = () => {
+          S.pods = Math.max(1, S.pods - 1);
           podsS.value = S.pods;
           el("podsVal").textContent = S.pods;
-        }
-        // p95: fast per event, tiny noise, occasional commit hiccup —
-        // but immune to backlog (that's the point)
-        S.p95 = 44 + Math.sin(S.t / 7) * 3 + (S.t % 47 === 0 ? 38 : 0);
-        S.hist.push({ d: S.depth, a: S.age });
-        if (S.hist.length > 200) S.hist.shift();
-      }
+        };
+        el("btnReset").onclick = () => {
+          S.depth = S.age = S.spike = S.t = S.hpaCool = 0;
+          S.hist = [];
+        };
 
-      function draw() {
-        const cv = el("simChart");
-        const dpr = window.devicePixelRatio || 1;
-        const w = cv.clientWidth,
-          h = cv.clientHeight;
-        if (cv.width !== w * dpr) {
-          cv.width = w * dpr;
-          cv.height = h * dpr;
+        function step() {
+          S.t++;
+          const spikeOn = S.spike > 0;
+          if (spikeOn) S.spike--;
+          const inR = S.inRate * (spikeOn ? 3 : 1);
+          let cap = S.pods * S.perPod;
+          const out = Math.min(cap, inR + S.depth);
+          S.depth = Math.max(0, S.depth + inR - out);
+          S.thrIn = inR;
+          S.thrOut = out;
+          // oldest-message age: grows while backlog isn't draining, collapses
+          // fast once capacity exceeds inflow (ponytail: 1st-order approx)
+          if (S.depth > 0 && inR > cap * 0.95) S.age += 1;
+          else S.age = Math.max(0, S.age - 4);
+          // HPA on lag: add pods while age over threshold, shed when drained
+          if (S.hpa && S.hpaCool-- <= 0) {
+            if (S.age > 30 && S.pods < 10) {
+              S.pods++;
+              S.hpaCool = 10;
+            } else if (S.age === 0 && S.depth < cap * 0.2 && S.pods > 1) {
+              S.pods--;
+              S.hpaCool = 15;
+            }
+            podsS.value = S.pods;
+            el("podsVal").textContent = S.pods;
+          }
+          // p95: fast per event, tiny noise, occasional commit hiccup —
+          // but immune to backlog (that's the point)
+          S.p95 = 44 + Math.sin(S.t / 7) * 3 + (S.t % 47 === 0 ? 38 : 0);
+          S.hist.push({ d: S.depth, a: S.age });
+          if (S.hist.length > 200) S.hist.shift();
         }
-        const c = cv.getContext("2d");
-        c.setTransform(dpr, 0, 0, dpr, 0, 0);
-        c.clearRect(0, 0, w, h);
-        const pad = { l: 44, r: 44, t: 14, b: 22 };
-        const iw = w - pad.l - pad.r,
-          ih = h - pad.t - pad.b;
-        const H = S.hist;
-        const maxD = Math.max(400, ...H.map((p) => p.d)) * 1.1;
-        const maxA = Math.max(60, ...H.map((p) => p.a)) * 1.1;
-        const X = (i) => pad.l + (i / 199) * iw;
-        const Yd = (d) => pad.t + ih - (d / maxD) * ih;
-        const Ya = (a) => pad.t + ih - (a / maxA) * ih;
-        // grid + axes
-        c.strokeStyle = "rgba(128,128,150,.2)";
-        c.lineWidth = 1;
-        c.font = "10px Inter, sans-serif";
-        c.fillStyle = "rgba(140,140,160,.9)";
-        for (let g = 0; g <= 4; g++) {
-          const y = pad.t + (ih * g) / 4;
+
+        function draw() {
+          const cv = el("simChart");
+          const dpr = window.devicePixelRatio || 1;
+          const w = cv.clientWidth,
+            h = cv.clientHeight;
+          if (cv.width !== w * dpr) {
+            cv.width = w * dpr;
+            cv.height = h * dpr;
+          }
+          const c = cv.getContext("2d");
+          c.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c.clearRect(0, 0, w, h);
+          const cViolet = tok("violet"), cAmber = tok("amber"), cRose = tok("rose"), cSoft = tok("ink-soft");
+          const pad = { l: 44, r: 44, t: 14, b: 22 };
+          const iw = w - pad.l - pad.r,
+            ih = h - pad.t - pad.b;
+          const H = S.hist;
+          const maxD = Math.max(400, ...H.map((p) => p.d)) * 1.1;
+          const maxA = Math.max(60, ...H.map((p) => p.a)) * 1.1;
+          const X = (i) => pad.l + (i / 199) * iw;
+          const Yd = (d) => pad.t + ih - (d / maxD) * ih;
+          const Ya = (a) => pad.t + ih - (a / maxA) * ih;
+          // grid + axes
+          c.strokeStyle = "rgba(128,128,150,.2)";
+          c.lineWidth = 1;
+          c.font = "10px Inter, sans-serif";
+          c.fillStyle = cSoft;
+          for (let g = 0; g <= 4; g++) {
+            const y = pad.t + (ih * g) / 4;
+            c.beginPath();
+            c.moveTo(pad.l, y);
+            c.lineTo(w - pad.r, y);
+            c.stroke();
+            c.textAlign = "right";
+            c.fillText(Math.round(maxD - (maxD * g) / 4), pad.l - 6, y + 3);
+            c.textAlign = "left";
+            c.fillText(Math.round(maxA - (maxA * g) / 4) + "s", w - pad.r + 6, y + 3);
+          }
+          // lag alarm line (age axis)
+          c.strokeStyle = cRose;
+          c.setLineDash([5, 4]);
           c.beginPath();
-          c.moveTo(pad.l, y);
-          c.lineTo(w - pad.r, y);
+          c.moveTo(pad.l, Ya(Math.min(30, maxA)));
+          c.lineTo(w - pad.r, Ya(Math.min(30, maxA)));
           c.stroke();
-          c.textAlign = "right";
-          c.fillText(Math.round(maxD - (maxD * g) / 4), pad.l - 6, y + 3);
+          c.setLineDash([]);
+          if (H.length > 1) {
+            // depth (primary, filled)
+            c.beginPath();
+            H.forEach((p, i) => (i ? c.lineTo(X(i), Yd(p.d)) : c.moveTo(X(i), Yd(p.d))));
+            c.lineTo(X(H.length - 1), pad.t + ih);
+            c.lineTo(X(0), pad.t + ih);
+            c.closePath();
+            c.globalAlpha = 0.14;
+            c.fillStyle = cViolet;
+            c.fill();
+            c.globalAlpha = 1;
+            c.beginPath();
+            H.forEach((p, i) => (i ? c.lineTo(X(i), Yd(p.d)) : c.moveTo(X(i), Yd(p.d))));
+            c.strokeStyle = cViolet;
+            c.lineWidth = 2;
+            c.stroke();
+            // age (amber)
+            c.beginPath();
+            H.forEach((p, i) => (i ? c.lineTo(X(i), Ya(p.a)) : c.moveTo(X(i), Ya(p.a))));
+            c.strokeStyle = cAmber;
+            c.lineWidth = 2;
+            c.stroke();
+          }
+          // legend
+          c.font = "600 11px Inter, sans-serif";
+          c.fillStyle = cViolet;
           c.textAlign = "left";
-          c.fillText(
-            Math.round(maxA - (maxA * g) / 4) + "s",
-            w - pad.r + 6,
-            y + 3,
-          );
+          c.fillText(L({ pt: "● profundidade", en: "● queue depth" }), pad.l + 6, pad.t + 12);
+          c.fillStyle = cAmber;
+          c.fillText(L({ pt: "● idade (lag)", en: "● oldest age (lag)" }), pad.l + 106, pad.t + 12);
+          c.fillStyle = cRose;
+          c.fillText(L({ pt: "- - alarme 30 s", en: "- - alarm 30 s" }), pad.l + 226, pad.t + 12);
         }
-        // lag alarm line (age axis)
-        c.strokeStyle = "#fb7185";
-        c.setLineDash([5, 4]);
-        c.beginPath();
-        c.moveTo(pad.l, Ya(Math.min(30, maxA)));
-        c.lineTo(w - pad.r, Ya(Math.min(30, maxA)));
-        c.stroke();
-        c.setLineDash([]);
-        if (H.length > 1) {
-          // depth (violet, filled)
-          c.beginPath();
-          H.forEach((p, i) =>
-            i ? c.lineTo(X(i), Yd(p.d)) : c.moveTo(X(i), Yd(p.d)),
-          );
-          c.lineTo(X(H.length - 1), pad.t + ih);
-          c.lineTo(X(0), pad.t + ih);
-          c.closePath();
-          c.fillStyle = "rgba(108,75,240,.12)";
-          c.fill();
-          c.beginPath();
-          H.forEach((p, i) =>
-            i ? c.lineTo(X(i), Yd(p.d)) : c.moveTo(X(i), Yd(p.d)),
-          );
-          c.strokeStyle = "#6c4bf0";
-          c.lineWidth = 2;
-          c.stroke();
-          // age (amber)
-          c.beginPath();
-          H.forEach((p, i) =>
-            i ? c.lineTo(X(i), Ya(p.a)) : c.moveTo(X(i), Ya(p.a)),
-          );
-          c.strokeStyle = "#f59e0b";
-          c.lineWidth = 2;
-          c.stroke();
+
+        function badge(id, val, cls) {
+          const b = el(id);
+          b.className = "badge " + (cls || "");
+          b.querySelector(".bv").textContent = val;
         }
-        // legend
-        c.font = "600 11px Inter, sans-serif";
-        c.fillStyle = "#6c4bf0";
-        c.textAlign = "left";
-        c.fillText("● queue depth", pad.l + 6, pad.t + 12);
-        c.fillStyle = "#f59e0b";
-        c.fillText("● oldest age (lag)", pad.l + 106, pad.t + 12);
-        c.fillStyle = "#fb7185";
-        c.fillText("- - alarm 30 s", pad.l + 226, pad.t + 12);
-      }
+        let lastVerdict = "";
+        function verdict() {
+          const v = el("simVerdict");
+          let html;
+          if (S.age > 30)
+            html = L({
+              pt: `${ico("siren")} <span style="color:var(--rose)">Alarme de lag.</span> O p95 ainda está verde: é exatamente a visão do dia de promoção. Usuários veem rastreamento desatualizado enquanto todo dashboard grita "tudo bem".`,
+              en: `${ico("siren")} <span style="color:var(--rose)">Lag alarm.</span> p95 is still green: this is exactly the sale-day view. Users see stale tracking while every dashboard screams "fine".`,
+            });
+          else if (S.age > 0 || S.depth > S.perPod * 2)
+            html = L({
+              pt: `${ico("warning")} <span style="color:var(--amber)">Backlog se formando.</span> entrada > capacidade de drenagem: as linhas in/out se cruzaram. O lag é o próximo.`,
+              en: `${ico("warning")} <span style="color:var(--amber)">Backlog forming.</span> inflow > drain capacity: the in/out lines have crossed. Lag is next.`,
+            });
+          else
+            html = L({
+              pt: `${ico("check-circle")} <span style="color:var(--teal)">Dando conta.</span> a capacidade de drenagem passa da entrada; depth ≈ 0, lag ≈ 0.`,
+              en: `${ico("check-circle")} <span style="color:var(--teal)">Keeping up.</span> drain capacity exceeds inflow; depth ≈ 0, lag ≈ 0.`,
+            });
+          if (html !== lastVerdict) {
+            lastVerdict = html;
+            v.replaceChildren(...nodes(html));
+          }
+        }
+        function frame() {
+          for (let k = 0; k < 2; k++) step(); // 2 sim-seconds per frame
+          badge("bDepth", S.depth >= 1000 ? (S.depth / 1000).toFixed(1) + "k" : Math.round(S.depth), S.depth > S.perPod * S.pods * 2 ? "warn" : "ok");
+          const mins = Math.floor(S.age / 60);
+          badge("bAge", mins ? mins + "m " + (S.age % 60) + "s" : Math.round(S.age) + " s", S.age > 30 ? "alarm" : S.age > 0 ? "warn" : "ok");
+          badge("bThr", Math.round(S.thrIn) + " / " + Math.round(S.thrOut), S.thrOut < S.thrIn ? "warn" : "ok");
+          badge("bP95", Math.round(S.p95) + " ms ✓", "ok");
+          badge("bPods", S.pods + (S.hpa ? " HPA" : ""), "");
+          badge("bAlarm", S.age > 30 ? L({ pt: "DISPARADO", en: "FIRING" }) : L({ pt: "quieto", en: "quiet" }), S.age > 30 ? "alarm" : "ok");
+          draw();
+          verdict();
+          requestAnimationFrame(frame);
+        }
+        frame();
 
-      function badge(id, val, cls) {
-        const b = el(id);
-        b.className = "badge " + (cls || "");
-        b.querySelector(".bv").textContent = val;
-      }
-      function verdict() {
-        const v = el("simVerdict");
-        if (S.age > 30)
-          v.replaceChildren(
-            ...nodes(
-              '🚨 <span style="color:#fb7185">Lag alarm.</span> p95 is still green — this is exactly the sale-day view. Users see stale tracking while every dashboard screams "fine".',
-            ),
-          );
-        else if (S.age > 0 || S.depth > S.perPod * 2)
-          v.replaceChildren(
-            ...nodes(
-              '⚠️ <span style="color:#f59e0b">Backlog forming.</span> inflow > drain capacity — the in/out lines have crossed. Lag is next.',
-            ),
-          );
-        else
-          v.replaceChildren(
-            ...nodes(
-              '✅ <span style="color:#0fb9a4">Keeping up.</span> drain capacity exceeds inflow; depth ≈ 0, lag ≈ 0.',
-            ),
-          );
-      }
-      function frame() {
-        for (let k = 0; k < 2; k++) step(); // 2 sim-seconds per frame
-        badge(
-          "bDepth",
-          S.depth >= 1000
-            ? (S.depth / 1000).toFixed(1) + "k"
-            : Math.round(S.depth),
-          S.depth > S.perPod * S.pods * 2 ? "warn" : "ok",
-        );
-        const mins = Math.floor(S.age / 60);
-        badge(
-          "bAge",
-          mins ? mins + "m " + (S.age % 60) + "s" : Math.round(S.age) + " s",
-          S.age > 30 ? "alarm" : S.age > 0 ? "warn" : "ok",
-        );
-        badge(
-          "bThr",
-          Math.round(S.thrIn) + " / " + Math.round(S.thrOut),
-          S.thrOut < S.thrIn ? "warn" : "ok",
-        );
-        badge("bP95", Math.round(S.p95) + " ms ✓", "ok");
-        badge("bPods", S.pods + (S.hpa ? " ⚡" : ""), "");
-        badge(
-          "bAlarm",
-          S.age > 30 ? "🚨 FIRING" : "quiet",
-          S.age > 30 ? "alarm" : "ok",
-        );
-        draw();
-        verdict();
-        requestAnimationFrame(frame);
-      }
-      frame();
+        // ============================================================
+        // Knobs (section 4)
+        // ============================================================
+        const KNOBS = [
+          {
+            n: "Visibility timeout",
+            w: { pt: "quanto tempo uma mensagem recebida fica invisível antes do SQS oferecê-la a outro consumer", en: "how long a received message stays invisible before SQS offers it to another consumer" },
+            opts: [
+              { v: "30 s", ok: false,
+                t: { pt: "Menor que o pior commit de batch. O SQS entrega a mensagem a outro pod <em>enquanto o primeiro ainda processa</em>: trabalho duplicado em voo, exatamente a corrida para a qual sua idempotência existe.", en: "Shorter than a worst-case batch commit. SQS hands the message to another pod <em>while the first is still processing</em>: duplicate work in flight, the exact race your idempotency exists for." } },
+              { v: { pt: "6× o processamento máx. (~5 min)", en: "6× max processing (~5 min)" }, ok: true,
+                t: { pt: "Bem acima do flush de batch mais lento. As mensagens de um pod que caiu só voltam depois de uma falha real, nunca competindo com um commit saudável. (A própria regra prática da AWS para processamento longo.)", en: "Comfortably longer than the slowest batch flush. A crashed pod's messages return only after a real failure, never racing a healthy commit. (AWS's own rule of thumb for long processing.)" } },
+              { v: { pt: "12 h (o máximo)", en: "12 h (the max)" }, ok: false,
+                t: { pt: "Tecnicamente seguro, operacionalmente horrível: as mensagens de um consumer realmente morto esperam meio dia para reentrega. O incidente que você poderia ver por 12 horas em vez de 5 minutos.", en: "Technically safe, operationally awful: a genuinely dead consumer's messages wait half a day for redelivery. The incident you could have watched for 12 hours instead of 5 minutes." } },
+            ],
+          },
+          {
+            n: { pt: "Tamanho do batch de receive", en: "Receive batch size" },
+            w: { pt: "mensagens buscadas por chamada ReceiveMessage", en: "messages fetched per ReceiveMessage call" },
+            opts: [
+              { v: { pt: "1 por chamada", en: "1 per call" }, ok: false,
+                t: { pt: "Tagarela: uma ida e volta por evento. Você paga custo por request e adiciona latência por mensagem a milhões/dia, e ainda não consegue montar um batch decente no banco.", en: "Chatty: one round-trip per event. You pay per-request cost and add per-message latency at millions/day, and you still can't build a decent DB batch." } },
+              { v: { pt: "10 por chamada (o limite)", en: "10 per call (the cap)" }, ok: true,
+                t: { pt: "O SQS limita um receive a 10. Loop: long-poll de 10, processa, acumula, faz flush de um batch maior no banco a cada poucos receives. O 10 é o número que entrevistadores conhecem: diga primeiro.", en: "SQS hard-caps a receive at 10. Loop: long-poll receive of 10, process, accumulate, flush a bigger DB batch every few receives. The 10 is the number interviewers know: say it first." } },
+              { v: { pt: "“500 por chamada”", en: "“500 per call”" }, ok: false,
+                t: { pt: "Não existe. Inventar um número grande aqui é o sinal de quem só ouviu falar; o limite é 10, e saber disso é o sinal de quem fez na prática.", en: "Doesn't exist. Inventing a big number here is the hearsay tell; the cap is 10, and knowing it is the hands-on tell." } },
+            ],
+          },
+          {
+            n: "Long polling",
+            w: { pt: "o ReceiveMessage retorna na hora quando a fila está vazia?", en: "does ReceiveMessage return immediately when the queue is empty?" },
+            opts: [
+              { v: { pt: "Desligado (0 s)", en: "Off (0 s)" }, ok: false,
+                t: { pt: "Receives vazios: você paga por um request que não traz nada, milhares de vezes por minuto entre os pods, e a latência passa a ter o formato do intervalo de polling. Caro e lento.", en: "Empty receives: you pay for a request that returns nothing, thousands of times a minute across pods, and latency becomes poll-interval-shaped. Expensive and slow." } },
+              { v: { pt: "Ligado (20 s)", en: "On (20 s)" }, ok: true,
+                t: { pt: "O SQS segura o request até chegar uma mensagem (ou 20 s). Mais barato em volume, latência de captura quase zero, e é o padrão em qualquer loop de consumer sensato.", en: "SQS holds the request until a message arrives (or 20 s). Cheaper at volume, near-zero pickup latency, and it's the default in any sane consumer loop." } },
+            ],
+          },
+          {
+            n: { pt: "Concorrência do consumer", en: "Consumer concurrency" },
+            w: { pt: "pods × batches em voo batendo no Postgres", en: "pods × in-flight batches hitting Postgres" },
+            opts: [
+              { v: { pt: "Um pod, serial", en: "One pod, serial" }, ok: false,
+                t: { pt: "Sem paralelismo: taxa de drenagem = taxa de um pod. Qualquer pico vira backlog instantâneo; esta é a configuração de antes do dia de promoção.", en: "No parallelism: drain rate = one pod's rate. Any spike becomes instant backlog; this is the pre-sale-day config." } },
+              { v: { pt: "Casada com a capacidade do banco", en: "Matched to DB capacity" }, ok: true,
+                t: { pt: "Concorrência dimensionada pelo que o Postgres consegue commitar sem contenção de lock. Mais pods só ajudam até o banco virar o gargalo; aí o ajuste certo é batch/commit, não número de pods.", en: "Concurrency sized against what Postgres can commit without lock contention. More pods only helps until the database becomes the bottleneck; then the knob to turn is batch/commit, not pod count." } },
+              { v: { pt: "Ilimitada", en: "Unbounded" }, ok: false,
+                t: { pt: "Pool de conexões esgotado e contenção de lock no flush do batch: o throughput <em>cai</em> conforme você adiciona pods. A fila absorve o pico; o banco define o teto.", en: "Connection-pool exhaustion and lock contention on the batch flush: throughput <em>drops</em> as you add pods. The queue absorbs the spike; the database sets the ceiling." } },
+            ],
+          },
+          {
+            n: "maxReceiveCount (→ DLQ)",
+            w: { pt: "entregas que falharam antes de a mensagem ir para a dead-letter", en: "failed deliveries before a message is dead-lettered" },
+            opts: [
+              { v: "1", ok: false,
+                t: { pt: "Um único soluço transitório (um deploy, uma oscilação de rede) e a mensagem vai para a dead-letter. A DLQ enche de mensagens recuperáveis; o ruído de replay esconde o veneno real.", en: "One transient blip (a deploy, a network flap) and the message is dead-lettered. DLQ fills with recoverable messages; replay noise hides real poison." } },
+              { v: "~5", ok: true,
+                t: { pt: "Alguns retries genuínos com backoff antes de desistir. Mensagens envenenadas ainda caem na DLQ em minutos, e o alarme de profundidade da DLQ é confiável quando dispara.", en: "A few genuine retries with backoff before giving up. Poison messages still land in the DLQ within minutes, and the DLQ-depth alarm is trustworthy when it fires." } },
+              { v: "100", ok: false,
+                t: { pt: "Uma mensagem envenenada fica em loop quase para sempre, queimando capacidade do consumer a cada passada: o pipeline trava <em>sem</em> o alarme da DLQ jamais disparar. O pior dos dois mundos.", en: "A poison message loops near-forever, burning consumer capacity each pass: the pipeline wedges <em>without</em> the DLQ alarm ever firing. The worst of both worlds." } },
+            ],
+          },
+          {
+            n: { pt: "Sinal de autoscaling", en: "Autoscaling signal" },
+            w: { pt: "qual métrica decide o número de pods", en: "what metric decides pod count" },
+            opts: [
+              { v: { pt: "Uso de CPU", en: "CPU utilization" }, ok: false,
+                t: { pt: "A armadilha: a CPU de um consumer I/O-bound fica baixa enquanto o backlog explode. CPU mede o quanto os pods trabalham, não quanto trabalho está esperando. Nunca teria escalado no dia de promoção.", en: "The trap: an I/O-bound consumer's CPU stays low while the backlog explodes. CPU measures how hard pods work, not how much work is waiting. It would never have scaled on sale day." } },
+              { v: { pt: "Depth / lag da fila (HPA custom metric ou KEDA)", en: "Queue depth / lag (HPA custom metric or KEDA)" }, ok: true,
+                t: { pt: "Capacidade proporcional ao backlog. O KEDA escala nativamente por SQS; o HPA usa a métrica customizada de depth/idade exposta. O próximo pico se cura sozinho em vez de acordar um humano: a correção estrutural da retro.", en: "Capacity proportional to backlog. KEDA scales natively on SQS; HPA takes the exposed depth/age custom metric. The next spike self-heals instead of paging a human: the structural fix from the retro." } },
+              { v: { pt: "Nenhum: humanos escalam", en: "None: humans scale" }, ok: false,
+                t: { pt: "Funcionou até o dia de promoção, às 3 da manhã, em espanhol, durante o maior evento de varejo da empresa. Instrumente primeiro, depois automatize: essa é a regra geral que o incidente ensinou.", en: "Worked until the sale day, at 3 a.m., in Spanish, during the company's biggest retail event. Instrument first, then automate: that's the general rule the incident taught." } },
+            ],
+          },
+        ];
+        const kwrap = document.getElementById("knobs");
+        const kSel = KNOBS.map((k) => k.opts.findIndex((o) => o.ok)); // pre-select the recommended setting
+        function renderKnobs() {
+          kwrap.replaceChildren();
+          KNOBS.forEach((k, ki) => {
+            const d = document.createElement("div");
+            d.className = "knob";
+            const h = document.createElement("h4");
+            h.textContent = L(k.n);
+            const w = document.createElement("p");
+            w.className = "what";
+            w.textContent = L(k.w);
+            const sts = document.createElement("div");
+            sts.className = "states";
+            const verdictEl = document.createElement("div");
+            k.opts.forEach((o, i) => {
+              const b = document.createElement("button");
+              b.textContent = L(o.v);
+              b.onclick = () => {
+                kSel[ki] = i;
+                sts.querySelectorAll("button").forEach((x) => x.classList.remove("sel"));
+                b.classList.add("sel");
+                verdictEl.className = "verdict " + (o.ok ? "good" : "bad");
+                verdictEl.replaceChildren(...nodes(`${ico(o.ok ? "check" : "x")} <strong>${L(o.v)}</strong> — ${L(o.t)}`));
+              };
+              sts.appendChild(b);
+            });
+            d.append(h, w, sts, verdictEl);
+            kwrap.appendChild(d);
+            sts.children[kSel[ki]].click();
+          });
+        }
+        renderKnobs();
 
-      // ============================================================
-      // Knobs (section 4)
-      // ============================================================
-      const KNOBS = [
-        {
-          n: "Visibility timeout",
-          w: "how long a received message stays invisible before SQS offers it to another consumer",
-          opts: [
-            {
-              v: "30 s",
-              ok: false,
-              t: "Shorter than a worst-case batch commit. SQS hands the message to another pod <em>while the first is still processing</em> — duplicate work in flight, the exact race your idempotency exists for.",
-            },
-            {
-              v: "6× max processing (~5 min)",
-              ok: true,
-              t: "Comfortably longer than the slowest batch flush. A crashed pod's messages return only after a real failure — never racing a healthy commit. (AWS's own rule of thumb for long processing.)",
-            },
-            {
-              v: "12 h (the max)",
-              ok: false,
-              t: "Technically safe, operationally awful: a genuinely dead consumer's messages wait half a day for redelivery. The incident you could have watched for 12 hours instead of 5 minutes.",
-            },
-          ],
-        },
-        {
-          n: "Receive batch size",
-          w: "messages fetched per ReceiveMessage call",
-          opts: [
-            {
-              v: "1 per call",
-              ok: false,
-              t: "Chatty: one round-trip per event. You pay per-request cost and add per-message latency at millions/day — and you still can't build a decent DB batch.",
-            },
-            {
-              v: "10 per call (the cap)",
-              ok: true,
-              t: "SQS hard-caps a receive at 10. Loop: long-poll receive of 10, process, accumulate, flush a bigger DB batch every few receives. The 10 is the number interviewers know — say it first.",
-            },
-            {
-              v: "“500 per call”",
-              ok: false,
-              t: "Doesn't exist. Inventing a big number here is the hearsay tell — the cap is 10, and knowing it is the hands-on tell.",
-            },
-          ],
-        },
-        {
-          n: "Long polling",
-          w: "does ReceiveMessage return immediately when the queue is empty?",
-          opts: [
-            {
-              v: "Off (0 s)",
-              ok: false,
-              t: "Empty receives: you pay for a request that returns nothing, thousands of times a minute across pods, and latency becomes poll-interval-shaped. Expensive and slow.",
-            },
-            {
-              v: "On (20 s)",
-              ok: true,
-              t: "SQS holds the request until a message arrives (or 20 s). Cheaper at volume, near-zero pickup latency — and it's the default in any sane consumer loop.",
-            },
-          ],
-        },
-        {
-          n: "Consumer concurrency",
-          w: "pods × in-flight batches hitting Postgres",
-          opts: [
-            {
-              v: "One pod, serial",
-              ok: false,
-              t: "No parallelism: drain rate = one pod's rate. Any spike becomes instant backlog — this is the pre-sale-day config.",
-            },
-            {
-              v: "Matched to DB capacity",
-              ok: true,
-              t: "Concurrency sized against what Postgres can commit without lock contention. More pods only helps until the database becomes the bottleneck — then the knob to turn is batch/commit, not pod count.",
-            },
-            {
-              v: "Unbounded",
-              ok: false,
-              t: "Connection-pool exhaustion and lock contention on the batch flush: throughput <em>drops</em> as you add pods. The queue absorbs the spike; the database sets the ceiling.",
-            },
-          ],
-        },
-        {
-          n: "maxReceiveCount (→ DLQ)",
-          w: "failed deliveries before a message is dead-lettered",
-          opts: [
-            {
-              v: "1",
-              ok: false,
-              t: "One transient blip (a deploy, a network flap) and the message is dead-lettered. DLQ fills with recoverable messages; replay noise hides real poison.",
-            },
-            {
-              v: "~5",
-              ok: true,
-              t: "A few genuine retries with backoff before giving up. Poison messages still land in the DLQ within minutes — and the DLQ-depth alarm is trustworthy when it fires.",
-            },
-            {
-              v: "100",
-              ok: false,
-              t: "A poison message loops near-forever, burning consumer capacity each pass — the pipeline wedges <em>without</em> the DLQ alarm ever firing. The worst of both worlds.",
-            },
-          ],
-        },
-        {
-          n: "Autoscaling signal",
-          w: "what metric decides pod count",
-          opts: [
-            {
-              v: "CPU utilization",
-              ok: false,
-              t: "The trap: an I/O-bound consumer's CPU stays low while the backlog explodes. CPU measures how hard pods work — not how much work is waiting. It would never have scaled on sale day.",
-            },
-            {
-              v: "Queue depth / lag (HPA custom metric or KEDA)",
-              ok: true,
-              t: "Capacity proportional to backlog. KEDA scales natively on SQS; HPA takes the exposed depth/age custom metric. The next spike self-heals instead of paging a human — the structural fix from the retro.",
-            },
-            {
-              v: "None — humans scale",
-              ok: false,
-              t: "Worked until the sale day, at 3 a.m., in Spanish, during the company's biggest retail event. Instrument first, then automate: that's the general rule the incident taught.",
-            },
-          ],
-        },
-      ];
-      const kwrap = document.getElementById("knobs");
-      KNOBS.forEach((k) => {
-        const d = document.createElement("div");
-        d.className = "knob";
-        const h = document.createElement("h4");
-        h.textContent = k.n;
-        const w = document.createElement("p");
-        w.className = "what";
-        w.textContent = k.w;
-        const sts = document.createElement("div");
-        sts.className = "states";
-        const verdictEl = document.createElement("div");
-        k.opts.forEach((o, i) => {
-          const b = document.createElement("button");
-          b.textContent = o.v;
-          b.onclick = () => {
-            sts
-              .querySelectorAll("button")
-              .forEach((x) => x.classList.remove("sel"));
-            b.classList.add("sel");
-            verdictEl.className = "verdict " + (o.ok ? "good" : "bad");
-            verdictEl.replaceChildren(
-              ...nodes(`${o.ok ? "✓" : "✗"} <strong>${o.v}</strong> — ${o.t}`),
-            );
-          };
-          sts.appendChild(b);
+        window.PiI18n?.on(() => {
+          renderMetrics();
+          renderKnobs();
+          lastVerdict = "";
         });
-        d.append(h, w, sts, verdictEl);
-        kwrap.appendChild(d);
-        // pre-select the recommended setting so nothing renders empty
-        sts.children[k.opts.findIndex((o) => o.ok)].click();
-      });
-
-      // ============================================================
-      // Quiz (section 6) — same pattern as Lesson 6
-      // ============================================================
-      document.querySelectorAll("#quiz .q").forEach((q) => {
-        const opts = q.querySelectorAll("button.opt");
-        const verdict = q.querySelector(".verdict");
-        opts.forEach(
-          (b) =>
-            (b.onclick = () => {
-              opts.forEach((o) => o.classList.remove("correct", "wrong"));
-              const ok = [...opts].indexOf(b) === +q.dataset.a;
-              b.classList.add(ok ? "correct" : "wrong");
-              verdict.textContent = ok
-                ? "✓ Correct."
-                : "✗ Re-read sections 2–4 above.";
-              verdict.className = "verdict " + (ok ? "ok" : "no");
-            }),
-        );
       });
     </script>
-  </Fragment>
+	</Fragment>
 </Lesson>

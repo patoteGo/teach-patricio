@@ -1,29 +1,34 @@
 ---
-// Migrated verbatim from public/topics/software-concepts/lessons/0011-postgres-vs-mysql.html (URL unchanged: builds to 0011-postgres-vs-mysql.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Software concepts · Lesson 11 — course design system (scaffold: _template/lessons/0001-start-here.astro).
 import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "PostgreSQL vs MySQL — irmãos, não gêmeos";
 const titleEn = "PostgreSQL vs MySQL — siblings, not twins";
 const titleFallback = "PostgreSQL vs MySQL";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width,initial-scale=1.0";
+const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/concepts.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/reading-ui.js\" defer></script>",
-	"<script src=\"../assets/concepts.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/concepts.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/concepts.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 >
@@ -59,19 +64,10 @@ const assets = [
           >
         </p>
       </header>
-      <nav class="concept-nav">
-        <a href="0010-redis.html"
-          ><span data-lang="pt">← Redis</span
-          ><span data-lang="en">← Redis</span></a
-        ><a href="0001-sql-foundations.html"
-          ><span data-lang="pt">SQL</span><span data-lang="en">SQL</span></a
-        ><a href="0004-relational-keys.html"
-          ><span data-lang="pt">Chaves</span><span data-lang="en">Keys</span></a
-        ><a href="0012-load-balancer.html"
-          ><span data-lang="pt">Load balancer</span
-          ><span data-lang="en">Load balancer</span></a
-        >
-      </nav>
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: você troca MySQL por Postgres. Suas tabelas, chaves e JOINs precisam mudar?</span><span data-lang="en">Before you read: you switch from MySQL to Postgres. Do your tables, keys and JOINs have to change?</span></summary>
+        <p><span data-lang="pt">Não. Os dois são relacionais, ACID, com MVCC e B-tree: o desenho de dados é o mesmo e ~95% do SQL é portátil. O que quebra é a borda: tipos e coerção, upsert, JSON e o retorno do id gerado.</span><span data-lang="en">No. Both are relational, ACID, with MVCC and B-trees: the data design is the same and ~95% of the SQL is portable. What breaks is the edge: types and coercion, upsert, JSON, and returning the generated id.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -144,6 +140,11 @@ const assets = [
           </p>
         </div>
       </div>
+
+      <blockquote class="keyphrase" data-id="sc-l11-same">
+        <span data-lang="pt">Os dois são relacionais ACID com <mark>MVCC</mark> e B-tree: o desenho de dados é idêntico.</span>
+        <span data-lang="en">Both are ACID relational databases with <mark>MVCC</mark> and B-trees: the data design is identical.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">2</span
@@ -324,17 +325,22 @@ const assets = [
         </table>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l11-strict">
+        <span data-lang="pt">Postgres é <mark>estrito</mark> com tipos e se recusa a adivinhar; MySQL faz coerção implícita.</span>
+        <span data-lang="en">Postgres is <mark>strict</mark> about types and refuses to guess; MySQL does implicit coercion.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span
         ><span data-lang="pt">A sintaxe que quebra na migração</span
         ><span data-lang="en">The syntax that breaks on migration</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8"># concatenação</span>
+        <pre><code><span data-lang="pt"><span style="color:var(--ink-soft)"># concatenação</span>
 Postgres:  SELECT first_name || ' ' || last_name;
 MySQL:     SELECT CONCAT(first_name, ' ', last_name);
 
-<span style="color:#8b88b8"># upsert + pegar o id de volta</span>
+<span style="color:var(--ink-soft)"># upsert + pegar o id de volta</span>
 Postgres:  INSERT INTO users (email) VALUES ($1)
            ON CONFLICT (email) DO UPDATE SET seen = now()
            RETURNING id;
@@ -342,13 +348,13 @@ MySQL:     INSERT INTO users (email) VALUES (?)
            ON DUPLICATE KEY UPDATE seen = NOW();
            -- depois: SELECT LAST_INSERT_ID();
 
-<span style="color:#8b88b8"># JSON: campo aninhado</span>
+<span style="color:var(--ink-soft)"># JSON: campo aninhado</span>
 Postgres:  SELECT data->>'city' FROM events;
-MySQL:     SELECT JSON_EXTRACT(data, '$.city') FROM events;</span><span data-lang="en"><span style="color:#8b88b8"># concatenation</span>
+MySQL:     SELECT JSON_EXTRACT(data, '$.city') FROM events;</span><span data-lang="en"><span style="color:var(--ink-soft)"># concatenation</span>
 Postgres:  SELECT first_name || ' ' || last_name;
 MySQL:     SELECT CONCAT(first_name, ' ', last_name);
 
-<span style="color:#8b88b8"># upsert + getting the id back</span>
+<span style="color:var(--ink-soft)"># upsert + getting the id back</span>
 Postgres:  INSERT INTO users (email) VALUES ($1)
            ON CONFLICT (email) DO UPDATE SET seen = now()
            RETURNING id;
@@ -356,7 +362,7 @@ MySQL:     INSERT INTO users (email) VALUES (?)
            ON DUPLICATE KEY UPDATE seen = NOW();
            -- then: SELECT LAST_INSERT_ID();
 
-<span style="color:#8b88b8"># JSON: nested field</span>
+<span style="color:var(--ink-soft)"># JSON: nested field</span>
 Postgres:  SELECT data->>'city' FROM events;
 MySQL:     SELECT JSON_EXTRACT(data, '$.city') FROM events;</span></code></pre>
       </div>
@@ -419,29 +425,34 @@ MySQL:     SELECT JSON_EXTRACT(data, '$.city') FROM events;</span></code></pre>
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sc-l11-workload">
+        <span data-lang="pt">Escolha pela <mark>carga</mark>, não pela fama: JSON e análise → Postgres; leitura simples e stack batida → MySQL.</span>
+        <span data-lang="en">Choose by <mark>workload</mark>, not fame: JSON and analytics → Postgres; simple reads and a familiar stack → MySQL.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">5</span
         ><span data-lang="pt">A jogada de entrevista (30 segundos)</span
         ><span data-lang="en">The interview move (30 seconds)</span>
       </h2>
       <div class="code-stage">
-        <pre><code><span data-lang="pt"><span style="color:#8b88b8"># o mesmo design nos dois bancos: chaves e JOIN não mudam</span>
+        <pre><code><span data-lang="pt"><span style="color:var(--ink-soft)"># o mesmo design nos dois bancos: chaves e JOIN não mudam</span>
 SELECT o.id, COUNT(i.id) AS items
 FROM orders o
 JOIN order_items i ON i.order_id = o.id
 WHERE o.status = 'paid'
 GROUP BY o.id;
 
-<span style="color:#8b88b8"># o que muda é a borda: upsert, json, retorno de id</span>
+<span style="color:var(--ink-soft)"># o que muda é a borda: upsert, json, retorno de id</span>
 Postgres:  ON CONFLICT … RETURNING id      -- estrito, uma viagem
-MySQL:     ON DUPLICATE KEY UPDATE         + LAST_INSERT_ID()</span><span data-lang="en"><span style="color:#8b88b8"># the same design on both: keys and JOINs don't change</span>
+MySQL:     ON DUPLICATE KEY UPDATE         + LAST_INSERT_ID()</span><span data-lang="en"><span style="color:var(--ink-soft)"># the same design on both: keys and JOINs don't change</span>
 SELECT o.id, COUNT(i.id) AS items
 FROM orders o
 JOIN order_items i ON i.order_id = o.id
 WHERE o.status = 'paid'
 GROUP BY o.id;
 
-<span style="color:#8b88b8"># what changes is the edge: upsert, json, id return</span>
+<span style="color:var(--ink-soft)"># what changes is the edge: upsert, json, id return</span>
 Postgres:  ON CONFLICT … RETURNING id      -- strict, one round trip
 MySQL:     ON DUPLICATE KEY UPDATE         + LAST_INSERT_ID()</span></code></pre>
       </div>
@@ -467,98 +478,69 @@ MySQL:     ON DUPLICATE KEY UPDATE         + LAST_INSERT_ID()</span></code></pre
         </p>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Sua query <code>WHERE id = '42'</code> funciona no MySQL e dá erro
-            no Postgres. Por quê?</span
-          ><span data-lang="en"
-            >Your query <code>WHERE id = '42'</code> works on MySQL and errors
-            on Postgres. Why?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Correto: o Postgres é estrito com tipos — int ≠ string, sem adivinhação. O MySQL faz coerção implícita ('42' → 42), comportamento ajustável via sql_mode."
-            data-fb-en="Correct: Postgres is strict about types — int ≠ string, no guessing. MySQL does implicit coercion ('42' → 42), tunable via sql_mode."
-          >
-            <span data-lang="pt"
-              >Postgres se recusa a converter tipos implicitamente</span
-            ><span data-lang="en"
-              >Postgres refuses implicit type conversion</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Comparar int com string funciona nos dois quando os tipos são compatíveis — a diferença é a coerção implícita, não o índice."
-            data-fb-en="Comparing int to string works on both when types are compatible — the difference is implicit coercion, not the index."
-          >
-            <span data-lang="pt"
-              >O índice do Postgres não aceita comparação com strings</span
-            ><span data-lang="en"
-              >The Postgres index doesn't accept string comparison</span
-            >
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Nada de LOCK: leitura não bloqueia escrita em nenhum dos dois (MVCC). O problema é de tipo, não de concorrência."
-            data-fb-en="No LOCK involved: reads don't block writes on either (MVCC). It's a type issue, not concurrency."
-          >
-            <span data-lang="pt"
-              >O Postgres bloqueia a tabela para conversão</span
-            ><span data-lang="en">Postgres locks the table for conversion</span>
-          </button>
+      <h2 class="section">
+        <span class="num">6</span>
+        <span data-lang="pt">Treino</span>
+        <span data-lang="en">Drill</span>
+      </h2>
+
+      <div class="ex classify">
+        <div class="ex-head">
+          <h3><span data-lang="pt">Responda cada cenário antes de reler as seções 2 e 4.</span><span data-lang="en">Answer each scenario before rereading sections 2 and 4.</span></h3>
+          <span class="ex-score"></span>
         </div>
-        <div class="mcq-fb" data-fb></div>
+        <div class="ex-item" data-correct="strict"
+          data-explain-pt="O Postgres é estrito com tipos: int ≠ string, sem adivinhação. O MySQL faz coerção implícita (&#x27;42&#x27; → 42), ajustável via sql_mode. Não é índice nem lock: leitura não bloqueia escrita em nenhum dos dois (MVCC)."
+          data-explain-en="Postgres is strict about types: int ≠ string, no guessing. MySQL does implicit coercion (&#x27;42&#x27; → 42), tunable via sql_mode. It&#x27;s not the index or a lock: reads don&#x27;t block writes on either (MVCC).">
+          <div class="ex-stem"><span data-lang="pt">Sua query <code>WHERE id = '42'</code> funciona no MySQL e dá erro no Postgres. Por quê?</span><span data-lang="en">Your query <code>WHERE id = '42'</code> works on MySQL and errors on Postgres. Why?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="strict"><span data-lang="pt">Postgres não converte tipos sozinho</span><span data-lang="en">Postgres won't convert types itself</span></button>
+            <button class="ex-opt" data-pick="index"><span data-lang="pt">O índice do Postgres rejeita strings</span><span data-lang="en">The Postgres index rejects strings</span></button>
+            <button class="ex-opt" data-pick="lock"><span data-lang="pt">O Postgres trava a tabela para converter</span><span data-lang="en">Postgres locks the table to convert</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="pg"
+          data-explain-pt="INSERT … ON CONFLICT DO UPDATE RETURNING id faz tudo numa query. No MySQL é ON DUPLICATE KEY UPDATE e depois LAST_INSERT_ID(): duas viagens. Um SELECT extra é justamente a viagem que você quer evitar."
+          data-explain-en="INSERT … ON CONFLICT DO UPDATE RETURNING id does it all in one query. On MySQL it&#x27;s ON DUPLICATE KEY UPDATE then LAST_INSERT_ID(): two round trips. An extra SELECT is exactly the round trip you&#x27;re avoiding.">
+          <div class="ex-stem"><span data-lang="pt">Você precisa de um upsert que devolve o id gerado, tudo numa viagem. Qual banco resolve nativamente?</span><span data-lang="en">You need an upsert that returns the generated id, all in one round trip. Which database solves it natively?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="mysql"><span data-lang="pt">MySQL, com LAST_INSERT_ID</span><span data-lang="en">MySQL, with LAST_INSERT_ID</span></button>
+            <button class="ex-opt" data-pick="pg"><span data-lang="pt">PostgreSQL, com RETURNING</span><span data-lang="en">PostgreSQL, with RETURNING</span></button>
+            <button class="ex-opt" data-pick="both"><span data-lang="pt">Os dois, com SELECT * depois</span><span data-lang="en">Both, with SELECT * afterwards</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="fs"
+          data-explain-pt="No MySQL, nomes de tabela seguem o sistema de arquivos: Users e users podem ser a mesma tabela no Linux e tabelas diferentes no macOS. Migração cruzada de SO é onde isso morde."
+          data-explain-en="In MySQL, table names follow the filesystem: Users and users can be the same table on Linux and different tables on macOS. Cross-OS migrations are where this bites.">
+          <div class="ex-stem"><span data-lang="pt">No MySQL, <code>SELECT * FROM Users</code> funciona num servidor Linux e falha no seu Mac. Por quê?</span><span data-lang="en">On MySQL, <code>SELECT * FROM Users</code> works on a Linux server and fails on your Mac. Why?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="mvcc"><span data-lang="pt">O MVCC esconde a tabela</span><span data-lang="en">MVCC hides the table</span></button>
+            <button class="ex-opt" data-pick="utf8"><span data-lang="pt">O utf8 rejeita maiúsculas</span><span data-lang="en">utf8 rejects uppercase</span></button>
+            <button class="ex-opt" data-pick="fs"><span data-lang="pt">O nome segue o sistema de arquivos</span><span data-lang="en">Names follow the filesystem</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="vacuum"
+          data-explain-pt="No Postgres, versões antigas das linhas ficam na tabela (MVCC) até o VACUUM limpar. O MySQL/InnoDB guarda isso no undo log, por isso não precisa de vacuum."
+          data-explain-en="In Postgres, old row versions stay in the table (MVCC) until VACUUM cleans them. MySQL/InnoDB keeps them in the undo log, so it needs no vacuum.">
+          <div class="ex-stem"><span data-lang="pt">Depois de milhões de UPDATEs, uma tabela do Postgres ocupa cada vez mais disco, sem linhas novas. O que está faltando?</span><span data-lang="en">After millions of UPDATEs, a Postgres table keeps taking more disk, with no new rows. What's missing?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="vacuum"><span data-lang="pt">VACUUM limpar versões antigas</span><span data-lang="en">VACUUM cleaning old versions</span></button>
+            <button class="ex-opt" data-pick="btree"><span data-lang="pt">Um índice B-tree novo</span><span data-lang="en">A new B-tree index</span></button>
+            <button class="ex-opt" data-pick="utf8mb4"><span data-lang="pt">Trocar para utf8mb4</span><span data-lang="en">Switching to utf8mb4</span></button>
+          </div>
+          <div class="ex-fb"></div>
+        </div>
       </div>
 
-      <div class="mcq" data-mcq>
-        <p class="mcq-q">
-          <span data-lang="pt"
-            >Você precisa de upsert que devolve o id gerado, tudo numa viagem.
-            Qual banco resolve nativamente?</span
-          ><span data-lang="en"
-            >You need an upsert that returns the generated id, all in one round
-            trip. Which database solves it natively?</span
-          >
-        </p>
-        <div class="mcq-opts">
-          <button
-            class="mcq-opt"
-            data-correct="true"
-            data-fb-pt="Exato: INSERT … ON CONFLICT DO UPDATE RETURNING id faz tudo numa query. No MySQL você faz ON DUPLICATE KEY UPDATE e depois LAST_INSERT_ID() — duas viagens."
-            data-fb-en="Exactly: INSERT … ON CONFLICT DO UPDATE RETURNING id does it all in one query. On MySQL you do ON DUPLICATE KEY UPDATE then LAST_INSERT_ID() — two round trips."
-          >
-            <span data-lang="pt">PostgreSQL, com RETURNING</span
-            ><span data-lang="en">PostgreSQL, with RETURNING</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="O MySQL tem o upsert (ON DUPLICATE KEY UPDATE), mas não tem RETURNING — o id vem depois via LAST_INSERT_ID(), numa segunda consulta."
-            data-fb-en="MySQL has the upsert (ON DUPLICATE KEY UPDATE), but no RETURNING — the id comes afterwards via LAST_INSERT_ID(), in a second query."
-          >
-            <span data-lang="pt">MySQL, com LAST_INSERT_ID</span
-            ><span data-lang="en">MySQL, with LAST_INSERT_ID</span>
-          </button>
-          <button
-            class="mcq-opt"
-            data-correct="false"
-            data-fb-pt="Nenhum banco devolve o id do INSERT com um SELECT * — e SELECT extra é justamente a segunda viagem que você quer evitar."
-            data-fb-en="No database returns an INSERT's id with SELECT * — and an extra SELECT is exactly the second round trip you're avoiding."
-          >
-            <span data-lang="pt">Os dois, com SELECT * depois</span
-            ><span data-lang="en">Both, with SELECT * afterwards</span>
-          </button>
-        </div>
-        <div class="mcq-fb" data-fb></div>
-      </div>
+      <details>
+        <summary><span data-lang="pt">Recall: escreva o upsert que devolve o id nos dois bancos.</span><span data-lang="en">Recall: write the upsert that returns the id on both databases.</span></summary>
+        <p><span data-lang="pt">Postgres: <code>INSERT INTO users (email) VALUES ($1) ON CONFLICT (email) DO UPDATE SET seen = now() RETURNING id;</code> (uma viagem). MySQL: <code>INSERT INTO users (email) VALUES (?) ON DUPLICATE KEY UPDATE seen = NOW();</code> e depois <code>SELECT LAST_INSERT_ID();</code> (duas viagens).</span><span data-lang="en">Postgres: <code>INSERT INTO users (email) VALUES ($1) ON CONFLICT (email) DO UPDATE SET seen = now() RETURNING id;</code> (one round trip). MySQL: <code>INSERT INTO users (email) VALUES (?) ON DUPLICATE KEY UPDATE seen = NOW();</code> then <code>SELECT LAST_INSERT_ID();</code> (two round trips).</span></p>
+      </details>
 
-      <p class="cite-line">
+      <p class="cite">
         <span data-lang="pt">Revisão:</span><span data-lang="en">Review:</span>
         <a href="0001-sql-foundations.html"
           ><span data-lang="pt">SQL (o dialeto comum)</span
@@ -578,14 +560,15 @@ MySQL:     ON DUPLICATE KEY UPDATE         + LAST_INSERT_ID()</span></code></pre
           href="https://dev.mysql.com/doc/refman/8.0/en/insert-on-duplicate.html"
           >MySQL — INSERT … ON DUPLICATE KEY (dev.mysql.com)</a
         >.
-        <span data-lang="pt"
-          >Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e
-          pode destrinchar qualquer seção.</span
-        ><span data-lang="en"
-          >Stuck on any part? Ask the agent — it's your teacher and can break
-          down any section.</span
-        >
       </p>
+      <footer class="lesson-foot" id="next">
+        <div><span data-lang="pt">Relacionadas: <a href="0010-redis.html">← Redis</a> · <a href="0001-sql-foundations.html">SQL</a> · <a href="0004-relational-keys.html">Chaves</a>.</span><span data-lang="en">Related: <a href="0010-redis.html">← Redis</a> · <a href="0001-sql-foundations.html">SQL</a> · <a href="0004-relational-keys.html">Keys</a>.</span></div>
+        <a class="next-card" href="0012-load-balancer.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 12 — Load balancer →</span><span data-lang="en">Lesson 12 — Load balancer →</span></div></a
+        >
+        <div><span data-lang="pt">Dúvida em qualquer parte? Pergunte ao agente — ele é seu professor e pode destrinchar qualquer seção.</span><span data-lang="en">Stuck on any part? Ask the agent — it's your teacher and can break down any section.</span></div>
+      </footer>
     </article>
-  </Fragment>
+	</Fragment>
 </Lesson>

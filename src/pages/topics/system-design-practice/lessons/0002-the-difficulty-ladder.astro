@@ -8,13 +8,21 @@ const titleFallback = "The difficulty ladder";
 const bodyClass = "lang-pt";
 const viewport = "width=device-width,initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/exercises.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
-	"<script src=\"../assets/exercises.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
 
 ---
@@ -50,12 +58,12 @@ const assets = [
             Start here. Climb over time.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <a href="../MISSION.md">Dojo</a> ·
-          <span data-lang="pt">mapa de progressão</span
-          ><span data-lang="en">progression map</span>
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de ler: o que torna um problema de system design "difícil"? O tamanho do tráfego ou outra coisa?</span><span data-lang="en">Before reading: what makes a system design problem "hard"? The traffic size or something else?</span></summary>
+        <p><span data-lang="pt">Outra coisa: o nível sobe com o <strong>número de componentes assíncronos + restrições difíceis</strong>. Um leilão é difícil pela concorrência num único valor, não só pelo volume.</span><span data-lang="en">Something else: the level rises with the <strong>number of async components + hard constraints</strong>. An auction is hard because of contention on one value, not just volume.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">1</span
@@ -79,6 +87,13 @@ const assets = [
           >
         </p>
       </div>
+
+      <div id="story"></div>
+
+      <blockquote class="keyphrase" data-id="sdp-l2-level">
+        <span data-lang="pt">Nível = componentes <mark>assíncronos</mark> + restrições <mark>difíceis</mark>.</span>
+        <span data-lang="en">Level = <mark>async</mark> components + <mark>hard</mark> constraints.</span>
+      </blockquote>
 
       <h2 class="section">
         <span class="num">2</span><span data-lang="pt">A escada</span
@@ -247,6 +262,11 @@ const assets = [
         </p>
       </div>
 
+      <blockquote class="keyphrase" data-id="sdp-l2-practice">
+        <span data-lang="pt">O problema não é conhecimento: é <mark>prática</mark> em desenhar e falar no <mark>relógio</mark>.</span>
+        <span data-lang="en">The problem is not knowledge: it's <mark>practice</mark> drawing and talking against the <mark>clock</mark>.</span>
+      </blockquote>
+
       <h2 class="section">
         <span class="num">3</span
         ><span data-lang="pt">Por que isso casa com Lob e ClearOne</span
@@ -284,7 +304,6 @@ const assets = [
               ><span data-lang="en">auction</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
         </div>
         <div
           class="ex-item"
@@ -312,9 +331,33 @@ const assets = [
               ><span data-lang="en">auction</span>
             </button>
           </div>
-          <div class="ex-fb"></div>
+        </div>
+        <div class="ex-item" data-correct="url"
+          data-explain-pt="Um cliente, uma API, um banco: o loop de design inteiro em baixa complexidade. Nível 1, onde você começa."
+          data-explain-en="One client, one API, one database: the whole design loop at low complexity. Level 1, where you start.">
+          <div class="ex-stem"><span data-lang="pt">Encurtador de URL: um cliente, uma API, um banco</span><span data-lang="en">URL shortener: one client, one API, one database</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="url">L1 URL</button>
+            <button class="ex-opt" data-pick="lob">L2 <span data-lang="pt">fila/webhook</span><span data-lang="en">queue/webhook</span></button>
+            <button class="ex-opt" data-pick="auction">L4 <span data-lang="pt">leilão</span><span data-lang="en">auction</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="auction"
+          data-explain-pt="Milhares de lances no mesmo item ao mesmo tempo é concorrência em chave única: nível 4. Só depois de L1–2 firme."
+          data-explain-en="Thousands of bids on the same item at once is single-key contention: level 4. Only after L1–2 is solid.">
+          <div class="ex-stem"><span data-lang="pt">Leilão com pico: milhares de lances no mesmo item</span><span data-lang="en">Spiky auction: thousands of bids on the same item</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="url">L1 URL</button>
+            <button class="ex-opt" data-pick="lob">L2 <span data-lang="pt">fila/webhook</span><span data-lang="en">queue/webhook</span></button>
+            <button class="ex-opt" data-pick="auction">L4 <span data-lang="pt">leilão</span><span data-lang="en">auction</span></button>
+          </div>
         </div>
       </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: qual é a ordem do plano de 2 semanas, e por que o leilão fica por último?</span><span data-lang="en">Recall: what is the order of the 2-week plan, and why does the auction come last?</span></summary>
+        <p><span data-lang="pt">URL shortener → onboarding + email → webhook delivery, cada um 25 min, 3×, do zero. O leilão (L4) vem depois porque o gargalo é ritmo de desenhar e falar, não conhecimento; com L1–2 firme ele parece fácil.</span><span data-lang="en">URL shortener → onboarding + email → webhook delivery, each 25 min, 3×, from scratch. The auction (L4) comes later because the bottleneck is the rhythm of drawing and talking, not knowledge; with L1–2 solid it feels easy.</span></p>
+      </details>
 
       <h2 class="section">
         <span class="num">4</span
@@ -403,12 +446,12 @@ const assets = [
       <div class="callout tip">
         <p>
           <span data-lang="pt"
-            >🗣️
+            ><i class="ph ph-chat-circle-dots"></i>
             <strong>Cada brief tem a solução em &lt;details&gt;.</strong> Tente
             25 min primeiro. Só abra para se autocorrigir. A memória vem da
             tentativa, não da leitura.</span
           ><span data-lang="en"
-            >🗣️
+            ><i class="ph ph-chat-circle-dots"></i>
             <strong>Each brief hides the solution in &lt;details&gt;.</strong>
             Try 25 min first. Only open it to self-correct. Memory comes from
             the attempt, not the reading.</span
@@ -423,6 +466,54 @@ const assets = [
           ><span data-lang="en">URL shortener</span></a
         >.
       </p>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a>.</span>
+        </div>
+        <a class="next-card" href="0003-starter-url-shortener.html"
+          ><span class="lbl"><span data-lang="pt">Próxima lição</span><span data-lang="en">Next lesson</span></span>
+          <div class="t"><span data-lang="pt">L1 · Encurtador de URL →</span><span data-lang="en">L1 · URL shortener →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
+        </div>
+      </footer>
     </article>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Stage.mount(document.getElementById("story"), {
+          chips: [{ id: "level", label: { pt: "Nível", en: "Level" } }],
+          nodes: {
+            client: { kind: "laptop", at: [-6, 0], color: "violet", label: { pt: "cliente", en: "client" } },
+            api: { kind: "server", at: [-2.5, 0], color: "violet", label: "API" },
+            db: { kind: "vault", at: [1, -2.5], color: "teal", label: { pt: "banco", en: "database" } },
+            queue: { kind: "stack", at: [1, 2.5], color: "amber", label: { pt: "fila", en: "queue" } },
+            worker: { kind: "server", at: [4.5, 2.5], color: "amber", label: "email / webhook" },
+            hot: { kind: "bug", at: [4.5, -2.5], color: "rose", label: { pt: "1 item quente", en: "1 hot item" } },
+          },
+          steps: [
+            { name: "L1", lit: ["client", "api", "db"], flows: [{ path: ["client", "api", "db"], color: "violet" }], chips: { level: "L1" },
+              title: { pt: "Um cliente, uma API, um banco", en: "One client, one API, one database" },
+              body: { pt: "O **encurtador de URL**: o loop de design inteiro em baixa complexidade. Comece aqui.", en: "The **URL shortener**: the whole design loop at low complexity. Start here." } },
+            { name: "L1–2", lit: ["client", "api", "db", "queue"], flows: [{ path: ["client", "api", "db"], color: "violet" }, { path: ["api", "queue"], color: "amber" }], chips: { level: "L1–2" },
+              title: { pt: "Um passo assíncrono", en: "One async step" },
+              body: { pt: "**Onboarding + email** (ClearOne): React + Node + serverless + um passo assíncrono.", en: "**Onboarding + email** (ClearOne): React + Node + serverless + one async step." } },
+            { name: "L2", lit: ["client", "api", "db", "queue", "worker"], flows: [{ path: ["api", "queue", "worker"], color: "amber" }], chips: { level: "L2" },
+              title: { pt: "Fila, retry, idempotência", en: "Queue, retry, idempotency" },
+              body: { pt: "**Entrega de webhook** (Lob): fluxo assíncrono + entrega confiável, sem contenção em chave única.", en: "**Webhook delivery** (Lob): async flow + reliable delivery, no single-key contention." } },
+            { name: "L4", lit: ["client", "api", "hot"], flows: [{ path: ["client", "api", "hot"], color: "rose" }], chips: { level: "L4" },
+              title: { pt: "Concorrência em um único valor", en: "Contention on a single value" },
+              body: { pt: "O **leilão**: chave única quente, filas M/M/1. Só depois de L1–2 firme.", en: "The **auction**: one hot key, M/M/1 queues. Only after L1–2 is solid." } },
+            { name: { pt: "Escada", en: "Ladder" }, lit: [], flows: [{ path: ["client", "api", "db"], color: "violet" }, { path: ["api", "queue", "worker"], color: "amber" }, { path: ["api", "hot"], color: "rose" }],
+              title: { pt: "Cada degrau adiciona uma coisa", en: "Each rung adds one thing" },
+              body: { pt: "Nível = componentes assíncronos + restrições difíceis. Construa o ritmo embaixo, depois suba.", en: "Level = async components + hard constraints. Build the rhythm low, then climb." },
+              key: { pt: "Lob e ClearOne pedem nível 1–2.", en: "Lob and ClearOne ask for level 1–2." } },
+          ],
+        });
+      });
+    </script>
   </Fragment>
 </Lesson>

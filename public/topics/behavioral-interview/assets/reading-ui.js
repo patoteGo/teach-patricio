@@ -229,7 +229,10 @@
 				collapse.setAttribute("aria-label", text);
 				collapse.setAttribute("title", text);
 			}
-			tools?.setAttribute("aria-label", L("Ferramentas de estudo", "Study tools"));
+			tools?.setAttribute(
+				"aria-label",
+				L("Ferramentas de estudo", "Study tools"),
+			);
 			status?.setAttribute(
 				"title",
 				sections.length
@@ -243,7 +246,10 @@
 					: L("Recordar", "Recall");
 				recall.setAttribute(
 					"title",
-					L("Oculte frases-chave e tente lembrar", "Hide key phrases and recall them"),
+					L(
+						"Oculte frases-chave e tente lembrar",
+						"Hide key phrases and recall them",
+					),
 				);
 			}
 			if (test) {
@@ -264,7 +270,10 @@
 			targets.forEach((target) =>
 				target.setAttribute(
 					"aria-label",
-					L("Clique para revelar a frase-chave", "Click to reveal the key phrase"),
+					L(
+						"Clique para revelar a frase-chave",
+						"Click to reveal the key phrase",
+					),
 				),
 			);
 		}

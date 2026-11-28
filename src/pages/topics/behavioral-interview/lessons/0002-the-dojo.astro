@@ -5,23 +5,31 @@ import Lesson from "../../../../layouts/Lesson.astro";
 const titlePt = "Entrevista Comportamental · Lição 2 — O Dojo";
 const titleEn = "Behavioral Interview · Lesson 2 — The Dojo";
 const titleFallback = "Entrevista Comportamental · Lição 2 — O Dojo";
-const bodyClass = "lang-pt";
 const viewport = "width=device-width, initial-scale=1.0";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"../assets/style.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/dark.css\" />",
-	"<link rel=\"stylesheet\" href=\"../assets/i18n.css\" />",
-	"<script src=\"../assets/i18n.js\" defer></script>",
-	"<script src=\"../assets/nav.js\" defer></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	'<link rel="stylesheet" href="../assets/style.css" />',
+	'<link rel="stylesheet" href="../assets/dark.css" />',
+	'<link rel="stylesheet" href="../assets/i18n.css" />',
+	'<link rel="stylesheet" href="../assets/motion.css" />',
+	'<link rel="stylesheet" href="../assets/stage.css" />',
+	'<link rel="stylesheet" href="../assets/course.css" />',
+	'<script src="../assets/i18n.js" defer></script>',
+	'<script src="../assets/motion.js" defer></script>',
+	'<script src="../assets/stage.js" defer></script>',
+	'<script src="../assets/nav.js" defer></script>',
+	'<script src="../assets/glossary-data.js" defer></script>',
+	'<script src="../assets/course.js" defer></script>',
+	'<script src="../assets/reading-ui.js" defer></script>',
 ];
-const pageStyle = ".panel {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: 14px;\n        padding: 20px 22px;\n        box-shadow: var(--shadow);\n        margin: 18px 0;\n      }\n      .qcard {\n        background: linear-gradient(120deg, var(--violet), #8b5cf6);\n        color: #fff;\n        border-radius: 14px;\n        padding: 24px 26px;\n        box-shadow: var(--shadow-lg);\n        position: relative;\n        overflow: hidden;\n      }\n      .qcard .cat {\n        font: 600 11px \"Space Grotesk\";\n        letter-spacing: 0.12em;\n        text-transform: uppercase;\n        background: rgba(255, 255, 255, 0.2);\n        border: 1px solid rgba(255, 255, 255, 0.3);\n        padding: 5px 10px;\n        border-radius: 999px;\n        display: inline-block;\n      }\n      .qcard .qtxt {\n        font-family: \"Space Grotesk\";\n        font-size: 1.5rem;\n        line-height: 1.3;\n        margin: 14px 0 0;\n        font-weight: 600;\n      }\n      .row {\n        display: flex;\n        gap: 10px;\n        flex-wrap: wrap;\n        align-items: center;\n        margin-top: 14px;\n      }\n      button.act {\n        font: 600 0.92rem \"Space Grotesk\";\n        cursor: pointer;\n        border: none;\n        border-radius: 10px;\n        padding: 11px 18px;\n        min-height: 44px;\n        color: #fff;\n        background: var(--violet);\n        box-shadow: var(--shadow);\n        transition: transform 0.12s;\n      }\n      button.act:hover {\n        transform: translateY(-1px);\n      }\n      button.act.ghost {\n        background: var(--paper-2);\n        color: var(--violet);\n        border: 1.5px solid var(--violet);\n      }\n      button.act.teal {\n        background: var(--teal);\n      }\n      button.act.rose {\n        background: var(--rose);\n      }\n      select.sel {\n        font: 600 0.9rem \"Space Grotesk\";\n        padding: 10px 14px;\n        border-radius: 10px;\n        border: 1.5px solid var(--line);\n        background: var(--paper-2);\n        color: var(--ink);\n        cursor: pointer;\n      }\n      .timerwrap {\n        display: flex;\n        align-items: center;\n        gap: 18px;\n        flex-wrap: wrap;\n      }\n      .timer {\n        font-family: \"JetBrains Mono\";\n        font-size: 3rem;\n        font-weight: 700;\n        color: var(--violet);\n        min-width: 150px;\n      }\n      .timer.warn {\n        color: var(--rose);\n      }\n      .field {\n        display: block;\n        margin: 14px 0 6px;\n        font: 600 0.85rem \"Space Grotesk\";\n        letter-spacing: 0.03em;\n      }\n      .field .hint {\n        font-weight: 400;\n        color: var(--ink-soft);\n        font-size: 0.8rem;\n      }\n      input.txt,\n      textarea.txt {\n        width: 100%;\n        font-family: inherit;\n        font-size: 0.95rem;\n        border: 1.5px solid var(--line);\n        border-radius: 10px;\n        padding: 10px 12px;\n        background: var(--paper-2);\n        color: var(--ink);\n        resize: vertical;\n      }\n      textarea.txt {\n        min-height: 64px;\n      }\n      .bluf input.txt {\n        border-color: var(--violet);\n        background: var(--violet-50);\n      }\n      .check {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 10px 18px;\n        margin-top: 8px;\n      }\n      .check label {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n        font-size: 0.9rem;\n        cursor: pointer;\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        padding: 8px 12px;\n        border-radius: 9px;\n      }\n      .check input {\n        width: 18px;\n        height: 18px;\n        accent-color: var(--teal);\n      }\n      .storyrow {\n        display: flex;\n        gap: 10px;\n        align-items: flex-start;\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        padding: 12px 14px;\n        margin-bottom: 8px;\n      }\n      .storyrow .meta {\n        flex: 1;\n        min-width: 0;\n      }\n      .storyrow .meta b {\n        font-family: \"Space Grotesk\";\n      }\n      .storyrow .meta small {\n        display: block;\n        color: var(--ink-soft);\n        font-size: 0.82rem;\n        margin-top: 3px;\n        overflow: hidden;\n        text-overflow: ellipsis;\n        white-space: nowrap;\n      }\n      .storyrow button {\n        font: 600 0.8rem \"Space Grotesk\";\n        cursor: pointer;\n        border: 1.5px solid var(--line);\n        background: var(--paper-2);\n        color: var(--ink);\n        border-radius: 8px;\n        padding: 6px 10px;\n        min-height: 44px;\n      }\n      .storyrow button:hover {\n        border-color: var(--violet);\n        color: var(--violet);\n      }\n      .storyrow button.del:hover {\n        border-color: var(--rose);\n        color: var(--rose);\n      }\n      .empty {\n        color: var(--ink-soft);\n        font-size: 0.9rem;\n        font-style: italic;\n        padding: 8px 0;\n      }";
+const pageStyle = ".panel {\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: 14px;\n        padding: 20px 22px;\n        box-shadow: var(--shadow);\n        margin: 18px 0;\n      }\n      .qcard {\n        background: var(--primary-fill);\n        color: var(--on-primary);\n        border-radius: 14px;\n        padding: 24px 26px;\n        box-shadow: var(--shadow-lg);\n        position: relative;\n        overflow: hidden;\n      }\n      .qcard .cat {\n        font: 600 11px \"Space Grotesk\";\n        letter-spacing: 0.12em;\n        text-transform: uppercase;\n        background: rgba(255, 255, 255, 0.2);\n        border: 1px solid rgba(255, 255, 255, 0.3);\n        padding: 5px 10px;\n        border-radius: 999px;\n        display: inline-block;\n      }\n      .qcard .qtxt {\n        font-family: \"Space Grotesk\";\n        font-size: 1.5rem;\n        line-height: 1.3;\n        margin: 14px 0 0;\n        font-weight: 600;\n      }\n      .row {\n        display: flex;\n        gap: 10px;\n        flex-wrap: wrap;\n        align-items: center;\n        margin-top: 14px;\n      }\n      button.act {\n        font: 600 0.92rem \"Space Grotesk\";\n        cursor: pointer;\n        border: none;\n        border-radius: 10px;\n        padding: 11px 18px;\n        min-height: 44px;\n        color: var(--on-primary);\n        background: var(--primary-fill);\n        box-shadow: var(--shadow);\n        transition: transform 0.12s;\n      }\n      button.act:hover {\n        transform: translateY(-1px);\n      }\n      button.act.ghost {\n        background: var(--paper-2);\n        color: var(--violet);\n        border: 1.5px solid var(--violet);\n      }\n      button.act.teal {\n        background: var(--teal);\n        color: var(--on-secondary);\n      }\n      button.act.rose {\n        background: var(--rose);\n        color: #fff;\n      }\n      select.sel {\n        font: 600 0.9rem \"Space Grotesk\";\n        padding: 10px 14px;\n        border-radius: 10px;\n        border: 1.5px solid var(--line);\n        background: var(--paper-2);\n        color: var(--ink);\n        cursor: pointer;\n      }\n      .timerwrap {\n        display: flex;\n        align-items: center;\n        gap: 18px;\n        flex-wrap: wrap;\n      }\n      .timer {\n        font-family: \"JetBrains Mono\";\n        font-size: 3rem;\n        font-weight: 700;\n        color: var(--violet);\n        min-width: 150px;\n      }\n      .timer.warn {\n        color: var(--rose);\n      }\n      .field {\n        display: block;\n        margin: 14px 0 6px;\n        font: 600 0.85rem \"Space Grotesk\";\n        letter-spacing: 0.03em;\n      }\n      .field .hint {\n        font-weight: 400;\n        color: var(--ink-soft);\n        font-size: 0.8rem;\n      }\n      input.txt,\n      textarea.txt {\n        width: 100%;\n        font-family: inherit;\n        font-size: 0.95rem;\n        border: 1.5px solid var(--line);\n        border-radius: 10px;\n        padding: 10px 12px;\n        background: var(--paper-2);\n        color: var(--ink);\n        resize: vertical;\n      }\n      textarea.txt {\n        min-height: 64px;\n      }\n      .bluf input.txt {\n        border-color: var(--violet);\n        background: var(--violet-50);\n      }\n      .check {\n        display: flex;\n        flex-wrap: wrap;\n        gap: 10px 18px;\n        margin-top: 8px;\n      }\n      .check label {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n        font-size: 0.9rem;\n        cursor: pointer;\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        padding: 8px 12px;\n        border-radius: 9px;\n      }\n      .check input {\n        width: 18px;\n        height: 18px;\n        accent-color: var(--teal);\n      }\n      .storyrow {\n        display: flex;\n        gap: 10px;\n        align-items: flex-start;\n        background: var(--paper-2);\n        border: 1px solid var(--line);\n        border-radius: 10px;\n        padding: 12px 14px;\n        margin-bottom: 8px;\n      }\n      .storyrow .meta {\n        flex: 1;\n        min-width: 0;\n      }\n      .storyrow .meta b {\n        font-family: \"Space Grotesk\";\n      }\n      .storyrow .meta small {\n        display: block;\n        color: var(--ink-soft);\n        font-size: 0.82rem;\n        margin-top: 3px;\n        overflow: hidden;\n        text-overflow: ellipsis;\n        white-space: nowrap;\n      }\n      .storyrow button {\n        font: 600 0.8rem \"Space Grotesk\";\n        cursor: pointer;\n        border: 1.5px solid var(--line);\n        background: var(--paper-2);\n        color: var(--ink);\n        border-radius: 8px;\n        padding: 6px 10px;\n        min-height: 44px;\n      }\n      .storyrow button:hover {\n        border-color: var(--violet);\n        color: var(--violet);\n      }\n      .storyrow button.del:hover {\n        border-color: var(--rose);\n        color: var(--rose);\n      }\n      .empty {\n        color: var(--ink-soft);\n        font-size: 0.9rem;\n        font-style: italic;\n        padding: 8px 0;\n      }";
 
 ---
 <Lesson
 	titlePt={titlePt}
 	titleEn={titleEn}
 	titleFallback={titleFallback}
-	bodyClass={bodyClass}
 	viewport={viewport}
 	assets={assets}
 	pageStyle={pageStyle}
@@ -52,26 +60,12 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
             rounds.</span
           >
         </p>
-        <p class="lesson-nav-top">
-          ↑ <span data-lang="pt">Parte da</span
-          ><span data-lang="en">Part of the</span>
-          <a href="../MISSION.md"
-            ><span data-lang="pt">Missão</span
-            ><span data-lang="en">Mission</span></a
-          >
-          · <span data-lang="pt">anterior:</span
-          ><span data-lang="en">prev:</span>
-          <a href="./0001-bluf-star.html"
-            ><span data-lang="pt">Lição 1 · BLUF+STAR</span
-            ><span data-lang="en">Lesson 1 · BLUF+STAR</span></a
-          >
-          · <span data-lang="pt">ref:</span><span data-lang="en">ref:</span>
-          <a href="../reference/question-bank.html"
-            ><span data-lang="pt">Banco de perguntas</span
-            ><span data-lang="en">Question bank</span></a
-          >
-        </p>
       </header>
+
+      <details class="predict">
+        <summary><span data-lang="pt">Antes de começar: o que te deixa mais fluente amanhã — reler 50 respostas prontas ou dizer 5–8 histórias em voz alta, cronometradas?</span><span data-lang="en">Before you start: what makes you more fluent tomorrow — rereading 50 polished answers or saying 5–8 stories out loud, timed?</span></summary>
+        <p><span data-lang="pt">Dizer em voz alta. Conhecimento vive na cabeça; fluência vive na boca. Bullets + rounds cronometrados fazem você improvisar as palavras, e por isso soar sem roteiro.</span><span data-lang="en">Saying them out loud. Knowledge lives in your head; fluency lives in your mouth. Bullets + timed rounds make you improvise the words, so you sound unscripted.</span></p>
+      </details>
 
       <!-- ===== DRAW A QUESTION ===== -->
       <h2 class="section">
@@ -95,12 +89,18 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
         </div>
         <div class="row">
           <button class="act" onclick="drawQuestion()">
-            <span data-lang="pt">🔀 Tirar uma pergunta</span
-            ><span data-lang="en">🔀 Draw a question</span>
+            <span data-lang="pt"><i class="ph ph-shuffle"></i> Tirar uma pergunta</span
+            ><span data-lang="en"><i class="ph ph-shuffle"></i> Draw a question</span>
           </button>
           <select class="sel" id="catfilter" onchange="drawQuestion()"></select>
         </div>
       </div>
+
+
+      <blockquote class="keyphrase" data-id="bi-l2-fluency">
+        <span data-lang="pt">O conhecimento vive na cabeça; a <mark>fluência</mark> vive na boca.</span>
+        <span data-lang="en">Knowledge lives in your head; <mark>fluency</mark> lives in your mouth.</span>
+      </blockquote>
 
       <!-- ===== TIMER ===== -->
       <h2 class="section">
@@ -121,8 +121,8 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
         <div class="timerwrap">
           <div class="timer" id="timer">2:00</div>
           <button class="act teal" id="tbtn" onclick="toggleTimer()">
-            <span data-lang="pt">▶ Iniciar</span
-            ><span data-lang="en">▶ Start</span>
+            <span data-lang="pt"><i class="ph ph-play"></i> Iniciar</span
+            ><span data-lang="en"><i class="ph ph-play"></i> Start</span>
           </button>
           <button class="act ghost" onclick="resetTimer()">
             <span data-lang="pt">↺ Reiniciar</span
@@ -173,8 +173,8 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
 
         <div class="bluf">
           <label class="field"
-            ><span data-lang="pt">🟣 BLUF — a manchete / impacto </span
-            ><span data-lang="en">🟣 BLUF — the headline / impact </span>
+            ><span data-lang="pt"><i class="ph ph-circle"></i> BLUF — a manchete / impacto </span
+            ><span data-lang="en"><i class="ph ph-circle"></i> BLUF — the headline / impact </span>
             <span class="hint"
               ><span data-lang="pt"
                 >(diga isso primeiro: “O resultado principal foi…”) </span
@@ -283,19 +283,25 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
 
         <div class="row" style="margin-top: 18px">
           <button class="act" onclick="saveStory()">
-            <span data-lang="pt">💾 Salvar história</span
-            ><span data-lang="en">💾 Save story</span>
+            <span data-lang="pt"><i class="ph ph-floppy-disk"></i> Salvar história</span
+            ><span data-lang="en"><i class="ph ph-floppy-disk"></i> Save story</span>
           </button>
           <button class="act ghost" onclick="clearForm()">
             <span data-lang="pt">Limpar formulário</span
             ><span data-lang="en">Clear form</span>
           </button>
           <button class="act ghost" onclick="exportStory()">
-            <span data-lang="pt">📋 Copiar como Markdown</span
-            ><span data-lang="en">📋 Copy as Markdown</span>
+            <span data-lang="pt"><i class="ph ph-clipboard-text"></i> Copiar como Markdown</span
+            ><span data-lang="en"><i class="ph ph-clipboard-text"></i> Copy as Markdown</span>
           </button>
         </div>
       </div>
+
+
+      <blockquote class="keyphrase" data-id="bi-l2-bullets">
+        <span data-lang="pt">Capture em <mark>bullets</mark>, não prosa: improvise as palavras toda vez.</span>
+        <span data-lang="en">Capture it in <mark>bullets</mark>, not prose: improvise the words every time.</span>
+      </blockquote>
 
       <!-- ===== LIBRARY ===== -->
       <h2 class="section">
@@ -317,23 +323,79 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
         <div id="lib"></div>
         <div class="row" style="margin-top: 6px">
           <button class="act ghost" onclick="exportAll()">
-            <span data-lang="pt">📋 Exportar tudo (Markdown)</span
-            ><span data-lang="en">📋 Export all (Markdown)</span>
+            <span data-lang="pt"><i class="ph ph-clipboard-text"></i> Exportar tudo (Markdown)</span
+            ><span data-lang="en"><i class="ph ph-clipboard-text"></i> Export all (Markdown)</span>
           </button>
           <button class="act ghost" onclick="downloadAll()">
-            <span data-lang="pt">⬇ Baixar .md</span
-            ><span data-lang="en">⬇ Download .md</span>
+            <span data-lang="pt"><i class="ph ph-download-simple"></i> Baixar .md</span
+            ><span data-lang="en"><i class="ph ph-download-simple"></i> Download .md</span>
           </button>
           <button class="act rose" onclick="clearAll()">
-            <span data-lang="pt">🗑 Limpar tudo</span
-            ><span data-lang="en">🗑 Clear all</span>
+            <span data-lang="pt"><i class="ph ph-trash"></i> Limpar tudo</span
+            ><span data-lang="en"><i class="ph ph-trash"></i> Clear all</span>
           </button>
         </div>
       </div>
 
+
+      <h2 class="section">
+        <span class="num">5</span
+        ><span data-lang="pt">Treino: o loop do Dojo</span
+        ><span data-lang="en">Drill: the Dojo loop</span>
+      </h2>
+      <div class="ex classify">
+        <div class="ex-head"><h3><span data-lang="pt">Escolha a melhor jogada em cada momento do round.</span><span data-lang="en">Pick the best move at each moment of the round.</span></h3></div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Fale primeiro, escreva depois: o Dojo cronometra a fala antes de qualquer captura." data-explain-en="Talk first, write after: the Dojo times your speaking before any capture.">
+          <div class="ex-stem"><span data-lang="pt">Você acabou de tirar uma pergunta. O que vem primeiro?</span><span data-lang="en">You just drew a question. What comes first?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Escrever a resposta inteira</span><span data-lang="en">Write the full answer</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Falar em voz alta, cronometrado</span><span data-lang="en">Say it out loud, timed</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Procurar uma resposta modelo</span><span data-lang="en">Look up a model answer</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="a"
+          data-explain-pt="Uma resposta forte dura ~60–90 segundos; a meta do cronômetro é 2 minutos." data-explain-en="A strong answer runs ~60–90 seconds; the timer's target is 2 minutes.">
+          <div class="ex-stem"><span data-lang="pt">Quanto deve durar uma resposta forte?</span><span data-lang="en">How long should a strong answer run?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Uns 60–90 segundos</span><span data-lang="en">About 60–90 seconds</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Uns 15–20 segundos</span><span data-lang="en">About 15–20 seconds</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Uns 4–5 minutos</span><span data-lang="en">About 4–5 minutes</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="c"
+          data-explain-pt="Silêncio &gt; &quot;ééh&quot;. Uma pausa soa pensada; um preenchimento soa nervoso." data-explain-en="Silence &gt; &quot;um&quot;. A pause sounds deliberate; a filler sounds nervous.">
+          <div class="ex-stem"><span data-lang="pt">No meio da fala, você perde o fio. Melhor reação?</span><span data-lang="en">Mid-answer, you lose the thread. Best reaction?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Encher com "ééh" até lembrar</span><span data-lang="en">Fill with "um" until it comes</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">Recomeçar a história do zero</span><span data-lang="en">Restart the story from scratch</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Fazer uma pausa em silêncio</span><span data-lang="en">Take a silent pause</span></button>
+          </div>
+        </div>
+        <div class="ex-item" data-correct="b"
+          data-explain-pt="Mire 5–8 histórias fortes que se reenquadram entre perguntas; ensaiadas em voz alta, vencem 50 linhas decoradas." data-explain-en="Aim for 5–8 strong stories that reframe across questions; rehearsed aloud, they beat 50 memorized lines.">
+          <div class="ex-stem"><span data-lang="pt">Quantas histórias a sua biblioteca precisa?</span><span data-lang="en">How many stories does your library need?</span></div>
+          <div class="ex-opts">
+            <button class="ex-opt" data-pick="a"><span data-lang="pt">Uma por pergunta do banco</span><span data-lang="en">One per question in the bank</span></button>
+            <button class="ex-opt" data-pick="b"><span data-lang="pt">5–8 fortes e flexíveis</span><span data-lang="en">5–8 strong, flexible ones</span></button>
+            <button class="ex-opt" data-pick="c"><span data-lang="pt">Duas, bem decoradas</span><span data-lang="en">Two, well memorized</span></button>
+          </div>
+        </div>
+      </div>
+
+      <details>
+        <summary><span data-lang="pt">Recall: quais são os quatro passos do loop do Dojo?</span><span data-lang="en">Recall: what are the four steps of the Dojo loop?</span></summary>
+        <p><span data-lang="pt">Tirar → dizer → capturar → orientar. Tire uma pergunta, diga em voz alta cronometrado, capture como BLUF + bullets STAR, e cole a mais frágil para o agente orientar.</span><span data-lang="en">Draw → say → capture → coach. Draw a question, say it aloud timed, capture it as BLUF + STAR bullets, and paste the shakiest one for the agent to coach.</span></p>
+      </details>
+
+      <details>
+        <summary><span data-lang="pt">Recall: quais são os cinco itens da autoavaliação?</span><span data-lang="en">Recall: what are the five self-check items?</span></summary>
+        <p><span data-lang="pt">Abriu com impacto; disse "eu", não só "nós"; citou um número; abaixo de ~90 seg; honesto (sem blefe).</span><span data-lang="en">Led with impact; said "I", not just "we"; named a number; under ~90 sec; honest (no bluff).</span></p>
+      </details>
+
       <div class="callout key">
         <p>
-          🗣️
+          <i class="ph ph-microphone"></i>
           <strong
             ><span data-lang="pt">O loop de feedback real sou eu.</span
             ><span data-lang="en">The real feedback loop is me.</span></strong
@@ -365,41 +427,26 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
         >.
       </p>
 
-      <footer class="lesson-foot">
-        <div class="next-card">
-          <div class="lbl">
-            <span data-lang="pt">Loop →</span><span data-lang="en">Loop →</span>
-          </div>
-          <div class="t">
-            <span data-lang="pt">Tirar → dizer → capturar → orientar</span
-            ><span data-lang="en">Draw → say → capture → coach</span>
-          </div>
-          <p style="margin: 8px 0 0; font-size: 0.85rem">
-            <span data-lang="pt"
-              >5–8 histórias, ensaiadas em voz alta, vencem 50 linhas decoradas.
-              Depois durma — amanhã você dá conta.</span
-            ><span data-lang="en"
-              >5–8 stories, rehearsed aloud, beats 50 memorized lines. Then
-              sleep — you've got this tomorrow.</span
-            >
-          </p>
+      <footer class="lesson-foot" id="next">
+        <div>
+          <span data-lang="pt">Fontes: <a href="../RESOURCES.md">recursos</a> · <a href="../MISSION.md">missão</a> · <a href="../reference/question-bank.html">banco de perguntas</a>.</span>
+          <span data-lang="en">Sources: <a href="../RESOURCES.md">resources</a> · <a href="../MISSION.md">mission</a> · <a href="../reference/question-bank.html">question bank</a>.</span>
         </div>
         <div>
-          <div class="lbl">
-            <span data-lang="pt">Referência</span
-            ><span data-lang="en">Reference</span>
-          </div>
-          <p style="margin: 6px 0 0">
-            <a href="../reference/question-bank.html"
-              ><span data-lang="pt">Banco de perguntas</span
-              ><span data-lang="en">Question bank</span></a
-            >
-            ·
-            <a href="../MISSION.md"
-              ><span data-lang="pt">Missão</span
-              ><span data-lang="en">Mission</span></a
-            >
-          </p>
+          <span data-lang="pt"><strong>Loop:</strong> tirar → dizer → capturar → orientar. 5–8 histórias, ensaiadas em voz alta, vencem 50 linhas decoradas. Depois durma — amanhã você dá conta.</span>
+          <span data-lang="en"><strong>Loop:</strong> draw → say → capture → coach. 5–8 stories, rehearsed aloud, beats 50 memorized lines. Then sleep — you've got this tomorrow.</span>
+        </div>
+        <a class="next-card" href="0003-the-pitch.html"
+          ><span class="lbl"><span data-lang="pt">Próxima</span><span data-lang="en">Next</span></span>
+          <div class="t"><span data-lang="pt">Lição 3 — O Pitch →</span><span data-lang="en">Lesson 3 — The Pitch →</span></div></a
+        >
+        <a class="next-card" href="../reference/glossary.html"
+          ><span class="lbl"><span data-lang="pt">Referência</span><span data-lang="en">Reference</span></span>
+          <div class="t"><span data-lang="pt">Glossário →</span><span data-lang="en">Glossary →</span></div></a
+        >
+        <div>
+          <span data-lang="pt">Algo não ficou claro? Pergunte ao agente, ele é seu professor.</span
+          ><span data-lang="en">Anything unclear? Ask the agent, it's your teacher.</span>
         </div>
       </footer>
     </article>
@@ -564,13 +611,13 @@ const pageStyle = ".panel {\n        background: var(--paper-2);\n        border
         Influence: { pt: "Influência", en: "Influence" },
       };
       const T = {
-        draw: { pt: "🔀 Tirar uma pergunta", en: "🔀 Draw a question" },
-        start: { pt: "▶ Iniciar", en: "▶ Start" },
-        pause: { pt: "⏸ Pausar", en: "⏸ Pause" },
+        draw: { pt: "Tirar uma pergunta", en: "Draw a question" },
+        start: { pt: "Iniciar", en: "Start" },
+        pause: { pt: "Pausar", en: "Pause" },
         target: { pt: "Meta de 2 minutos", en: "2-minute target" },
         timeUp: {
-          pt: "⏰ Tempo — como foi?",
-          en: "⏰ Time — how did it feel?",
+          pt: "Tempo — como foi?",
+          en: "Time — how did it feel?",
         },
         saved: { pt: "Salvo ✓", en: "Saved ✓" },
         storyCopied: { pt: "História copiada ✓", en: "Story copied ✓" },
