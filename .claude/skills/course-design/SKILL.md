@@ -18,13 +18,13 @@ Every page is an app-like **lesson**: full-width layout, collapsible icon sideba
 
 1. Copy `public/topics/_template/` → `public/topics/<topic>/` and `src/pages/topics/_template/` → `src/pages/topics/<topic>/`.
 2. In `assets/nav.js` set `COURSE_TITLE`, `COURSE_ICON`, `pages[]`. Start `assets/glossary-data.js`. Fill the glossary page placeholders.
-3. Register the topic: hub card in `src/pages/index.astro`, README section.
+3. Register the topic: an entry in the `groups` list of `src/pages/index.astro` (tag, title, blurb; lessons and counts come from `nav.js`), README section.
 4. Continue with **New lesson** for each lesson.
 
 ### New lesson
 
 1. Copy the scaffold to `src/pages/topics/<topic>/lessons/<NNNN-slug>.astro`. Fill every `{placeholder}`; delete components the lesson has no use for, keeping the **teaching minimum** below.
-2. Register it (AGENTS.md checklist: `nav.js` `pages[]`, README table, hub card count, previous lesson's footer `next-card`).
+2. Register it (AGENTS.md checklist: `nav.js` `pages[]`, README table, previous lesson's footer `next-card`).
 3. Add the lesson's new terms to `glossary-data.js`.
 4. Run `verify.mjs <topic> --shots <scratch dir>` until it prints `PASS`, then open the dark and light screenshots and look at the hero, story and deck.
 

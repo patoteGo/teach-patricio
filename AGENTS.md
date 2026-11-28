@@ -25,10 +25,12 @@ A new lesson file is not done until it is registered everywhere it is listed:
    `public/topics/<topic>/assets/nav.js` (file, Phosphor icon, pt/en title).
 2. README — add the row to the topic's lesson table in `README.md` and bump the
    `N lesson(s)` count.
-3. Hub — bump the lesson count on the topic's card in `src/pages/index.astro`.
-4. Chain — link the new lesson from the previous lesson's footer `next-card`.
+3. Chain — link the new lesson from the previous lesson's footer `next-card`.
 
-`verify.mjs` checks steps 1, 2 and 4 for every lesson.
+The hub home (`src/pages/index.astro`) reads lessons, icons and counts from each
+topic's `nav.js` at build time; a new topic needs one entry in its `groups` list.
+
+`verify.mjs` checks all three for every lesson.
 
 If a lesson arrives as raw HTML (e.g. from an external tool), run
 `node tools/migrate-to-astro.mjs` after dropping it in `public/`.

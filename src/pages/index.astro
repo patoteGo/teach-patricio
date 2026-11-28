@@ -1,566 +1,252 @@
 ---
-// Migrated verbatim from public/index.html (URL unchanged: builds to index.html).
-// Body is is:raw: braces/inline scripts/JSON blocks pass through untouched.
+// Hub home. Same design system as the lessons (course.css tokens, light/dark, Phosphor).
+// Lesson lists, icons and counts are read from each topic's assets/nav.js and
+// glossary-data.js at build time, so registering a lesson in nav.js updates this page.
+// Hand-written here: which group a topic sits in, its tag, title and blurb.
+import fs from "node:fs";
 import Lesson from "../layouts/Lesson.astro";
-const titlePt = "⬡ Central de Aprendizado";
-const titleEn = "⬡ Learning Hub";
-const titleFallback = "⬡ Central de Aprendizado";
-const bodyClass = "lang-pt";
-const viewport = "width=device-width, initial-scale=1.0";
+
+const A = "./topics/_template/assets/";
 const assets = [
-	"<link rel=\"stylesheet\" href=\"./topics/pi/assets/i18n.css\" />",
-	"<script src=\"./topics/pi/assets/i18n.js\" defer></script>",
-	"<script\n      src=\"./topics/behavioral-interview/assets/reading-ui.js\"\n      defer\n    ></script>",
+	'<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>',
+	'<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>',
+	...["style", "dark", "i18n", "motion", "course"].map((f) => `<link rel="stylesheet" href="${A}${f}.css" />`),
+	`<script src="${A}i18n.js" defer></script>`,
+	`<script src="${A}motion.js" defer></script>`,
 ];
-const pageStyle = "@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap\");\n      * {\n        box-sizing: border-box;\n        margin: 0;\n        padding: 0;\n      }\n      body {\n        font-family: Inter, system-ui, sans-serif;\n        background:\n          radial-gradient(\n            120% 80% at 50% -10%,\n            rgba(108, 75, 240, 0.14),\n            transparent 60%\n          ),\n          #0e0f17;\n        color: #eceef6;\n        line-height: 1.6;\n      }\n      .wrap {\n        max-width: 880px;\n        margin: 0 auto;\n        padding: 0 22px 120px;\n      }\n      .hero {\n        margin: 0 -22px 8px;\n        padding: 54px 40px 44px;\n        border-radius: 0 0 28px 28px;\n        color: #fff;\n        background:\n          radial-gradient(\n            120% 140% at 0% 0%,\n            rgba(255, 255, 255, 0.18),\n            transparent 55%\n          ),\n          radial-gradient(\n            120% 140% at 100% 0%,\n            rgba(255, 255, 255, 0.1),\n            transparent 50%\n          ),\n          linear-gradient(120deg, #6c4bf0 0%, #8b5cf6 40%, #0fb9a4 130%);\n        box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.6);\n        position: relative;\n        overflow: hidden;\n      }\n      .hero::after {\n        content: \"\";\n        position: absolute;\n        inset: 0;\n        background-image:\n          linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),\n          linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);\n        background-size: 26px 26px;\n        mask-image: linear-gradient(180deg, #000, transparent 80%);\n        pointer-events: none;\n      }\n      .eyebrow {\n        display: inline-flex;\n        align-items: center;\n        gap: 8px;\n        font: 600 12px/1 \"Space Grotesk\";\n        letter-spacing: 0.14em;\n        text-transform: uppercase;\n        background: rgba(255, 255, 255, 0.18);\n        border: 1px solid rgba(255, 255, 255, 0.3);\n        padding: 7px 12px;\n        border-radius: 999px;\n      }\n      .hero h1 {\n        font-family: \"Space Grotesk\";\n        font-size: clamp(32px, 6vw, 50px);\n        letter-spacing: -0.02em;\n        margin: 18px 0 10px;\n      }\n      .hero p {\n        max-width: 60ch;\n        color: rgba(255, 255, 255, 0.92);\n      }\n      h2 {\n        font-family: \"Space Grotesk\";\n        font-size: 1.5rem;\n        margin: 48px 0 6px;\n        display: flex;\n        align-items: center;\n        gap: 12px;\n      }\n      h2 .n {\n        display: grid;\n        place-items: center;\n        width: 34px;\n        height: 34px;\n        border-radius: 10px;\n        font-size: 0.95rem;\n        color: #fff;\n        background: #8b6ff7;\n        box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.5);\n      }\n      .k {\n        color: #9ea2b8;\n        font-size: 0.95rem;\n      }\n      .cards {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 16px;\n        margin-top: 18px;\n      }\n      @media (max-width: 640px) {\n        .cards {\n          grid-template-columns: 1fr;\n        }\n      }\n      @media (max-width: 520px) {\n        .hero {\n          padding: 40px 20px 36px;\n        }\n      }\n      .card {\n        background: #181a26;\n        border: 1px solid #292d40;\n        border-radius: 14px;\n        padding: 20px;\n        box-shadow: 0 8px 30px -14px rgba(0, 0, 0, 0.6);\n        text-decoration: none;\n        color: inherit;\n        position: relative;\n        overflow: hidden;\n        transition:\n          transform 0.14s,\n          box-shadow 0.14s,\n          border-color 0.14s;\n      }\n      .card:hover {\n        transform: translateY(-3px);\n        box-shadow: 0 16px 44px -16px rgba(0, 0, 0, 0.75);\n        border-color: #8b6ff7;\n      }\n      .card .tag {\n        font: 600 11px \"Space Grotesk\";\n        letter-spacing: 0.1em;\n        text-transform: uppercase;\n        color: #2dd4bf;\n      }\n      .card h3 {\n        font-family: \"Space Grotesk\";\n        font-size: 1.2rem;\n        margin: 6px 0 4px;\n        color: #eceef6;\n      }\n      .card p {\n        font-size: 0.9rem;\n        color: #9ea2b8;\n      }\n      .card .meta {\n        margin-top: 14px;\n        font: 600 0.8rem \"JetBrains Mono\";\n        color: #8b6ff7;\n        display: flex;\n        gap: 10px;\n        flex-wrap: wrap;\n      }\n      .card .enter {\n        position: absolute;\n        right: 18px;\n        bottom: 16px;\n        font-weight: 700;\n        color: #8b6ff7;\n      }\n      .add {\n        border: 2px dashed #3a3f55;\n        background: transparent;\n        text-align: center;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        min-height: 140px;\n        color: #64748b;\n        font-weight: 600;\n      }\n      .add code {\n        font-family: \"JetBrains Mono\";\n        color: #8b6ff7;\n      }\n      pre {\n        background: #0b0c14;\n        color: #e8e6ff;\n        padding: 18px 20px;\n        border: 1px solid #292d40;\n        border-radius: 14px;\n        overflow-x: auto;\n        font-family: \"JetBrains Mono\";\n        font-size: 0.86rem;\n        line-height: 1.6;\n      }\n      pre .c {\n        color: #8b88b8;\n      }\n      pre .s {\n        color: #7ee0c8;\n      }\n      pre .k {\n        color: #c4b5ff;\n      }\n      a {\n        color: #8b6ff7;\n      }\n      .foot {\n        margin-top: 54px;\n        padding-top: 24px;\n        border-top: 1px solid #292d40;\n        color: #9ea2b8;\n        font-size: 0.9rem;\n        display: flex;\n        justify-content: space-between;\n        flex-wrap: wrap;\n        gap: 12px;\n      }\n      .tree {\n        font-family: \"JetBrains Mono\";\n        font-size: 0.82rem;\n        background: #181a26;\n        border: 1px solid #292d40;\n        border-radius: 14px;\n        padding: 18px 20px;\n        line-height: 1.7;\n        color: #9ea2b8;\n        box-shadow: 0 8px 30px -14px rgba(0, 0, 0, 0.6);\n        white-space: pre-wrap;\n      }\n      .tree b {\n        color: #eceef6;\n      }\n      .tree .cm {\n        color: #64748b;\n      }\n      code.inl {\n        background: rgba(255, 255, 255, 0.12);\n        padding: 1px 6px;\n        border-radius: 5px;\n      }\n\n      /* Approved calm reading system — hub variant */\n      :root {\n        --paper: #0c1119;\n        --paper-2: #121925;\n        --surface-muted: #182131;\n        --ink: #e8edf5;\n        --ink-soft: #9ba8ba;\n        --line: #263144;\n        --line-strong: #36445a;\n        --violet: #a78bfa;\n        --teal: #5eead4;\n        --amber: #f6c453;\n      }\n      body {\n        background:\n          radial-gradient(\n            90% 55% at 50% -15%,\n            rgba(107, 133, 180, 0.1),\n            transparent 62%\n          ),\n          var(--paper);\n        color: var(--ink);\n        font-size: 17px;\n        line-height: 1.72;\n        letter-spacing: -0.006em;\n      }\n      .wrap {\n        max-width: 920px;\n        padding-bottom: 104px;\n      }\n      .hero {\n        margin: 24px 0 8px;\n        padding: 44px 46px 38px;\n        border: 1px solid #2d394c;\n        border-radius: 18px;\n        background:\n          radial-gradient(\n            90% 130% at 100% 0%,\n            rgba(94, 234, 212, 0.1),\n            transparent 58%\n          ),\n          linear-gradient(135deg, #171e2c 0%, #202a3d 58%, #193033 130%);\n        box-shadow: 0 20px 54px rgba(0, 0, 0, 0.28);\n      }\n      .hero::after {\n        opacity: 0.28;\n        background-size: 32px 32px;\n      }\n      .hero h1 {\n        max-width: 18ch;\n        font-size: clamp(2rem, 5vw, 3rem);\n        line-height: 1.08;\n        letter-spacing: -0.035em;\n      }\n      .hero p {\n        color: rgba(255, 255, 255, 0.84);\n      }\n      .eyebrow {\n        background: rgba(255, 255, 255, 0.08);\n        border-color: rgba(255, 255, 255, 0.16);\n      }\n      h2 {\n        margin-top: 64px;\n        padding-top: 28px;\n        border-top: 1px solid var(--line);\n        font-size: clamp(1.4rem, 3vw, 1.6rem);\n        line-height: 1.25;\n      }\n      h2 .n {\n        width: 32px;\n        height: 32px;\n        border-radius: 999px;\n        background: var(--violet);\n        box-shadow: none;\n        font-size: 0.86rem;\n      }\n      .k {\n        max-width: 68ch;\n        color: var(--ink-soft);\n        font-size: 0.98rem;\n      }\n      .cards {\n        gap: 14px;\n        margin-top: 20px;\n      }\n      .card {\n        min-height: 210px;\n        padding: 21px;\n        border-color: var(--line);\n        border-radius: 12px;\n        background: var(--paper-2);\n        box-shadow: none;\n        transition:\n          border-color 0.14s,\n          background 0.14s,\n          transform 0.14s;\n      }\n      .card:hover {\n        transform: translateY(-2px);\n        border-color: var(--line-strong);\n        background: color-mix(in srgb, var(--violet) 3%, var(--paper-2));\n        box-shadow: none;\n      }\n      .card:focus-visible {\n        outline: 3px solid color-mix(in srgb, var(--violet) 45%, transparent);\n        outline-offset: 3px;\n      }\n      .card .tag {\n        color: var(--teal);\n        letter-spacing: 0.09em;\n      }\n      .card h3 {\n        color: var(--ink);\n        letter-spacing: -0.018em;\n      }\n      .card p {\n        color: var(--ink-soft);\n        line-height: 1.62;\n      }\n      .card .meta,\n      .card .enter,\n      .add code,\n      a {\n        color: var(--violet);\n      }\n      .add {\n        min-height: 150px;\n        border: 1px dashed var(--line-strong);\n        background: transparent;\n        color: var(--ink-soft);\n      }\n      pre,\n      .tree {\n        border-color: var(--line);\n        border-radius: 12px;\n        background: #0d131d;\n        box-shadow: none;\n      }\n      .tree {\n        color: var(--ink-soft);\n      }\n      .tree b {\n        color: var(--ink);\n      }\n      code.inl {\n        border: 1px solid color-mix(in srgb, var(--violet) 22%, var(--line));\n        background: color-mix(in srgb, var(--violet) 8%, transparent);\n        color: #e7ddff;\n      }\n      .foot {\n        border-color: var(--line);\n        color: var(--ink-soft);\n      }\n      .reading-progress {\n        position: fixed;\n        inset: 0 0 auto;\n        z-index: 1000;\n        height: 4px;\n        background: color-mix(in srgb, var(--line) 65%, transparent);\n        pointer-events: none;\n      }\n      .reading-progress > span {\n        display: block;\n        width: 0;\n        height: 100%;\n        background: linear-gradient(90deg, var(--violet), var(--teal));\n        box-shadow: 0 0 12px color-mix(in srgb, var(--teal) 45%, transparent);\n        transition: width 80ms linear;\n      }\n      @media (max-width: 640px) {\n        .wrap {\n          padding-inline: 16px;\n        }\n        .hero {\n          margin: 16px 0 6px;\n          padding: 54px 22px 30px;\n          border-radius: 14px;\n        }\n        h2 {\n          margin-top: 48px;\n          padding-top: 24px;\n        }\n        .card {\n          min-height: auto;\n        }\n      }\n      @media (prefers-reduced-motion: reduce) {\n        *,\n        *::before,\n        *::after {\n          scroll-behavior: auto !important;\n          transition-duration: 0.01ms !important;\n        }\n      }";
 
+const groups = [
+	{
+		pt: "Entrevistas", en: "Interviews",
+		kpt: "Preparação organizada pela data da entrevista.", ken: "Preparation organized by interview date.",
+		topics: [
+			{ id: "frontdoor-interview", tone: "rose", tagIcon: "calendar-x", tag: ["13 agosto 2026 · rejeitado", "13 August 2026 · rejected"], title: ["Lob · Senior Software Engineer"],
+				desc: ["O essencial para a conversa de 30 minutos com Sharon: pitch, histórias, perguntas, detalhes do contrato e a leitura correta de “Frontdoor”.", "The essentials for the 30-minute conversation with Sharon: pitch, stories, questions, contract details, and the correct reading of “Frontdoor”."] },
+			{ id: "clearone-interview", tone: "primary", tagIcon: "calendar-check", tag: ["8 agosto 2026 · contratado, início 24 ago", "8 August 2026 · hired, starts 24 Aug"], title: ["ClearOne Advantage"],
+				desc: ["Playbook sob medida para a entrevista comportamental: missão, pitch, mapa de histórias e gaps do stack.", "Tailored behavioral interview playbook: mission, pitch, story map, and stack gaps."] },
+			{ id: "behavioral-interview", tone: "teal", tagIcon: "calendar", tag: ["8 agosto 2026 · preparação geral", "8 August 2026 · general prep"], title: ["Entrevista Behavioral", "Behavioral Interview"],
+				desc: ["Prep behavioral para sênior fullstack: BLUF + STAR, pitch, follow-ups e Dojo interativo.", "Senior full-stack behavioral prep: BLUF + STAR, pitch, follow-ups, and an interactive Dojo."] },
+		],
+	},
+	{
+		pt: "Ferramentas", en: "Tooling",
+		kpt: "Ferramentas de desenvolvimento transformadas em hábitos práticos.", ken: "Developer tools turned into practical habits.",
+		topics: [
+			{ id: "ai-code-review", tone: "primary", tagIcon: "sparkle", tag: ["IA · revisão de PR", "AI · PR review"], title: ["Revisão de código com IA", "AI code review"],
+				desc: ["Revisor, portão e juiz: bots de PR, classificadores de risco, Jev e LLM-as-judge na prática.", "Reviewer, gate, and judge: PR bots, risk classifiers, Jev, and LLM-as-judge in practice."] },
+			{ id: "tooling", tone: "teal", tagIcon: "keyboard", tag: ["editor + agentes · treinos curtos", "editor + agents · short drills"], title: ["Vim + Orca"],
+				desc: ["O loop essencial do Vim e o cockpit de agentes do Orca: worktree por tarefa, fan-out paralelo e circuitos de 2 minutos.", "The Vim core loop and the Orca agent cockpit: a worktree per task, parallel fan-out, and two-minute circuits."] },
+			{ id: "localstack-aws", tone: "amber", tagIcon: "cloud", tag: ["AWS local · CLI + Terraform", "local AWS · CLI + Terraform"], title: ["LocalStack & AWS"],
+				desc: ["S3, Lambda, SQS/SNS, API Gateway e DynamoDB no Docker: 7 desafios verificáveis, do fácil ao difícil, com Terraform no fim.", "S3, Lambda, SQS/SNS, API Gateway and DynamoDB in Docker: 7 self-verifiable challenges, easy to hard, with Terraform at the end."] },
+		],
+	},
+	{
+		pt: "Software e conceitos", en: "Software and concepts",
+		kpt: "Fundamentos, system design, plataformas e projetos de software.", ken: "Foundations, system design, platforms, and software projects.",
+		topics: [
+			{ id: "software-concepts", tone: "teal", tagIcon: "brain", tag: ["fundamentos · interativo", "foundations · interactive"], title: ["Conceitos de Software", "Software Concepts"],
+				desc: ["SQL, OAuth, cache, filas, Kafka, Redis, load balancer e Lambda, com histórias 3D, simuladores e testes de recuperação.", "SQL, OAuth, caching, queues, Kafka, Redis, load balancers and Lambda, with 3D stories, simulators, and retrieval checks."] },
+			{ id: "system-design", tone: "primary", tagIcon: "tree-structure", tag: ["system design · fundamentos", "system design · fundamentals"], title: ["System Design"],
+				desc: ["Projete sistemas que escalam e sobrevivem a falhas: backend, infra e frontend. Pronto para entrevista e para o mundo real.", "Design systems that scale and hold up under failure: backend, infra and frontend. Interview-ready and real-world."] },
+			{ id: "system-design-practice", tone: "amber", tagIcon: "microphone-stage", tag: ["system design · dojo", "system design · dojo"], title: ["System Design Dojo"],
+				desc: ["Pratique o formato real: desenhar, falar, estimar e explicar tradeoffs sob tempo.", "Practice the real format: draw, talk, estimate, and explain tradeoffs under time pressure."] },
+			{ id: "pi", tone: "teal", tagIcon: "terminal-window", tag: ["harness de coding · power user", "coding harness · power user"], title: ["Pi Power-User"],
+				desc: ["Transforme o Pi numa ferramenta de poder: core loop, TUI, sessões, contexto, skills, extensões e orquestra de agentes.", "Bend the Pi coding harness into a power tool: core loop, TUI, sessions, context, skills, extensions, and agent orchestras."] },
+			{ id: "salesforce", tone: "rose", tagIcon: "cloud", tag: ["Salesforce · Apex + SOQL", "Salesforce · Apex + SOQL"], title: ["Salesforce"],
+				desc: ["Apex, a linguagem Java-like da nuvem multi-tenant, e SOQL, o SQL só de leitura que navega relacionamentos sem JOIN.", "Apex, the Java-like language of the multi-tenant cloud, and SOQL, the read-only SQL that walks relationships without JOIN."] },
+			{ id: "software-company", tone: "primary", tagIcon: "rocket-launch", tag: ["nossa empresa · BR", "our company · BR"], title: ["EP Software"],
+				desc: ["Do júnior (C#) ao primeiro cliente pagante: construir, publicar, vender e usar IA. Stack TS + Next.js + Supabase.", "From junior (C#) to first paying client: build, ship, sell, and use AI. TS + Next.js + Supabase stack."] },
+		],
+	},
+	{
+		pt: "Idiomas", en: "Languages",
+		kpt: "Fluência nativa, um reflexo por vez: do portuñol ao português.", ken: "Native fluency, one reflex at a time: from portuñol to Portuguese.",
+		topics: [
+			{ id: "portuguese", tone: "rose", tagIcon: "chat-circle-dots", tag: ["idioma · vida no Brasil", "language · life in Brazil"], title: ["Português"],
+				desc: ["A interferência do espanhol desarmada palavra por palavra: falsos amigos, sons e estruturas que o espanhol sabota.", "Spanish interference disarmed word by word: false friends, sounds, and structures Spanish sabotages."] },
+		],
+	},
+];
+
+// pull lessons + icon + glossary size from the topic's own config
+for (const g of groups)
+	for (const t of g.topics) {
+		const nav = fs.readFileSync(`public/topics/${t.id}/assets/nav.js`, "utf8");
+		const gl = fs.readFileSync(`public/topics/${t.id}/assets/glossary-data.js`, "utf8");
+		t.icon = nav.match(/COURSE_ICON = "([^"]+)"/)[1];
+		t.lessons = [...nav.matchAll(/\{ file: "([^"]+)", icon: "([^"]+)", pt: "([^"]*)", en: "([^"]*)" \}/g)].map(([, file, icon, pt, en]) => ({ file, icon, pt, en }));
+		t.terms = (gl.match(/^\s*\{ term:/gm) || []).length;
+	}
+const all = groups.flatMap((g) => g.topics);
+const totals = { topics: all.length, lessons: all.reduce((n, t) => n + t.lessons.length, 0), terms: all.reduce((n, t) => n + t.terms, 0) };
+const nn = (i) => String(i + 1).padStart(2, "0");
 ---
-<Lesson
-	titlePt={titlePt}
-	titleEn={titleEn}
-	titleFallback={titleFallback}
-	bodyClass={bodyClass}
-	viewport={viewport}
-	assets={assets}
-	pageStyle={pageStyle}
->
-	<Fragment is:raw>
-    <div class="wrap">
-      <header class="hero">
-        <span class="eyebrow"
-          ><span data-lang="pt">⬡ Central de Aprendizado</span
-          ><span data-lang="en">⬡ Learning Hub</span></span
-        >
-        <h1>
-          <span data-lang="pt"
-            >Aprenda qualquer coisa,<br />um tópico por vez.</span
-          ><span data-lang="en">Learn anything,<br />one topic at a time.</span>
-        </h1>
-        <p>
-          <span data-lang="pt"
-            >Uma base de conhecimento portátil — cada assunto vive na sua
-            própria pasta sob <code class="inl">topics/</code>, com lições em
-            HTML gráficas e auto-citadas. Escolha um tópico e mergulhe.</span
-          ><span data-lang="en"
-            >A portable knowledge base — each subject lives in its own folder
-            under <code class="inl">topics/</code>, with graphical, self-citing
-            HTML lessons. Pick a topic and dive in.</span
-          >
-        </p>
-      </header>
+<Lesson titlePt="Central de Aprendizado" titleEn="Learning Hub" titleFallback="Central de Aprendizado" assets={assets}>
+	<article class="lesson hub">
+		<header class="hero hero-split">
+			<div class="hub-tools"><button class="hub-theme" type="button" aria-label="Light / dark"><i class="ph ph-moon"></i></button></div>
+			<span class="eyebrow"><i class="ph ph-hexagon"></i> <span data-lang="pt">Central de Aprendizado</span><span data-lang="en">Learning Hub</span></span>
+			<h1><span data-lang="pt">Aprenda qualquer coisa, um tópico por vez.</span><span data-lang="en">Learn anything, one topic at a time.</span></h1>
+			<p class="lead">
+				<span data-lang="pt">Cada tópico é um curso: histórias 3D, decks de cartas, <strong>frases-chave com revisão espaçada</strong> e um glossário. Escolha um e continue de onde parou.</span>
+				<span data-lang="en">Every topic is a course: 3D stories, card decks, <strong>key phrases with spaced review</strong>, and a glossary. Pick one and continue where you left off.</span>
+			</p>
+			<div class="hero-meta">
+				<span><i class="ph ph-stack"></i> {totals.topics} <span data-lang="pt">tópicos</span><span data-lang="en">topics</span></span>
+				<span><i class="ph ph-book-open"></i> {totals.lessons} <span data-lang="pt">lições</span><span data-lang="en">lessons</span></span>
+				<span><i class="ph ph-book-bookmark"></i> {totals.terms} <span data-lang="pt">termos</span><span data-lang="en">terms</span></span>
+			</div>
+			<div class="hub-stat">
+				<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"></circle><circle class="fg" cx="60" cy="60" r="52"></circle></svg>
+				<div class="hub-stat-txt"><b class="hub-pct">0%</b><small><span data-lang="pt">do hub estudado</span><span data-lang="en">of the hub studied</span></small></div>
+				<p class="hub-stat-sub"><span class="hub-opened">0</span>/{totals.lessons} <span data-lang="pt">lições abertas</span><span data-lang="en">lessons opened</span></p>
+			</div>
+		</header>
 
-      <h2>
-        <span class="n">1</span><span data-lang="pt">Entrevistas</span
-        ><span data-lang="en">Interviews</span>
-      </h2>
-      <p class="k">
-        <span data-lang="pt"
-          >Preparação organizada pela data da entrevista.</span
-        ><span data-lang="en">Preparation organized by interview date.</span>
-      </p>
-      <div class="cards">
-        <a
-          class="card"
-          href="./topics/frontdoor-interview/lessons/0001-lob-intro-screen.html"
-        >
-          <div class="tag" style="color: #5eead4">
-            <span data-lang="pt">📅 13 agosto 2026 · rejeitado</span
-            ><span data-lang="en">📅 13 August 2026 · rejected</span>
-          </div>
-          <h3>Lob · Senior Software Engineer</h3>
-          <p>
-            <span data-lang="pt"
-              >O essencial para a conversa de 30 minutos com Sharon: pitch,
-              histórias, perguntas, contrato e a interpretação correta de
-              “Frontdoor”.</span
-            ><span data-lang="en"
-              >The essentials for the 30-minute conversation with Sharon: pitch,
-              stories, questions, contract details, and the correct
-              interpretation of “Frontdoor”.</span
-            >
-          </p>
-          <div class="meta"><span>1 lesson</span><span>Lob</span></div>
-          <div class="enter">→</div>
-        </a>
+		{groups.map((g, gi) => (
+			<Fragment>
+				<h2 class="section"><span class="num">{gi + 1}</span><span data-lang="pt">{g.pt}</span><span data-lang="en">{g.en}</span></h2>
+				<p class="k"><span data-lang="pt">{g.kpt}</span><span data-lang="en">{g.ken}</span></p>
+				<div class="tc-grid">
+					{g.topics.map((t) => (
+						<section class="tc" data-tone={t.tone}>
+							<div class="tc-top">
+								<span class="tc-ico"><i class={`ph ph-${t.icon}`}></i></span>
+								<span class="tc-tag"><i class={`ph ph-${t.tagIcon}`}></i> <span data-lang="pt">{t.tag[0]}</span><span data-lang="en">{t.tag[1]}</span></span>
+							</div>
+							<h3><a class="tc-main" href={`./topics/${t.id}/lessons/${t.lessons[0].file}`}><span data-lang="pt">{t.title[0]}</span><span data-lang="en">{t.title[1] || t.title[0]}</span></a></h3>
+							<p><span data-lang="pt">{t.desc[0]}</span><span data-lang="en">{t.desc[1]}</span></p>
+							<ol class="tc-lessons">
+								{t.lessons.map((l, i) => (
+									<li><a class="tc-l" href={`./topics/${t.id}/lessons/${l.file}`} data-n={nn(i)}><i class={`ph ph-${l.icon}`}></i><span class="tc-tip">{nn(i)} · <span data-lang="pt">{l.pt}</span><span data-lang="en">{l.en}</span></span></a></li>
+								))}
+							</ol>
+							<div class="tc-bar"><i></i></div>
+							<div class="tc-foot">
+								<span>{t.lessons.length} <span data-lang="pt">{t.lessons.length === 1 ? "lição" : "lições"}</span><span data-lang="en">{t.lessons.length === 1 ? "lesson" : "lessons"}</span></span>
+								<a class="tc-gl" href={`./topics/${t.id}/reference/glossary.html`}><i class="ph ph-book-bookmark"></i> {t.terms} <span data-lang="pt">termos</span><span data-lang="en">terms</span></a>
+								<span class="tc-go"><span class="s"><span data-lang="pt">Começar</span><span data-lang="en">Start</span></span><span class="c"><span data-lang="pt">Continuar</span><span data-lang="en">Continue</span> <b class="tc-next"></b></span> <i class="ph ph-arrow-right"></i></span>
+							</div>
+						</section>
+					))}
+				</div>
+			</Fragment>
+		))}
 
-        <a
-          class="card"
-          href="./topics/clearone-interview/lessons/0001-clearone-playbook.html"
-        >
-          <div class="tag" style="color: #fbbf24">
-            <span data-lang="pt">📅 8 agosto 2026 · contratado — início 24 ago</span
-            ><span data-lang="en">📅 8 August 2026 · hired — starts 24 Aug</span>
-          </div>
-          <h3>ClearOne Advantage</h3>
-          <p>
-            <span data-lang="pt"
-              >Playbook sob medida para sua entrevista comportamental: missão,
-              pitch, mapa de histórias e gaps do stack.</span
-            ><span data-lang="en"
-              >Tailored behavioral interview playbook: mission, pitch, story
-              map, and stack gaps.</span
-            >
-          </p>
-          <div class="meta"><span>3 lessons</span><span>behavioral</span></div>
-          <div class="enter">→</div>
-        </a>
+		<footer class="lesson-foot">
+			<div><i class="ph ph-plus-circle"></i> <span data-lang="pt">Novo tópico ou lição? Peça ao agente: ele segue a skill <code>course-design</code>.</span><span data-lang="en">New topic or lesson? Ask the agent: it follows the <code>course-design</code> skill.</span></div>
+			<div><span data-lang="pt">Uma pasta por tópico · uma vitória por lição.</span><span data-lang="en">One folder per topic · one win per lesson.</span></div>
+		</footer>
+	</article>
 
-        <a
-          class="card"
-          href="./topics/behavioral-interview/lessons/0001-bluf-star.html"
-        >
-          <div class="tag" style="color: #fb7185">
-            <span data-lang="pt">📅 8 agosto 2026 · preparação geral</span
-            ><span data-lang="en">📅 8 August 2026 · general prep</span>
-          </div>
-          <h3>
-            <span data-lang="pt">Entrevista Behavioral</span
-            ><span data-lang="en">Behavioral Interview</span>
-          </h3>
-          <p>
-            <span data-lang="pt"
-              >Prep behavioral para sênior fullstack — BLUF + STAR, pitch,
-              follow-ups e Dojo interativo.</span
-            ><span data-lang="en"
-              >Senior full-stack behavioral prep — BLUF + STAR, pitch,
-              follow-ups, and an interactive Dojo.</span
-            >
-          </p>
-          <div class="meta"><span>4 lessons</span><span>dojo</span></div>
-          <div class="enter">→</div>
-        </a>
-      </div>
+	<style is:inline>
+		.hub .hero { margin-top: 24px !important; }
+		.hub .hero h1 { max-width: 22ch; }
+		.hub-tools { position: absolute; top: 20px; right: 24px; z-index: 6; display: flex; gap: 8px; align-items: center; }
+		.hub-tools .langswitch { position: static; }
+		.hub-theme { width: 34px; height: 34px; border-radius: 99px; display: grid; place-items: center; cursor: pointer; font-size: 1rem; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); transition: transform .2s; }
+		.hub-theme:hover { transform: rotate(-20deg); }
+		.hero.hero-split > .hub-stat { grid-column: 2; grid-row: 1 / span 6; align-self: center; justify-self: center; margin-top: 40px; display: grid; place-items: center; position: relative; }
+		.hub-stat svg { width: 150px; height: 150px; transform: rotate(-90deg); }
+		.hub-stat circle { fill: none; stroke-width: 10; }
+		.hub-stat .bg { stroke: rgba(255,255,255,.12); }
+		.hub-stat .fg { stroke: var(--primary-fill); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1); }
+		.hub-stat-txt { position: absolute; top: 0; height: 150px; display: grid; place-content: center; text-align: center; color: #fff; }
+		.hub-stat-txt b { font: 700 1.9rem "Space Grotesk", sans-serif; line-height: 1; }
+		.hub-stat-txt small { font-size: .68rem; color: rgba(255,255,255,.7); max-width: 9ch; }
+		.hub-stat-sub { margin: 8px 0 0 !important; font: 600 .72rem "JetBrains Mono", monospace; color: rgba(255,255,255,.75); }
+		@media (max-width: 1099px) { .hero.hero-split > .hub-stat { grid-column: 1; grid-row: auto; margin-top: 18px; justify-self: start; } }
 
-      <h2>
-        <span class="n">2</span><span data-lang="pt">Tooling</span
-        ><span data-lang="en">Tooling</span>
-      </h2>
-      <p class="k">
-        <span data-lang="pt"
-          >Ferramentas de desenvolvimento transformadas em hábitos
-          práticos.</span
-        ><span data-lang="en"
-          >Developer tools turned into practical habits.</span
-        >
-      </p>
-      <div class="cards">
-        <a class="card" href="./topics/tooling/lessons/0001-vim-core-loop.html">
-          <div class="tag" style="color: #a78bfa">
-            <span data-lang="pt">⌨ editor · treino de 5 minutos</span
-            ><span data-lang="en">⌨ editor · five-minute drill</span>
-          </div>
-          <h3>Vim</h3>
-          <p>
-            <span data-lang="pt"
-              >O loop essencial: modos, movimento, edição, saída e um treino de
-              sete dias para construir memória muscular.</span
-            ><span data-lang="en"
-              >The core loop: modes, movement, editing, quitting, and a
-              seven-day drill for building muscle memory.</span
-            >
-          </p>
-          <div class="meta">
-            <span>1 lesson</span><span>Vim</span><span>practice</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-        <a
-          class="card"
-          href="./topics/tooling/lessons/0002-orca-agent-cockpit.html"
-        >
-          <div class="tag" style="color: #a78bfa">
-            <span data-lang="pt">⌨ ADE · vários agentes</span
-            ><span data-lang="en">⌨ ADE · many agents</span>
-          </div>
-          <h3>Orca</h3>
-          <p>
-            <span data-lang="pt"
-              >O cockpit dos agentes: worktree por tarefa, paleta Cmd-J,
-              fan-out paralelo e um circuito de 2 minutos.</span
-            ><span data-lang="en"
-              >The agent cockpit: a worktree per task, the Cmd-J palette,
-              parallel fan-out, and a two-minute circuit.</span
-            >
-          </p>
-          <div class="meta">
-            <span>1 lesson</span><span>Orca</span><span>agents</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-        <a class="card" href="./topics/ai-code-review/lessons/0001-the-map.html">
-          <div class="tag" style="color: #a78bfa">
-            <span data-lang="pt">⌨ IA · revisão de PR</span
-            ><span data-lang="en">⌨ AI · PR review</span>
-          </div>
-          <h3>AI code review</h3>
-          <p>
-            <span data-lang="pt"
-              >Revisor, portão e juiz: bots de PR, classificadores de risco,
-              Jev e LLM-as-judge na prática.</span
-            ><span data-lang="en"
-              >Reviewer, gate, and judge: PR bots, risk classifiers, Jev, and
-              LLM-as-judge in practice.</span
-            >
-          </p>
-          <div class="meta">
-            <span>4 lessons</span><span>LLM</span><span>evals</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-        <a
-          class="card"
-          href="./topics/localstack-aws/lessons/0001-localstack-up.html"
-        >
-          <div class="tag" style="color: #38bdf8">
-            <span data-lang="pt">⬡ AWS local · CLI + Terraform</span
-            ><span data-lang="en">⬡ local AWS · CLI + Terraform</span>
-          </div>
-          <h3>
-            <span data-lang="pt">LocalStack &amp; AWS</span
-            ><span data-lang="en">LocalStack &amp; AWS</span>
-          </h3>
-          <p>
-            <span data-lang="pt"
-              >S3, Lambda (Python e TypeScript), SQS/SNS, API Gateway e
-              DynamoDB no Docker — 7 desafios verificáveis do fácil ao
-              difícil, com Terraform no fim.</span
-            ><span data-lang="en"
-              >S3, Lambda (Python and TypeScript), SQS/SNS, API Gateway and
-              DynamoDB in Docker — 7 self-verifiable challenges from easy to
-              hard, with Terraform at the end.</span
-            >
-          </p>
-          <div class="meta">
-            <span>7 lessons</span><span>AWS</span><span>terraform</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-      </div>
+		.hub .k { color: var(--ink-soft); margin: -6px 0 16px; }
+		.tc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 18px; margin-bottom: 18px; }
+		.tc { --tone: var(--violet); position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 14px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--paper-2); box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s, border-color .18s; }
+		.tc[data-tone="teal"] { --tone: var(--teal); }
+		.tc[data-tone="amber"] { --tone: var(--amber); }
+		.tc[data-tone="rose"] { --tone: var(--rose); }
+		.tc:hover { transform: translate(-2px, -2px); border-color: var(--ink); box-shadow: 4px 4px 0 var(--tone); }
+		.tc-top { display: flex; align-items: center; gap: 10px; }
+		.tc-ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem; background: var(--primary-fill); color: var(--on-primary); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--teal); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+		.tc:hover .tc-ico { transform: rotate(-8deg) scale(1.06); }
+		.tc-tag { font: 700 .64rem "Space Grotesk", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--tone); display: inline-flex; gap: 5px; align-items: center; }
+		.tc h3 { margin: 2px 0 0; font: 700 1.18rem/1.25 "Space Grotesk", sans-serif; }
+		.tc-main { color: var(--ink) !important; text-decoration: none; }
+		.tc-main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+		.tc p { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--ink-soft); flex: 1; }
+		.tc-lessons { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+		.tc-l { --p: 0; position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; color: var(--ink-soft) !important; font-size: 1rem;
+			background: radial-gradient(closest-side, var(--paper-2) 78%, transparent 80%), conic-gradient(var(--teal) calc(var(--p) * 1turn), var(--line) 0); transition: transform .2s, color .2s; }
+		.tc-l:hover, .tc-l:focus-visible { transform: translateY(-3px); color: var(--ink) !important; }
+		.tc-l.seen { color: var(--ink) !important; }
+		.tc-l.done { background: var(--teal); color: var(--on-secondary) !important; }
+		.tc-l.next { box-shadow: 0 0 0 2px var(--paper-2), 0 0 0 4px var(--primary-fill); }
+		.tc-tip { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 4px; white-space: nowrap; padding: 5px 9px; border-radius: 8px; background: var(--ink); color: var(--paper); font: 600 .7rem "JetBrains Mono", monospace; opacity: 0; pointer-events: none; transition: opacity .15s, translate .15s; z-index: 3; }
+		.tc-l:hover .tc-tip, .tc-l:focus-visible .tc-tip { opacity: 1; translate: -50% 0; }
+		.tc-bar { height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; }
+		.tc-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--violet), var(--teal)); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+		.tc-foot { display: flex; align-items: center; gap: 12px; font: 600 .72rem "JetBrains Mono", monospace; color: var(--ink-soft); }
+		.tc-gl { position: relative; z-index: 1; color: var(--ink-soft) !important; text-decoration: none; display: inline-flex; gap: 4px; align-items: center; }
+		.tc-gl:hover { color: var(--teal) !important; }
+		.tc-go { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: .8rem; }
+		.tc-go .c, .tc.started .tc-go .s { display: none; }
+		.tc.started .tc-go .c { display: inline; }
+		.tc-go i { transition: transform .2s; }
+		.tc:hover .tc-go i { transform: translateX(4px); }
+		@media (prefers-reduced-motion: no-preference) {
+			.tc { animation: tc-in .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+		}
+		@keyframes tc-in { from { opacity: 0; transform: translateY(14px); } }
+	</style>
 
-      <h2>
-        <span class="n">3</span><span data-lang="pt">Software e conceitos</span
-        ><span data-lang="en">Software and concepts</span>
-      </h2>
-      <p class="k">
-        <span data-lang="pt"
-          >Fundamentos, system design, ferramentas e projetos de software.</span
-        ><span data-lang="en"
-          >Foundations, system design, tools, and software projects.</span
-        >
-      </p>
-      <div class="cards">
-        <a
-          class="card"
-          href="./topics/salesforce/lessons/0001-apex-basics.html"
-        >
-          <div class="tag" style="color: #93c5fd">
-            <span data-lang="pt">⬡ Salesforce · Apex + SOQL</span
-            ><span data-lang="en">⬡ Salesforce · Apex + SOQL</span>
-          </div>
-          <h3>Salesforce</h3>
-          <p>
-            <span data-lang="pt"
-              >Apex — a linguagem Java-like que roda na nuvem multi-tenant — e
-              SOQL, o SQL só de leitura que navega relacionamentos sem JOIN.</span
-            ><span data-lang="en"
-              >Apex — the Java-like language that runs in the multi-tenant
-              cloud — and SOQL, the read-only SQL that walks relationships
-              without JOIN.</span
-            >
-          </p>
-          <div class="meta">
-            <span>2 lessons</span><span>Apex</span><span>SOQL</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-        <a
-          class="card"
-          href="./topics/software-concepts/lessons/0001-sql-foundations.html"
-        >
-          <div class="tag" style="color: #5eead4">
-            <span data-lang="pt">🧠 fundamentos · interativo</span
-            ><span data-lang="en">🧠 foundations · interactive</span>
-          </div>
-          <h3>
-            <span data-lang="pt">Conceitos de Software</span
-            ><span data-lang="en">Software Concepts</span>
-          </h3>
-          <p>
-            <span data-lang="pt"
-              >SQL básico e o fluxo OAuth 2.0, ensinados com diagramas animados,
-              simulações e testes de recuperação.</span
-            ><span data-lang="en"
-              >Basic SQL and the OAuth 2.0 flow, taught with animated diagrams,
-              simulations, and retrieval checks.</span
-            >
-          </p>
-          <div class="meta">
-            <span>13 lessons</span><span>SQL</span><span>AWS</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-        <a class="card" href="./topics/pi/lessons/0001-the-core-loop.html">
-          <div class="tag">
-            <span data-lang="pt">📁 9 lições · ativo</span
-            ><span data-lang="en">📁 9 lessons · active</span>
-          </div>
-          <h3>Pi Power-User</h3>
-          <p>
-            <span data-lang="pt"
-              >Transforme o Pi (harness de coding) numa ferramenta de poder — o
-              core loop, o TUI, sessões, contexto, skills, extensões e
-              packages.</span
-            ><span data-lang="en"
-              >Bend the Pi coding harness into a power tool — the core loop, the
-              TUI, sessions, context, skills, extensions &amp; packages.</span
-            >
-          </p>
-          <div class="meta">
-            <span data-lang="pt">glossário</span
-            ><span data-lang="en">glossary</span><span>9 lessons</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
+	<script is:inline>
+		(() => {
+			const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+			// progress = the same keys the lesson sidebar uses (section count + reading-ui checks)
+			let sum = 0, n = 0, opened = 0;
+			document.querySelectorAll(".tc").forEach((card, ci) => {
+				card.style.setProperty("--i", ci);
+				const links = [...card.querySelectorAll(".tc-l")];
+				let topic = 0, started = false;
+				const pcts = links.map((a) => {
+					const path = new URL(a.href).pathname;
+					const total = read("hub-sections:" + path, 0);
+					const done = Object.values(read("pi-study:" + path, {})).filter(Boolean).length;
+					const p = total ? Math.min(1, done / total) : 0;
+					a.style.setProperty("--p", p);
+					a.classList.toggle("seen", total > 0);
+					a.classList.toggle("done", p >= 1);
+					if (total) { started = true; opened++; }
+					topic += p;
+					return p;
+				});
+				sum += topic; n += links.length;
+				card.querySelector(".tc-bar i").style.width = (100 * topic) / links.length + "%";
+				if (!started) return;
+				const next = links[pcts.findIndex((p) => p < 1)] || links[0];
+				next.classList.add("next");
+				card.classList.add("started");
+				card.querySelector(".tc-main").href = next.href;
+				card.querySelector(".tc-next").textContent = next.dataset.n;
+			});
+			const pct = n ? sum / n : 0;
+			document.querySelector(".hub-pct").textContent = Math.round(pct * 100) + "%";
+			document.querySelector(".hub-opened").textContent = opened;
+			requestAnimationFrame(() => (document.querySelector(".hub-stat .fg").style.strokeDashoffset = 326.7 * (1 - pct)));
 
-        <a
-          class="card"
-          href="./topics/system-design/lessons/0001-the-design-loop.html"
-        >
-          <div class="tag" style="color: #2dd4bf">🏗️ system design</div>
-          <h3>System Design</h3>
-          <p>
-            <span data-lang="pt"
-              >Projete sistemas que escalam e sobrevivem a falhas — backend,
-              infra e frontend. Pronto para entrevista + mundo real, fundamentos
-              primeiro.</span
-            ><span data-lang="en"
-              >Design systems that scale and hold up under failure — backend,
-              infra &amp; frontend. Interview-ready + real-world,
-              fundamentals-first.</span
-            >
-          </p>
-          <div class="meta">
-            <span>4 lessons</span
-            ><span data-lang="pt">prep para entrevista</span
-            ><span data-lang="en">interview prep</span
-            ><span data-lang="pt">full-stack</span
-            ><span data-lang="en">full-stack</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-
-        <a
-          class="card"
-          href="./topics/system-design-practice/lessons/0001-draw-and-talk.html"
-        >
-          <div class="tag" style="color: #f59e0b">🎙️ system design dojo</div>
-          <h3>
-            <span data-lang="pt">System Design — Dojo</span
-            ><span data-lang="en">System Design — Dojo</span>
-          </h3>
-          <p>
-            <span data-lang="pt"
-              >Pratique o formato real: desenhar, falar, estimar e explicar
-              tradeoffs sob tempo.</span
-            ><span data-lang="en"
-              >Practice the real format: draw, talk, estimate, and explain
-              tradeoffs under time pressure.</span
-            >
-          </p>
-          <div class="meta">
-            <span>1 lesson</span><span data-lang="pt">desenho + fala</span
-            ><span data-lang="en">draw + talk</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-
-        <a
-          class="card"
-          href="./topics/software-company/lessons/0001-antes-do-codigo.html"
-        >
-          <div class="tag" style="color: #34d399">
-            <span data-lang="pt">🚀 nossa empresa · BR</span
-            ><span data-lang="en">🚀 our company · BR</span>
-          </div>
-          <h3>EP Software</h3>
-          <p>
-            <span data-lang="pt"
-              >Do júnior (C#) ao primeiro cliente pagante — construir, publicar,
-              vender e usar IA. Stack TS + Next.js + Supabase. Foco Brasil,
-              rampa de ~3h/dia.</span
-            ><span data-lang="en"
-              >From junior (C#) to first paying client — build, ship, sell and
-              use AI. TS + Next.js + Supabase stack. Brazil focus, ~3h/day
-              ramp.</span
-            >
-          </p>
-          <div class="meta">
-            <span data-lang="pt">em curso</span
-            ><span data-lang="en">in progress</span><span>1 lesson</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-
-        <div class="card add">
-          <span
-            ><span data-lang="pt">+ Adicionar um tópico &nbsp;·&nbsp; </span
-            ><span data-lang="en">+ Add a topic &nbsp;·&nbsp; </span
-            ><code>cp -r topics/_template topics/&lt;name&gt;</code></span
-          >
-        </div>
-      </div>
-      <p class="k" style="margin-top: 10px">
-        <span data-lang="pt">A lista completa e auto-sincronizada está no </span
-        ><span data-lang="en">The full, auto-synced list lives in the </span
-        ><a href="./README.md"
-          ><span data-lang="pt">catálogo do README</span
-          ><span data-lang="en">README catalog</span></a
-        ><span data-lang="pt"> (regenerado pela CI a cada push).</span
-        ><span data-lang="en"> (regenerated by CI on every push).</span>
-      </p>
-
-      <h2>
-        <span class="n">4</span><span data-lang="pt">Idiomas</span
-        ><span data-lang="en">Languages</span>
-      </h2>
-      <p class="k">
-        <span data-lang="pt"
-          >Fluência nativa, um reflexo por vez — do portuñol ao português.</span
-        ><span data-lang="en"
-          >Native fluency, one reflex at a time — from portuñol to Portuguese.</span
-        >
-      </p>
-      <div class="cards">
-        <a
-          class="card"
-          href="./topics/portuguese/lessons/0001-falsos-amigos-traicoeiros.html"
-        >
-          <div class="tag" style="color: #f472b6">
-            <span data-lang="pt">🗣️ idioma · vida no Brasil</span
-            ><span data-lang="en">🗣️ language · life in Brazil</span>
-          </div>
-          <h3>Português</h3>
-          <p>
-            <span data-lang="pt"
-              >Do portuñol à fluência nativa: a interferência do espanhol,
-              desarmada palavra por palavra — falsos amigos, sons e estruturas
-              que o espanhol sabota.</span
-            ><span data-lang="en"
-              >From portuñol to native fluency: Spanish interference disarmed
-              word by word — false friends, sounds, and structures Spanish
-              sabotages.</span
-            >
-          </p>
-          <div class="meta">
-            <span>2 lessons</span><span>falsos amigos</span><span>sotaque</span>
-          </div>
-          <div class="enter">→</div>
-        </a>
-      </div>
-
-      <h2>
-        <span class="n">5</span><span data-lang="pt">Como é organizado</span
-        ><span data-lang="en">How it's organized</span>
-      </h2>
-      <p class="k">
-        <span data-lang="pt"
-          >Uma pasta por tópico. Cada tópico é um workspace de ensino padrão —
-          totalmente portátil por si só.</span
-        ><span data-lang="en"
-          >One folder per topic. Each topic is a standard teaching workspace —
-          fully portable on its own.</span
-        >
-      </p>
-      <div class="tree">
-        <b>teach-patricio/</b> ├── <b>index.html</b>
-        <span class="cm"
-          ><span data-lang="pt"># você está aqui — hub gráfico</span
-          ><span data-lang="en"># you are here — graphical hub</span></span
-        >
-        ├── <b>README.md</b>
-        <span class="cm"
-          ><span data-lang="pt"># catálogo auto-sincronizado de topics/*/</span
-          ><span data-lang="en"
-            ># catalog auto-synced from topics/*/</span
-          ></span
-        >
-        └── <b>topics/</b>
-        <span class="cm"
-          ><span data-lang="pt"># UMA PASTA POR TÓPICO</span
-          ><span data-lang="en"># ONE FOLDER PER TOPIC</span></span
-        >
-        ├── <b>pi/</b>
-        <span class="cm"
-          ><span data-lang="pt"># o curso power-user do Pi</span
-          ><span data-lang="en"># the Pi power-user course</span></span
-        >
-        │ ├── MISSION.md RESOURCES.md NOTES.md │ ├── assets/style.css │ └──
-        lessons/ reference/ learning-records/ ├── <b>system-design/</b>
-        <span class="cm"
-          ><span data-lang="pt"># system design (backend·infra·frontend)</span
-          ><span data-lang="en"
-            ># system design (backend·infra·frontend)</span
-          ></span
-        >
-        └── <b>_template/</b>
-        <span class="cm"
-          ><span data-lang="pt"># esqueleto copy-and-go (CI ignora)</span
-          ><span data-lang="en"
-            ># copy-and-go skeleton (CI skips it)</span
-          ></span
-        >
-      </div>
-
-      <h2>
-        <span class="n">6</span
-        ><span data-lang="pt">Adicionar um novo tópico</span
-        ><span data-lang="en">Add a new topic</span>
-      </h2>
-      <p class="k">
-        <span data-lang="pt"
-          >Um comando, depois edite a missão e solte lições gráficas.</span
-        ><span data-lang="en"
-          >One command, then edit the mission and drop in graphical
-          lessons.</span
-        >
-      </p>
-      <pre><span class="c"><span data-lang="pt"># 1 — copie o esqueleto</span><span data-lang="en"># 1 — copy the skeleton</span></span>
-cp -r topics/_template topics/<span class="k">rust</span>
-<span class="c"><span data-lang="pt"># 2 — diga POR QUE você está aprendendo</span><span data-lang="en"># 2 — say WHY you're learning it</span></span>
-$EDITOR topics/<span class="k">rust</span>/MISSION.md
-<span class="c"><span data-lang="pt"># 3 — adicione lições gráficas (NNNN-name.html)</span><span data-lang="en"># 3 — add graphical lessons (NNNN-name.html)</span></span>
-<span class="c"><span data-lang="pt"># 4 — commit &amp; push; o catálogo do README se atualiza</span><span data-lang="en"># 4 — commit &amp; push; the README catalog updates itself</span></span></pre>
-      <p class="k">
-        <span data-lang="pt"
-          >Peça ao agente Pi teach para montar a primeira lição — ele seguirá o
-          estilo gráfico e auto-citado do curso.</span
-        ><span data-lang="en"
-          >Ask the Pi teach agent to scaffold the first lesson — it'll match the
-          graphical, self-citing style of the course.</span
-        >
-      </p>
-
-      <div class="foot">
-        <span
-          ><span data-lang="pt"
-            >⬡ Uma pasta por tópico · uma vitória objetiva por lição.</span
-          ><span data-lang="en"
-            >⬡ One folder per topic · one tight win per lesson.</span
-          ></span
-        >
-        <span
-          ><a href="./README.md">README</a> ·
-          <a href="./topics/pi/lessons/0001-the-core-loop.html"
-            ><span data-lang="pt">Curso Pi</span
-            ><span data-lang="en">Pi course</span></a
-          >
-          ·
-          <a href="./topics/_template/MISSION.md"
-            ><span data-lang="pt">Modelo de tópico</span
-            ><span data-lang="en">Topic template</span></a
-          ></span
-        >
-      </div>
-    </div>
-  </Fragment>
+			// theme toggle (same key as the lesson sidebar)
+			const btn = document.querySelector(".hub-theme");
+			const paint = () => (btn.innerHTML = `<i class="ph ph-${document.documentElement.dataset.theme === "light" ? "moon" : "sun"}"></i>`);
+			btn.addEventListener("click", () => {
+				const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+				document.documentElement.dataset.theme = next;
+				try { localStorage.setItem("hub-theme", next); } catch {}
+				paint();
+			});
+			paint();
+			// i18n.js injects its PT/EN switch into the hero: park it next to the theme button
+			document.addEventListener("DOMContentLoaded", () => {
+				const sw = document.querySelector(".langswitch");
+				if (sw) document.querySelector(".hub-tools").prepend(sw);
+			});
+		})();
+	</script>
 </Lesson>
